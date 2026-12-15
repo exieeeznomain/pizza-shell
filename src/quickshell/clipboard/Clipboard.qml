@@ -20,6 +20,7 @@ ShellOverlayWindow {
     onOutsideClicked: ClipboardController.hide()
     onEscapeDismissed: ClipboardController.hide()
 
+    readonly property bool isDark: !ThemeBackend.isLight
     readonly property bool isRu: I18n.currentLang === "ru"
     readonly property string cacheDir: (typeof Caching !== "undefined" && Caching.getCacheDir) ? Caching.getCacheDir("clipboard") : ""
     property var allClips: []
@@ -108,53 +109,88 @@ ShellOverlayWindow {
     implicitWidth: screen ? screen.width : 1920
     implicitHeight: screen ? screen.height : 1080
 
-    mask: Region { item: cardContainer }
+    // Click anywhere outside cardContainer to dismiss
+    MouseArea {
+        anchors.fill: parent
+        z: 0
+        onClicked: ClipboardController.hide()
+    }
 
     Rectangle {
         id: cardContainer
+        z: 1
         anchors.centerIn: parent
-        width: Math.min(parent.width - 40, 580)
-        height: Math.min(parent.height - 80, 470)
-        radius: 22
-        color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.80) : Qt.rgba(0.11, 0.12, 0.15, 0.76)
+        width: Math.min(parent.width - 40, 560)
+        height: Math.min(parent.height - 80, 460)
+        radius: 26
+        color: "transparent"
         border.width: 1
-        border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.72) : Qt.rgba(1, 1, 1, 0.18)
+        border.color: clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(0, 0, 0, 0.16)
+
+        // Absorb clicks inside the card so outside backdrop doesn't trigger
+        MouseArea {
+            anchors.fill: parent
+            z: -5
+            onClicked: {}
+        }
 
         WallpaperBlur {
-            z: -1
+            z: -2
             anchors.fill: parent
-            opacity: 0.75
-            standalone: true
-            screenOverride: clipboardWindow.screen
+            alwaysOn: true
             surfaceEnabled: clipboardWindow.overlayOpen
             radius: parent.radius
+            blurStrength: 0.45
+            tint: 0.0
+            rim: 0.90
+            bezelSize: 22
+        }
+
+        Rectangle {
+            z: -1
+            anchors.fill: parent
+            radius: parent.radius
+            color: clipboardWindow.isDark ? Qt.rgba(0.08, 0.09, 0.11, 0.42) : Qt.rgba(0.96, 0.97, 0.99, 0.48)
+        }
+
+        // Inner specular edge
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 1
+            radius: parent.radius - 1
+            color: "transparent"
+            border.width: 1
+            border.color: clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.65)
+            z: 20
         }
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 14
-            spacing: 10
+            anchors.margins: 16
+            spacing: 12
 
             // Top macOS Spotlight-style search bar
             RowLayout {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 42
-                spacing: 10
+                Layout.preferredHeight: 40
+                spacing: 8
 
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    radius: 12
-                    color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.10)
+                    radius: 20
+                    color: clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06)
+                    border.width: 1
+                    border.color: clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.08)
 
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 12
-                        anchors.rightMargin: 12
+                        anchors.leftMargin: 14
+                        anchors.rightMargin: 14
                         spacing: 8
 
                         Text {
-                            text: "󰅌"
+                            text: "󰍉"
                             font.family: ThemeBackend.iconFont
                             font.pixelSize: 16
                             color: ThemeBackend.subtext0
@@ -164,7 +200,7 @@ ShellOverlayWindow {
                             id: searchInput
                             Layout.fillWidth: true
                             font.family: ThemeBackend.fontFamily
-                            font.pixelSize: 15
+                            font.pixelSize: 14
                             color: ThemeBackend.text
                             clip: true
                             onTextChanged: {
@@ -194,10 +230,14 @@ ShellOverlayWindow {
                 }
 
                 Rectangle {
-                    Layout.preferredWidth: clearLbl.implicitWidth + 20
+                    Layout.preferredWidth: clearLbl.implicitWidth + 22
                     Layout.fillHeight: true
-                    radius: 12
-                    color: clearMa.containsMouse ? Qt.alpha(ThemeBackend.red, 0.25) : (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.10))
+                    radius: 20
+                    color: clearMa.containsMouse
+                        ? Qt.alpha(ThemeBackend.red, 0.28)
+                        : (clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06))
+                    border.width: 1
+                    border.color: clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.08)
 
                     Text {
                         id: clearLbl
@@ -205,7 +245,7 @@ ShellOverlayWindow {
                         text: clipboardWindow.isRu ? "Очистить" : "Clear"
                         font.family: ThemeBackend.fontFamily
                         font.weight: Font.Medium
-                        font.pixelSize: 13
+                        font.pixelSize: 12
                         color: clearMa.containsMouse ? ThemeBackend.red : ThemeBackend.text
                     }
 
@@ -217,12 +257,39 @@ ShellOverlayWindow {
                         onClicked: clipboardWindow.clearAll()
                     }
                 }
+
+                Rectangle {
+                    Layout.preferredWidth: 40
+                    Layout.fillHeight: true
+                    radius: 20
+                    color: closeMa.containsMouse
+                        ? (clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(0, 0, 0, 0.12))
+                        : (clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06))
+                    border.width: 1
+                    border.color: clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.08)
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: "󰅖"
+                        font.family: ThemeBackend.iconFont
+                        font.pixelSize: 15
+                        color: ThemeBackend.text
+                    }
+
+                    MouseArea {
+                        id: closeMa
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: ClipboardController.hide()
+                    }
+                }
             }
 
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)
+                color: clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.08)
             }
 
             // Clipboard items list
@@ -242,17 +309,26 @@ ShellOverlayWindow {
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: 14
                     color: ThemeBackend.subtext0
-                    opacity: 0.65
+                    opacity: 0.7
                 }
 
                 delegate: Rectangle {
                     required property var modelData
                     required property int index
                     width: clipList.width
-                    height: 46
-                    radius: 10
+                    height: 44
+                    radius: 12
                     readonly property bool isSel: index === clipboardWindow.selectedIndex
-                    color: isSel ? "#0a84ff" : (rowMa.containsMouse ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.10)) : "transparent")
+                    color: isSel ? "#0A84FF" : (rowMa.containsMouse ? (clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06)) : "transparent")
+
+                    MouseArea {
+                        id: rowMa
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onEntered: clipboardWindow.selectedIndex = index
+                        onClicked: clipboardWindow.copyClip(modelData.id)
+                    }
 
                     RowLayout {
                         anchors.fill: parent
@@ -264,7 +340,7 @@ ShellOverlayWindow {
                             text: modelData.type === "image" ? "󰋩" : (modelData.pinned ? "󰐃" : "󰆏")
                             font.family: ThemeBackend.iconFont
                             font.pixelSize: 15
-                            color: isSel ? "#ffffff" : (modelData.pinned ? "#0a84ff" : ThemeBackend.subtext0)
+                            color: isSel ? "#ffffff" : (modelData.pinned ? "#0A84FF" : ThemeBackend.subtext0)
                         }
 
                         Text {
@@ -283,7 +359,7 @@ ShellOverlayWindow {
                             text: "󰐃"
                             font.family: ThemeBackend.iconFont
                             font.pixelSize: 13
-                            color: isSel ? "#ffffff" : (modelData.pinned ? "#0a84ff" : ThemeBackend.subtext0)
+                            color: isSel ? "#ffffff" : (modelData.pinned ? "#0A84FF" : ThemeBackend.subtext0)
                             MouseArea {
                                 anchors.fill: parent
                                 anchors.margins: -4
@@ -305,15 +381,6 @@ ShellOverlayWindow {
                                 onClicked: clipboardWindow.deleteClip(modelData.id)
                             }
                         }
-                    }
-
-                    MouseArea {
-                        id: rowMa
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onEntered: clipboardWindow.selectedIndex = index
-                        onClicked: clipboardWindow.copyClip(modelData.id)
                     }
                 }
             }
