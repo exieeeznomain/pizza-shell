@@ -122,19 +122,9 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: 12
-            color: menuBgBlur.active ? "transparent" : (ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.92) : Qt.rgba(0.11, 0.12, 0.15, 0.88))
-            border.width: menuBgBlur.active ? 0 : 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.12) : Qt.rgba(1, 1, 1, 0.14)
-
-            WallpaperBlur {
-                id: menuBgBlur
-                z: -1
-                anchors.fill: parent
-                standalone: true
-                screenOverride: root.barWindow ? root.barWindow.screen : null
-                surfaceEnabled: menuPopup.visible
-                radius: parent.radius
-            }
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.72) : Qt.rgba(0.10, 0.11, 0.14, 0.66)
+            border.width: 1
+            border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.65) : Qt.rgba(1, 1, 1, 0.22)
 
             ColumnLayout {
                 id: menuCol
@@ -212,19 +202,9 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: 24
-            color: volBgBlur.active ? "transparent" : (ThemeBackend.isLight ? Qt.rgba(0.95, 0.96, 0.98, 0.86) : Qt.rgba(0.12, 0.13, 0.17, 0.78))
-            border.width: volBgBlur.active ? 0 : 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.65) : Qt.rgba(1, 1, 1, 0.24)
-
-            WallpaperBlur {
-                id: volBgBlur
-                z: -1
-                anchors.fill: parent
-                standalone: true
-                screenOverride: root.barWindow ? root.barWindow.screen : null
-                surfaceEnabled: volumePopup.visible
-                radius: parent.radius
-            }
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.64) : Qt.rgba(0.10, 0.11, 0.15, 0.58)
+            border.width: 1
+            border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.72) : Qt.rgba(1, 1, 1, 0.28)
 
             ColumnLayout {
                 anchors.fill: parent
