@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Mpris
 import "../reusables"
+import "../singletons/widgetcontrols"
 import "../"
 
 PopupWindow {
@@ -19,7 +20,7 @@ PopupWindow {
     anchor.window: barWindow
     anchor.rect.x: Math.max(12, (barWindow ? barWindow.width : 1920) - implicitWidth - 14)
     anchor.rect.y: anchorY
-    implicitWidth: 340
+    implicitWidth: 344
     implicitHeight: ccCol.implicitHeight + 16
     color: "transparent"
 
@@ -130,10 +131,12 @@ PopupWindow {
         }
     }
 
-    // Exact same Liquid Glass as desktop widgets + soft adaptive scrim for text legibility (no harsh borders)
+    // Exact same Liquid Glass as desktop widgets + soft adaptive scrim for text legibility
     component GlassCard: Rectangle {
-        property color tintColor: ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.32) : Qt.rgba(0.96, 0.97, 0.99, 0.36)
+        property color tintColor: ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.34) : Qt.rgba(0.96, 0.97, 0.99, 0.38)
         color: "transparent"
+        Behavior on tintColor { ColorAnimation { duration: 140 } }
+
         WallpaperBlur {
             id: cardBlur
             z: -1
@@ -157,7 +160,7 @@ PopupWindow {
         }
     }
 
-    // Wide pill control (height 56, radius 28) with separate icon toggle and optional arrow subpage
+    // Wide pill control (height 58, radius 29)
     component GlassPill: GlassCard {
         id: pillRoot
         property string icon: ""
@@ -172,11 +175,13 @@ PopupWindow {
         signal rightClicked()
 
         Layout.fillWidth: true
-        Layout.preferredHeight: 56
-        radius: 28
+        Layout.preferredHeight: 58
+        radius: 29
+        scale: pillMa.pressed ? 0.96 : (pillMa.containsMouse ? 1.02 : 1.0)
+        Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
         tintColor: pillMa.containsMouse
             ? (ccPopup.isDark ? Qt.rgba(0.14, 0.15, 0.18, 0.48) : Qt.rgba(1, 1, 1, 0.52))
-            : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.32) : Qt.rgba(0.96, 0.97, 0.99, 0.36))
+            : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.34) : Qt.rgba(0.96, 0.97, 0.99, 0.38))
 
         MouseArea {
             id: pillMa
@@ -193,7 +198,7 @@ PopupWindow {
 
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 8
+            anchors.leftMargin: 9
             anchors.rightMargin: 12
             spacing: 10
 
@@ -253,24 +258,26 @@ PopupWindow {
         }
     }
 
-    // True circular quick action button (56x56)
+    // True circular quick action button
     component GlassCircleBtn: GlassCard {
         id: cBtn
         property string icon: ""
         property bool active: false
         property color activeColor: "#ffffff"
         property color activeIconColor: ThemeBackend.mauve
-        property int btnSize: 56
-        property int iconSize: 20
+        property int btnSize: 64
+        property int iconSize: 21
         signal clicked()
         signal rightClicked()
 
         width: btnSize
         height: btnSize
         radius: btnSize / 2
+        scale: cMa.pressed ? 0.92 : (cMa.containsMouse ? 1.04 : 1.0)
+        Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
         tintColor: cMa.containsMouse
             ? (ccPopup.isDark ? Qt.rgba(0.14, 0.15, 0.18, 0.48) : Qt.rgba(1, 1, 1, 0.52))
-            : (active ? activeColor : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.32) : Qt.rgba(0.96, 0.97, 0.99, 0.36)))
+            : (active ? activeColor : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.34) : Qt.rgba(0.96, 0.97, 0.99, 0.38)))
 
         Text {
             anchors.centerIn: parent
@@ -330,23 +337,29 @@ PopupWindow {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.margins: 8
-        spacing: 10
+        spacing: 12
+
+        opacity: ccPopup.open ? 1.0 : 0.0
+        scale: ccPopup.open ? 1.0 : 0.95
+        transformOrigin: Item.TopRight
+        Behavior on opacity { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
         // ── Main Control Center View ──
         ColumnLayout {
             Layout.fillWidth: true
             visible: ccPopup.ccPage === ""
-            spacing: 10
+            spacing: 12
 
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 10
+                spacing: 12
 
-                // Left column: Wi-Fi pill, (Bluetooth + AirDrop/Settings circles), Focus pill
+                // Left column: exact 158px
                 ColumnLayout {
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: 1
-                    spacing: 10
+                    Layout.preferredWidth: 158
+                    Layout.maximumWidth: 158
+                    spacing: 12
 
                     GlassPill {
                         icon: "󰖩"
@@ -364,7 +377,7 @@ PopupWindow {
 
                     RowLayout {
                         Layout.alignment: Qt.AlignHCenter
-                        spacing: 14
+                        spacing: 16
 
                         GlassCircleBtn {
                             Layout.preferredWidth: 64
@@ -411,15 +424,16 @@ PopupWindow {
                     }
                 }
 
-                // Right column: Now Playing (130px = 56 + 10 + 64) + (Widgets + Terminal circles)
+                // Right column: exact 158px
                 ColumnLayout {
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: 1
-                    spacing: 10
+                    Layout.preferredWidth: 158
+                    Layout.maximumWidth: 158
+                    spacing: 12
 
+                    // Player (58 + 12 + 64 = 134px tall)
                     GlassCard {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 130
+                        Layout.preferredHeight: 134
                         radius: 26
 
                         ColumnLayout {
@@ -428,8 +442,8 @@ PopupWindow {
                             spacing: 4
 
                             Rectangle {
-                                width: 38
-                                height: 38
+                                width: 42
+                                height: 42
                                 radius: 10
                                 color: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.16 : 0.28)
                                 clip: true
@@ -443,7 +457,7 @@ PopupWindow {
                                     anchors.centerIn: parent
                                     text: "󰎈"
                                     font.family: ThemeBackend.iconFont
-                                    font.pixelSize: 18
+                                    font.pixelSize: 20
                                     color: ThemeBackend.text
                                     visible: ccPopup.artUrl === ""
                                 }
@@ -521,20 +535,20 @@ PopupWindow {
 
                     RowLayout {
                         Layout.alignment: Qt.AlignHCenter
-                        spacing: 14
+                        spacing: 16
 
                         GlassCircleBtn {
-                            Layout.preferredWidth: 64
-                            Layout.preferredHeight: 64
-                            btnSize: 64
+                            Layout.preferredWidth: 58
+                            Layout.preferredHeight: 58
+                            btnSize: 58
                             icon: "󰕮"
                             onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings", "widgets"); }
                         }
 
                         GlassCircleBtn {
-                            Layout.preferredWidth: 64
-                            Layout.preferredHeight: 64
-                            btnSize: 64
+                            Layout.preferredWidth: 58
+                            Layout.preferredHeight: 58
+                            btnSize: 58
                             icon: "󰍹"
                             onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings", "themes"); }
                         }
@@ -713,10 +727,10 @@ PopupWindow {
                 }
             }
 
-            // Bottom 1x4 circular quick actions (Theme, Wallpapers, Clipboard, Screenshot)
+            // Bottom 1x4 circular quick actions (64*4 + 24*3 = 328px exact)
             RowLayout {
                 Layout.alignment: Qt.AlignHCenter
-                spacing: 14
+                spacing: 24
 
                 GlassCircleBtn {
                     Layout.preferredWidth: 64
@@ -764,9 +778,11 @@ PopupWindow {
                 implicitWidth: editLbl.implicitWidth + 28
                 implicitHeight: 30
                 radius: 15
+                scale: editMa.pressed ? 0.94 : (editMa.containsMouse ? 1.04 : 1.0)
+                Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
                 tintColor: editMa.containsMouse
                     ? (ccPopup.isDark ? Qt.rgba(0.14, 0.15, 0.18, 0.48) : Qt.rgba(1, 1, 1, 0.52))
-                    : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.32) : Qt.rgba(0.96, 0.97, 0.99, 0.36))
+                    : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.34) : Qt.rgba(0.96, 0.97, 0.99, 0.38))
 
                 Text {
                     id: editLbl
