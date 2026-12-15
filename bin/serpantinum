@@ -37,9 +37,8 @@ if [[ "${_parent##*/}" == "versions" ]]; then
     esac
 fi
 unset _src _parent _base
-if [ -z "$SERPANTINUM_DIR" ] || [ ! -f "$SERPANTINUM_DIR/scripts/caching.sh" ]; then
-    export SERPANTINUM_DIR="$TREE_ROOT/src"
-fi
+export SERPANTINUM_DIR="$TREE_ROOT/src"
+export MAIN_QML="$SERPANTINUM_DIR/quickshell/Shell.qml"
 
 DAEMON_RUN_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 [ -d "$DAEMON_RUN_DIR" ] || DAEMON_RUN_DIR="/tmp"
