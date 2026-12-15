@@ -12,6 +12,7 @@ ShellOverlayWindow {
 
     screen: ClipboardController.screen
     WlrLayershell.namespace: "qs-clipboard"
+    visible: ClipboardController.isVisible
     overlayOpen: ClipboardController.isVisible
     carveBarHole: false
     dismissOnOutsideClick: true
