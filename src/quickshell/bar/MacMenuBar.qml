@@ -59,10 +59,18 @@ Item {
         {
             label: isRu ? "Файл" : "File",
             items: [
-                { text: isRu ? "Новый терминал" : "New Terminal", icon: "󰆍", action: () => Quickshell.execDetached(["kitty"]) },
-                { text: isRu ? "Файловый менеджер" : "Files", icon: "󰉋", action: () => Quickshell.execDetached(["ski"]) },
-                { text: isRu ? "Снимок экрана" : "Screenshot", icon: "󰄀", action: () => ShellRouter.toggle("screenshot") },
-                { text: isRu ? "Настройки..." : "Settings...", icon: "󰒓", action: () => ShellRouter.toggle("settings") }
+                { text: isRu ? "Новый терминал" : "New Terminal", icon: "󰆍", shortcut: "⌘N", action: () => Quickshell.execDetached(["kitty"]) },
+                { text: isRu ? "Новое окно Firefox" : "New Firefox Window", icon: "󰈹", action: () => Quickshell.execDetached(["firefox", "--new-window"]) },
+                { text: isRu ? "Новое приватное окно" : "New Private Window", icon: "󰗹", shortcut: "⇧⌘N", action: () => Quickshell.execDetached(["firefox", "--private-window"]) },
+                { text: isRu ? "Новая вкладка" : "New Tab", icon: "󰝜", shortcut: "⌘T", action: () => Quickshell.execDetached(["firefox", "--new-tab", "about:newtab"]) },
+                { sep: true },
+                { text: isRu ? "Открыть файл..." : "Open File...", icon: "󰉋", shortcut: "⌘O", action: () => Quickshell.execDetached(["ski"]) },
+                { text: isRu ? "Снимок экрана" : "Screenshot", icon: "󰄀", shortcut: "⇧⌘S", action: () => Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "screenshot"]) },
+                { sep: true },
+                { text: isRu ? "Закрыть окно" : "Close Window", icon: "󰅖", shortcut: "⌘W", action: () => {
+                    if (ToplevelManager.activeToplevel) ToplevelManager.activeToplevel.close();
+                }},
+                { text: isRu ? "Настройки..." : "Settings...", icon: "󰒓", shortcut: "⌘,", action: () => ShellRouter.toggle("settings") }
             ]
         },
         {
