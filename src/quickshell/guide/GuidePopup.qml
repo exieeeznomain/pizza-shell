@@ -1370,20 +1370,11 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: ThemeBackend.clampedBorderRadius
-            color: ThemeBackend.liquidGlass ? ThemeBackend.base : Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-            property Item glassBackdropItem: ThemeBackend.liquidGlass ? null : mainBgBlur
-
-            WallpaperBlur {
-                id: mainBgBlur
-                z: -1
-                surfaceEnabled: !ThemeBackend.liquidGlass
-                anchors.fill: parent
-                topLeftRadius: parent.topLeftRadius
-                topRightRadius: parent.topRightRadius
-                bottomLeftRadius: parent.bottomLeftRadius
-                bottomRightRadius: parent.bottomRightRadius
-            }
+            radius: popup.s(16)
+            color: ThemeBackend.isLight ? "#f5f5f7" : "#1c1c1e"
+            border.width: 1
+            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.12) : Qt.rgba(1, 1, 1, 0.14)
+            property Item glassBackdropItem: null
 
             GuideSidebar {
                 id: sidebar

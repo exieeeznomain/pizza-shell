@@ -12,10 +12,9 @@ Item {
     Rectangle {
         z: -1
         anchors.fill: parent
-        visible: ThemeBackend.liquidGlass
-        color: Qt.alpha(ThemeBackend.mantle, 1.0)
-        topRightRadius: ThemeBackend.clampedBorderRadius
-        bottomRightRadius: ThemeBackend.clampedBorderRadius
+        color: ThemeBackend.isLight ? "#ffffff" : "#1c1c1e"
+        topRightRadius: popup.s(16)
+        bottomRightRadius: popup.s(16)
     }
     property alias searchInput: searchField
     property alias searchResults: resultsList

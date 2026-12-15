@@ -125,27 +125,25 @@ Rectangle {
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     width: popup.compact ? popup.s(64) : popup.s(232)
-    color: sidebarGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
+    color: ThemeBackend.isLight ? Qt.rgba(0.94, 0.94, 0.96, 0.96) : Qt.rgba(0.14, 0.14, 0.16, 0.96)
 
-    topLeftRadius: !I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-    bottomLeftRadius: !I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-    topRightRadius: I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-    bottomRightRadius: I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
+    topLeftRadius: !I18n.rtl ? popup.s(16) : 0
+    bottomLeftRadius: !I18n.rtl ? popup.s(16) : 0
+    topRightRadius: I18n.rtl ? popup.s(16) : 0
+    bottomRightRadius: I18n.rtl ? popup.s(16) : 0
 
     Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
     opacity: popup.introSidebar
     transform: Translate { x: (I18n.rtl ? popup.s(30) : popup.s(-30)) * (1.0 - popup.introSidebar) }
 
-    GlassFill {
-        id: sidebarGlass
-        anchors.fill: parent
-        topLeftRadius: sidebar.topLeftRadius
-        topRightRadius: sidebar.topRightRadius
-        bottomLeftRadius: sidebar.bottomLeftRadius
-        bottomRightRadius: sidebar.bottomRightRadius
-        tintColor: ThemeBackend.surface0
-        tintAmount: 0.2
+    Rectangle {
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.right: !I18n.rtl ? parent.right : undefined
+        anchors.left: I18n.rtl ? parent.left : undefined
+        width: 1
+        color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.08)
     }
 
     function macBadgeColor(key) {
@@ -285,19 +283,10 @@ Rectangle {
             Rectangle {
                 id: activeHighlight
                 z: -1
-                radius: sidebar.itemRadius(height)
-                color: activeGlass.active ? "transparent" : Qt.alpha(sidebar.activeColor, 0.16)
+                radius: popup.s(8)
+                color: "#0a84ff"
                 property bool ready: false
                 Timer { interval: 500; running: true; onTriggered: activeHighlight.ready = true }
-
-                GlassFill {
-                    id: activeGlass
-                    anchors.fill: parent
-                    radius: parent.radius
-                    tintColor: sidebar.activeColor
-                    tintAmount: 0.22
-                    press: 0.3 + 0.7 * activeHighlight.lift
-                }
 
                 readonly property Item activeRow: {
                     void tabsRepeater.count;
@@ -312,8 +301,7 @@ Rectangle {
                 readonly property real targetH: activeRow ? activeRow.height : sidebar.headerH
 
                 readonly property bool isMoving: Math.abs(y - targetY) > 0.5 || Math.abs(x - targetX) > 0.5 || Math.abs(width - targetW) > 0.5
-                property real lift: (activeGlass.active && isMoving) ? 1.0 : 0.0
-                Behavior on lift { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                property real lift: 0.0
                 scale: 1.0 + 0.04 * lift
                 opacity: popup.getTabOpacity(sidebar.curTab)
                 transform: Translate { x: (I18n.rtl ? popup.s(24) : popup.s(-24)) * (1.0 - popup.getTabProgress(sidebar.curTab)) }
@@ -393,7 +381,7 @@ Rectangle {
                             radius: sidebar.itemRadius(height)
                             property bool active: false
                             Component.onCompleted: active = Qt.binding(() => tabDelegate.hasSubtabs ? (sidebar.curTab === tabDelegate.tabIndex && !tabDelegate.isExpanded) : (sidebar.curTab === tabDelegate.tabIndex))
-                            readonly property color fg: active ? sidebar.activeColor : (headerMa.containsMouse ? ThemeBackend.text : sidebar.idleColor)
+                            readonly property color fg: active ? "#ffffff" : (headerMa.containsMouse ? ThemeBackend.text : sidebar.idleColor)
                             color: (!active && headerMa.containsMouse && !headerHoverGlass.active) ? sidebar.hoverFill : "transparent"
                             Behavior on color { ColorAnimation { duration: 90 } }
 
