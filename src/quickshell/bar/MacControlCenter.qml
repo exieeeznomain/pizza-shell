@@ -540,8 +540,8 @@ PopupWindow {
                         title: ccPopup.isRu ? "Обои" : "Wallpapers"
                         subtitle: ccPopup.isRu ? "Выбрать" : "Auto"
                         active: false
-                        onIconClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
-                        onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
+                        onIconClicked: { ccPopup.closeRequested(); Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/pizza-wallpapers"]); }
+                        onClicked: { ccPopup.closeRequested(); Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/pizza-wallpapers"]); }
                     }
 
                     GlassPill {
