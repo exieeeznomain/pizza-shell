@@ -68,8 +68,12 @@ Item {
         {
             label: isRu ? "Правка" : "Edit",
             items: [
-                { text: isRu ? "Буфер обмена" : "Clipboard", icon: "󰅌", action: () => ShellRouter.toggle("clipboard") },
-                { text: isRu ? "Поиск Spotlight" : "Spotlight Search", icon: "󰍉", action: () => ShellRouter.toggle("launcher") }
+                { text: isRu ? "Буфер обмена" : "Clipboard", icon: "󰅌", shortcut: "⌘V", action: () => ShellRouter.toggle("clipboard") },
+                { sep: true },
+                { text: isRu ? "Поиск Spotlight" : "Spotlight Search", icon: "󰍉", shortcut: "⌘F", action: () => ShellRouter.toggle("launcher") },
+                { text: isRu ? "Снимок экрана" : "Screenshot", icon: "󰄀", shortcut: "⇧⌘S", action: () => Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "screenshot"]) },
+                { sep: true },
+                { text: isRu ? "Эмодзи и символы" : "Emoji & Symbols", icon: "󰞅", shortcut: "fn E", action: () => ShellRouter.toggle("launcher") }
             ]
         },
         {
