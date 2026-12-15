@@ -254,33 +254,33 @@ void main() {
     float dispLen = length(rawDisp);
     vec2 disp = dispLen > 0.001 ? rawDisp * (maxDisp * tanh(dispLen / maxDisp) / dispLen) : vec2(0.0);
 
-    float baseBlur = max(frost * 2.8, 0.0);
-    float rad = baseBlur * mix(0.32, 1.0, smoothstep(0.0, bz, t));
+    float baseBlur = max(frost * 2.8, 2.4);
+    float rad = baseBlur * mix(0.42, 1.0, smoothstep(0.0, bz, t));
     int taps = (t >= bz && isNested > 0.5) ? 12 : TAPS;
-    vec3 col = blurredMacShell(p, disp, 0.035 * (1.0 - isNested), rad, taps);
+    vec3 col = blurredMacShell(p, disp, 0.032 * (1.0 - isNested), rad, taps);
 
     // Luminous Apple Liquid Glass tint
     float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
-    col = mix(vec3(l), col, saturation);
+    col = mix(vec3(l), col, max(saturation, 1.18));
     float tintLuma = dot(tintColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-    float tintMix = tintLuma > 0.72 ? clamp(tintAmount * 0.65, 0.0, 0.75) : clamp(tintAmount * 0.32, 0.0, 0.60);
+    float tintMix = tintLuma > 0.72 ? clamp(tintAmount * 0.58, 0.0, 0.72) : clamp(tintAmount * 0.28, 0.0, 0.52);
     col = mix(col, tintColor.rgb, tintMix);
-    col += (tintLuma > 0.72 ? 0.065 : 0.04) * (1.0 - isNested);
+    col += (tintLuma > 0.72 ? 0.075 : 0.055) * (1.0 - isNested);
 
     // Soft 3D dome ambient light + inner bezel depth
     float ty = clamp((p.y + itemSize.y * 0.5) / max(itemSize.y, 1.0), 0.0, 1.0);
-    col += (1.0 - ty) * 0.04 * (1.0 - isNested);
+    col += (1.0 - ty) * 0.045 * (1.0 - isNested);
 
-    // Authentic Apple Liquid Glass directional specular rim + inner meniscus glow
+    // Authentic silky Apple Liquid Glass directional specular rim + inner meniscus glow
     vec2 L = normalize(vec2(-0.7071, -0.7071));
     float facing = dot(g, L);
-    float spec = pow(max(facing, 0.0), 2.8) * 0.85 + pow(max(-facing, 0.0), 3.4) * 0.48;
-    float hair = exp(-t / 0.95);
-    float meniscus = exp(-t / 4.2) * (0.04 + 0.10 * spec);
-    float effRim = max(rim, 0.45);
-    float rimScale = mix(1.0, 0.32, isNested);
-    float edgeHi = (hair * (0.06 + spec) * 0.62 + meniscus) * effRim * rimScale;
-    col = mix(col, vec3(0.98, 0.99, 1.0), clamp(edgeHi, 0.0, 0.82));
+    float spec = pow(max(facing, 0.0), 2.6) * 0.78 + pow(max(-facing, 0.0), 3.2) * 0.42;
+    float hair = exp(-t / 1.15);
+    float meniscus = exp(-t / 5.0) * (0.045 + 0.11 * spec);
+    float effRim = max(rim, 0.42);
+    float rimScale = mix(1.0, 0.30, isNested);
+    float edgeHi = (hair * (0.04 + spec * 0.75) * 0.44 + meniscus * 0.90) * effRim * rimScale;
+    col = mix(col, vec3(0.98, 0.99, 1.0), clamp(edgeHi, 0.0, 0.55));
 
     col += energy * 0.025;
 
