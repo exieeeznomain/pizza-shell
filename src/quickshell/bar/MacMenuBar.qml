@@ -1119,7 +1119,40 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         root.openMenuIndex = -1;
-                        ShellRouter.toggle("network", "wifi");
+                        root.appleMenuOpen = false;
+                        root.volumePopupOpen = false;
+                        root.batteryPopupOpen = false;
+                        const wasWifi = root.controlCenterOpen && ccLoader.item && ccLoader.item.ccPage === "wifi";
+                        if (ccLoader.item) ccLoader.item.ccPage = "wifi";
+                        root.controlCenterX = Math.round(wifiIconBtn.mapToItem(root, 0, 0).x);
+                        root.controlCenterOpen = !wasWifi;
+                    }
+                }
+            }
+
+            Item {
+                id: btIconBtn
+                width: 24
+                height: root.height
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰂯"
+                    font.family: ThemeBackend.iconFont
+                    font.pixelSize: 14
+                    color: ThemeBackend.text
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.openMenuIndex = -1;
+                        root.appleMenuOpen = false;
+                        root.volumePopupOpen = false;
+                        root.batteryPopupOpen = false;
+                        const wasBt = root.controlCenterOpen && ccLoader.item && ccLoader.item.ccPage === "bluetooth";
+                        if (ccLoader.item) ccLoader.item.ccPage = "bluetooth";
+                        root.controlCenterX = Math.round(btIconBtn.mapToItem(root, 0, 0).x);
+                        root.controlCenterOpen = !wasBt;
                     }
                 }
             }
@@ -1202,6 +1235,7 @@ Item {
                         root.appleMenuOpen = false;
                         root.volumePopupOpen = false;
                         root.batteryPopupOpen = false;
+                        if (ccLoader.item) ccLoader.item.ccPage = "";
                         root.controlCenterX = Math.round(ccIconBtn.mapToItem(root, 0, 0).x);
                         root.controlCenterOpen = !root.controlCenterOpen;
                     }
