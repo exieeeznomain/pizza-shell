@@ -94,7 +94,7 @@ Item {
         },
         {
             label: isRu ? "Закладки" : "Bookmarks",
-            items: {
+            items: (() => {
                 let list = [
                     { text: isRu ? "Открыть Firefox" : "Open Firefox", icon: "󰈹", action: () => Quickshell.execDetached(["firefox"]) },
                     { sep: true }
@@ -111,7 +111,7 @@ Item {
                     list.push({ text: isRu ? "Закладки не найдены" : "No bookmarks", icon: "󰃀", action: () => {} });
                 }
                 return list;
-            }
+            })()
         },
         {
             label: isRu ? "Окно" : "Window",
