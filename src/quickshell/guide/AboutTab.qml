@@ -83,21 +83,12 @@ GuideTab {
                             Image {
                                 id: aboutLogo
                                 anchors.fill: parent
-                                source: "file://" + (typeof Caching !== "undefined" && Caching.serpantinumDir ? Caching.serpantinumDir : (rootObj && rootObj.appPaths ? rootObj.appPaths.serpantinumDir : "")) + "/assets/logo.svg"
+                                source: Qt.resolvedUrl("../../assets/pizza-logo.png")
                                 sourceSize: Qt.size(Math.ceil(rootObj.s(160) * Screen.devicePixelRatio), Math.ceil(rootObj.s(160) * Screen.devicePixelRatio))
                                 fillMode: Image.PreserveAspectFit
                                 smooth: true
                                 antialiasing: true
-                                visible: false
-                            }
-
-                            MultiEffect {
-                                anchors.fill: parent
-                                source: aboutLogo
-                                brightness: 1.0
-                                colorization: 1.0
-                                colorizationColor: ThemeBackend.mauve
-                                autoPaddingEnabled: false
+                                visible: true
                             }
                         }
 
@@ -106,7 +97,7 @@ GuideTab {
                             spacing: rootObj.s(4)
 
                             Text {
-                                text: I18n.t("guide.about.title")
+                                text: "Pizza Shell"
                                 font.family: ThemeBackend.fontFamily
                                 font.weight: Font.Bold
                                 font.pixelSize: rootObj.s(22)
@@ -117,7 +108,7 @@ GuideTab {
                             Text {
                                 text: I18n.t("guide.about.version_by", {
                                     version: (Updater.localVersion !== "..." ? Updater.localVersion : (rootObj.dotsVersion !== "Loading..." && rootObj.dotsVersion !== I18n.t("guide.about.loading") ? rootObj.dotsVersion : "2.0.0")),
-                                    author: "@ilyamiro"
+                                    author: "@exieeeznomain"
                                 })
                                 font.family: ThemeBackend.fontFamily
                                 font.pixelSize: rootObj.s(13)
@@ -242,8 +233,8 @@ GuideTab {
 
                                 onTriggered: {
                                     let url = Updater.remoteVersion
-                                        ? ("https://github.com/ilyamiro/serpantinum/releases/tag/v" + Updater.remoteVersion)
-                                        : "https://github.com/ilyamiro/serpantinum/blob/master/CHANGELOG.md";
+                                        ? ("https://github.com/exieeeznomain/pizza-shell/releases/tag/v" + Updater.remoteVersion)
+                                        : "https://github.com/exieeeznomain/pizza-shell";
                                     AppMatcher.execDetached(["xdg-open", url]);
                                 }
                             }
@@ -615,7 +606,7 @@ GuideTab {
                     accentColor: ThemeBackend.surface0
                     textColor: ThemeBackend.text
 
-                    onTriggered: AppMatcher.execDetached(["xdg-open", "https://github.com/ilyamiro/serpantinum"])
+                    onTriggered: AppMatcher.execDetached(["xdg-open", "https://github.com/exieeeznomain/pizza-shell"])
                 }
             }
         }
