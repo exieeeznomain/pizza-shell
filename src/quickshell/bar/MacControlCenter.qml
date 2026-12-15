@@ -425,54 +425,47 @@ PopupWindow {
                         ColumnLayout {
                             anchors.fill: parent
                             anchors.margins: 12
-                            spacing: 6
+                            spacing: 4
 
-                            RowLayout {
+                            Rectangle {
+                                width: 38
+                                height: 38
+                                radius: 10
+                                color: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.16 : 0.28)
+                                clip: true
+                                Image {
+                                    anchors.fill: parent
+                                    source: ccPopup.artUrl
+                                    fillMode: Image.PreserveAspectCrop
+                                    visible: ccPopup.artUrl !== ""
+                                }
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "󰎈"
+                                    font.family: ThemeBackend.iconFont
+                                    font.pixelSize: 18
+                                    color: ThemeBackend.text
+                                    visible: ccPopup.artUrl === ""
+                                }
+                            }
+
+                            Text {
                                 Layout.fillWidth: true
-                                spacing: 8
-                                Rectangle {
-                                    width: 42
-                                    height: 42
-                                    radius: 10
-                                    color: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.16 : 0.28)
-                                    clip: true
-                                    Image {
-                                        anchors.fill: parent
-                                        source: ccPopup.artUrl
-                                        fillMode: Image.PreserveAspectCrop
-                                        visible: ccPopup.artUrl !== ""
-                                    }
-                                    Text {
-                                        anchors.centerIn: parent
-                                        text: "󰎈"
-                                        font.family: ThemeBackend.iconFont
-                                        font.pixelSize: 20
-                                        color: ThemeBackend.text
-                                        visible: ccPopup.artUrl === ""
-                                    }
-                                }
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    spacing: 1
-                                    Text {
-                                        Layout.fillWidth: true
-                                        text: ccPopup.trackTitle
-                                        font.family: ThemeBackend.fontFamily
-                                        font.pixelSize: 12
-                                        font.weight: Font.DemiBold
-                                        color: ThemeBackend.text
-                                        elide: Text.ElideRight
-                                    }
-                                    Text {
-                                        Layout.fillWidth: true
-                                        visible: ccPopup.trackArtist !== ""
-                                        text: ccPopup.trackArtist
-                                        font.family: ThemeBackend.fontFamily
-                                        font.pixelSize: 10
-                                        color: ThemeBackend.subtext0
-                                        elide: Text.ElideRight
-                                    }
-                                }
+                                text: ccPopup.trackTitle
+                                font.family: ThemeBackend.fontFamily
+                                font.pixelSize: 12
+                                font.weight: Font.DemiBold
+                                color: ThemeBackend.text
+                                elide: Text.ElideRight
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: ccPopup.trackArtist !== "" ? ccPopup.trackArtist : (ccPopup.isRu ? "Медиаплеер" : "Media Player")
+                                font.family: ThemeBackend.fontFamily
+                                font.pixelSize: 11
+                                color: ThemeBackend.subtext0
+                                elide: Text.ElideRight
                             }
 
                             Item { Layout.fillHeight: true }
@@ -485,7 +478,7 @@ PopupWindow {
                                 Text {
                                     text: "󰒮"
                                     font.family: ThemeBackend.iconFont
-                                    font.pixelSize: 18
+                                    font.pixelSize: 19
                                     color: prevMa.containsMouse ? ThemeBackend.text : ThemeBackend.subtext0
                                     MouseArea {
                                         id: prevMa
@@ -499,7 +492,7 @@ PopupWindow {
                                 Text {
                                     text: ccPopup.player && ccPopup.player.isPlaying ? "󰏤" : "󰐊"
                                     font.family: ThemeBackend.iconFont
-                                    font.pixelSize: 24
+                                    font.pixelSize: 23
                                     color: ThemeBackend.text
                                     MouseArea {
                                         anchors.fill: parent
@@ -511,7 +504,7 @@ PopupWindow {
                                 Text {
                                     text: "󰒭"
                                     font.family: ThemeBackend.iconFont
-                                    font.pixelSize: 18
+                                    font.pixelSize: 19
                                     color: nextMa.containsMouse ? ThemeBackend.text : ThemeBackend.subtext0
                                     MouseArea {
                                         id: nextMa
@@ -528,25 +521,22 @@ PopupWindow {
 
                     RowLayout {
                         Layout.alignment: Qt.AlignHCenter
-                        spacing: 16
+                        spacing: 14
 
                         GlassCircleBtn {
-                            Layout.preferredWidth: 56
-                            Layout.preferredHeight: 56
-                            btnSize: 56
+                            Layout.preferredWidth: 64
+                            Layout.preferredHeight: 64
+                            btnSize: 64
                             icon: "󰕮"
                             onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings", "widgets"); }
                         }
 
                         GlassCircleBtn {
-                            Layout.preferredWidth: 56
-                            Layout.preferredHeight: 56
-                            btnSize: 56
-                            icon: "󰆍"
-                            onClicked: {
-                                ccPopup.closeRequested();
-                                Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]);
-                            }
+                            Layout.preferredWidth: 64
+                            Layout.preferredHeight: 64
+                            btnSize: 64
+                            icon: "󰍹"
+                            onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings", "themes"); }
                         }
                     }
                 }
