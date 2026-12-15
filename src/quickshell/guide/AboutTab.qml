@@ -83,7 +83,7 @@ GuideTab {
                             Image {
                                 id: aboutLogo
                                 anchors.fill: parent
-                                source: Qt.resolvedUrl("../../assets/pizza-logo.png")
+                                source: "file://" + (typeof Caching !== "undefined" && Caching.serpantinumDir ? Caching.serpantinumDir : "/home/exieeez/Project/pizza-shell/src") + "/assets/pizza-logo.png"
                                 sourceSize: Qt.size(Math.ceil(rootObj.s(160) * Screen.devicePixelRatio), Math.ceil(rootObj.s(160) * Screen.devicePixelRatio))
                                 fillMode: Image.PreserveAspectFit
                                 smooth: true
@@ -599,7 +599,7 @@ GuideTab {
                     Layout.preferredHeight: rootObj.s(42)
                     horizontalPadding: rootObj.s(14)
                     cornerRadius: ThemeBackend.borderRadius
-                    buttonText: I18n.t("guide.about.github_repo")
+                    buttonText: "exieeeznomain/pizza-shell"
                     textFontSize: rootObj.s(13)
                     buttonIcon: "󰊤"
                     iconFontSize: rootObj.s(16)

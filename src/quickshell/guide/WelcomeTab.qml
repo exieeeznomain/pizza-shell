@@ -80,7 +80,7 @@ GuideTab {
                     anchors.centerIn: parent
                     width: rootObj.s(210)
                     height: rootObj.s(210)
-                    source: Qt.resolvedUrl("../../assets/pizza-logo.png")
+                    source: "file://" + (typeof Caching !== "undefined" && Caching.serpantinumDir ? Caching.serpantinumDir : "/home/exieeez/Project/pizza-shell/src") + "/assets/pizza-logo.png"
                     sourceSize: Qt.size(width, height)
                     fillMode: Image.PreserveAspectFit
                     smooth: true
