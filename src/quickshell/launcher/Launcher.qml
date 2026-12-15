@@ -1212,8 +1212,16 @@ ShellOverlayWindow {
             topRightRadius: (flatCorners && (launcherWindow.attachEdge === "top" || launcherWindow.attachEdge === "right")) ? 0 : container.dynamicCornerRadius
             bottomLeftRadius: (flatCorners && (launcherWindow.attachEdge === "bottom" || launcherWindow.attachEdge === "left")) ? 0 : container.dynamicCornerRadius
             bottomRightRadius: (flatCorners && (launcherWindow.attachEdge === "bottom" || launcherWindow.attachEdge === "right")) ? 0 : container.dynamicCornerRadius
-            color: "transparent"
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.44) : Qt.rgba(0.08, 0.09, 0.11, 0.42)
             clip: true
+
+            WallpaperBlur {
+                z: -1
+                anchors.fill: parent
+                alwaysOn: true
+                surfaceEnabled: launcherWindow.visible
+                radius: parent.radius
+            }
 
             readonly property var activeTabSegment: {
                 if (!Festive.decorations) return { x: 0, w: 0 };

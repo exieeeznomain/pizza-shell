@@ -584,8 +584,14 @@ PopupWindow {
                         Text {
                             text: (typeof Audio !== "undefined" && Audio.sinkMuted) ? "󰝟" : "󰕿"
                             font.family: ThemeBackend.iconFont
-                            font.pixelSize: 14
+                            font.pixelSize: 15
                             color: ThemeBackend.subtext0
+                            MouseArea {
+                                anchors.fill: parent
+                                anchors.margins: -4
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: if (typeof Audio !== "undefined" && Audio.effectiveSink) Audio.toggleMute(Audio.effectiveSink)
+                            }
                         }
                         Item {
                             id: volSlider
@@ -630,25 +636,7 @@ PopupWindow {
                                 }
                             }
                         }
-                        Text { text: "󰕾"; font.family: ThemeBackend.iconFont; font.pixelSize: 14; color: ThemeBackend.text }
-                        Rectangle {
-                            width: 24
-                            height: 24
-                            radius: 12
-                            color: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.24)
-                            Text {
-                                anchors.centerIn: parent
-                                text: (typeof Audio !== "undefined" && Audio.sinkMuted) ? "󰝟" : "󰕾"
-                                font.family: ThemeBackend.iconFont
-                                font.pixelSize: 12
-                                color: ThemeBackend.text
-                            }
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: if (typeof Audio !== "undefined" && Audio.effectiveSink) Audio.toggleMute(Audio.effectiveSink)
-                            }
-                        }
+                        Text { text: "󰕾"; font.family: ThemeBackend.iconFont; font.pixelSize: 15; color: ThemeBackend.text }
                     }
                 }
             }
@@ -737,9 +725,7 @@ PopupWindow {
                     Layout.preferredHeight: 64
                     btnSize: 64
                     icon: "󰔎"
-                    active: ccPopup.isDark
-                    activeColor: ThemeBackend.mauve
-                    activeIconColor: ThemeBackend.crust
+                    active: false
                     onClicked: Config.set("color_mode", ccPopup.isDark ? "light" : "dark")
                 }
 
