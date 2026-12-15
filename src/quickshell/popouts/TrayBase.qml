@@ -115,7 +115,7 @@ PanelWindow {
     }
 
     readonly property bool isFill: SurfaceRegistry.isFillBar
-    readonly property bool isSolid: SurfaceRegistry.isSolidBar || SurfaceRegistry.isFillBar
+    readonly property bool isSolid: false
     readonly property real barHeight: s(SurfaceRegistry.barRawHeight)
 
     property real cornerRadius: {
@@ -133,7 +133,7 @@ PanelWindow {
         return threshold + range * (1.0 - Math.exp(-excess / range));
     }
 
-    property real menuMargin: isSolid ? 0 : s(20)
+    property real menuMargin: s(6)
 
     readonly property bool hasBarSpan: TrayMenuController.barSpanEnd > TrayMenuController.barSpanStart
     readonly property real spanStart: hasBarSpan ? TrayMenuController.barSpanStart : 0
@@ -439,8 +439,8 @@ PanelWindow {
             Rectangle {
                 id: menuBox
                 anchors.fill: parent
-                color: "transparent"
-                radius: trayMenuWindow.cornerRadius
+                color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.44) : Qt.rgba(0.08, 0.09, 0.11, 0.42)
+                radius: trayMenuWindow.s(14)
                 readonly property bool flatCorners: trayMenuWindow.isSolid
                 topLeftRadius: (flatCorners && trayMenuWindow.startOnBar && (trayMenuWindow.isSideBar ? !trayMenuWindow.alignRight : !trayMenuWindow.alignBottom)) ? 0 : trayMenuWindow.cornerRadius
                 topRightRadius: (flatCorners && (trayMenuWindow.isSideBar ? trayMenuWindow.startOnBar && trayMenuWindow.alignRight : trayMenuWindow.endOnBar && !trayMenuWindow.alignBottom)) ? 0 : trayMenuWindow.cornerRadius
