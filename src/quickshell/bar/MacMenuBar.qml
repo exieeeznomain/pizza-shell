@@ -207,13 +207,13 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: 14
-            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.72) : Qt.rgba(0.11, 0.12, 0.15, 0.68)
+            radius: 16
+            color: "transparent"
 
             WallpaperBlur {
                 z: -1
                 anchors.fill: parent
-                opacity: 0.78
+                opacity: 0.92
                 standalone: true
                 screenOverride: root.barWindow ? root.barWindow.screen : null
                 surfaceEnabled: applePopup.visible
@@ -318,14 +318,14 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: 12
-            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.38) : Qt.rgba(0.08, 0.09, 0.12, 0.42)
+            radius: 16
+            color: "transparent"
 
             WallpaperBlur {
                 id: menuBgBlur
                 z: -1
                 anchors.fill: parent
-                opacity: 0.55
+                opacity: 0.92
                 standalone: true
                 screenOverride: root.barWindow ? root.barWindow.screen : null
                 surfaceEnabled: menuPopup.visible
