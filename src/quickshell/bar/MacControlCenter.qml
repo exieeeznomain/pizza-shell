@@ -848,16 +848,16 @@ PopupWindow {
                             spacing: 10
 
                             Rectangle {
-                                width: 24
-                                height: 24
-                                radius: 12
-                                color: modelData.active ? ThemeBackend.mauve : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
+                                width: 26
+                                height: 26
+                                radius: 13
+                                color: Qt.rgba(1, 1, 1, modelData.active ? 0.24 : 0.10)
                                 Text {
                                     anchors.centerIn: parent
                                     text: modelData.signal >= 70 ? "󰖩" : (modelData.signal >= 45 ? "󰤥" : "󰤢")
                                     font.family: ThemeBackend.iconFont
-                                    font.pixelSize: 13
-                                    color: modelData.active ? "#ffffff" : ThemeBackend.text
+                                    font.pixelSize: 14
+                                    color: ThemeBackend.text
                                 }
                             }
 
@@ -981,16 +981,16 @@ PopupWindow {
                             spacing: 10
 
                             Rectangle {
-                                width: 24
-                                height: 24
-                                radius: 12
-                                color: modelData.connected ? ThemeBackend.mauve : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
+                                width: 26
+                                height: 26
+                                radius: 13
+                                color: Qt.rgba(1, 1, 1, modelData.connected ? 0.24 : 0.10)
                                 Text {
                                     anchors.centerIn: parent
                                     text: "󰂯"
                                     font.family: ThemeBackend.iconFont
-                                    font.pixelSize: 13
-                                    color: modelData.connected ? "#ffffff" : ThemeBackend.text
+                                    font.pixelSize: 14
+                                    color: ThemeBackend.text
                                 }
                             }
 
