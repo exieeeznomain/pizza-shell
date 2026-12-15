@@ -688,7 +688,42 @@ fn populate_grid(
     c.active_gen = gen;
 }
 
+fn run_json_mode(dir: &Path) {
+    let favs: HashSet<String> = read_list_file("favorites.txt").into_iter().collect();
+    let files = collect_wallpapers(dir);
+    let mut items = Vec::with_capacity(files.len());
+    for p in &files {
+        let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("").to_string();
+        let stem = p.file_stem().and_then(|n| n.to_str()).unwrap_or(&name).to_string();
+        let cache_file = cache_path_for(p);
+        if !cache_file.is_file() {
+            let _ = decode_thumbnail(p);
+        }
+        let obj = serde_json::json!({
+            "name": name,
+            "stem": stem,
+            "path": p.to_string_lossy(),
+            "thumb": if cache_file.is_file() { format!("file://{}", cache_file.to_string_lossy()) } else { format!("file://{}", p.to_string_lossy()) },
+            "isVideo": is_video_file(p),
+            "isFav": favs.contains(&name),
+        });
+        items.push(obj);
+    }
+    println!("{}", serde_json::Value::Array(items));
+}
+
 fn main() {
+    let args: Vec<String> = env::args().collect();
+    if args.iter().any(|a| a == "--json") {
+        let dir = args
+            .iter()
+            .skip(1)
+            .find(|a| !a.starts_with("--"))
+            .map(PathBuf::from)
+            .unwrap_or_else(read_wallpaper_dir);
+        run_json_mode(&dir);
+        return;
+    }
     let app = Application::builder().application_id(APP_ID).build();
 
     app.connect_activate(|app| {
@@ -924,8 +959,9 @@ fn main() {
             }
         });
 
-        // Esc to close
+        // Esc to close (Capture phase so SearchEntry/ScrolledWindow cannot swallow Esc)
         let key_ctrl = EventControllerKey::new();
+        key_ctrl.set_propagation_phase(gtk4::PropagationPhase::Capture);
         let win_k = win.downgrade();
         key_ctrl.connect_key_pressed(move |_, key, _, _| {
             if key == gdk::Key::Escape {

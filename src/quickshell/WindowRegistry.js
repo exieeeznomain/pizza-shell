@@ -55,6 +55,24 @@ var SURFACES = {
             "right": { anchor: "center" }
         }
     },
+    "wallpaper": {
+        id: "wallpaper",
+        aliases: [],
+        host: "master",
+        comp: "wallpaper/PizzaWallpapers.qml",
+        barRelative: false,
+        draggable: true,
+        preservePosition: true,
+        exclusiveGroup: "popover",
+        w: 900,
+        h: 540,
+        pos: {
+            "top": { anchor: "center" },
+            "bottom": { anchor: "center" },
+            "left": { anchor: "center" },
+            "right": { anchor: "center" }
+        }
+    },
     "music": {
         id: "music",
         aliases: ["media"],
