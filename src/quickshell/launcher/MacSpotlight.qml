@@ -131,9 +131,9 @@ ShellOverlayWindow {
         id: spotContainer
         z: 1
         anchors.horizontalCenter: parent.horizontalCenter
-        y: Math.round(parent.height * 0.22)
-        width: 660
-        height: topRow.height + (spotWin.expanded ? resultsBox.height + 12 : 0)
+        y: Math.round(parent.height * 0.24)
+        width: 520
+        height: topRow.height + (spotWin.expanded ? resultsBox.height + 10 : 0)
 
         MouseArea {
             anchors.fill: parent
@@ -147,14 +147,14 @@ ShellOverlayWindow {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            height: 54
-            spacing: 10
+            height: 46
+            spacing: 8
 
             // Spotlight Search Pill
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 54
-                radius: 27
+                Layout.preferredHeight: 46
+                radius: 23
                 color: spotWin.isDark ? Qt.rgba(0.08, 0.09, 0.11, 0.42) : Qt.rgba(0.96, 0.97, 0.99, 0.56)
                 border.width: 1
                 border.color: spotWin.isDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(1, 1, 1, 0.72)
@@ -169,14 +169,14 @@ ShellOverlayWindow {
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: 20
-                    anchors.rightMargin: 20
-                    spacing: 12
+                    anchors.leftMargin: 16
+                    anchors.rightMargin: 16
+                    spacing: 10
 
                     Text {
                         text: "󰍉"
                         font.family: ThemeBackend.iconFont
-                        font.pixelSize: 20
+                        font.pixelSize: 17
                         color: ThemeBackend.subtext0
                     }
 
@@ -184,7 +184,7 @@ ShellOverlayWindow {
                         id: searchInput
                         Layout.fillWidth: true
                         font.family: ThemeBackend.fontFamily
-                        font.pixelSize: 18
+                        font.pixelSize: 15
                         color: ThemeBackend.text
                         clip: true
                         onTextChanged: {
@@ -224,9 +224,9 @@ ShellOverlayWindow {
                 delegate: Rectangle {
                     required property var modelData
                     readonly property bool isAct: spotWin.mode === modelData.id
-                    Layout.preferredWidth: 54
-                    Layout.preferredHeight: 54
-                    radius: 27
+                    Layout.preferredWidth: 46
+                    Layout.preferredHeight: 46
+                    radius: 23
                     color: isAct
                         ? ThemeBackend.mauve
                         : (cbMa.containsMouse
@@ -250,7 +250,7 @@ ShellOverlayWindow {
                         anchors.centerIn: parent
                         text: modelData.icon
                         font.family: ThemeBackend.iconFont
-                        font.pixelSize: 20
+                        font.pixelSize: 17
                         color: isAct ? ThemeBackend.crust : ThemeBackend.text
                     }
 
@@ -279,11 +279,11 @@ ShellOverlayWindow {
             id: resultsBox
             visible: spotWin.expanded
             anchors.top: topRow.bottom
-            anchors.topMargin: 12
+            anchors.topMargin: 10
             anchors.left: parent.left
             anchors.right: parent.right
-            height: visible ? Math.min(420, Math.max(120, resultsGrid.contentHeight + 24)) : 0
-            radius: 24
+            height: visible ? Math.min(340, Math.max(96, resultsGrid.contentHeight + 20)) : 0
+            radius: 20
             color: spotWin.isDark ? Qt.rgba(0.08, 0.09, 0.11, 0.44) : Qt.rgba(0.96, 0.97, 0.99, 0.58)
             border.width: 1
             border.color: spotWin.isDark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(1, 1, 1, 0.72)
@@ -301,8 +301,8 @@ ShellOverlayWindow {
                 anchors.fill: parent
                 anchors.margins: 12
                 clip: true
-                cellWidth: Math.floor(width / 5)
-                cellHeight: 96
+                cellWidth: Math.floor(width / 4)
+                cellHeight: 82
                 model: spotWin.results
 
                 delegate: Item {
@@ -328,8 +328,8 @@ ShellOverlayWindow {
 
                             Item {
                                 Layout.alignment: Qt.AlignHCenter
-                                width: 44
-                                height: 44
+                                width: 36
+                                height: 36
 
                                 Image {
                                     anchors.fill: parent
@@ -337,7 +337,7 @@ ShellOverlayWindow {
                                     source: (modelData.kind === "app" && modelData.icon !== "")
                                         ? (modelData.icon.startsWith("/") ? "file://" + modelData.icon : "image://icon/" + modelData.icon)
                                         : ""
-                                    sourceSize: Qt.size(44, 44)
+                                    sourceSize: Qt.size(36, 36)
                                     fillMode: Image.PreserveAspectFit
                                     smooth: true
                                 }
@@ -347,7 +347,7 @@ ShellOverlayWindow {
                                     visible: modelData.kind !== "app" || modelData.icon === ""
                                     text: modelData.icon || "󰀻"
                                     font.family: ThemeBackend.iconFont
-                                    font.pixelSize: 28
+                                    font.pixelSize: 22
                                     color: ThemeBackend.text
                                 }
                             }
