@@ -12,7 +12,7 @@ Item {
     Rectangle {
         z: -1
         anchors.fill: parent
-        color: ThemeBackend.isLight ? "#ffffff" : "#1c1c1e"
+        color: ThemeBackend.isLight ? Qt.rgba(0.97, 0.97, 0.98, 0.84) : Qt.rgba(0.13, 0.13, 0.15, 0.84)
         topRightRadius: popup.s(16)
         bottomRightRadius: popup.s(16)
     }

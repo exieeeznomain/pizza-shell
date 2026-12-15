@@ -125,7 +125,7 @@ Rectangle {
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     width: popup.compact ? popup.s(64) : popup.s(232)
-    color: ThemeBackend.isLight ? Qt.rgba(0.94, 0.94, 0.96, 0.96) : Qt.rgba(0.14, 0.14, 0.16, 0.96)
+    color: ThemeBackend.isLight ? Qt.rgba(0.95, 0.96, 0.98, 0.52) : Qt.rgba(0.12, 0.12, 0.15, 0.56)
 
     topLeftRadius: !I18n.rtl ? popup.s(16) : 0
     bottomLeftRadius: !I18n.rtl ? popup.s(16) : 0

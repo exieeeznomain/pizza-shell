@@ -16,10 +16,10 @@ PopupWindow {
 
     visible: open
     anchor.window: barWindow
-    anchor.rect.x: Math.max(8, Math.min((barWindow ? barWindow.width : 1920) - 356, anchorX - 290))
+    anchor.rect.x: Math.max(12, Math.min((barWindow ? barWindow.width : 1920) - implicitWidth - 56, anchorX - 315))
     anchor.rect.y: anchorY
-    implicitWidth: 344
-    implicitHeight: ccCol.implicitHeight + 16
+    implicitWidth: 346
+    implicitHeight: ccCol.implicitHeight + 24
     color: "transparent"
 
     readonly property bool isRu: I18n.currentLang === "ru"
@@ -29,6 +29,25 @@ PopupWindow {
     readonly property string artUrl: player && player.trackArtUrl ? player.trackArtUrl : ""
     property real briVal: (typeof Brightness !== "undefined" && !isNaN(Brightness.value)) ? Brightness.value : 0.75
     property bool btOn: true
+
+    // Soft ambient blur backdrop behind & between all blocks
+    Rectangle {
+        id: outerBackdrop
+        anchors.fill: parent
+        radius: 30
+        color: ThemeBackend.isDark ? Qt.rgba(0.10, 0.10, 0.12, 0.24) : Qt.rgba(0.95, 0.96, 0.98, 0.18)
+        border.width: 1
+        border.color: Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.14 : 0.28)
+
+        WallpaperBlur {
+            z: -2
+            anchors.fill: parent
+            standalone: true
+            screenOverride: ccPopup.barWindow ? ccPopup.barWindow.screen : null
+            surfaceEnabled: ccPopup.open
+            radius: 30
+        }
+    }
 
     // Reusable Liquid Glass surface component
     component GlassCard: Rectangle {
@@ -52,23 +71,24 @@ PopupWindow {
         }
     }
 
-    // Reusable wide pill control (height 52, radius 26)
+    // Reusable wide pill control (height 54, radius 27)
     component GlassPill: GlassCard {
         id: pillRoot
         property string icon: ""
         property string title: ""
         property string subtitle: ""
         property bool active: false
-        property color activeColor: "#0A84FF"
+        property color activeColor: "#ffffff"
+        property color activeIconColor: "#0A84FF"
         signal clicked()
         signal rightClicked()
 
         Layout.fillWidth: true
-        Layout.preferredHeight: 52
-        radius: 26
+        Layout.preferredHeight: 54
+        radius: 27
         tintColor: pillMa.containsMouse
             ? Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.16 : 0.34)
-            : (ThemeBackend.isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(1, 1, 1, 0.22))
+            : (ThemeBackend.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.24))
 
         RowLayout {
             anchors.fill: parent
@@ -77,9 +97,9 @@ PopupWindow {
             spacing: 10
 
             Rectangle {
-                width: 36
-                height: 36
-                radius: 18
+                width: 38
+                height: 38
+                radius: 19
                 color: pillRoot.active ? pillRoot.activeColor : Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.18 : 0.40)
                 Behavior on color { ColorAnimation { duration: 140 } }
 
@@ -87,8 +107,8 @@ PopupWindow {
                     anchors.centerIn: parent
                     text: pillRoot.icon
                     font.family: ThemeBackend.iconFont
-                    font.pixelSize: 16
-                    color: pillRoot.active ? "#ffffff" : ThemeBackend.text
+                    font.pixelSize: 17
+                    color: pillRoot.active ? pillRoot.activeIconColor : ThemeBackend.text
                 }
             }
 
@@ -129,35 +149,43 @@ PopupWindow {
         }
     }
 
-    // Reusable circular quick action button (62x62)
+    // Reusable circular quick action button
     component GlassCircleBtn: GlassCard {
         id: cBtn
         property string icon: ""
         property bool active: false
-        property color activeColor: "#0A84FF"
+        property color activeColor: "#ffffff"
+        property color activeIconColor: "#0A84FF"
+        property int btnSize: 64
+        property int iconSize: 22
         signal clicked()
+        signal rightClicked()
 
-        width: 62
-        height: 62
-        radius: 31
+        width: btnSize
+        height: btnSize
+        radius: btnSize / 2
         tintColor: cMa.containsMouse
             ? Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.18 : 0.36)
-            : (active ? activeColor : (ThemeBackend.isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(1, 1, 1, 0.22)))
+            : (active ? activeColor : (ThemeBackend.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.24)))
 
         Text {
             anchors.centerIn: parent
             text: cBtn.icon
             font.family: ThemeBackend.iconFont
-            font.pixelSize: 22
-            color: cBtn.active ? "#ffffff" : ThemeBackend.text
+            font.pixelSize: cBtn.iconSize
+            color: cBtn.active ? cBtn.activeIconColor : ThemeBackend.text
         }
 
         MouseArea {
             id: cMa
             anchors.fill: parent
             hoverEnabled: true
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
             cursorShape: Qt.PointingHandCursor
-            onClicked: cBtn.clicked()
+            onClicked: mouse => {
+                if (mouse.button === Qt.RightButton) cBtn.rightClicked();
+                else cBtn.clicked();
+            }
         }
     }
 
@@ -166,15 +194,15 @@ PopupWindow {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: 8
+        anchors.margins: 12
         spacing: 10
 
-        // Top 2-column grid (4 left pills, Now Playing + 2 right pills)
+        // Top 2-column grid matching macOS Tahoe 26 Control Center
         RowLayout {
             Layout.fillWidth: true
             spacing: 10
 
-            // Left column: 4 stacked pills
+            // Left column: Wi-Fi pill, (Bluetooth + AirDrop circles), Focus pill
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
@@ -189,24 +217,35 @@ PopupWindow {
                     onRightClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "network" }); }
                 }
 
-                GlassPill {
-                    icon: "󰂯"
-                    title: "Bluetooth"
-                    subtitle: ccPopup.btOn ? (isRu ? "Вкл." : "On") : (isRu ? "Выкл." : "Off")
-                    active: ccPopup.btOn
-                    onClicked: {
-                        ccPopup.btOn = !ccPopup.btOn;
-                        Quickshell.execDetached(["bluetoothctl", "power", ccPopup.btOn ? "on" : "off"]);
-                    }
-                    onRightClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "network" }); }
-                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 10
 
-                GlassPill {
-                    icon: "󰀻"
-                    title: isRu ? "Сеть" : "AirDrop"
-                    subtitle: isRu ? "Всем" : "Everyone"
-                    active: true
-                    onClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "network" }); }
+                    GlassCircleBtn {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 64
+                        btnSize: 64
+                        icon: "󰂯"
+                        active: ccPopup.btOn
+                        activeColor: Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.90 : 0.92)
+                        activeIconColor: "#0A84FF"
+                        onClicked: {
+                            ccPopup.btOn = !ccPopup.btOn;
+                            Quickshell.execDetached(["bluetoothctl", "power", ccPopup.btOn ? "on" : "off"]);
+                        }
+                        onRightClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "network" }); }
+                    }
+
+                    GlassCircleBtn {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 64
+                        btnSize: 64
+                        icon: "󰀻"
+                        active: true
+                        activeColor: Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.90 : 0.92)
+                        activeIconColor: "#0A84FF"
+                        onClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "network" }); }
+                    }
                 }
 
                 GlassPill {
@@ -215,35 +254,35 @@ PopupWindow {
                     subtitle: Notifications.dnd ? (isRu ? "Вкл." : "On") : (isRu ? "Выкл." : "Off")
                     active: Notifications.dnd
                     activeColor: "#5E5CE6"
+                    activeIconColor: "#ffffff"
                     onClicked: Notifications.dnd = !Notifications.dnd
                 }
             }
 
-            // Right column: Now Playing (114px) + 2 stacked pills
+            // Right column: Now Playing (128px = 54 + 10 + 64) + (Widgets + Display Mirror circles)
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 spacing: 10
 
-                // Now Playing square card (52 + 10 + 52 = 114)
                 GlassCard {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 114
-                    radius: 24
+                    Layout.preferredHeight: 128
+                    radius: 26
 
                     ColumnLayout {
                         anchors.fill: parent
-                        anchors.margins: 11
+                        anchors.margins: 12
                         spacing: 6
 
                         RowLayout {
                             Layout.fillWidth: true
                             spacing: 8
                             Rectangle {
-                                width: 34
-                                height: 34
-                                radius: 9
-                                color: Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.14 : 0.30)
+                                width: 38
+                                height: 38
+                                radius: 10
+                                color: Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.16 : 0.32)
                                 clip: true
                                 Image {
                                     anchors.fill: parent
@@ -255,7 +294,7 @@ PopupWindow {
                                     anchors.centerIn: parent
                                     text: "󰎈"
                                     font.family: ThemeBackend.iconFont
-                                    font.pixelSize: 16
+                                    font.pixelSize: 18
                                     color: ThemeBackend.text
                                     visible: ccPopup.artUrl === ""
                                 }
@@ -267,7 +306,7 @@ PopupWindow {
                                     Layout.fillWidth: true
                                     text: ccPopup.trackTitle
                                     font.family: ThemeBackend.font
-                                    font.pixelSize: 11
+                                    font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                     color: ThemeBackend.text
                                     elide: Text.ElideRight
@@ -288,12 +327,12 @@ PopupWindow {
                         RowLayout {
                             Layout.fillWidth: true
                             Layout.alignment: Qt.AlignHCenter
-                            spacing: 18
+                            spacing: 20
 
                             Text {
                                 text: "󰒮"
                                 font.family: ThemeBackend.iconFont
-                                font.pixelSize: 17
+                                font.pixelSize: 18
                                 color: prevMa.containsMouse ? ThemeBackend.text : ThemeBackend.subtext
                                 MouseArea {
                                     id: prevMa
@@ -307,7 +346,7 @@ PopupWindow {
                             Text {
                                 text: ccPopup.player && ccPopup.player.isPlaying ? "󰏤" : "󰐊"
                                 font.family: ThemeBackend.iconFont
-                                font.pixelSize: 22
+                                font.pixelSize: 24
                                 color: ThemeBackend.text
                                 MouseArea {
                                     anchors.fill: parent
@@ -319,7 +358,7 @@ PopupWindow {
                             Text {
                                 text: "󰒭"
                                 font.family: ThemeBackend.iconFont
-                                font.pixelSize: 17
+                                font.pixelSize: 18
                                 color: nextMa.containsMouse ? ThemeBackend.text : ThemeBackend.subtext
                                 MouseArea {
                                     id: nextMa
@@ -334,20 +373,27 @@ PopupWindow {
                     }
                 }
 
-                GlassPill {
-                    icon: "󰍹"
-                    title: isRu ? "Экран" : "Mirroring"
-                    subtitle: ThemeBackend.isDark ? (isRu ? "Темная" : "Dark") : (isRu ? "Светлая" : "Light")
-                    active: false
-                    onClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "theme" }); }
-                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 10
 
-                GlassPill {
-                    icon: "󰕮"
-                    title: isRu ? "Виджеты" : "Stage Mgr"
-                    subtitle: isRu ? "Показать" : "Active"
-                    active: false
-                    onClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "widgets" }); }
+                    GlassCircleBtn {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 54
+                        btnSize: 54
+                        iconSize: 20
+                        icon: "󰕮"
+                        onClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "widgets" }); }
+                    }
+
+                    GlassCircleBtn {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 54
+                        btnSize: 54
+                        iconSize: 20
+                        icon: "󰍹"
+                        onClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "theme" }); }
+                    }
                 }
             }
         }
@@ -356,7 +402,7 @@ PopupWindow {
         GlassCard {
             Layout.fillWidth: true
             Layout.preferredHeight: 62
-            radius: 24
+            radius: 26
 
             ColumnLayout {
                 anchors.fill: parent
@@ -427,7 +473,7 @@ PopupWindow {
         GlassCard {
             Layout.fillWidth: true
             Layout.preferredHeight: 62
-            radius: 24
+            radius: 26
 
             ColumnLayout {
                 anchors.fill: parent
@@ -500,50 +546,39 @@ PopupWindow {
             }
         }
 
-        // Bottom 2x4 circular quick actions
-        GridLayout {
+        // Bottom 1x4 circular quick actions
+        RowLayout {
             Layout.alignment: Qt.AlignHCenter
-            columns: 4
-            rowSpacing: 12
-            columnSpacing: 16
+            spacing: 14
 
             GlassCircleBtn {
+                btnSize: 64
                 icon: "󰔎"
                 active: ThemeBackend.isDark
                 activeColor: "#5E5CE6"
+                activeIconColor: "#ffffff"
                 onClicked: Config.set("color_mode", ThemeBackend.isDark ? "light" : "dark")
             }
             GlassCircleBtn {
+                btnSize: 64
                 icon: "󰸉"
+                active: true
+                activeColor: "#0A84FF"
+                activeIconColor: "#ffffff"
                 onClicked: { ccPopup.open = false; ShellRouter.open("guide", { section: "wallpaper" }); }
             }
             GlassCircleBtn {
-                icon: "󰹑"
-                onClicked: { ccPopup.open = false; Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]); }
-            }
-            GlassCircleBtn {
-                icon: "󰅍"
-                onClicked: { ccPopup.open = false; Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "clipboard", "toggle"]); }
-            }
-
-            GlassCircleBtn {
+                btnSize: 64
                 icon: "󰆍"
                 onClicked: { ccPopup.open = false; Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]); }
             }
             GlassCircleBtn {
-                icon: "󰎈"
-                onClicked: {
-                    if (ccPopup.player) ccPopup.player.togglePlaying();
-                    else { ccPopup.open = false; ShellRouter.open("guide", { section: "audio" }); }
-                }
-            }
-            GlassCircleBtn {
-                icon: "󰒓"
-                onClicked: { ccPopup.open = false; ShellRouter.open("guide", {}); }
-            }
-            GlassCircleBtn {
-                icon: "󰌾"
-                onClicked: { ccPopup.open = false; Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "lock", "lock"]); }
+                btnSize: 64
+                icon: "󰹑"
+                active: true
+                activeColor: "#FF9F0A"
+                activeIconColor: "#ffffff"
+                onClicked: { ccPopup.open = false; Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]); }
             }
         }
 
@@ -556,7 +591,7 @@ PopupWindow {
             radius: 14
             tintColor: editMa.containsMouse
                 ? Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.18 : 0.36)
-                : (ThemeBackend.isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(1, 1, 1, 0.22))
+                : (ThemeBackend.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.24))
 
             Text {
                 id: editLbl
