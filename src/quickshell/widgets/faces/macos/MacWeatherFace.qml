@@ -20,9 +20,15 @@ Item {
 
     readonly property real cardRadius: Math.min(28, Math.min(width, height) * 0.14)
     readonly property bool isWide: width / Math.max(1, height) >= 1.45
-    readonly property string city: (typeof Weather !== "undefined" && Weather.city) ? Weather.city : "Kyiv"
-    readonly property string temp: (typeof Weather !== "undefined" && Weather.tempString) ? Weather.tempString : "21°"
-    readonly property string desc: (typeof Weather !== "undefined" && Weather.condition) ? Weather.condition : "Partly Cloudy"
+    readonly property var wData: (typeof Weather !== "undefined" && Weather.data) ? Weather.data : null
+    readonly property string city: (wData && wData.city) ? String(wData.city) : "Kyiv"
+    readonly property string temp: (typeof Weather !== "undefined" && Weather.currentTemp !== "" && !isNaN(parseFloat(Weather.currentTemp)))
+        ? (Math.round(parseFloat(Weather.currentTemp)) + "°")
+        : "--°"
+    readonly property string icon: (typeof Weather !== "undefined" && Weather.currentIcon) ? Weather.currentIcon : "󰖕"
+    readonly property string desc: (wData && wData.forecast && wData.forecast[0] && wData.forecast[0].desc)
+        ? String(wData.forecast[0].desc)
+        : ((wData && wData.desc) ? String(wData.desc) : "")
 
     Rectangle {
         anchors.fill: parent
@@ -65,7 +71,7 @@ Item {
                 Item { Layout.fillWidth: true }
 
                 Text {
-                    text: "󰖕"
+                    text: root.icon
                     font.family: ThemeBackend.iconFont
                     font.pixelSize: Math.max(24, Math.min(40, root.height * 0.18))
                     color: ThemeBackend.yellow

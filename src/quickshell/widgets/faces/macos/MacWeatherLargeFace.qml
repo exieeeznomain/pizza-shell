@@ -21,7 +21,7 @@ Item {
     readonly property real cardRadius: Math.min(28, Math.min(width, height) * 0.10)
     readonly property var wData: (typeof Weather !== "undefined" && Weather.data) ? Weather.data : null
     readonly property string city: (wData && wData.city) ? String(wData.city) : "Kyiv"
-    readonly property string currentTemp: (typeof Weather !== "undefined" && Weather.currentTemp !== "") ? (Math.round(parseFloat(Weather.currentTemp)) + "°") : "21°"
+    readonly property string currentTemp: (typeof Weather !== "undefined" && Weather.currentTemp !== "" && !isNaN(parseFloat(Weather.currentTemp))) ? (Math.round(parseFloat(Weather.currentTemp)) + "°") : "--°"
     readonly property string currentIcon: (typeof Weather !== "undefined" && Weather.currentIcon) ? Weather.currentIcon : "󰖕"
     readonly property string desc: (wData && wData.forecast && wData.forecast[0] && wData.forecast[0].desc) ? wData.forecast[0].desc : ((wData && wData.desc) ? wData.desc : "Clear")
 
