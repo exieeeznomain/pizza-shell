@@ -133,7 +133,7 @@ PopupWindow {
 
     // Exact same Liquid Glass as desktop widgets + soft adaptive scrim for text legibility
     component GlassCard: Rectangle {
-        property color tintColor: ccPopup.isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(1, 1, 1, 0.18)
+        property color tintColor: ccPopup.isDark ? Qt.rgba(0.0, 0.0, 0.0, 0.16) : Qt.rgba(1, 1, 1, 0.16)
         color: "transparent"
         Behavior on tintColor { ColorAnimation { duration: 140 } }
 
@@ -146,6 +146,10 @@ PopupWindow {
             screenOverride: ccPopup.barWindow ? ccPopup.barWindow.screen : null
             surfaceEnabled: ccPopup.open
             radius: parent.radius
+            blurStrength: 0.35
+            tint: 0.0
+            rim: 0.90
+            bezelSize: 18
         }
         Connections {
             target: ccPopup
@@ -355,7 +359,7 @@ PopupWindow {
                 Layout.fillWidth: true
                 spacing: 12
 
-                // Left column: exact 158px
+                // Left column: Wi-Fi, Record/Screenshot, Focus, (Terminal + Theme circles)
                 ColumnLayout {
                     Layout.preferredWidth: 158
                     Layout.maximumWidth: 158
@@ -375,34 +379,18 @@ PopupWindow {
                         onRightClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings"); }
                     }
 
-                    RowLayout {
-                        Layout.alignment: Qt.AlignHCenter
-                        spacing: 16
-
-                        GlassCircleBtn {
-                            Layout.preferredWidth: 66
-                            Layout.preferredHeight: 66
-                            btnSize: 66
-                            icon: "󰂯"
-                            active: ccPopup.btOn
-                            activeColor: Qt.rgba(1, 1, 1, 0.92)
-                            activeIconColor: ThemeBackend.mauve
-                            onClicked: ccPopup.ccPage = "bluetooth"
-                            onRightClicked: {
-                                ccPopup.btOn = !ccPopup.btOn;
-                                Quickshell.execDetached(["bluetoothctl", "power", ccPopup.btOn ? "on" : "off"]);
-                            }
+                    GlassPill {
+                        icon: "󰹑"
+                        title: ccPopup.isRu ? "Снимок" : "Record"
+                        subtitle: ccPopup.isRu ? "Экран" : "Screen"
+                        active: false
+                        onIconClicked: {
+                            ccPopup.closeRequested();
+                            Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]);
                         }
-
-                        GlassCircleBtn {
-                            Layout.preferredWidth: 66
-                            Layout.preferredHeight: 66
-                            btnSize: 66
-                            icon: "󰀻"
-                            active: true
-                            activeColor: Qt.rgba(1, 1, 1, 0.92)
-                            activeIconColor: ThemeBackend.mauve
-                            onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("launcher"); }
+                        onClicked: {
+                            ccPopup.closeRequested();
+                            Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]);
                         }
                     }
 
@@ -422,18 +410,42 @@ PopupWindow {
                             if (typeof NotificationManager !== "undefined" && NotificationManager.dnd !== undefined) NotificationManager.dnd = ccPopup.dndOn;
                         }
                     }
+
+                    RowLayout {
+                        Layout.alignment: Qt.AlignHCenter
+                        spacing: 16
+
+                        GlassCircleBtn {
+                            Layout.preferredWidth: 58
+                            Layout.preferredHeight: 58
+                            btnSize: 58
+                            icon: "󰆍"
+                            onClicked: {
+                                ccPopup.closeRequested();
+                                Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]);
+                            }
+                        }
+
+                        GlassCircleBtn {
+                            Layout.preferredWidth: 58
+                            Layout.preferredHeight: 58
+                            btnSize: 58
+                            icon: "󰔎"
+                            active: false
+                            onClicked: Config.set("color_mode", ccPopup.isDark ? "light" : "dark")
+                        }
+                    }
                 }
 
-                // Right column: exact 158px
+                // Right column: Now Playing (128px = 58 + 12 + 58), Wallpapers, Bluetooth
                 ColumnLayout {
                     Layout.preferredWidth: 158
                     Layout.maximumWidth: 158
                     spacing: 12
 
-                    // Player (58 + 12 + 66 = 136px tall)
                     GlassCard {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 136
+                        Layout.preferredHeight: 128
                         radius: 26
 
                         ColumnLayout {
@@ -533,30 +545,129 @@ PopupWindow {
                         }
                     }
 
-                    RowLayout {
-                        Layout.alignment: Qt.AlignHCenter
-                        spacing: 16
+                    GlassPill {
+                        icon: "󰸉"
+                        title: ccPopup.isRu ? "Обои" : "Wallpapers"
+                        subtitle: ccPopup.isRu ? "Выбрать" : "Auto"
+                        active: false
+                        onIconClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
+                        onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
+                    }
 
-                        GlassCircleBtn {
-                            Layout.preferredWidth: 58
-                            Layout.preferredHeight: 58
-                            btnSize: 58
-                            icon: "󰕮"
-                            onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings", "widgets"); }
+                    GlassPill {
+                        icon: "󰂯"
+                        title: "Bluetooth"
+                        subtitle: ccPopup.btOn ? (ccPopup.btConnectedName !== "" ? ccPopup.btConnectedName : (ccPopup.isRu ? "Вкл." : "On")) : (ccPopup.isRu ? "Выкл." : "Off")
+                        active: ccPopup.btOn
+                        hasArrow: true
+                        onIconClicked: {
+                            ccPopup.btOn = !ccPopup.btOn;
+                            Quickshell.execDetached(["bluetoothctl", "power", ccPopup.btOn ? "on" : "off"]);
                         }
+                        onClicked: ccPopup.ccPage = "bluetooth"
+                        onRightClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings"); }
+                    }
+                }
+            }
 
-                        GlassCircleBtn {
-                            Layout.preferredWidth: 58
-                            Layout.preferredHeight: 58
-                            btnSize: 58
-                            icon: "󰍹"
-                            onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings", "themes"); }
+            // Sound slider capsule (matching 0-ss/MacShell)
+            GlassCard {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 62
+                radius: 26
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 14
+                    anchors.rightMargin: 12
+                    anchors.topMargin: 10
+                    anchors.bottomMargin: 10
+                    spacing: 6
+
+                    Text {
+                        text: ccPopup.isRu ? "Звук" : "Sound"
+                        font.family: ThemeBackend.fontFamily
+                        font.pixelSize: 12
+                        font.weight: Font.DemiBold
+                        color: ThemeBackend.text
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        Text {
+                            text: (typeof Audio !== "undefined" && Audio.sinkMuted) ? "󰝟" : "󰕿"
+                            font.family: ThemeBackend.iconFont
+                            font.pixelSize: 14
+                            color: ThemeBackend.subtext0
+                        }
+                        Item {
+                            id: volSlider
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 14
+                            readonly property real volFrac: (typeof Audio !== "undefined") ? Math.min(1.0, Math.max(0.0, Audio.sinkVolumePercent / 100.0)) : 0.5
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                height: 3
+                                radius: 1
+                                clip: true
+                                color: Qt.rgba(1, 1, 1, 0.28)
+                                Rectangle {
+                                    width: parent.width * volSlider.volFrac
+                                    height: parent.height
+                                    radius: 1
+                                    color: "#ffffff"
+                                }
+                            }
+                            Rectangle {
+                                anchors.verticalCenter: parent.verticalCenter
+                                x: Math.max(0, Math.min(volSlider.width - width, volSlider.width * volSlider.volFrac - width / 2))
+                                width: 10
+                                height: 10
+                                radius: 5
+                                color: "#ffffff"
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onPressed: mouse => {
+                                    if (typeof Audio !== "undefined" && Audio.effectiveSink) {
+                                        Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), false);
+                                    }
+                                }
+                                onPositionChanged: mouse => {
+                                    if (pressed && typeof Audio !== "undefined" && Audio.effectiveSink) {
+                                        Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), true);
+                                    }
+                                }
+                            }
+                        }
+                        Text { text: "󰕾"; font.family: ThemeBackend.iconFont; font.pixelSize: 14; color: ThemeBackend.text }
+                        Rectangle {
+                            width: 24
+                            height: 24
+                            radius: 12
+                            color: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.24)
+                            Text {
+                                anchors.centerIn: parent
+                                text: (typeof Audio !== "undefined" && Audio.sinkMuted) ? "󰝟" : "󰕾"
+                                font.family: ThemeBackend.iconFont
+                                font.pixelSize: 12
+                                color: ThemeBackend.text
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: if (typeof Audio !== "undefined" && Audio.effectiveSink) Audio.toggleMute(Audio.effectiveSink)
+                            }
                         }
                     }
                 }
             }
 
-            // Display slider capsule (above Sound, matching macOS Tahoe 26)
+            // Display slider capsule (matching 0-ss/MacShell)
             GlassCard {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 62
@@ -585,22 +696,30 @@ PopupWindow {
                         Item {
                             id: briSlider
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 16
+                            Layout.preferredHeight: 14
                             readonly property real briFrac: Math.max(0.0, Math.min(1.0, ccPopup.briVal))
                             Rectangle {
                                 anchors.left: parent.left
                                 anchors.right: parent.right
                                 anchors.verticalCenter: parent.verticalCenter
-                                height: 6
-                                radius: 3
+                                height: 3
+                                radius: 1
                                 clip: true
-                                color: Qt.rgba(1, 1, 1, 0.26)
+                                color: Qt.rgba(1, 1, 1, 0.28)
                                 Rectangle {
                                     width: parent.width * briSlider.briFrac
                                     height: parent.height
-                                    radius: 3
+                                    radius: 1
                                     color: "#ffffff"
                                 }
+                            }
+                            Rectangle {
+                                anchors.verticalCenter: parent.verticalCenter
+                                x: Math.max(0, Math.min(briSlider.width - width, briSlider.width * briSlider.briFrac - width / 2))
+                                width: 10
+                                height: 10
+                                radius: 5
+                                color: "#ffffff"
                             }
                             MouseArea {
                                 anchors.fill: parent
@@ -618,125 +737,6 @@ PopupWindow {
                             }
                         }
                         Text { text: "󰃠"; font.family: ThemeBackend.iconFont; font.pixelSize: 15; color: ThemeBackend.text }
-                    }
-                }
-            }
-
-            // Sound slider capsule
-            GlassCard {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 62
-                radius: 26
-
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 14
-                    anchors.rightMargin: 12
-                    anchors.topMargin: 10
-                    anchors.bottomMargin: 10
-                    spacing: 6
-
-                    Text {
-                        text: ccPopup.isRu ? "Звук" : "Sound"
-                        font.family: ThemeBackend.fontFamily
-                        font.pixelSize: 12
-                        font.weight: Font.DemiBold
-                        color: ThemeBackend.text
-                    }
-
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        Text {
-                            text: (typeof Audio !== "undefined" && Audio.sinkMuted) ? "󰝟" : "󰕿"
-                            font.family: ThemeBackend.iconFont
-                            font.pixelSize: 15
-                            color: ThemeBackend.subtext0
-                            MouseArea {
-                                anchors.fill: parent
-                                anchors.margins: -4
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: if (typeof Audio !== "undefined" && Audio.effectiveSink) Audio.toggleMute(Audio.effectiveSink)
-                            }
-                        }
-                        Item {
-                            id: volSlider
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 16
-                            readonly property real volFrac: (typeof Audio !== "undefined") ? Math.min(1.0, Math.max(0.0, Audio.sinkVolumePercent / 100.0)) : 0.5
-                            Rectangle {
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.verticalCenter: parent.verticalCenter
-                                height: 6
-                                radius: 3
-                                clip: true
-                                color: Qt.rgba(1, 1, 1, 0.26)
-                                Rectangle {
-                                    width: parent.width * volSlider.volFrac
-                                    height: parent.height
-                                    radius: 3
-                                    color: "#ffffff"
-                                }
-                            }
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onPressed: mouse => {
-                                    if (typeof Audio !== "undefined" && Audio.effectiveSink) {
-                                        Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), false);
-                                    }
-                                }
-                                onPositionChanged: mouse => {
-                                    if (pressed && typeof Audio !== "undefined" && Audio.effectiveSink) {
-                                        Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), true);
-                                    }
-                                }
-                            }
-                        }
-                        Text { text: "󰕾"; font.family: ThemeBackend.iconFont; font.pixelSize: 15; color: ThemeBackend.text }
-                    }
-                }
-            }
-
-            // Bottom 1x4 circular quick actions (64*4 + 24*3 = 328px exact)
-            RowLayout {
-                Layout.alignment: Qt.AlignHCenter
-                spacing: 24
-
-                GlassCircleBtn {
-                    Layout.preferredWidth: 64
-                    Layout.preferredHeight: 64
-                    btnSize: 64
-                    icon: "󰔎"
-                    active: false
-                    onClicked: Config.set("color_mode", ccPopup.isDark ? "light" : "dark")
-                }
-
-                GlassCircleBtn {
-                    Layout.preferredWidth: 64
-                    Layout.preferredHeight: 64
-                    btnSize: 64
-                    icon: "󰸉"
-                    onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
-                }
-
-                GlassCircleBtn {
-                    Layout.preferredWidth: 64
-                    Layout.preferredHeight: 64
-                    btnSize: 64
-                    icon: "󰅌"
-                    onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("clipboard"); }
-                }
-
-                GlassCircleBtn {
-                    Layout.preferredWidth: 64
-                    Layout.preferredHeight: 64
-                    btnSize: 64
-                    icon: "󰹑"
-                    onClicked: {
-                        ccPopup.closeRequested();
-                        Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]);
                     }
                 }
             }
