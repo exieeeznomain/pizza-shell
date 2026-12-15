@@ -271,18 +271,27 @@ Item {
         onVisibleChanged: if (!visible) root.appleMenuOpen = false
 
         Rectangle {
+            id: appleBg
+            readonly property Item glassCoordSpace: appleBg
+            readonly property point glassCoordOffset: Qt.point(applePopup.anchor.rect.x, applePopup.anchor.rect.y)
             anchors.fill: parent
             radius: 16
             color: "transparent"
 
             WallpaperBlur {
+                id: appleBgBlur
                 z: -1
                 anchors.fill: parent
                 opacity: 0.92
                 standalone: true
+                alwaysOn: true
                 screenOverride: root.barWindow ? root.barWindow.screen : null
                 surfaceEnabled: applePopup.visible
                 radius: parent.radius
+            }
+            Connections {
+                target: applePopup
+                function onVisibleChanged() { if (applePopup.visible) appleBgBlur.refreshGeometry(); }
             }
 
             ColumnLayout {
@@ -382,6 +391,9 @@ Item {
         }
 
         Rectangle {
+            id: menuBg
+            readonly property Item glassCoordSpace: menuBg
+            readonly property point glassCoordOffset: Qt.point(menuPopup.anchor.rect.x, menuPopup.anchor.rect.y)
             anchors.fill: parent
             radius: 16
             color: "transparent"
@@ -392,9 +404,18 @@ Item {
                 anchors.fill: parent
                 opacity: 0.92
                 standalone: true
+                alwaysOn: true
                 screenOverride: root.barWindow ? root.barWindow.screen : null
                 surfaceEnabled: menuPopup.visible
                 radius: parent.radius
+            }
+            Connections {
+                target: menuPopup
+                function onVisibleChanged() { if (menuPopup.visible) menuBgBlur.refreshGeometry(); }
+            }
+            Connections {
+                target: root
+                function onOpenMenuXChanged() { if (menuPopup.visible) menuBgBlur.refreshGeometry(); }
             }
 
             ColumnLayout {
@@ -495,18 +516,27 @@ Item {
         onVisibleChanged: if (!visible) root.batteryPopupOpen = false
 
         Rectangle {
+            id: batBg
+            readonly property Item glassCoordSpace: batBg
+            readonly property point glassCoordOffset: Qt.point(batteryPopup.anchor.rect.x, batteryPopup.anchor.rect.y)
             anchors.fill: parent
             radius: 20
             color: "transparent"
 
             WallpaperBlur {
+                id: batBgBlur
                 z: -1
                 anchors.fill: parent
                 opacity: 0.90
                 standalone: true
+                alwaysOn: true
                 screenOverride: root.barWindow ? root.barWindow.screen : null
                 surfaceEnabled: batteryPopup.visible
                 radius: parent.radius
+            }
+            Connections {
+                target: batteryPopup
+                function onVisibleChanged() { if (batteryPopup.visible) batBgBlur.refreshGeometry(); }
             }
 
             ColumnLayout {
@@ -659,6 +689,9 @@ Item {
         onVisibleChanged: if (!visible) root.volumePopupOpen = false
 
         Rectangle {
+            id: volBg
+            readonly property Item glassCoordSpace: volBg
+            readonly property point glassCoordOffset: Qt.point(volumePopup.anchor.rect.x, volumePopup.anchor.rect.y)
             anchors.fill: parent
             radius: 24
             color: "transparent"
@@ -669,9 +702,14 @@ Item {
                 anchors.fill: parent
                 opacity: 0.90
                 standalone: true
+                alwaysOn: true
                 screenOverride: root.barWindow ? root.barWindow.screen : null
                 surfaceEnabled: volumePopup.visible
                 radius: parent.radius
+            }
+            Connections {
+                target: volumePopup
+                function onVisibleChanged() { if (volumePopup.visible) volBgBlur.refreshGeometry(); }
             }
 
             ColumnLayout {

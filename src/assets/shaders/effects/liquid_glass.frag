@@ -232,7 +232,7 @@ void main() {
 
     float isNested = smoothstep(0.0, 0.45, nest);
     float t = max(-dist, 0.0);
-    float bz = max(bezel, 1.0) * 1.45;
+    float bz = max(bezel, 1.0) * 0.92;
     vec2 g = vec2(0.0, -1.0);
     if (t < bz + 2.0) {
         const vec2 e = vec2(0.75, 0.0);
@@ -244,20 +244,20 @@ void main() {
     float u = clamp(t / bz, 0.0, 1.0);
     float om = 1.0 - u;
     float om4 = om * om * om * om;
-    float slope = min((om * om * om) / pow(max(1.0 - om4, 1e-3), 0.75), 5.2) * smoothstep(0.0, 0.5, t) * (1.0 - isNested);
+    float slope = min((om * om * om) / pow(max(1.0 - om4, 1e-3), 0.75), 3.6) * smoothstep(0.0, 0.5, t) * (1.0 - isNested);
     vec3 n = normalize(vec3(g * slope, 1.0));
 
     // Snell's law refraction + chromatic dispersion along curved bezel
     vec3 rd = refract(vec3(0.0, 0.0, -1.0), n, 1.0 / max(ior, 1.01));
-    vec2 rawDisp = rd.xy / max(-rd.z, 0.20) * thickness * 1.65 * (1.0 + 0.35 * energy + 0.3 * motion) * (1.0 - isNested);
-    float maxDisp = max(min(bz * 1.45, min(itemSize.x, itemSize.y) * 0.48), 2.0);
+    vec2 rawDisp = rd.xy / max(-rd.z, 0.28) * thickness * 0.78 * (1.0 + 0.25 * energy + 0.2 * motion) * (1.0 - isNested);
+    float maxDisp = max(min(bz * 0.85, min(itemSize.x, itemSize.y) * 0.28), 2.0);
     float dispLen = length(rawDisp);
     vec2 disp = dispLen > 0.001 ? rawDisp * (maxDisp * tanh(dispLen / maxDisp) / dispLen) : vec2(0.0);
 
     float baseBlur = max(frost * 2.8, 0.0);
     float rad = baseBlur * mix(0.32, 1.0, smoothstep(0.0, bz, t));
     int taps = (t >= bz && isNested > 0.5) ? 12 : TAPS;
-    vec3 col = blurredMacShell(p, disp, 0.055 * (1.0 - isNested), rad, taps);
+    vec3 col = blurredMacShell(p, disp, 0.035 * (1.0 - isNested), rad, taps);
 
     // Luminous Apple Liquid Glass tint
     float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
