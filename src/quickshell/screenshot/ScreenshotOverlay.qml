@@ -930,8 +930,8 @@ ShellOverlayWindow {
 
             Rectangle {
                 anchors.fill: parent
-                color: ThemeBackend.isLight ? Qt.rgba(0.95, 0.96, 0.98, 0.88) : Qt.rgba(0.11, 0.12, 0.14, 0.86)
-                radius: s(18)
+                color: ThemeBackend.isLight ? Qt.rgba(0.95, 0.96, 0.98, 0.86) : Qt.rgba(0.11, 0.12, 0.14, 0.84)
+                radius: s(24)
                 border.width: 1
                 border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22)
 
@@ -1291,7 +1291,38 @@ ShellOverlayWindow {
                 anchors.topMargin: s(10)
                 anchors.horizontalCenter: parent.horizontalCenter
                 height: root.s(36)
-                spacing: 0
+                spacing: s(4)
+
+                component MacToolBtn: Rectangle {
+                    id: mtb
+                    property string iconText: ""
+                    property color iconColor: ThemeBackend.text
+                    signal clicked()
+                    width: s(34)
+                    height: s(34)
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                    radius: s(17)
+                    color: mtbMa.pressed
+                        ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.24))
+                        : (mtbMa.containsMouse ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.14)) : "transparent")
+                    Behavior on color { ColorAnimation { duration: 120 } }
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: mtb.iconText
+                        font.family: ThemeBackend.iconFont
+                        font.pixelSize: s(17)
+                        color: mtb.iconColor
+                    }
+
+                    MouseArea {
+                        id: mtbMa
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: mtb.clicked()
+                    }
+                }
 
                 Item {
                     width: s(110) + s(6); height: parent.height
@@ -1306,7 +1337,7 @@ ShellOverlayWindow {
                         baseColor: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)
                         textColor: ThemeBackend.text
                         activeTextColor: "#ffffff"
-                        cornerRadius: s(10)
+                        cornerRadius: s(18)
                         fontPixelSize: s(16)
 
                         Connections {
@@ -1434,34 +1465,35 @@ ShellOverlayWindow {
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: "󰏫"; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.executeCapture(true, false) }
+                    MacToolBtn { iconText: "󰏫"; onClicked: root.executeCapture(true, false) }
                 }
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: "⿻"; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.performQrScan() }
+                    MacToolBtn { iconText: "⿻"; onClicked: root.performQrScan() }
                 }
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: "󱄽"; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.performOcr() }
+                    MacToolBtn { iconText: "󱄽"; onClicked: root.performOcr() }
                 }
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: "󰈋"; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.enterColorPicker() }
+                    MacToolBtn { iconText: "󰈋"; onClicked: root.enterColorPicker() }
                 }
 
                 AnimWrap {
                     isShown: !root.isVideoMode; contentWidth: s(36)
-                    IconButton { size: s(36); cornerRadius: ThemeBackend.borderRadius; buttonIcon: root.isMaximized ? "" : ""; iconFontSize: s(18); accentColor: ThemeBackend.surface0; textColor: ThemeBackend.text; onClicked: root.toggleMaximize() }
+                    MacToolBtn { iconText: root.isMaximized ? "" : ""; onClicked: root.toggleMaximize() }
                 }
 
                 Item {
                     width: s(36); height: parent.height
-                    CloseButton { 
-                        anchors.verticalCenter: parent.verticalCenter
-                        size: s(36); cornerRadius: ThemeBackend.borderRadius; iconFontSize: s(18); accentColor: ThemeBackend.red; textColor: ThemeBackend.crust; onClicked: root.deactivate() 
+                    MacToolBtn {
+                        anchors.centerIn: parent
+                        iconText: "󰅖"
+                        onClicked: root.deactivate()
                     }
                 }
             }
