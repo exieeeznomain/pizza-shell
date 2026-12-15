@@ -506,34 +506,62 @@ Item {
 
             Item {
                 visible: typeof SysData !== "undefined" && !SystemInfo.isDesktop
-                width: 26
+                width: batRow.implicitWidth + 4
                 height: root.height
                 Row {
+                    id: batRow
                     anchors.centerIn: parent
-                    spacing: 1.5
-                    Rectangle {
-                        width: 20
-                        height: 10
-                        radius: 2.5
-                        color: "transparent"
-                        border.width: 1
-                        border.color: Qt.alpha(ThemeBackend.text, 0.75)
-                        Rectangle {
-                            anchors.left: parent.left
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            anchors.margins: 2
-                            width: Math.max(2, (parent.width - 4) * ((typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? SysData.batteryCapacity / 100 : 0.8))
-                            radius: 1
-                            color: (typeof SysData !== "undefined" && SysData.batteryCapacity <= 20) ? ThemeBackend.red : ThemeBackend.text
-                        }
-                    }
-                    Rectangle {
+                    spacing: 4
+
+                    Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 1.5
-                        height: 4
-                        radius: 0.75
-                        color: Qt.alpha(ThemeBackend.text, 0.75)
+                        text: ((typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? SysData.batteryCapacity : 100) + "%"
+                        font.family: ThemeBackend.fontFamily
+                        font.weight: Font.Medium
+                        font.pixelSize: 12
+                        color: ThemeBackend.text
+                    }
+
+                    Row {
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 1.5
+                        Rectangle {
+                            width: 22
+                            height: 11
+                            radius: 3
+                            color: "transparent"
+                            border.width: 1
+                            border.color: Qt.alpha(ThemeBackend.text, 0.75)
+
+                            readonly property bool charging: typeof SysData !== "undefined" && SysData.isCharging
+                            readonly property int cap: (typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? SysData.batteryCapacity : 80
+
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.top: parent.top
+                                anchors.bottom: parent.bottom
+                                anchors.margins: 2
+                                width: Math.max(2, (parent.width - 4) * (parent.cap / 100))
+                                radius: 1.5
+                                color: parent.charging ? "#30d158" : (parent.cap <= 20 ? ThemeBackend.red : ThemeBackend.text)
+                            }
+
+                            Text {
+                                visible: parent.charging
+                                anchors.centerIn: parent
+                                text: "󱐋"
+                                font.family: ThemeBackend.iconFont
+                                font.pixelSize: 9
+                                color: ThemeBackend.isLight ? "#111318" : "#ffffff"
+                            }
+                        }
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 1.5
+                            height: 4
+                            radius: 0.75
+                            color: Qt.alpha(ThemeBackend.text, 0.75)
+                        }
                     }
                 }
                 MouseArea {
@@ -541,7 +569,7 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         root.openMenuIndex = -1;
-                        ShellRouter.toggle("system");
+                        ShellRouter.toggle("network", "wifi");
                     }
                 }
             }
