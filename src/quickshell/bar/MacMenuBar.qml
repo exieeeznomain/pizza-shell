@@ -165,11 +165,47 @@ Item {
     property bool controlCenterOpen: false
     property int controlCenterX: 0
 
+    readonly property bool anyPopupOpen: appleMenuOpen || openMenuIndex >= 0 || volumePopupOpen || batteryPopupOpen || controlCenterOpen
+
+    function closeAllPopups() {
+        appleMenuOpen = false;
+        openMenuIndex = -1;
+        volumePopupOpen = false;
+        batteryPopupOpen = false;
+        controlCenterOpen = false;
+    }
+
+    PanelWindow {
+        id: dismissBackdrop
+        screen: root.barWindow ? root.barWindow.screen : null
+        visible: root.anyPopupOpen
+        anchors {
+            top: true
+            bottom: true
+            left: true
+            right: true
+        }
+        color: "transparent"
+        WlrLayershell.namespace: "pizza-menubar-dismiss"
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+        exclusionMode: ExclusionMode.Ignore
+
+        Keys.onEscapePressed: root.closeAllPopups()
+
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.AllButtons
+            onPressed: root.closeAllPopups()
+        }
+    }
+
     function toggleMenu(idx, item) {
         if (openMenuIndex === idx) {
             openMenuIndex = -1;
         } else {
             const p = item.mapToItem(root, 0, 0);
+            closeAllPopups();
             openMenuX = p.x;
             openMenuIndex = idx;
         }
