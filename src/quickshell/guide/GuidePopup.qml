@@ -1391,8 +1391,11 @@ Item {
                 z: -2
                 anchors.fill: parent
                 standalone: true
+                alwaysOn: true
                 surfaceEnabled: root.visible
                 radius: root.s(16)
+                blurStrength: 0.55
+                rim: 0.85
             }
 
             GuideSidebar {

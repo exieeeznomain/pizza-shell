@@ -52,22 +52,23 @@ PopupWindow {
         }
     }
 
-    // Clear, refractive Liquid Glass surface with enough frost to stay legible over widgets
+    // Clear, refractive Liquid Glass surface
     component GlassCard: Rectangle {
-        property color tintColor: ccPopup.isDark ? Qt.rgba(0.07, 0.07, 0.09, 0.46) : Qt.rgba(0.96, 0.96, 0.98, 0.48)
-        property color rimColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.30 : 0.58)
+        property color tintColor: ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.14)
+        property color rimColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.32 : 0.58)
         color: "transparent"
         WallpaperBlur {
             z: -1
             anchors.fill: parent
             standalone: true
+            alwaysOn: true
             screenOverride: ccPopup.barWindow ? ccPopup.barWindow.screen : null
             surfaceEnabled: ccPopup.open
             radius: parent.radius
-            blurStrength: 0.85
+            blurStrength: 0.35
             tint: 0.0
-            rim: 0.85
-            bezelSize: 18
+            rim: 0.95
+            bezelSize: 20
         }
         Rectangle {
             anchors.fill: parent
@@ -94,8 +95,8 @@ PopupWindow {
         Layout.preferredHeight: 56
         radius: 28
         tintColor: pillMa.containsMouse
-            ? Qt.rgba(0.12, 0.12, 0.15, ccPopup.isDark ? 0.58 : 0.62)
-            : (ccPopup.isDark ? Qt.rgba(0.07, 0.07, 0.09, 0.46) : Qt.rgba(0.96, 0.96, 0.98, 0.48))
+            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.30)
+            : (ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.14))
 
         RowLayout {
             anchors.fill: parent
@@ -172,8 +173,8 @@ PopupWindow {
         height: btnSize
         radius: btnSize / 2
         tintColor: cMa.containsMouse
-            ? Qt.rgba(0.12, 0.12, 0.15, ccPopup.isDark ? 0.58 : 0.62)
-            : (active ? activeColor : (ccPopup.isDark ? Qt.rgba(0.07, 0.07, 0.09, 0.46) : Qt.rgba(0.96, 0.96, 0.98, 0.48)))
+            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.16 : 0.32)
+            : (active ? activeColor : (ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.14)))
 
         Text {
             anchors.centerIn: parent
