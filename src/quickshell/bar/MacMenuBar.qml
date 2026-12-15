@@ -792,15 +792,15 @@ Item {
                     id: menuHeaderItem
                     required property var modelData
                     required property int index
-                    width: lbl.implicitWidth + 10
+                    width: lbl.implicitWidth + 16
                     height: root.height
                     Rectangle {
                         anchors.centerIn: parent
                         width: parent.width
                         height: 22
-                        radius: 5
+                        radius: 11
                         color: (root.openMenuIndex === index || ma.containsMouse)
-                            ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.10) : Qt.rgba(1, 1, 1, 0.18))
+                            ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.24))
                             : "transparent"
                     }
                     Text {
