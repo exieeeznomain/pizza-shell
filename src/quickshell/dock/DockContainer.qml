@@ -266,12 +266,12 @@ Item {
         Rectangle {
             id: dockBg
             anchors.fill: parent
-            radius: containerRoot.dynamicCornerRadius
-            topLeftRadius: containerRoot.topLeftCorner
-            topRightRadius: containerRoot.topRightCorner
-            bottomLeftRadius: containerRoot.bottomLeftCorner
-            bottomRightRadius: containerRoot.bottomRightCorner
-            color: !ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.18)
+            radius: dockWindow.dockFloating ? Math.round(Math.min(width, height) / 2) : containerRoot.dynamicCornerRadius
+            topLeftRadius: dockWindow.dockFloating ? radius : containerRoot.topLeftCorner
+            topRightRadius: dockWindow.dockFloating ? radius : containerRoot.topRightCorner
+            bottomLeftRadius: dockWindow.dockFloating ? radius : containerRoot.bottomLeftCorner
+            bottomRightRadius: dockWindow.dockFloating ? radius : containerRoot.bottomRightCorner
+            color: "transparent"
             clip: true
 
             WallpaperBlur {
@@ -280,10 +280,10 @@ Item {
                 alwaysOn: true
                 surfaceEnabled: dockWindow.visible
                 radius: parent.radius
-                blurStrength: 0.35
+                blurStrength: 0.28
                 tint: 0.0
-                rim: 0.90
-                bezelSize: 18
+                rim: 0.95
+                bezelSize: 16
             }
         }
     }
