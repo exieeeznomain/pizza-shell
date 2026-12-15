@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import "../"
@@ -13,7 +14,15 @@ Item {
 
     readonly property bool isDark: !ThemeBackend.isLight
     readonly property bool isRu: I18n.currentLang === "ru"
-    readonly property bool handlesEscape: ctxMenu.visible || searchInput.text !== ""
+    readonly property bool handlesEscape: false
+
+    function handleEscape() {
+        if (ctxMenu.visible) {
+            ctxMenu.visible = false;
+            return true;
+        }
+        return false;
+    }
 
     property string activeTab: "all" // "all", "fav", "hist", "video"
     property string query: ""
@@ -104,13 +113,19 @@ Item {
         enabled: root.visible
         onActivated: {
             if (ctxMenu.visible) ctxMenu.visible = false;
-            else root.dismissRequested();
+            else {
+                root.dismissRequested();
+                ShellRouter.close();
+            }
         }
     }
 
     Keys.onEscapePressed: {
         if (ctxMenu.visible) ctxMenu.visible = false;
-        else root.dismissRequested();
+        else {
+            root.dismissRequested();
+            ShellRouter.close();
+        }
     }
 
     Process {
@@ -261,7 +276,10 @@ Item {
                             }
                             Keys.onEscapePressed: {
                                 if (ctxMenu.visible) ctxMenu.visible = false;
-                                else root.dismissRequested();
+                                else {
+                                    root.dismissRequested();
+                                    ShellRouter.close();
+                                }
                             }
 
                             Text {
@@ -333,45 +351,74 @@ Item {
                         anchors.margins: 6
                         radius: 14
                         color: root.isDark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.05)
-                        border.width: isCurrent ? 2 : (cardMa.containsMouse ? 1.5 : 0)
-                        border.color: isCurrent ? ThemeBackend.mauve : Qt.alpha(ThemeBackend.mauve, 0.7)
-                        clip: true
 
-                        Image {
+                        Rectangle {
+                            id: cardMask
                             anchors.fill: parent
-                            source: modelData.thumb
-                            fillMode: Image.PreserveAspectCrop
-                            asynchronous: true
-                            cache: true
+                            radius: 14
+                            visible: false
+                            layer.enabled: true
                         }
 
-                        // Hover label
-                        Rectangle {
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.bottom: parent.bottom
-                            height: 30
-                            opacity: cardMa.containsMouse ? 1.0 : 0.0
-                            Behavior on opacity { NumberAnimation { duration: 120 } }
-                            gradient: Gradient {
-                                GradientStop { position: 0.0; color: "transparent" }
-                                GradientStop { position: 1.0; color: Qt.rgba(0, 0, 0, 0.72) }
+                        Item {
+                            id: cardContent
+                            anchors.fill: parent
+                            visible: false
+                            layer.enabled: true
+
+                            Image {
+                                anchors.fill: parent
+                                source: modelData.thumb
+                                fillMode: Image.PreserveAspectCrop
+                                asynchronous: true
+                                cache: true
                             }
 
-                            Text {
+                            // Hover label
+                            Rectangle {
                                 anchors.left: parent.left
                                 anchors.right: parent.right
                                 anchors.bottom: parent.bottom
-                                anchors.leftMargin: 10
-                                anchors.rightMargin: 10
-                                anchors.bottomMargin: 6
-                                text: (modelData.isVideo ? "▶ " : "") + modelData.stem
-                                font.family: ThemeBackend.fontFamily
-                                font.weight: Font.DemiBold
-                                font.pixelSize: 11
-                                color: "#ffffff"
-                                elide: Text.ElideRight
+                                height: 30
+                                opacity: cardMa.containsMouse ? 1.0 : 0.0
+                                Behavior on opacity { NumberAnimation { duration: 120 } }
+                                gradient: Gradient {
+                                    GradientStop { position: 0.0; color: "transparent" }
+                                    GradientStop { position: 1.0; color: Qt.rgba(0, 0, 0, 0.72) }
+                                }
+
+                                Text {
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.bottom: parent.bottom
+                                    anchors.leftMargin: 10
+                                    anchors.rightMargin: 10
+                                    anchors.bottomMargin: 6
+                                    text: (modelData.isVideo ? "▶ " : "") + modelData.stem
+                                    font.family: ThemeBackend.fontFamily
+                                    font.weight: Font.DemiBold
+                                    font.pixelSize: 11
+                                    color: "#ffffff"
+                                    elide: Text.ElideRight
+                                }
                             }
+                        }
+
+                        MultiEffect {
+                            anchors.fill: parent
+                            source: cardContent
+                            maskEnabled: true
+                            maskSource: cardMask
+                            autoPaddingEnabled: false
+                        }
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: 14
+                            color: "transparent"
+                            border.width: isCurrent ? 2 : (cardMa.containsMouse ? 1.5 : 0)
+                            border.color: isCurrent ? ThemeBackend.mauve : Qt.alpha(ThemeBackend.mauve, 0.7)
+                            z: 5
                         }
 
                         // Active checkmark
