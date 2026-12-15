@@ -17,7 +17,7 @@ PopupWindow {
     anchor.window: barWindow
     anchor.rect.x: Math.max(12, (barWindow ? barWindow.width : 1920) - implicitWidth - 14)
     anchor.rect.y: anchorY
-    implicitWidth: 326
+    implicitWidth: 340
     implicitHeight: ccCol.implicitHeight + 16
     color: "transparent"
 
@@ -52,10 +52,10 @@ PopupWindow {
         }
     }
 
-    // Clear, refractive Liquid Glass surface (no muddy outer box)
+    // Clear, refractive Liquid Glass surface with enough frost to stay legible over widgets
     component GlassCard: Rectangle {
-        property color tintColor: ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.14)
-        property color rimColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.30 : 0.55)
+        property color tintColor: ccPopup.isDark ? Qt.rgba(0.07, 0.07, 0.09, 0.46) : Qt.rgba(0.96, 0.96, 0.98, 0.48)
+        property color rimColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.30 : 0.58)
         color: "transparent"
         WallpaperBlur {
             z: -1
@@ -64,7 +64,7 @@ PopupWindow {
             screenOverride: ccPopup.barWindow ? ccPopup.barWindow.screen : null
             surfaceEnabled: ccPopup.open
             radius: parent.radius
-            blurStrength: 0.45
+            blurStrength: 0.85
             tint: 0.0
             rim: 0.85
             bezelSize: 18
@@ -94,8 +94,8 @@ PopupWindow {
         Layout.preferredHeight: 56
         radius: 28
         tintColor: pillMa.containsMouse
-            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.12 : 0.28)
-            : (ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.16) : Qt.rgba(1, 1, 1, 0.16))
+            ? Qt.rgba(0.12, 0.12, 0.15, ccPopup.isDark ? 0.58 : 0.62)
+            : (ccPopup.isDark ? Qt.rgba(0.07, 0.07, 0.09, 0.46) : Qt.rgba(0.96, 0.96, 0.98, 0.48))
 
         RowLayout {
             anchors.fill: parent
@@ -126,7 +126,7 @@ PopupWindow {
                     Layout.fillWidth: true
                     text: pillRoot.title
                     font.family: ThemeBackend.fontFamily
-                    font.pixelSize: 12
+                    font.pixelSize: 13
                     font.weight: Font.DemiBold
                     color: ThemeBackend.text
                     elide: Text.ElideRight
@@ -136,7 +136,7 @@ PopupWindow {
                     visible: pillRoot.subtitle !== ""
                     text: pillRoot.subtitle
                     font.family: ThemeBackend.fontFamily
-                    font.pixelSize: 10
+                    font.pixelSize: 11
                     color: ThemeBackend.subtext0
                     elide: Text.ElideRight
                 }
@@ -172,8 +172,8 @@ PopupWindow {
         height: btnSize
         radius: btnSize / 2
         tintColor: cMa.containsMouse
-            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.30)
-            : (active ? activeColor : (ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.16) : Qt.rgba(1, 1, 1, 0.16)))
+            ? Qt.rgba(0.12, 0.12, 0.15, ccPopup.isDark ? 0.58 : 0.62)
+            : (active ? activeColor : (ccPopup.isDark ? Qt.rgba(0.07, 0.07, 0.09, 0.46) : Qt.rgba(0.96, 0.96, 0.98, 0.48)))
 
         Text {
             anchors.centerIn: parent
