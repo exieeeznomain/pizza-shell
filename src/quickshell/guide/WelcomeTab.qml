@@ -69,65 +69,15 @@ GuideTab {
             width: rootObj.s(240)
             height: rootObj.s(240)
 
-            Item {
-                id: paddedMaskSource
-                anchors.fill: parent
-                visible: false
-                layer.enabled: welcomeTabRoot.visible
-                layer.smooth: true
-
-                Image {
-                    anchors.centerIn: parent
-                    width: rootObj.s(210)
-                    height: rootObj.s(210)
-                    source: "file://" + (typeof Caching !== "undefined" && Caching.serpantinumDir ? Caching.serpantinumDir : "/home/exieeez/Project/pizza-shell/src") + "/assets/pizza-logo.png"
-                    sourceSize: Qt.size(width, height)
-                    fillMode: Image.PreserveAspectFit
-                    smooth: true
-                    antialiasing: true
-                }
-            }
-
-            Item {
-                id: logoColorBlock
-                anchors.fill: parent
-                visible: false
-                layer.enabled: welcomeTabRoot.visible
-                layer.smooth: true
-
-                Rectangle { anchors.fill: parent; color: ThemeBackend.text }
-
-                ShaderEffect {
-                    id: logoWaveCanvas
-                    anchors.fill: parent
-
-                    property real wavePhase: 0.0
-                    NumberAnimation on wavePhase {
-                        running: welcomeTabRoot.visible && welcomeTabRoot.logoFillLevel < 1.14
-                        loops: Animation.Infinite
-                        from: 0; to: Math.PI * 2; duration: 4500
-                    }
-
-                    property vector2d itemSize: Qt.vector2d(width, height)
-                    property real fillLevel: welcomeTabRoot.logoFillLevel
-                    property color baseColor: ThemeBackend.mauve
-                    property vector4d params: Qt.vector4d(rootObj.s(12), 0.0, 0.0, 0.0)
-
-                    fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/fluid/logo_water_wave.frag.qsb"
-                }
-            }
-
-            MultiEffect {
-                source: logoColorBlock
-                anchors.fill: parent
-                maskEnabled: true
-                maskSource: paddedMaskSource
-                autoPaddingEnabled: false
-                shadowEnabled: true
-                shadowColor: ThemeBackend.mauve
-                shadowBlur: 1.0
-                shadowOpacity: 0.45
-                shadowVerticalOffset: 0
+            Image {
+                anchors.centerIn: parent
+                width: rootObj.s(210)
+                height: rootObj.s(210)
+                source: "file://" + (typeof Caching !== "undefined" && Caching.serpantinumDir ? Caching.serpantinumDir : "/home/exieeez/Project/pizza-shell/src") + "/assets/pizza-logo.png"
+                sourceSize: Qt.size(width, height)
+                fillMode: Image.PreserveAspectFit
+                smooth: true
+                antialiasing: true
             }
         }
 
@@ -139,8 +89,8 @@ GuideTab {
                 Layout.alignment: Qt.AlignHCenter
                 spacing: 0
 
-                property string mainTitle: I18n.t("guide.about.title")
-                property string verText: " v" + (Updater.localVersion !== "..." ? Updater.localVersion : (rootObj.dotsVersion !== "Loading..." && rootObj.dotsVersion !== I18n.t("guide.about.loading") ? rootObj.dotsVersion : "2.0.0"))
+                property string mainTitle: "Pizza Shell"
+                property string verText: " v0.1 beta"
                 property string fullText: mainTitle + verText
 
                 Repeater {
@@ -166,7 +116,7 @@ GuideTab {
             }
 
             Text {
-                text: I18n.t("guide.welcome.by_author", { author: "ilyamiro" })
+                text: I18n.t("guide.welcome.by_author", { author: "exieeeznomain" })
                 font.family: ThemeBackend.fontFamily
                 font.pixelSize: rootObj.s(14)
                 color: ThemeBackend.subtext0
