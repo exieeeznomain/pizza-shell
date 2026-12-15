@@ -124,10 +124,6 @@ ShellRoot {
         active: !performanceMode
         sourceComponent: WallpaperEngine {}
     }
-    Loader {
-        active: !performanceMode && quickactionsEnabled
-        sourceComponent: Floating {}
-    }
 
     Component.onCompleted: {
         Qt.application.organization = "serpantinum";
