@@ -156,8 +156,6 @@ ShellOverlayWindow {
                 Layout.preferredHeight: 46
                 radius: 23
                 color: spotWin.isDark ? Qt.rgba(0.08, 0.09, 0.11, 0.42) : Qt.rgba(0.96, 0.97, 0.99, 0.56)
-                border.width: 1
-                border.color: spotWin.isDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(1, 1, 1, 0.72)
 
                 WallpaperBlur {
                     z: -1
@@ -232,8 +230,6 @@ ShellOverlayWindow {
                         : (cbMa.containsMouse
                             ? (spotWin.isDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(1, 1, 1, 0.76))
                             : (spotWin.isDark ? Qt.rgba(0.08, 0.09, 0.11, 0.42) : Qt.rgba(0.96, 0.97, 0.99, 0.56)))
-                    border.width: 1
-                    border.color: spotWin.isDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(1, 1, 1, 0.72)
                     scale: cbMa.pressed ? 0.92 : (cbMa.containsMouse ? 1.05 : 1.0)
                     Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutBack } }
                     Behavior on color { ColorAnimation { duration: 120 } }
@@ -285,8 +281,6 @@ ShellOverlayWindow {
             height: visible ? Math.min(340, Math.max(96, resultsGrid.contentHeight + 20)) : 0
             radius: 20
             color: spotWin.isDark ? Qt.rgba(0.08, 0.09, 0.11, 0.44) : Qt.rgba(0.96, 0.97, 0.99, 0.58)
-            border.width: 1
-            border.color: spotWin.isDark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(1, 1, 1, 0.72)
 
             WallpaperBlur {
                 z: -1
