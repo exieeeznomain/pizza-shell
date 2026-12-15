@@ -16,6 +16,79 @@ Item {
         topRightRadius: popup.s(16)
         bottomRightRadius: popup.s(16)
     }
+
+    // macOS System Settings top header (< | > + section title)
+    RowLayout {
+        id: macContentHeader
+        visible: !popup.searchActive
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.topMargin: popup.s(10)
+        anchors.leftMargin: popup.s(18)
+        anchors.rightMargin: popup.s(18)
+        height: popup.s(34)
+        z: 5
+        spacing: popup.s(12)
+
+        Rectangle {
+            Layout.preferredWidth: popup.s(56)
+            Layout.preferredHeight: popup.s(28)
+            radius: popup.s(14)
+            color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.05) : Qt.rgba(1, 1, 1, 0.08)
+            border.width: 1
+            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)
+
+            Row {
+                anchors.centerIn: parent
+                spacing: popup.s(10)
+                Text {
+                    text: "‹"
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: popup.s(18)
+                    color: ThemeBackend.text
+                    opacity: 0.75
+                    MouseArea {
+                        anchors.fill: parent
+                        anchors.margins: -4
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: popup.prevTab()
+                    }
+                }
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 1
+                    height: popup.s(14)
+                    color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.12) : Qt.rgba(1, 1, 1, 0.14)
+                }
+                Text {
+                    text: "›"
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: popup.s(18)
+                    color: ThemeBackend.text
+                    opacity: 0.75
+                    MouseArea {
+                        anchors.fill: parent
+                        anchors.margins: -4
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: popup.nextTab()
+                    }
+                }
+            }
+        }
+
+        Text {
+            Layout.fillWidth: true
+            text: popup.currentTabModel
+                ? I18n.t("guide.tabs." + (popup.currentTabModel.key || popup.currentTabModel.id).toLowerCase(), popup.currentTabModel.name || popup.currentTabModel.id)
+                : ""
+            font.family: ThemeBackend.fontFamily
+            font.weight: Font.Bold
+            font.pixelSize: popup.s(15)
+            color: ThemeBackend.text
+            elide: Text.ElideRight
+        }
+    }
     property alias searchInput: searchField
     property alias searchResults: resultsList
     function currentActiveItem() {
