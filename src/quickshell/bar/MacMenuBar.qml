@@ -91,6 +91,7 @@ Item {
         }
     ]
 
+    property bool appleMenuOpen: false
     property int openMenuIndex: -1
     property real openMenuX: 0
     property bool volumePopupOpen: false
@@ -105,6 +106,135 @@ Item {
             const p = item.mapToItem(root, 0, 0);
             openMenuX = p.x;
             openMenuIndex = idx;
+        }
+    }
+
+    readonly property var appleMenuItems: [
+        { text: isRu ? "Об этом Mac" : "About This Mac", icon: "󰍹", action: () => ShellRouter.toggle("settings", "about") },
+        { sep: true },
+        { text: isRu ? "Системные настройки..." : "System Settings...", icon: "󰒓", action: () => ShellRouter.toggle("settings") },
+        { text: isRu ? "Приложения..." : "Applications...", icon: "󰀻", action: () => ShellRouter.toggle("launcher") },
+        { sep: true },
+        { text: isRu ? "Недавние объекты" : "Recent Items", icon: "󰥔", action: () => ShellRouter.toggle("clipboard") },
+        { sep: true },
+        { text: isRu ? "Завершить принудительно..." : "Force Quit...", icon: "󰅙", shortcut: "⌥⌘⎋", action: () => {
+            if (ToplevelManager.activeToplevel) ToplevelManager.activeToplevel.close();
+        }},
+        { sep: true },
+        { text: isRu ? "Режим сна" : "Sleep", icon: "󰤄", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/suspend.sh"]) },
+        { text: isRu ? "Перезагрузить..." : "Restart...", icon: "󰑓", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/reboot.sh"]) },
+        { text: isRu ? "Выключить..." : "Shut Down...", icon: "", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/poweroff.sh"]) },
+        { sep: true },
+        { text: isRu ? "Заблокировать экран" : "Lock Screen", icon: "󰌾", shortcut: "^⌘Q", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/lock.sh"]) },
+        { text: (isRu ? "Завершить сеанс " : "Log Out ") + (Quickshell.env("USER") || "user") + "...", icon: "󰍃", shortcut: "⇧⌘Q", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/exit.sh"]) }
+    ]
+
+    PopupWindow {
+        id: applePopup
+        visible: root.appleMenuOpen
+        anchor.window: root.barWindow
+        anchor.rect.x: 8
+        anchor.rect.y: Math.round(root.height + 6)
+        implicitWidth: 270
+        implicitHeight: appleCol.implicitHeight + 12
+        color: "transparent"
+
+        onVisibleChanged: if (!visible) root.appleMenuOpen = false
+
+        Rectangle {
+            anchors.fill: parent
+            radius: 14
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.72) : Qt.rgba(0.11, 0.12, 0.15, 0.68)
+
+            WallpaperBlur {
+                z: -1
+                anchors.fill: parent
+                opacity: 0.78
+                standalone: true
+                screenOverride: root.barWindow ? root.barWindow.screen : null
+                surfaceEnabled: applePopup.visible
+                radius: parent.radius
+            }
+
+            ColumnLayout {
+                id: appleCol
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: 6
+                spacing: 2
+
+                Repeater {
+                    model: root.appleMenuItems
+                    delegate: Item {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        height: modelData.sep ? 9 : 26
+
+                        Rectangle {
+                            visible: !!modelData.sep
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.leftMargin: 10
+                            anchors.rightMargin: 10
+                            height: 1
+                            color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.12) : Qt.rgba(1, 1, 1, 0.14)
+                        }
+
+                        Rectangle {
+                            visible: !modelData.sep
+                            anchors.fill: parent
+                            radius: 7
+                            color: aMa.containsMouse ? "#0a84ff" : "transparent"
+
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 10
+                                anchors.rightMargin: 10
+                                spacing: 8
+
+                                Text {
+                                    text: modelData.icon || ""
+                                    font.family: ThemeBackend.iconFont
+                                    font.pixelSize: 13
+                                    color: aMa.containsMouse ? "#ffffff" : ThemeBackend.text
+                                }
+
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: modelData.text || ""
+                                    font.family: ThemeBackend.fontFamily
+                                    font.weight: Font.Medium
+                                    font.pixelSize: 13
+                                    color: aMa.containsMouse ? "#ffffff" : ThemeBackend.text
+                                    elide: Text.ElideRight
+                                }
+
+                                Text {
+                                    visible: !!(modelData.shortcut)
+                                    text: modelData.shortcut || ""
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: 11
+                                    color: aMa.containsMouse ? Qt.rgba(1, 1, 1, 0.85) : ThemeBackend.subtext0
+                                }
+                            }
+
+                            MouseArea {
+                                id: aMa
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    const fn = modelData.action;
+                                    root.appleMenuOpen = false;
+                                    if (typeof fn === "function") fn();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -526,8 +656,17 @@ Item {
             spacing: 12
 
             Item {
-                width: 22
+                width: 28
                 height: root.height
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 28
+                    height: 22
+                    radius: 11
+                    color: root.appleMenuOpen
+                        ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22))
+                        : "transparent"
+                }
                 Text {
                     anchors.centerIn: parent
                     text: "󰀵"
@@ -540,7 +679,9 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         root.openMenuIndex = -1;
-                        ShellRouter.toggle("settings");
+                        root.volumePopupOpen = false;
+                        root.batteryPopupOpen = false;
+                        root.appleMenuOpen = !root.appleMenuOpen;
                     }
                 }
             }
