@@ -854,7 +854,7 @@ PopupWindow {
                                 color: modelData.active ? ThemeBackend.mauve : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
                                 Text {
                                     anchors.centerIn: parent
-                                    text: modelData.signal >= 70 ? "󰤨" : (modelData.signal >= 45 ? "󰤥" : "󰤢")
+                                    text: modelData.signal >= 70 ? "󰖩" : (modelData.signal >= 45 ? "󰤥" : "󰤢")
                                     font.family: ThemeBackend.iconFont
                                     font.pixelSize: 13
                                     color: modelData.active ? "#ffffff" : ThemeBackend.text
