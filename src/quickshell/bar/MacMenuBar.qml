@@ -81,13 +81,6 @@ Item {
                 }},
                 { text: isRu ? "Пункт управления" : "Control Center", icon: "󰨇", action: () => ShellRouter.toggle("system") }
             ]
-        },
-        {
-            label: isRu ? "Справка" : "Help",
-            items: [
-                { text: isRu ? "О системе / Настройки" : "System Settings", icon: "󰋼", action: () => ShellRouter.toggle("settings") },
-                { text: isRu ? "Что нового" : "What's New", icon: "󰚰", action: () => ShellRouter.toggle("whatsnew") }
-            ]
         }
     ]
 
