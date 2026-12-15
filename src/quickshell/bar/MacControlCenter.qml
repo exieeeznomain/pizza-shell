@@ -39,6 +39,7 @@ PopupWindow {
     property bool btOn: true
     property var btDevices: []
     property string btConnectedName: ""
+    property bool awakeOn: false
     property bool dndOn: (typeof NotificationManager !== "undefined" && NotificationManager.dnd !== undefined) ? NotificationManager.dnd : false
 
     onOpenChanged: {
@@ -419,10 +420,14 @@ PopupWindow {
                             Layout.preferredWidth: 58
                             Layout.preferredHeight: 58
                             btnSize: 58
-                            icon: "󰆍"
+                            icon: "󰅶"
+                            active: ccPopup.awakeOn
+                            activeColor: "#ffffff"
+                            activeIconColor: ThemeBackend.mauve
                             onClicked: {
-                                ccPopup.closeRequested();
-                                Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]);
+                                ccPopup.awakeOn = !ccPopup.awakeOn;
+                                if (ccPopup.awakeOn) Quickshell.execDetached(["systemd-inhibit", "--what=idle", "--who=PizzaShell", "--why=KeepAwake", "sleep", "86400"]);
+                                else Quickshell.execDetached(["pkill", "-f", "systemd-inhibit.*PizzaShell"]);
                             }
                         }
 
@@ -430,9 +435,11 @@ PopupWindow {
                             Layout.preferredWidth: 58
                             Layout.preferredHeight: 58
                             btnSize: 58
-                            icon: "󰔎"
-                            active: false
-                            onClicked: Config.set("color_mode", ccPopup.isDark ? "light" : "dark")
+                            icon: "󰌵"
+                            active: (typeof Gamma !== "undefined" && Gamma.anyEnabled)
+                            activeColor: "#ffffff"
+                            activeIconColor: ThemeBackend.mauve
+                            onClicked: if (typeof Gamma !== "undefined") Gamma.toggleAll()
                         }
                     }
                 }

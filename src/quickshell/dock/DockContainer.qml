@@ -271,9 +271,20 @@ Item {
             topRightRadius: containerRoot.topRightCorner
             bottomLeftRadius: containerRoot.bottomLeftCorner
             bottomRightRadius: containerRoot.bottomRightCorner
-            color: "transparent"
+            color: !ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.18)
             clip: true
 
+            WallpaperBlur {
+                z: -1
+                anchors.fill: parent
+                alwaysOn: true
+                surfaceEnabled: dockWindow.visible
+                radius: parent.radius
+                blurStrength: 0.35
+                tint: 0.0
+                rim: 0.90
+                bezelSize: 18
+            }
         }
     }
 
