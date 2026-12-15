@@ -65,7 +65,7 @@ ShellRoot {
 
     IdleLazyLoader {
         wanted: LauncherController.isVisible
-        Launcher {}
+        MacSpotlight {}
     }
     IdleLazyLoader {
         wanted: ClipboardController.isVisible
