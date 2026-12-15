@@ -156,7 +156,7 @@ PanelWindow {
     }
 
     property bool autohide: rawDockSettings.autohide !== undefined ? rawDockSettings.autohide : false
-    readonly property bool effectiveAutohide: smartAutohide ? isWorkspaceBusy : autohide
+    readonly property bool effectiveAutohide: autohide || (smartAutohide && isWorkspaceBusy)
 
     property real dockHoverScaleMultiplier: {
         let val = undefined;
