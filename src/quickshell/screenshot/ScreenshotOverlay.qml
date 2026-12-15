@@ -910,7 +910,7 @@ ShellOverlayWindow {
             id: toolbar
             z: 30
 
-            property real totalHeight: s(120)
+            property real totalHeight: s(96)
             property bool fitsOutsideBottom: (root.selY + root.selH + totalHeight + s(15)) <= root.height
 
             property bool shouldShow: root.hasSelection && !root.isSelecting && !root.isScanningQr && !root.showQrPopup && !root.isColorPickerMode
@@ -1302,11 +1302,11 @@ ShellOverlayWindow {
                         height: s(36)
                         options: ["󰄄", ""]
                         currentIndex: root.isVideoMode ? 1 : 0
-                        accentColor: ThemeBackend.mauve
-                        baseColor: ThemeBackend.surface0
+                        accentColor: "#0a84ff"
+                        baseColor: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)
                         textColor: ThemeBackend.text
-                        activeTextColor: ThemeBackend.crust
-                        cornerRadius: ThemeBackend.borderRadius
+                        activeTextColor: "#ffffff"
+                        cornerRadius: s(10)
                         fontPixelSize: s(16)
 
                         Connections {
@@ -1469,61 +1469,33 @@ ShellOverlayWindow {
             Item {
                 id: captureSection
                 anchors.bottom: parent.bottom
-                anchors.bottomMargin: s(12)
+                anchors.bottomMargin: s(10)
                 anchors.horizontalCenter: parent.horizontalCenter
-                width: parent.width
-                height: s(56)
+                width: parent.width - s(24)
+                height: s(34)
                 z: 10
 
                 Rectangle {
-                    id: leftLineBase
-                    height: s(4)
-                    radius: s(2)
-                    color: Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.1)
-                    anchors.left: parent.left
-                    anchors.leftMargin: s(24)
-                    anchors.right: actionBtnContainer.left
-                    anchors.rightMargin: s(16)
-                    anchors.verticalCenter: parent.verticalCenter
-                    clip: true
-
-                    Rectangle {
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        width: actionArea.containsMouse ? parent.width : 0
-                        radius: s(2)
-                        Behavior on width { enabled: root.animateChanges && !root.isRefreezing; NumberAnimation { duration: 500; easing.type: Easing.InOutExpo } }
-
-                        gradient: Gradient {
-                            orientation: Gradient.Horizontal
-                            GradientStop { position: 0.0; color: root.isVideoMode ? ThemeBackend.red : ThemeBackend.mauve }
-                            GradientStop { position: 1.0; color: "transparent" }
-                        }
-                    }
-                }
-
-                Item {
-                    id: actionBtnContainer
-                    width: s(56)
-                    height: width
+                    id: macCaptureBtn
                     anchors.centerIn: parent
-                    z: 20
+                    width: Math.max(s(120), capLbl.implicitWidth + s(32))
+                    height: s(32)
+                    radius: s(16)
+                    color: actionArea.pressed
+                        ? (root.isVideoMode ? "#d70015" : "#0066cc")
+                        : (actionArea.containsMouse ? (root.isVideoMode ? "#ff6961" : "#409cff") : (root.isVideoMode ? "#ff453a" : "#0a84ff"))
+                    Behavior on color { ColorAnimation { duration: 140 } }
 
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: width / 2
-                        color: "transparent"
-                    }
-
-                    Rectangle {
-                        width: actionArea.pressed ? s(32) : (actionArea.containsMouse ? s(40) : s(36))
-                        height: width
-                        radius: width / 2
+                    Text {
+                        id: capLbl
                         anchors.centerIn: parent
-                        color: root.isVideoMode ? ThemeBackend.red : ThemeBackend.mauve
-                        Behavior on color { enabled: root.animateChanges && !root.isRefreezing; ColorAnimation { duration: 250 } }
-                        Behavior on width { enabled: root.animateChanges && !root.isRefreezing; NumberAnimation { duration: 400; easing.type: Easing.OutBack } }
+                        text: root.isVideoMode
+                            ? (I18n.currentLang === "ru" ? "Записать" : "Record")
+                            : (I18n.currentLang === "ru" ? "Снять" : "Capture")
+                        font.family: ThemeBackend.fontFamily
+                        font.weight: Font.DemiBold
+                        font.pixelSize: s(13)
+                        color: "#ffffff"
                     }
 
                     MouseArea {
@@ -1532,34 +1504,6 @@ ShellOverlayWindow {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: root.executeCapture(false, root.isVideoMode)
-                    }
-                }
-
-                Rectangle {
-                    id: rightLineBase
-                    height: s(4)
-                    radius: s(2)
-                    color: Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.1)
-                    anchors.right: parent.right
-                    anchors.rightMargin: s(24)
-                    anchors.left: actionBtnContainer.right
-                    anchors.leftMargin: s(16)
-                    anchors.verticalCenter: parent.verticalCenter
-                    clip: true
-
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        width: actionArea.containsMouse ? parent.width : 0
-                        radius: s(2)
-                        Behavior on width { enabled: root.animateChanges && !root.isRefreezing; NumberAnimation { duration: 500; easing.type: Easing.InOutExpo } }
-
-                        gradient: Gradient {
-                            orientation: Gradient.Horizontal
-                            GradientStop { position: 0.0; color: "transparent" }
-                            GradientStop { position: 1.0; color: root.isVideoMode ? ThemeBackend.red : ThemeBackend.mauve }
-                        }
                     }
                 }
             }
