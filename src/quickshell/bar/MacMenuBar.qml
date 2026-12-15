@@ -35,18 +35,21 @@ Item {
     }
 
     property var firefoxBookmarks: []
+    property var firefoxHistory: []
 
     Process {
         id: bookmarksLoader
-        command: ["python3", "-c", "import glob,shutil,sqlite3,json,os\ndbs=glob.glob(os.path.expanduser('~/.config/mozilla/firefox/*/places.sqlite'))+glob.glob(os.path.expanduser('~/.mozilla/firefox/*/places.sqlite'))\nout=[]\nif dbs:\n tmp='/tmp/pizza_places.sqlite'\n shutil.copy2(dbs[0],tmp)\n con=sqlite3.connect(tmp)\n for t,u in con.execute(\"SELECT COALESCE(NULLIF(b.title,''),p.url),p.url FROM moz_bookmarks b JOIN moz_places p ON b.fk=p.id WHERE b.type=1 AND p.url LIKE 'http%' ORDER BY b.dateAdded DESC LIMIT 14\"):\n  out.append({'title':t,'url':u})\nprint(json.dumps(out,ensure_ascii=False))"]
+        command: ["python3", "-c", "import glob,shutil,sqlite3,json,os\ndbs=glob.glob(os.path.expanduser('~/.config/mozilla/firefox/*/places.sqlite'))+glob.glob(os.path.expanduser('~/.mozilla/firefox/*/places.sqlite'))\nbm=[];hist=[]\nif dbs:\n tmp='/tmp/pizza_places.sqlite'\n shutil.copy2(dbs[0],tmp)\n con=sqlite3.connect(tmp)\n for t,u in con.execute(\"SELECT COALESCE(NULLIF(b.title,''),p.url),p.url FROM moz_bookmarks b JOIN moz_places p ON b.fk=p.id WHERE b.type=1 AND p.url LIKE 'http%' ORDER BY b.dateAdded DESC LIMIT 14\"):\n  bm.append({'title':t,'url':u})\n for t,u in con.execute(\"SELECT COALESCE(NULLIF(title,''),url),url FROM moz_places WHERE last_visit_date IS NOT NULL AND url LIKE 'http%' ORDER BY last_visit_date DESC LIMIT 14\"):\n  hist.append({'title':t,'url':u})\nprint(json.dumps({'bm':bm,'hist':hist},ensure_ascii=False))"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
-                    const arr = JSON.parse(text.trim());
-                    root.firefoxBookmarks = Array.isArray(arr) ? arr : [];
+                    const obj = JSON.parse(text.trim());
+                    root.firefoxBookmarks = Array.isArray(obj.bm) ? obj.bm : [];
+                    root.firefoxHistory = Array.isArray(obj.hist) ? obj.hist : [];
                 } catch (e) {
                     root.firefoxBookmarks = [];
+                    root.firefoxHistory = [];
                 }
             }
         }
@@ -91,6 +94,27 @@ Item {
                 { text: isRu ? "Загрузки" : "Downloads", icon: "󰇚", action: () => Quickshell.execDetached(["ski", Quickshell.env("HOME") + "/Downloads"]) },
                 { text: isRu ? "Документы" : "Documents", icon: "󰈙", action: () => Quickshell.execDetached(["ski", Quickshell.env("HOME") + "/Documents"]) }
             ]
+        },
+        {
+            label: isRu ? "История" : "History",
+            items: (() => {
+                let list = [
+                    { text: isRu ? "Открыть Firefox" : "Open Firefox", icon: "󰈹", shortcut: "⌘Y", action: () => Quickshell.execDetached(["firefox"]) },
+                    { sep: true }
+                ];
+                for (let i = 0; i < root.firefoxHistory.length; i++) {
+                    const h = root.firefoxHistory[i];
+                    list.push({
+                        text: String(h.title || h.url),
+                        icon: "󰋚",
+                        action: () => Quickshell.execDetached(["firefox", String(h.url)])
+                    });
+                }
+                if (root.firefoxHistory.length === 0) {
+                    list.push({ text: isRu ? "История пуста" : "No history", icon: "󰋚", action: () => {} });
+                }
+                return list;
+            })()
         },
         {
             label: isRu ? "Закладки" : "Bookmarks",
