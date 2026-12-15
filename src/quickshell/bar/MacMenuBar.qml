@@ -1040,18 +1040,9 @@ Item {
             }
 
             Item {
-                id: ccIconBtn
+                id: wifiIconBtn
                 width: 24
                 height: root.height
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: 24
-                    height: 20
-                    radius: 10
-                    color: root.controlCenterOpen
-                        ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22))
-                        : "transparent"
-                }
                 Text {
                     anchors.centerIn: parent
                     text: "󰖩"
@@ -1064,26 +1055,15 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         root.openMenuIndex = -1;
-                        root.volumePopupOpen = false;
-                        root.batteryPopupX = Math.round(batIconBtn.mapToItem(root, 0, 0).x);
-                        root.batteryPopupOpen = !root.batteryPopupOpen;
+                        ShellRouter.toggle("network", "wifi");
                     }
                 }
             }
 
             Item {
-                id: ccIconBtn
+                id: searchIconBtn
                 width: 24
                 height: root.height
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: 24
-                    height: 20
-                    radius: 10
-                    color: root.controlCenterOpen
-                        ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22))
-                        : "transparent"
-                }
                 Text {
                     anchors.centerIn: parent
                     text: "󰍉"
