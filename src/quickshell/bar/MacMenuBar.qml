@@ -73,21 +73,6 @@ Item {
             ]
         },
         {
-            label: isRu ? "Вид" : "View",
-            items: [
-                { text: isRu ? "Сменить обои" : "Wallpapers", icon: "󰸉", action: () => ShellRouter.toggle("wallpaper") },
-                { text: isRu ? "Редактор виджетов" : "Edit Widgets", icon: "󰕰", action: () => {
-                    if (typeof WidgetSync !== "undefined") {
-                        const scr = root.barWindow && root.barWindow.screen ? root.barWindow.screen.name : "";
-                        WidgetSync.openRedactor(scr, "");
-                    }
-                }},
-                { text: ThemeBackend.isLight ? (isRu ? "Тёмная тема" : "Dark Mode") : (isRu ? "Светлая тема" : "Light Mode"), icon: "󰔎", action: () => {
-                    Config.setSetting("theme.mode", ThemeBackend.isLight ? "dark" : "light");
-                }}
-            ]
-        },
-        {
             label: isRu ? "Переход" : "Go",
             items: [
                 { text: isRu ? "Домашняя папка" : "Home", icon: "󰋜", action: () => Quickshell.execDetached(["ski", Quickshell.env("HOME")]) },
