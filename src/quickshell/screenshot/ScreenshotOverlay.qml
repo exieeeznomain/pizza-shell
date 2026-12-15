@@ -930,18 +930,10 @@ ShellOverlayWindow {
 
             Rectangle {
                 anchors.fill: parent
-                color: ThemeBackend.liquidGlass ? Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity) : ThemeBackend.base
-                radius: ThemeBackend.borderRadius
-
-                WallpaperBlur {
-                    z: -1
-                    anchors.fill: parent
-                    surfaceEnabled: ThemeBackend.liquidGlass
-                    topLeftRadius: parent.radius
-                    topRightRadius: parent.radius
-                    bottomLeftRadius: parent.radius
-                    bottomRightRadius: parent.radius
-                }
+                color: ThemeBackend.isLight ? Qt.rgba(0.95, 0.96, 0.98, 0.88) : Qt.rgba(0.11, 0.12, 0.14, 0.86)
+                radius: s(18)
+                border.width: 1
+                border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22)
 
                 MouseArea {
                     anchors.fill: parent
