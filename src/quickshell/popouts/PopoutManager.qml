@@ -7,10 +7,6 @@ Scope {
     id: root
 
     IdleLazyLoader {
-        wanted: OsdController.isVisible
-        Osd {}
-    }
-    IdleLazyLoader {
         wanted: TrayMenuController.isVisible
         TrayBase {}
     }
