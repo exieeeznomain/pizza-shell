@@ -8,7 +8,6 @@ import Quickshell.Io
 import "../"
 import "../reusables"
 import "../reusables/buttons"
-import "../reusables/display"
 import "GuideSearch.js" as GuideSearch
 
 Item {
@@ -1371,7 +1370,7 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: popup.s(16)
+            radius: root.s(16)
             color: "transparent"
             border.width: 1
             border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.22) : Qt.rgba(1, 1, 1, 0.16)
@@ -1381,7 +1380,7 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 anchors.margins: 1
-                radius: popup.s(15)
+                radius: root.s(15)
                 color: "transparent"
                 border.width: 1
                 border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.65) : Qt.rgba(1, 1, 1, 0.14)
@@ -1393,7 +1392,7 @@ Item {
                 anchors.fill: parent
                 standalone: true
                 surfaceEnabled: root.visible
-                radius: popup.s(16)
+                radius: root.s(16)
             }
 
             GuideSidebar {
