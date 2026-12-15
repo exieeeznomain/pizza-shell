@@ -148,47 +148,129 @@ Rectangle {
         tintAmount: 0.2
     }
 
+    function macBadgeColor(key) {
+        const k = String(key || "").toLowerCase();
+        if (k.indexOf("theme") >= 0 || k.indexOf("notif") >= 0) return "#ff375f";
+        if (k.indexOf("wallpaper") >= 0 || k.indexOf("macos") >= 0) return "#5e5ce6";
+        if (k.indexOf("bar") >= 0 || k.indexOf("dock") >= 0 || k.indexOf("display") >= 0) return "#0a84ff";
+        if (k.indexOf("idle") >= 0 || k.indexOf("wellbeing") >= 0) return "#30d158";
+        if (k.indexOf("launcher") >= 0 || k.indexOf("osd") >= 0 || k.indexOf("screenshot") >= 0) return "#ff9f0a";
+        return "#8e8e93";
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: popup.s(12)
         spacing: popup.s(8)
 
-        RowLayout {
-            layoutDirection: I18n.layoutDirection
+        // macOS Traffic Lights
+        Row {
+            visible: !popup.compact
             Layout.fillWidth: true
-            Layout.preferredHeight: popup.s(40)
+            Layout.leftMargin: popup.s(4)
+            Layout.topMargin: popup.s(2)
             spacing: popup.s(8)
 
-            Text {
-                visible: !popup.compact
-                Layout.fillWidth: true
-                Layout.leftMargin: popup.s(10)
-                horizontalAlignment: I18n.textAlignment
-                text: I18n.t("guide.settings", "Settings")
-                font.family: ThemeBackend.fontFamily
-                font.pixelSize: popup.s(15)
-                font.bold: true
-                color: ThemeBackend.text
+            Rectangle {
+                width: popup.s(12); height: width; radius: width / 2
+                color: "#ff5f57"
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: popup.close() }
+            }
+            Rectangle {
+                width: popup.s(12); height: width; radius: width / 2
+                color: "#febc2e"
+            }
+            Rectangle {
+                width: popup.s(12); height: width; radius: width / 2
+                color: "#28c840"
+            }
+        }
+
+        // macOS Search Pill
+        Rectangle {
+            visible: !popup.compact
+            Layout.fillWidth: true
+            Layout.preferredHeight: popup.s(30)
+            radius: popup.s(8)
+            color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.07) : Qt.rgba(1, 1, 1, 0.10)
+            border.width: 1
+            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.leftMargin: popup.s(10)
+                anchors.rightMargin: popup.s(10)
+                spacing: popup.s(6)
+                Text {
+                    text: "󰍉"
+                    font.family: ThemeBackend.iconFont
+                    font.pixelSize: popup.s(13)
+                    color: ThemeBackend.subtext0
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: I18n.currentLang === "ru" ? "Поиск" : "Search"
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: popup.s(12)
+                    color: ThemeBackend.subtext0
+                }
             }
 
-            Item { visible: popup.compact; Layout.fillWidth: true }
-
-            IconButton {
-                id: searchBtn
-                size: popup.s(34)
-                Layout.preferredWidth: popup.s(34)
-                Layout.preferredHeight: popup.s(34)
-                Layout.alignment: Qt.AlignVCenter
-                cornerRadius: ThemeBackend.borderRadius
-                buttonIcon: "󰍉"
-                iconFontSize: popup.s(16)
-                glassShadow: 0
-                accentColor: popup.searchActive ? Qt.alpha(ThemeBackend.mauve, 0.16) : Qt.alpha(ThemeBackend.surface0, 0.7)
-                textColor: popup.searchActive ? ThemeBackend.mauve : ThemeBackend.text
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
                 onClicked: popup.searchActive ? popup.closeSearch() : popup.openSearch()
             }
+        }
 
-            Item { visible: popup.compact; Layout.fillWidth: true }
+        // macOS User Profile Row
+        RowLayout {
+            visible: !popup.compact
+            Layout.fillWidth: true
+            Layout.leftMargin: popup.s(4)
+            Layout.rightMargin: popup.s(4)
+            Layout.topMargin: popup.s(2)
+            Layout.bottomMargin: popup.s(4)
+            spacing: popup.s(10)
+
+            Rectangle {
+                width: popup.s(36)
+                height: popup.s(36)
+                radius: width / 2
+                color: "#0a84ff"
+                clip: true
+
+                Text {
+                    anchors.centerIn: parent
+                    text: (Quickshell.env("USER") || "U").charAt(0).toUpperCase()
+                    font.family: ThemeBackend.fontFamily
+                    font.bold: true
+                    font.pixelSize: popup.s(16)
+                    color: "#ffffff"
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+                Text {
+                    text: Quickshell.env("USER") || "User"
+                    font.family: ThemeBackend.fontFamily
+                    font.weight: Font.DemiBold
+                    font.pixelSize: popup.s(13)
+                    color: ThemeBackend.text
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+                Text {
+                    text: "Pizza Shell · macOS"
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: popup.s(10)
+                    color: ThemeBackend.subtext0
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+            }
         }
 
         Flickable {
@@ -333,15 +415,20 @@ Rectangle {
                                 anchors.rightMargin: popup.compact ? (header.width - sidebar.iconBox) / 2 : popup.s(14)
                                 spacing: popup.s(12)
 
-                                Text {
-                                    Layout.preferredWidth: sidebar.iconBox
+                                Rectangle {
+                                    Layout.preferredWidth: popup.s(22)
+                                    Layout.preferredHeight: popup.s(22)
                                     Layout.alignment: Qt.AlignVCenter
-                                    horizontalAlignment: Text.AlignHCenter
-                                    text: tabDelegate.modelData.icon || "󰒓"
-                                    font.family: ThemeBackend.iconFont
-                                    font.pixelSize: popup.s(18)
-                                    color: header.fg
-                                    Behavior on color { ColorAnimation { duration: 90 } }
+                                    radius: popup.s(6)
+                                    color: sidebar.macBadgeColor(tabDelegate.modelData.key || tabDelegate.modelData.id)
+
+                                    Text {
+                                        anchors.centerIn: parent
+                                        text: tabDelegate.modelData.icon || "󰒓"
+                                        font.family: ThemeBackend.iconFont
+                                        font.pixelSize: popup.s(13)
+                                        color: "#ffffff"
+                                    }
                                 }
 
                                 Text {
