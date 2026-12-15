@@ -53,9 +53,9 @@ PopupWindow {
         }
     }
 
-    // Exact same Liquid Glass as desktop widgets (no harsh QML white borders)
+    // Exact same Liquid Glass as desktop widgets + soft adaptive scrim for text legibility (no harsh borders)
     component GlassCard: Rectangle {
-        property color tintColor: "transparent"
+        property color tintColor: ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.32) : Qt.rgba(0.96, 0.97, 0.99, 0.36)
         color: "transparent"
         WallpaperBlur {
             id: cardBlur
@@ -95,8 +95,8 @@ PopupWindow {
         Layout.preferredHeight: 56
         radius: 28
         tintColor: pillMa.containsMouse
-            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.12 : 0.24)
-            : "transparent"
+            ? (ccPopup.isDark ? Qt.rgba(0.14, 0.15, 0.18, 0.48) : Qt.rgba(1, 1, 1, 0.52))
+            : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.32) : Qt.rgba(0.96, 0.97, 0.99, 0.36))
 
         RowLayout {
             anchors.fill: parent
@@ -174,8 +174,8 @@ PopupWindow {
         height: btnSize
         radius: btnSize / 2
         tintColor: cMa.containsMouse
-            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
-            : (active ? activeColor : "transparent")
+            ? (ccPopup.isDark ? Qt.rgba(0.14, 0.15, 0.18, 0.48) : Qt.rgba(1, 1, 1, 0.52))
+            : (active ? activeColor : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.32) : Qt.rgba(0.96, 0.97, 0.99, 0.36)))
 
         Text {
             anchors.centerIn: parent
@@ -600,8 +600,8 @@ PopupWindow {
             implicitHeight: 30
             radius: 15
             tintColor: editMa.containsMouse
-                ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
-                : "transparent"
+                ? (ccPopup.isDark ? Qt.rgba(0.14, 0.15, 0.18, 0.48) : Qt.rgba(1, 1, 1, 0.52))
+                : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.32) : Qt.rgba(0.96, 0.97, 0.99, 0.36))
 
             Text {
                 id: editLbl

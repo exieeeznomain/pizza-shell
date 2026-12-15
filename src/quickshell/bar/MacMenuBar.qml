@@ -276,7 +276,7 @@ Item {
             readonly property point glassCoordOffset: Qt.point(applePopup.anchor.rect.x, applePopup.anchor.rect.y)
             anchors.fill: parent
             radius: 16
-            color: "transparent"
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.42) : Qt.rgba(0.08, 0.09, 0.11, 0.38)
 
             WallpaperBlur {
                 id: appleBgBlur
@@ -396,7 +396,7 @@ Item {
             readonly property point glassCoordOffset: Qt.point(menuPopup.anchor.rect.x, menuPopup.anchor.rect.y)
             anchors.fill: parent
             radius: 16
-            color: "transparent"
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.42) : Qt.rgba(0.08, 0.09, 0.11, 0.38)
 
             WallpaperBlur {
                 id: menuBgBlur
@@ -521,7 +521,7 @@ Item {
             readonly property point glassCoordOffset: Qt.point(batteryPopup.anchor.rect.x, batteryPopup.anchor.rect.y)
             anchors.fill: parent
             radius: 20
-            color: "transparent"
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.42) : Qt.rgba(0.08, 0.09, 0.11, 0.38)
 
             WallpaperBlur {
                 id: batBgBlur
@@ -694,7 +694,7 @@ Item {
             readonly property point glassCoordOffset: Qt.point(volumePopup.anchor.rect.x, volumePopup.anchor.rect.y)
             anchors.fill: parent
             radius: 24
-            color: "transparent"
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.42) : Qt.rgba(0.08, 0.09, 0.11, 0.38)
 
             WallpaperBlur {
                 id: volBgBlur
