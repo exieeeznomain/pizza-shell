@@ -151,8 +151,8 @@ Rectangle {
         const k = String(key || "").toLowerCase();
         if (k.indexOf("theme") >= 0 || k.indexOf("notif") >= 0) return "#ff375f";
         if (k.indexOf("wallpaper") >= 0 || k.indexOf("macos") >= 0) return "#5e5ce6";
-        if (k.indexOf("bar") >= 0 || k.indexOf("dock") >= 0 || k.indexOf("display") >= 0) return "#0a84ff";
-        if (k.indexOf("idle") >= 0 || k.indexOf("wellbeing") >= 0) return "#30d158";
+        if (k.indexOf("bar") >= 0 || k.indexOf("dock") >= 0 || k.indexOf("display") >= 0) return ThemeBackend.mauve;
+        if (k.indexOf("idle") >= 0 || k.indexOf("wellbeing") >= 0) return ThemeBackend.teal;
         if (k.indexOf("launcher") >= 0 || k.indexOf("osd") >= 0 || k.indexOf("screenshot") >= 0) return "#ff9f0a";
         return "#8e8e93";
     }
@@ -236,7 +236,7 @@ Rectangle {
                 width: popup.s(36)
                 height: popup.s(36)
                 radius: width / 2
-                color: "#0a84ff"
+                color: ThemeBackend.mauve
                 clip: true
 
                 Text {
@@ -285,7 +285,7 @@ Rectangle {
                 id: activeHighlight
                 z: -1
                 radius: popup.s(8)
-                color: "#0a84ff"
+                color: ThemeBackend.mauve
                 property bool ready: false
                 Timer { interval: 500; running: true; onTriggered: activeHighlight.ready = true }
 

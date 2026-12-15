@@ -1338,7 +1338,7 @@ ShellOverlayWindow {
                         height: s(36)
                         options: ["󰄄", ""]
                         currentIndex: root.isVideoMode ? 1 : 0
-                        accentColor: "#0a84ff"
+                        accentColor: ThemeBackend.mauve
                         baseColor: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)
                         textColor: ThemeBackend.text
                         activeTextColor: "#ffffff"
@@ -1511,8 +1511,8 @@ ShellOverlayWindow {
                     height: s(34)
                     radius: s(17)
                     color: actionArea.pressed
-                        ? (root.isVideoMode ? "#d70015" : "#0066cc")
-                        : (actionArea.containsMouse ? (root.isVideoMode ? "#ff6961" : "#409cff") : (root.isVideoMode ? "#ff453a" : "#0a84ff"))
+                        ? (root.isVideoMode ? Qt.darker(ThemeBackend.red, 1.15) : Qt.darker(ThemeBackend.mauve, 1.15))
+                        : (actionArea.containsMouse ? (root.isVideoMode ? Qt.lighter(ThemeBackend.red, 1.12) : Qt.lighter(ThemeBackend.mauve, 1.12)) : (root.isVideoMode ? ThemeBackend.red : ThemeBackend.mauve))
                     Behavior on color { ColorAnimation { duration: 140 } }
 
                     Text {

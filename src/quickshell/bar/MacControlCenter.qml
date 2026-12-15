@@ -166,7 +166,7 @@ PopupWindow {
         property bool active: false
         property bool hasArrow: false
         property color activeColor: "#ffffff"
-        property color activeIconColor: "#0A84FF"
+        property color activeIconColor: ThemeBackend.mauve
         signal iconClicked()
         signal clicked()
         signal rightClicked()
@@ -259,7 +259,7 @@ PopupWindow {
         property string icon: ""
         property bool active: false
         property color activeColor: "#ffffff"
-        property color activeIconColor: "#0A84FF"
+        property color activeIconColor: ThemeBackend.mauve
         property int btnSize: 56
         property int iconSize: 20
         signal clicked()
@@ -302,7 +302,7 @@ PopupWindow {
         width: 42
         height: 24
         radius: 12
-        color: checked ? "#30D158" : (ccPopup.isDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.16))
+        color: checked ? ThemeBackend.mauve : (ccPopup.isDark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.16))
         Behavior on color { ColorAnimation { duration: 150 } }
 
         Rectangle {
@@ -851,7 +851,7 @@ PopupWindow {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: modelData.active ? "#0A84FF" : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
+                                color: modelData.active ? ThemeBackend.mauve : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
                                 Text {
                                     anchors.centerIn: parent
                                     text: modelData.signal >= 70 ? "󰤨" : (modelData.signal >= 45 ? "󰤥" : "󰤢")
@@ -984,7 +984,7 @@ PopupWindow {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: modelData.connected ? "#0A84FF" : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
+                                color: modelData.connected ? ThemeBackend.mauve : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
                                 Text {
                                     anchors.centerIn: parent
                                     text: "󰂯"

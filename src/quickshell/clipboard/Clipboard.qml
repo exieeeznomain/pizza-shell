@@ -320,7 +320,7 @@ ShellOverlayWindow {
                     height: 44
                     radius: 12
                     readonly property bool isSel: index === clipboardWindow.selectedIndex
-                    color: isSel ? "#0A84FF" : (rowMa.containsMouse ? (clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06)) : "transparent")
+                    color: isSel ? ThemeBackend.mauve : (rowMa.containsMouse ? (clipboardWindow.isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06)) : "transparent")
 
                     MouseArea {
                         id: rowMa
@@ -341,7 +341,7 @@ ShellOverlayWindow {
                             text: modelData.type === "image" ? "󰋩" : (modelData.pinned ? "󰐃" : "󰆏")
                             font.family: ThemeBackend.iconFont
                             font.pixelSize: 15
-                            color: isSel ? "#ffffff" : (modelData.pinned ? "#0A84FF" : ThemeBackend.subtext0)
+                            color: isSel ? ThemeBackend.crust : (modelData.pinned ? ThemeBackend.mauve : ThemeBackend.subtext0)
                         }
 
                         Text {
@@ -360,7 +360,7 @@ ShellOverlayWindow {
                             text: "󰐃"
                             font.family: ThemeBackend.iconFont
                             font.pixelSize: 13
-                            color: isSel ? "#ffffff" : (modelData.pinned ? "#0A84FF" : ThemeBackend.subtext0)
+                            color: isSel ? ThemeBackend.crust : (modelData.pinned ? ThemeBackend.mauve : ThemeBackend.subtext0)
                             MouseArea {
                                 anchors.fill: parent
                                 anchors.margins: -4

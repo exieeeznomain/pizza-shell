@@ -361,7 +361,7 @@ Rectangle {
         return base;
     }
     readonly property bool glassActive: rowGlassLoader.item !== null && rowGlassLoader.item.active
-    color: root.highlightFlash > 0.001 ? Qt.alpha("#0a84ff", root.highlightFlash * 0.16) : (ThemeBackend.isLight ? "#f5f5f7" : "#2c2c2e")
+    color: root.highlightFlash > 0.001 ? Qt.alpha(ThemeBackend.mauve, root.highlightFlash * 0.16) : (ThemeBackend.isLight ? "#f5f5f7" : "#2c2c2e")
     clip: true
 
     implicitHeight: contentCol.implicitHeight + root.verticalPadding * 2

@@ -324,7 +324,7 @@ Item {
                             visible: !modelData.sep
                             anchors.fill: parent
                             radius: 7
-                            color: aMa.containsMouse ? "#0a84ff" : "transparent"
+                            color: aMa.containsMouse ? ThemeBackend.mauve : "transparent"
 
                             RowLayout {
                                 anchors.fill: parent
@@ -451,7 +451,7 @@ Item {
                             visible: !modelData.sep
                             anchors.fill: parent
                             radius: 7
-                            color: itemMa.containsMouse ? "#0a84ff" : "transparent"
+                            color: itemMa.containsMouse ? ThemeBackend.mauve : "transparent"
 
                             RowLayout {
                                 anchors.fill: parent
@@ -607,7 +607,7 @@ Item {
                         Layout.fillWidth: true
                         height: 28
                         radius: 8
-                        color: isCur ? "#0a84ff" : (pMa.containsMouse ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)) : "transparent")
+                        color: isCur ? ThemeBackend.mauve : (pMa.containsMouse ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)) : "transparent")
 
                         RowLayout {
                             anchors.fill: parent
@@ -650,7 +650,7 @@ Item {
                     Layout.fillWidth: true
                     height: 26
                     radius: 8
-                    color: batSetMa.containsMouse ? "#0a84ff" : "transparent"
+                    color: batSetMa.containsMouse ? ThemeBackend.mauve : "transparent"
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.left: parent.left
@@ -769,7 +769,7 @@ Item {
                                 width: parent.width * macVolTrack.volFrac
                                 height: parent.height
                                 radius: 3
-                                color: ThemeBackend.isLight ? "#0A84FF" : "#ffffff"
+                                color: ThemeBackend.isLight ? ThemeBackend.mauve : "#ffffff"
                             }
                         }
 
@@ -1039,7 +1039,7 @@ Item {
                                 anchors.margins: 2
                                 width: Math.max(2, (parent.width - 4) * (parent.cap / 100))
                                 radius: 1.5
-                                color: parent.charging ? "#30d158" : (parent.cap <= 20 ? ThemeBackend.red : ThemeBackend.text)
+                                color: parent.charging ? ThemeBackend.green : (parent.cap <= 20 ? ThemeBackend.red : ThemeBackend.text)
                             }
 
                             Text {
