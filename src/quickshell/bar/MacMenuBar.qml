@@ -211,13 +211,13 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: 24
-            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.32) : Qt.rgba(0.08, 0.09, 0.12, 0.36)
+            color: "transparent"
 
             WallpaperBlur {
                 id: volBgBlur
                 z: -1
                 anchors.fill: parent
-                opacity: 0.58
+                opacity: 0.90
                 standalone: true
                 screenOverride: root.barWindow ? root.barWindow.screen : null
                 surfaceEnabled: volumePopup.visible
