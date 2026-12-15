@@ -4,8 +4,8 @@ use gtk4::glib;
 use gtk4::prelude::*;
 use gtk4::{
     Align, Application, ApplicationWindow, Box as GtkBox, Button, CssProvider, EventControllerKey,
-    FileChooserAction, FileChooserNative, FlowBox, Label, Orientation, Overlay, Picture,
-    ResponseType, ScrolledWindow, SearchEntry, SelectionMode,
+    FileChooserAction, FileChooserNative, FlowBox, GestureClick, Label, Orientation, Overlay,
+    Picture, Popover, ResponseType, ScrolledWindow, SearchEntry, SelectionMode,
 };
 use std::cell::RefCell;
 use std::collections::{HashSet, VecDeque};
@@ -272,7 +272,6 @@ impl ThumbPool {
         ));
         let (tx, rx) = mpsc::channel::<ThumbResult>();
 
-        // Strictly bounded 2 worker threads — keeps CPU & RAM minimal even with 200+ 4K wallpapers
         for _ in 0..2 {
             let st = state.clone();
             let tx_w = tx.clone();
@@ -315,23 +314,23 @@ impl ThumbPool {
 }
 
 fn build_css(accent: &str, is_light: bool) -> String {
-    let (win_bg, card_bg, text_fg, sub_fg, input_bg, border_col) = if is_light {
+    let (win_bg, seg_bg, text_fg, input_bg, border_col, pop_bg) = if is_light {
         (
-            "rgba(245, 246, 248, 0.94)",
-            "rgba(255, 255, 255, 0.72)",
-            "#1d1d1f",
-            "rgba(29, 29, 31, 0.62)",
+            "rgba(244, 245, 248, 0.90)",
             "rgba(0, 0, 0, 0.06)",
-            "rgba(0, 0, 0, 0.12)",
+            "#1d1d1f",
+            "rgba(0, 0, 0, 0.06)",
+            "rgba(0, 0, 0, 0.10)",
+            "rgba(250, 250, 252, 0.96)",
         )
     } else {
         (
-            "rgba(22, 23, 27, 0.94)",
-            "rgba(36, 38, 44, 0.72)",
+            "rgba(20, 21, 25, 0.88)",
+            "rgba(255, 255, 255, 0.07)",
             "#f5f5f7",
-            "rgba(245, 245, 247, 0.62)",
-            "rgba(255, 255, 255, 0.09)",
-            "rgba(255, 255, 255, 0.14)",
+            "rgba(255, 255, 255, 0.08)",
+            "rgba(255, 255, 255, 0.12)",
+            "rgba(32, 34, 40, 0.96)",
         )
     };
 
@@ -339,100 +338,92 @@ fn build_css(accent: &str, is_light: bool) -> String {
         r#"
         window.pizza-win {{
             background-color: {win_bg};
-            border-radius: 18px;
+            border-radius: 22px;
             border: 1px solid {border_col};
             color: {text_fg};
             font-family: "Google Sans", "SF Pro Display", "Inter", sans-serif;
         }}
         .mac-header {{
-            padding: 12px 16px 10px 16px;
-            border-bottom: 1px solid {border_col};
+            padding: 14px 18px 12px 18px;
         }}
-        .mac-title {{
-            font-size: 14px;
-            font-weight: 700;
-            color: {text_fg};
-        }}
-        .mac-sub {{
-            font-size: 11px;
-            color: {sub_fg};
-        }}
-        .tl-btn {{
-            min-width: 12px;
-            min-height: 12px;
-            padding: 0;
+        .seg-box {{
+            background: {seg_bg};
             border-radius: 99px;
+            padding: 3px;
+        }}
+        button.seg-btn {{
+            background: transparent;
+            color: {text_fg};
             border: none;
             box-shadow: none;
+            border-radius: 99px;
+            padding: 5px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            min-height: 26px;
         }}
-        .tl-close {{ background: #ff5f57; }}
-        .tl-min {{ background: #febc2e; }}
-        .tl-max {{ background: #28c840; }}
+        button.seg-btn:hover {{
+            background: alpha({text_fg}, 0.08);
+        }}
+        button.seg-btn.tab-active {{
+            background: {accent};
+            color: #111318;
+        }}
         entry.mac-search {{
             background: {input_bg};
             color: {text_fg};
-            border-radius: 15px;
+            border-radius: 99px;
             border: 1px solid {border_col};
-            padding: 2px 10px;
+            padding: 2px 12px;
             min-height: 30px;
             font-size: 12px;
+            box-shadow: none;
         }}
         button.mac-pill {{
             background: {input_bg};
             color: {text_fg};
-            border-radius: 15px;
+            border-radius: 99px;
             border: 1px solid {border_col};
-            padding: 4px 12px;
+            padding: 5px 14px;
             font-size: 12px;
             font-weight: 600;
             min-height: 28px;
+            box-shadow: none;
         }}
         button.mac-pill:hover {{
-            background: alpha({accent}, 0.22);
+            background: alpha({accent}, 0.20);
             border-color: {accent};
         }}
-        button.mac-pill.tab-active {{
-            background: {accent};
-            color: #111318;
-            border-color: {accent};
-        }}
-        .wall-card {{
-            background: {card_bg};
+        button.wall-card {{
+            background: transparent;
             border-radius: 14px;
             border: 2px solid transparent;
             padding: 0;
+            box-shadow: none;
         }}
-        .wall-card:hover {{
-            border-color: alpha({accent}, 0.80);
+        button.wall-card:hover {{
+            border-color: alpha({accent}, 0.85);
         }}
-        .wall-card.active {{
+        button.wall-card.active {{
             border-color: {accent};
         }}
         .wall-img {{
             border-radius: 12px;
+            border: 1px solid {border_col};
         }}
         .wall-name {{
             background: linear-gradient(to top, rgba(0,0,0,0.72), transparent);
             color: #ffffff;
             font-size: 11px;
             font-weight: 600;
-            padding: 14px 8px 6px 8px;
+            padding: 14px 10px 7px 10px;
             border-bottom-left-radius: 12px;
             border-bottom-right-radius: 12px;
+            opacity: 0;
+            transition: opacity 140ms ease;
         }}
-        .wall-fav {{
-            background: rgba(0, 0, 0, 0.48);
-            color: #ffffff;
-            font-size: 12px;
-            border-radius: 99px;
-            min-width: 24px;
-            min-height: 24px;
-            padding: 0;
-            margin: 6px;
-            border: none;
-        }}
-        .wall-fav.is-fav {{
-            color: #ffd60a;
+        button.wall-card:hover .wall-name {{
+            opacity: 1;
         }}
         .wall-badge {{
             background: {accent};
@@ -441,7 +432,27 @@ fn build_css(accent: &str, is_light: bool) -> String {
             font-weight: 700;
             border-radius: 99px;
             padding: 2px 7px;
-            margin: 6px;
+            margin: 7px;
+        }}
+        popover.mac-pop > contents {{
+            background: {pop_bg};
+            border: 1px solid {border_col};
+            border-radius: 14px;
+            padding: 6px;
+        }}
+        button.pop-item {{
+            background: transparent;
+            color: {text_fg};
+            border: none;
+            box-shadow: none;
+            border-radius: 9px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }}
+        button.pop-item:hover {{
+            background: {accent};
+            color: #111318;
         }}
         "#
     )
@@ -554,26 +565,6 @@ fn populate_grid(
         lbl.set_ellipsize(gtk4::pango::EllipsizeMode::End);
         overlay.add_overlay(&lbl);
 
-        // Favorite star button
-        let fav_btn = Button::with_label(if is_fav { "★" } else { "☆" });
-        fav_btn.add_css_class("wall-fav");
-        if is_fav {
-            fav_btn.add_css_class("is-fav");
-        }
-        fav_btn.set_halign(Align::Start);
-        fav_btn.set_valign(Align::Start);
-        let fname_fav = fname.clone();
-        fav_btn.connect_clicked(move |fb| {
-            let now = toggle_favorite(&fname_fav);
-            fb.set_label(if now { "★" } else { "☆" });
-            if now {
-                fb.add_css_class("is-fav");
-            } else {
-                fb.remove_css_class("is-fav");
-            }
-        });
-        overlay.add_overlay(&fav_btn);
-
         if is_active {
             let badge = Label::new(Some("✓"));
             badge.add_css_class("wall-badge");
@@ -584,6 +575,7 @@ fn populate_grid(
 
         btn.set_child(Some(&overlay));
 
+        // Left-click: apply wallpaper
         let path_click = path.clone();
         let ctx_c = ctx.clone();
         let flow_c = flow.downgrade();
@@ -599,6 +591,90 @@ fn populate_grid(
                 populate_grid(&f, &ctx_c, &pool_c);
             }
         });
+
+        // Right-click context menu: Apply, Add/Remove Favorite, Delete
+        let rclick = GestureClick::new();
+        rclick.set_button(3);
+        let btn_w = btn.downgrade();
+        let path_r = path.clone();
+        let fname_r = fname.clone();
+        let ctx_r = ctx.clone();
+        let flow_r = flow.downgrade();
+        let pool_r = pool.clone();
+        rclick.connect_pressed(move |_, _, x, y| {
+            let Some(anchor_btn) = btn_w.upgrade() else { return };
+            let pop = Popover::new();
+            pop.add_css_class("mac-pop");
+            pop.set_has_arrow(false);
+            pop.set_parent(&anchor_btn);
+            pop.set_pointing_to(Some(&gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
+
+            let menu_box = GtkBox::new(Orientation::Vertical, 2);
+
+            let act_apply = Button::with_label("Применить");
+            act_apply.add_css_class("pop-item");
+            let p_ap = path_r.clone();
+            let c_ap = ctx_r.clone();
+            let f_ap = flow_r.clone();
+            let pl_ap = pool_r.clone();
+            let pop_ap = pop.downgrade();
+            act_apply.connect_clicked(move |_| {
+                if let Some(p) = pop_ap.upgrade() {
+                    p.popdown();
+                }
+                apply_wallpaper(&p_ap);
+                c_ap.borrow_mut().current_name = p_ap
+                    .file_name()
+                    .and_then(|n| n.to_str())
+                    .unwrap_or("")
+                    .to_string();
+                if let Some(f) = f_ap.upgrade() {
+                    populate_grid(&f, &c_ap, &pl_ap);
+                }
+            });
+
+            let fav_lbl = if is_fav { "Убрать из избранного" } else { "В избранное" };
+            let act_fav = Button::with_label(fav_lbl);
+            act_fav.add_css_class("pop-item");
+            let fn_fv = fname_r.clone();
+            let c_fv = ctx_r.clone();
+            let f_fv = flow_r.clone();
+            let pl_fv = pool_r.clone();
+            let pop_fv = pop.downgrade();
+            act_fav.connect_clicked(move |_| {
+                if let Some(p) = pop_fv.upgrade() {
+                    p.popdown();
+                }
+                toggle_favorite(&fn_fv);
+                if let Some(f) = f_fv.upgrade() {
+                    populate_grid(&f, &c_fv, &pl_fv);
+                }
+            });
+
+            let act_del = Button::with_label("Удалить файл");
+            act_del.add_css_class("pop-item");
+            let p_dl = path_r.clone();
+            let c_dl = ctx_r.clone();
+            let f_dl = flow_r.clone();
+            let pl_dl = pool_r.clone();
+            let pop_dl = pop.downgrade();
+            act_del.connect_clicked(move |_| {
+                if let Some(p) = pop_dl.upgrade() {
+                    p.popdown();
+                }
+                let _ = fs::remove_file(&p_dl);
+                if let Some(f) = f_dl.upgrade() {
+                    populate_grid(&f, &c_dl, &pl_dl);
+                }
+            });
+
+            menu_box.append(&act_apply);
+            menu_box.append(&act_fav);
+            menu_box.append(&act_del);
+            pop.set_child(Some(&menu_box));
+            pop.popup();
+        });
+        btn.add_controller(rclick);
 
         pics.push(pic.downgrade());
         jobs.push((idx, path.clone()));
@@ -638,57 +714,27 @@ fn main() {
 
         let root_box = GtkBox::new(Orientation::Vertical, 0);
 
-        // macOS Header
+        // Clean macOS Header (no traffic-light buttons; Esc closes)
         let header = GtkBox::new(Orientation::Horizontal, 10);
         header.add_css_class("mac-header");
 
-        let tl_box = GtkBox::new(Orientation::Horizontal, 7);
-        tl_box.set_valign(Align::Center);
-        let btn_close = Button::new();
-        btn_close.add_css_class("tl-btn");
-        btn_close.add_css_class("tl-close");
-        let win_c = win.downgrade();
-        btn_close.connect_clicked(move |_| {
-            if let Some(w) = win_c.upgrade() {
-                w.close();
-            }
-        });
-        let btn_min = Button::new();
-        btn_min.add_css_class("tl-btn");
-        btn_min.add_css_class("tl-min");
-        let win_m = win.downgrade();
-        btn_min.connect_clicked(move |_| {
-            if let Some(w) = win_m.upgrade() {
-                w.minimize();
-            }
-        });
-        let btn_max = Button::new();
-        btn_max.add_css_class("tl-btn");
-        btn_max.add_css_class("tl-max");
-        let win_x = win.downgrade();
-        btn_max.connect_clicked(move |_| {
-            if let Some(w) = win_x.upgrade() {
-                if w.is_maximized() {
-                    w.unmaximize();
-                } else {
-                    w.maximize();
-                }
-            }
-        });
-        tl_box.append(&btn_close);
-        tl_box.append(&btn_min);
-        tl_box.append(&btn_max);
+        let seg_box = GtkBox::new(Orientation::Horizontal, 2);
+        seg_box.add_css_class("seg-box");
 
-        // Filter pills
         let tab_all = Button::with_label("Все");
-        tab_all.add_css_class("mac-pill");
+        tab_all.add_css_class("seg-btn");
         tab_all.add_css_class("tab-active");
         let tab_fav = Button::with_label("Избранное");
-        tab_fav.add_css_class("mac-pill");
+        tab_fav.add_css_class("seg-btn");
         let tab_hist = Button::with_label("История");
-        tab_hist.add_css_class("mac-pill");
+        tab_hist.add_css_class("seg-btn");
         let tab_vid = Button::with_label("Видео");
-        tab_vid.add_css_class("mac-pill");
+        tab_vid.add_css_class("seg-btn");
+
+        seg_box.append(&tab_all);
+        seg_box.append(&tab_fav);
+        seg_box.append(&tab_hist);
+        seg_box.append(&tab_vid);
 
         let spacer = GtkBox::new(Orientation::Horizontal, 0);
         spacer.set_hexpand(true);
@@ -696,7 +742,7 @@ fn main() {
         let search = SearchEntry::new();
         search.add_css_class("mac-search");
         search.set_placeholder_text(Some("Поиск..."));
-        search.set_width_request(180);
+        search.set_width_request(190);
         search.set_valign(Align::Center);
 
         let rand_btn = Button::with_label("Случайные");
@@ -707,11 +753,7 @@ fn main() {
         folder_btn.add_css_class("mac-pill");
         folder_btn.set_valign(Align::Center);
 
-        header.append(&tl_box);
-        header.append(&tab_all);
-        header.append(&tab_fav);
-        header.append(&tab_hist);
-        header.append(&tab_vid);
+        header.append(&seg_box);
         header.append(&spacer);
         header.append(&search);
         header.append(&rand_btn);
@@ -728,10 +770,10 @@ fn main() {
         flow.set_min_children_per_line(2);
         flow.set_column_spacing(12);
         flow.set_row_spacing(12);
-        flow.set_margin_top(14);
+        flow.set_margin_top(6);
         flow.set_margin_bottom(16);
-        flow.set_margin_start(16);
-        flow.set_margin_end(16);
+        flow.set_margin_start(18);
+        flow.set_margin_end(18);
         flow.set_selection_mode(SelectionMode::None);
         scroll.set_child(Some(&flow));
 
@@ -746,7 +788,6 @@ fn main() {
         }));
         let pool = Rc::new(ThumbPool::new());
 
-        // Single lightweight 30ms UI timer draining completed thumbnails
         let ctx_t = ctx.clone();
         let pool_t = pool.clone();
         glib::timeout_add_local(Duration::from_millis(30), move || {
