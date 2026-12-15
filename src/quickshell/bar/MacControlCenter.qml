@@ -15,7 +15,7 @@ PopupWindow {
 
     visible: open
     anchor.window: barWindow
-    anchor.rect.x: Math.max(12, Math.min((barWindow ? barWindow.width : 1920) - implicitWidth - 100, anchorX - 330))
+    anchor.rect.x: Math.max(12, (barWindow ? barWindow.width : 1920) - implicitWidth - 14)
     anchor.rect.y: anchorY
     implicitWidth: 326
     implicitHeight: ccCol.implicitHeight + 16
