@@ -133,7 +133,7 @@ PopupWindow {
 
     // Exact same Liquid Glass as desktop widgets + soft adaptive scrim for text legibility
     component GlassCard: Rectangle {
-        property color tintColor: ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.34) : Qt.rgba(0.96, 0.97, 0.99, 0.38)
+        property color tintColor: ccPopup.isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(1, 1, 1, 0.18)
         color: "transparent"
         Behavior on tintColor { ColorAnimation { duration: 140 } }
 
@@ -180,8 +180,8 @@ PopupWindow {
         scale: pillMa.pressed ? 0.96 : (pillMa.containsMouse ? 1.02 : 1.0)
         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
         tintColor: pillMa.containsMouse
-            ? (ccPopup.isDark ? Qt.rgba(0.14, 0.15, 0.18, 0.48) : Qt.rgba(1, 1, 1, 0.52))
-            : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.34) : Qt.rgba(0.96, 0.97, 0.99, 0.38))
+            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.18 : 0.32)
+            : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.08 : 0.18)
 
         MouseArea {
             id: pillMa
@@ -276,8 +276,8 @@ PopupWindow {
         scale: cMa.pressed ? 0.92 : (cMa.containsMouse ? 1.04 : 1.0)
         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
         tintColor: cMa.containsMouse
-            ? (ccPopup.isDark ? Qt.rgba(0.14, 0.15, 0.18, 0.48) : Qt.rgba(1, 1, 1, 0.52))
-            : (active ? activeColor : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.34) : Qt.rgba(0.96, 0.97, 0.99, 0.38)))
+            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.18 : 0.32)
+            : (active ? activeColor : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.08 : 0.18))
 
         Text {
             anchors.centerIn: parent
@@ -380,12 +380,12 @@ PopupWindow {
                         spacing: 16
 
                         GlassCircleBtn {
-                            Layout.preferredWidth: 64
-                            Layout.preferredHeight: 64
-                            btnSize: 64
+                            Layout.preferredWidth: 66
+                            Layout.preferredHeight: 66
+                            btnSize: 66
                             icon: "󰂯"
                             active: ccPopup.btOn
-                            activeColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.90 : 0.92)
+                            activeColor: Qt.rgba(1, 1, 1, 0.92)
                             activeIconColor: ThemeBackend.mauve
                             onClicked: ccPopup.ccPage = "bluetooth"
                             onRightClicked: {
@@ -395,12 +395,12 @@ PopupWindow {
                         }
 
                         GlassCircleBtn {
-                            Layout.preferredWidth: 64
-                            Layout.preferredHeight: 64
-                            btnSize: 64
+                            Layout.preferredWidth: 66
+                            Layout.preferredHeight: 66
+                            btnSize: 66
                             icon: "󰀻"
                             active: true
-                            activeColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.90 : 0.92)
+                            activeColor: Qt.rgba(1, 1, 1, 0.92)
                             activeIconColor: ThemeBackend.mauve
                             onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("launcher"); }
                         }
@@ -430,10 +430,10 @@ PopupWindow {
                     Layout.maximumWidth: 158
                     spacing: 12
 
-                    // Player (58 + 12 + 64 = 134px tall)
+                    // Player (58 + 12 + 66 = 136px tall)
                     GlassCard {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 134
+                        Layout.preferredHeight: 136
                         radius: 26
 
                         ColumnLayout {
@@ -556,6 +556,72 @@ PopupWindow {
                 }
             }
 
+            // Display slider capsule (above Sound, matching macOS Tahoe 26)
+            GlassCard {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 62
+                radius: 26
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 14
+                    anchors.rightMargin: 14
+                    anchors.topMargin: 10
+                    anchors.bottomMargin: 10
+                    spacing: 6
+
+                    Text {
+                        text: ccPopup.isRu ? "Дисплей" : "Display"
+                        font.family: ThemeBackend.fontFamily
+                        font.pixelSize: 12
+                        font.weight: Font.DemiBold
+                        color: ThemeBackend.text
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        Text { text: "󰃞"; font.family: ThemeBackend.iconFont; font.pixelSize: 14; color: ThemeBackend.subtext0 }
+                        Item {
+                            id: briSlider
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 16
+                            readonly property real briFrac: Math.max(0.0, Math.min(1.0, ccPopup.briVal))
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                height: 6
+                                radius: 3
+                                clip: true
+                                color: Qt.rgba(1, 1, 1, 0.26)
+                                Rectangle {
+                                    width: parent.width * briSlider.briFrac
+                                    height: parent.height
+                                    radius: 3
+                                    color: "#ffffff"
+                                }
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onPressed: mouse => {
+                                    ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
+                                    Quickshell.execDetached(["brightnessctl", "set", Math.round(ccPopup.briVal * 100) + "%"]);
+                                }
+                                onPositionChanged: mouse => {
+                                    if (pressed) {
+                                        ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
+                                        Quickshell.execDetached(["brightnessctl", "set", Math.round(ccPopup.briVal * 100) + "%"]);
+                                    }
+                                }
+                            }
+                        }
+                        Text { text: "󰃠"; font.family: ThemeBackend.iconFont; font.pixelSize: 15; color: ThemeBackend.text }
+                    }
+                }
+            }
+
             // Sound slider capsule
             GlassCard {
                 Layout.fillWidth: true
@@ -613,14 +679,6 @@ PopupWindow {
                                     color: "#ffffff"
                                 }
                             }
-                            Rectangle {
-                                anchors.verticalCenter: parent.verticalCenter
-                                x: Math.max(0, Math.min(volSlider.width - width, volSlider.width * volSlider.volFrac - width / 2))
-                                width: 22
-                                height: 14
-                                radius: 7
-                                color: "#ffffff"
-                            }
                             MouseArea {
                                 anchors.fill: parent
                                 cursorShape: Qt.PointingHandCursor
@@ -637,80 +695,6 @@ PopupWindow {
                             }
                         }
                         Text { text: "󰕾"; font.family: ThemeBackend.iconFont; font.pixelSize: 15; color: ThemeBackend.text }
-                    }
-                }
-            }
-
-            // Display slider capsule
-            GlassCard {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 62
-                radius: 26
-
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 14
-                    anchors.rightMargin: 14
-                    anchors.topMargin: 10
-                    anchors.bottomMargin: 10
-                    spacing: 6
-
-                    Text {
-                        text: ccPopup.isRu ? "Дисплей" : "Display"
-                        font.family: ThemeBackend.fontFamily
-                        font.pixelSize: 12
-                        font.weight: Font.DemiBold
-                        color: ThemeBackend.text
-                    }
-
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        Text { text: "󰃞"; font.family: ThemeBackend.iconFont; font.pixelSize: 14; color: ThemeBackend.subtext0 }
-                        Item {
-                            id: briSlider
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 16
-                            readonly property real briFrac: Math.max(0.0, Math.min(1.0, ccPopup.briVal))
-                            Rectangle {
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.verticalCenter: parent.verticalCenter
-                                height: 6
-                                radius: 3
-                                clip: true
-                                color: Qt.rgba(1, 1, 1, 0.26)
-                                Rectangle {
-                                    width: parent.width * briSlider.briFrac
-                                    height: parent.height
-                                    radius: 3
-                                    color: "#ffffff"
-                                }
-                            }
-                            Rectangle {
-                                anchors.verticalCenter: parent.verticalCenter
-                                x: Math.max(0, Math.min(briSlider.width - width, briSlider.width * briSlider.briFrac - width / 2))
-                                width: 22
-                                height: 14
-                                radius: 7
-                                color: "#ffffff"
-                            }
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onPressed: mouse => {
-                                    ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
-                                    Quickshell.execDetached(["brightnessctl", "set", Math.round(ccPopup.briVal * 100) + "%"]);
-                                }
-                                onPositionChanged: mouse => {
-                                    if (pressed) {
-                                        ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
-                                        Quickshell.execDetached(["brightnessctl", "set", Math.round(ccPopup.briVal * 100) + "%"]);
-                                    }
-                                }
-                            }
-                        }
-                        Text { text: "󰃠"; font.family: ThemeBackend.iconFont; font.pixelSize: 15; color: ThemeBackend.text }
                     }
                 }
             }
@@ -767,8 +751,8 @@ PopupWindow {
                 scale: editMa.pressed ? 0.94 : (editMa.containsMouse ? 1.04 : 1.0)
                 Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
                 tintColor: editMa.containsMouse
-                    ? (ccPopup.isDark ? Qt.rgba(0.14, 0.15, 0.18, 0.48) : Qt.rgba(1, 1, 1, 0.52))
-                    : (ccPopup.isDark ? Qt.rgba(0.06, 0.07, 0.09, 0.34) : Qt.rgba(0.96, 0.97, 0.99, 0.38))
+                    ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.18 : 0.32)
+                    : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.08 : 0.18)
 
                 Text {
                     id: editLbl
