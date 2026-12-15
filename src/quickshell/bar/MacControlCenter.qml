@@ -35,9 +35,9 @@ PopupWindow {
         id: outerBackdrop
         anchors.fill: parent
         radius: 30
-        color: ThemeBackend.isDark ? Qt.rgba(0.10, 0.10, 0.12, 0.24) : Qt.rgba(0.95, 0.96, 0.98, 0.18)
+        color: ThemeBackend.isDark ? Qt.rgba(0.11, 0.11, 0.13, 0.34) : Qt.rgba(0.95, 0.96, 0.98, 0.30)
         border.width: 1
-        border.color: Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.14 : 0.28)
+        border.color: Qt.rgba(1, 1, 1, ThemeBackend.isDark ? 0.18 : 0.38)
 
         WallpaperBlur {
             z: -2

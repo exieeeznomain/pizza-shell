@@ -1374,8 +1374,19 @@ Item {
             radius: popup.s(16)
             color: "transparent"
             border.width: 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.55) : Qt.rgba(1, 1, 1, 0.16)
+            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.22) : Qt.rgba(1, 1, 1, 0.16)
             property Item glassBackdropItem: null
+
+            // Inner macOS highlight edge
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: 1
+                radius: popup.s(15)
+                color: "transparent"
+                border.width: 1
+                border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.65) : Qt.rgba(1, 1, 1, 0.14)
+                z: 50
+            }
 
             WallpaperBlur {
                 z: -2
