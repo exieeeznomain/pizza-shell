@@ -71,10 +71,6 @@ ShellRoot {
         wanted: ClipboardController.isVisible
         Clipboard {}
     }
-    IdleLazyLoader {
-        wanted: DashboardController.isVisible
-        Dashboard {}
-    }
 
     LazyLoader {
         active: PolkitService.isActive

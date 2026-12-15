@@ -1257,10 +1257,7 @@ Item {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: {
-                        root.openMenuIndex = -1;
-                        ShellRouter.toggle("calendar");
-                    }
+                    onClicked: root.closeAllPopups()
                 }
             }
         }
