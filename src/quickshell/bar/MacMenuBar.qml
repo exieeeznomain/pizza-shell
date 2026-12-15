@@ -1,0 +1,504 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Wayland
+import Quickshell.Services.SystemTray
+import "../reusables"
+import "../"
+
+Item {
+    id: root
+    property var barWindow: null
+
+    property date now: new Date()
+    Timer {
+        interval: 1000
+        running: root.visible
+        repeat: true
+        onTriggered: root.now = new Date()
+    }
+
+    readonly property bool isRu: I18n.currentLang === "ru"
+
+    readonly property string activeAppName: {
+        const tl = ToplevelManager.activeToplevel;
+        if (!tl) return "Finder";
+        let name = tl.appId || tl.title || "Finder";
+        if (name.indexOf(".") >= 0) {
+            const parts = name.split(".");
+            name = parts[parts.length - 1];
+        }
+        if (name === "") return "Finder";
+        return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+
+    readonly property var menusModel: [
+        {
+            label: isRu ? "Файл" : "File",
+            items: [
+                { text: isRu ? "Новый терминал" : "New Terminal", icon: "󰆍", action: () => Quickshell.execDetached(["kitty"]) },
+                { text: isRu ? "Файловый менеджер" : "Files", icon: "󰉋", action: () => Quickshell.execDetached(["ski"]) },
+                { text: isRu ? "Снимок экрана" : "Screenshot", icon: "󰄀", action: () => ShellRouter.toggle("screenshot") },
+                { text: isRu ? "Настройки..." : "Settings...", icon: "󰒓", action: () => ShellRouter.toggle("settings") }
+            ]
+        },
+        {
+            label: isRu ? "Правка" : "Edit",
+            items: [
+                { text: isRu ? "Буфер обмена" : "Clipboard", icon: "󰅌", action: () => ShellRouter.toggle("clipboard") },
+                { text: isRu ? "Поиск Spotlight" : "Spotlight Search", icon: "󰍉", action: () => ShellRouter.toggle("launcher") }
+            ]
+        },
+        {
+            label: isRu ? "Вид" : "View",
+            items: [
+                { text: isRu ? "Сменить обои" : "Wallpapers", icon: "󰸉", action: () => ShellRouter.toggle("wallpaper") },
+                { text: isRu ? "Редактор виджетов" : "Edit Widgets", icon: "󰕰", action: () => {
+                    if (typeof WidgetSync !== "undefined") {
+                        const scr = root.barWindow && root.barWindow.screen ? root.barWindow.screen.name : "";
+                        WidgetSync.openRedactor(scr, "");
+                    }
+                }},
+                { text: ThemeBackend.isLight ? (isRu ? "Тёмная тема" : "Dark Mode") : (isRu ? "Светлая тема" : "Light Mode"), icon: "󰔎", action: () => {
+                    Config.setSetting("theme.mode", ThemeBackend.isLight ? "dark" : "light");
+                }}
+            ]
+        },
+        {
+            label: isRu ? "Переход" : "Go",
+            items: [
+                { text: isRu ? "Домашняя папка" : "Home", icon: "󰋜", action: () => Quickshell.execDetached(["ski", Quickshell.env("HOME")]) },
+                { text: isRu ? "Загрузки" : "Downloads", icon: "󰇚", action: () => Quickshell.execDetached(["ski", Quickshell.env("HOME") + "/Downloads"]) },
+                { text: isRu ? "Документы" : "Documents", icon: "󰈙", action: () => Quickshell.execDetached(["ski", Quickshell.env("HOME") + "/Documents"]) }
+            ]
+        },
+        {
+            label: isRu ? "Окно" : "Window",
+            items: [
+                { text: isRu ? "Закрыть окно" : "Close Window", icon: "󰅖", action: () => {
+                    if (ToplevelManager.activeToplevel) ToplevelManager.activeToplevel.close();
+                }},
+                { text: isRu ? "Пункт управления" : "Control Center", icon: "󰨇", action: () => ShellRouter.toggle("system") }
+            ]
+        },
+        {
+            label: isRu ? "Справка" : "Help",
+            items: [
+                { text: isRu ? "О системе / Настройки" : "System Settings", icon: "󰋼", action: () => ShellRouter.toggle("settings") },
+                { text: isRu ? "Что нового" : "What's New", icon: "󰚰", action: () => ShellRouter.toggle("whatsnew") }
+            ]
+        }
+    ]
+
+    property int openMenuIndex: -1
+    property real openMenuX: 0
+
+    function toggleMenu(idx, item) {
+        if (openMenuIndex === idx) {
+            openMenuIndex = -1;
+        } else {
+            const p = item.mapToItem(root, 0, 0);
+            openMenuX = p.x;
+            openMenuIndex = idx;
+        }
+    }
+
+    PopupWindow {
+        id: menuPopup
+        visible: root.openMenuIndex >= 0
+        anchor.window: root.barWindow
+        anchor.rect.x: Math.round(root.openMenuX)
+        anchor.rect.y: Math.round(root.height + 4)
+        implicitWidth: 220
+        implicitHeight: menuCol.implicitHeight + 12
+        color: "transparent"
+
+        onVisibleChanged: {
+            if (!visible) root.openMenuIndex = -1;
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            radius: 12
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.92) : Qt.rgba(0.11, 0.12, 0.15, 0.88)
+            border.width: 1
+            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.12) : Qt.rgba(1, 1, 1, 0.14)
+
+            ColumnLayout {
+                id: menuCol
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: 6
+                spacing: 2
+
+                Repeater {
+                    model: (root.openMenuIndex >= 0 && root.openMenuIndex < root.menusModel.length)
+                        ? root.menusModel[root.openMenuIndex].items
+                        : []
+
+                    delegate: Rectangle {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        height: 28
+                        radius: 6
+                        color: itemMa.containsMouse ? ThemeBackend.mauve : "transparent"
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 10
+                            anchors.rightMargin: 10
+                            spacing: 8
+
+                            Text {
+                                text: modelData.icon || ""
+                                font.family: ThemeBackend.iconFont
+                                font.pixelSize: 13
+                                color: itemMa.containsMouse ? ThemeBackend.crust : ThemeBackend.text
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: modelData.text || ""
+                                font.family: ThemeBackend.fontFamily
+                                font.weight: Font.Medium
+                                font.pixelSize: 13
+                                color: itemMa.containsMouse ? ThemeBackend.crust : ThemeBackend.text
+                                elide: Text.ElideRight
+                            }
+                        }
+
+                        MouseArea {
+                            id: itemMa
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                const fn = modelData.action;
+                                root.openMenuIndex = -1;
+                                if (typeof fn === "function") fn();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        z: -1
+        color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.48) : Qt.rgba(0.04, 0.05, 0.07, 0.36)
+    }
+
+    RowLayout {
+        anchors.fill: parent
+        anchors.leftMargin: 14
+        anchors.rightMargin: 14
+        spacing: 0
+
+        Row {
+            Layout.alignment: Qt.AlignVCenter
+            spacing: 12
+
+            Item {
+                width: 22
+                height: root.height
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰀵"
+                    font.family: ThemeBackend.iconFont
+                    font.pixelSize: 15
+                    color: ThemeBackend.text
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.openMenuIndex = -1;
+                        ShellRouter.toggle("settings");
+                    }
+                }
+            }
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: root.activeAppName
+                font.family: ThemeBackend.fontFamily
+                font.weight: Font.Bold
+                font.pixelSize: 13
+                color: ThemeBackend.text
+            }
+
+            Repeater {
+                model: root.menusModel
+                Item {
+                    id: menuHeaderItem
+                    required property var modelData
+                    required property int index
+                    width: lbl.implicitWidth + 10
+                    height: root.height
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: parent.width
+                        height: 22
+                        radius: 5
+                        color: (root.openMenuIndex === index || ma.containsMouse)
+                            ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.10) : Qt.rgba(1, 1, 1, 0.18))
+                            : "transparent"
+                    }
+                    Text {
+                        id: lbl
+                        anchors.centerIn: parent
+                        text: modelData.label
+                        font.family: ThemeBackend.fontFamily
+                        font.weight: Font.Medium
+                        font.pixelSize: 13
+                        color: ThemeBackend.text
+                    }
+                    MouseArea {
+                        id: ma
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onEntered: {
+                            if (root.openMenuIndex >= 0 && root.openMenuIndex !== index) {
+                                const p = menuHeaderItem.mapToItem(root, 0, 0);
+                                root.openMenuX = p.x;
+                                root.openMenuIndex = index;
+                            }
+                        }
+                        onClicked: root.toggleMenu(index, menuHeaderItem)
+                    }
+                }
+            }
+        }
+
+        Item { Layout.fillWidth: true }
+
+        Row {
+            Layout.alignment: Qt.AlignVCenter
+            spacing: 12
+
+            Repeater {
+                model: SystemTray.items
+                Item {
+                    id: macTrayIcon
+                    required property var modelData
+                    required property int index
+                    width: 18
+                    height: root.height
+                    Image {
+                        anchors.centerIn: parent
+                        width: 14
+                        height: 14
+                        source: modelData.icon || ""
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
+                        layer.enabled: true
+                        layer.smooth: true
+                        layer.effect: ShaderEffect {
+                            property color accentColor: ThemeBackend.text
+                            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/icon_recolor.frag.qsb"
+                        }
+                    }
+                    function openTrayMenu(action) {
+                        if (typeof TrayMenuController === "undefined") return;
+                        TrayMenuController.cancelHide();
+                        const p = macTrayIcon.mapToItem(null, macTrayIcon.width / 2, root.height);
+                        const scr = (root.barWindow && root.barWindow.screen) ? root.barWindow.screen : null;
+                        const idStr = (modelData && modelData.id !== undefined && modelData.id !== null && String(modelData.id).length > 0) ? String(modelData.id) : String(index);
+                        const spanStart = root.barWindow ? root.barWindow.currentBarMinX : 0;
+                        const spanEnd = root.barWindow ? root.barWindow.currentBarMaxX : 0;
+                        if (action === "toggle") {
+                            TrayMenuController.toggle(idStr, scr, p.x, p.y, false, false, false, spanStart, spanEnd);
+                        } else {
+                            TrayMenuController.itemEntered(idStr, scr, p.x, p.y, false, false, false, spanStart, spanEnd);
+                        }
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                        cursorShape: Qt.PointingHandCursor
+                        onEntered: macTrayIcon.openTrayMenu("show")
+                        onExited: if (typeof TrayMenuController !== "undefined") TrayMenuController.itemExited()
+                        onClicked: mouse => {
+                            root.openMenuIndex = -1;
+                            if (mouse.button === Qt.LeftButton) {
+                                if (modelData.isMenuOnly || modelData.onlyMenu) {
+                                    macTrayIcon.openTrayMenu("toggle");
+                                } else if (typeof modelData.activate === "function") {
+                                    modelData.activate();
+                                }
+                            } else if (mouse.button === Qt.MiddleButton) {
+                                if (typeof modelData.secondaryActivate === "function") modelData.secondaryActivate();
+                            } else if (mouse.button === Qt.RightButton) {
+                                if (modelData.menu) {
+                                    macTrayIcon.openTrayMenu("toggle");
+                                } else if (typeof modelData.contextMenu === "function") {
+                                    modelData.contextMenu(mouse.x, mouse.y);
+                                } else if (typeof modelData.activate === "function") {
+                                    modelData.activate();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            Item {
+                visible: typeof SysData !== "undefined" && !SystemInfo.isDesktop
+                width: 26
+                height: root.height
+                Row {
+                    anchors.centerIn: parent
+                    spacing: 1.5
+                    Rectangle {
+                        width: 20
+                        height: 10
+                        radius: 2.5
+                        color: "transparent"
+                        border.width: 1
+                        border.color: Qt.alpha(ThemeBackend.text, 0.75)
+                        Rectangle {
+                            anchors.left: parent.left
+                            anchors.top: parent.top
+                            anchors.bottom: parent.bottom
+                            anchors.margins: 2
+                            width: Math.max(2, (parent.width - 4) * ((typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? SysData.batteryCapacity / 100 : 0.8))
+                            radius: 1
+                            color: (typeof SysData !== "undefined" && SysData.batteryCapacity <= 20) ? ThemeBackend.red : ThemeBackend.text
+                        }
+                    }
+                    Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 1.5
+                        height: 4
+                        radius: 0.75
+                        color: Qt.alpha(ThemeBackend.text, 0.75)
+                    }
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.openMenuIndex = -1;
+                        ShellRouter.toggle("system");
+                    }
+                }
+            }
+
+            Item {
+                width: 20
+                height: root.height
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰖩"
+                    font.family: ThemeBackend.iconFont
+                    font.pixelSize: 14
+                    color: ThemeBackend.text
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.openMenuIndex = -1;
+                        ShellRouter.toggle("network", "wifi");
+                    }
+                }
+            }
+
+            Item {
+                width: 20
+                height: root.height
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰍉"
+                    font.family: ThemeBackend.iconFont
+                    font.pixelSize: 14
+                    color: ThemeBackend.text
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.openMenuIndex = -1;
+                        ShellRouter.toggle("launcher");
+                    }
+                }
+            }
+
+            Item {
+                width: 20
+                height: root.height
+                Column {
+                    anchors.centerIn: parent
+                    spacing: 2
+                    Rectangle {
+                        width: 13
+                        height: 5
+                        radius: 2.5
+                        color: "transparent"
+                        border.width: 1
+                        border.color: ThemeBackend.text
+                        Rectangle {
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.rightMargin: 1
+                            width: 3
+                            height: 3
+                            radius: 1.5
+                            color: ThemeBackend.text
+                        }
+                    }
+                    Rectangle {
+                        width: 13
+                        height: 5
+                        radius: 2.5
+                        color: ThemeBackend.text
+                        Rectangle {
+                            anchors.left: parent.left
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.leftMargin: 1
+                            width: 3
+                            height: 3
+                            radius: 1.5
+                            color: ThemeBackend.isLight ? "#ffffff" : "#111318"
+                        }
+                    }
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.openMenuIndex = -1;
+                        ShellRouter.toggle("system");
+                    }
+                }
+            }
+
+            Item {
+                width: dtLbl.implicitWidth + 4
+                height: root.height
+                Text {
+                    id: dtLbl
+                    anchors.centerIn: parent
+                    text: Qt.formatDateTime(root.now, "ddd d MMM  HH:mm")
+                    font.family: ThemeBackend.fontFamily
+                    font.weight: Font.Medium
+                    font.pixelSize: 13
+                    color: ThemeBackend.text
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.openMenuIndex = -1;
+                        ShellRouter.toggle("calendar");
+                    }
+                }
+            }
+        }
+    }
+}
