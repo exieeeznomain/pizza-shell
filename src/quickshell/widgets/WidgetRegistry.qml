@@ -97,8 +97,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "Погода macOS" : "macOS Weather",
             icon: String.fromCodePoint(0xF0590),
             category: "macos",
-            defaultWidth: 210,
-            defaultHeight: 210,
+            defaultWidth: 200,
+            defaultHeight: 200,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacWeatherFace.qml", icon: "1", label: "macOS" },
@@ -109,8 +109,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "Дата macOS" : "macOS Date",
             icon: String.fromCodePoint(0xF00ED),
             category: "macos",
-            defaultWidth: 190,
-            defaultHeight: 190,
+            defaultWidth: 200,
+            defaultHeight: 200,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacDateFace.qml", icon: "1", label: "macOS" }
@@ -120,8 +120,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "Заметка macOS" : "macOS Note",
             icon: String.fromCodePoint(0xF039E),
             category: "macos",
-            defaultWidth: 210,
-            defaultHeight: 210,
+            defaultWidth: 200,
+            defaultHeight: 200,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacNoteFace.qml", icon: "1", label: "macOS" }
@@ -131,8 +131,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "Напоминания macOS" : "macOS Reminders",
             icon: String.fromCodePoint(0xF0279),
             category: "macos",
-            defaultWidth: 360,
-            defaultHeight: 190,
+            defaultWidth: 412,
+            defaultHeight: 200,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacRemindersFace.qml", icon: "1", label: "macOS" }
@@ -142,8 +142,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "CPU macOS" : "macOS CPU",
             icon: String.fromCodePoint(0xF035B),
             category: "macos",
-            defaultWidth: 180,
-            defaultHeight: 180,
+            defaultWidth: 200,
+            defaultHeight: 200,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacCpuFace.qml", icon: "1", label: "macOS" }
@@ -153,8 +153,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "Батарея macOS" : "macOS Battery",
             icon: String.fromCodePoint(0xF0079),
             category: "macos",
-            defaultWidth: 180,
-            defaultHeight: 180,
+            defaultWidth: 200,
+            defaultHeight: 200,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacBatteryFace.qml", icon: "1", label: "macOS" }
@@ -164,8 +164,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "Температура (мини)" : "macOS Temp Mini",
             icon: String.fromCodePoint(0xF050F),
             category: "macos",
-            defaultWidth: 100,
-            defaultHeight: 100,
+            defaultWidth: 94,
+            defaultHeight: 94,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacTempMiniFace.qml", icon: "1", label: "macOS" }
@@ -175,8 +175,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "Восход macOS" : "macOS Sunrise",
             icon: String.fromCodePoint(0xF059C),
             category: "macos",
-            defaultWidth: 100,
-            defaultHeight: 100,
+            defaultWidth: 94,
+            defaultHeight: 94,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacSunriseFace.qml", icon: "1", label: "macOS" }
@@ -186,8 +186,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "Календарь macOS" : "macOS Calendar",
             icon: String.fromCodePoint(0xF00ED),
             category: "macos",
-            defaultWidth: 220,
-            defaultHeight: 220,
+            defaultWidth: 200,
+            defaultHeight: 200,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacCalendarFace.qml", icon: "1", label: "macOS" }
@@ -208,8 +208,8 @@ QtObject {
             name: I18n.currentLang === "ru" ? "Плеер macOS" : "macOS Player",
             icon: String.fromCodePoint(0xF0387),
             category: "macos",
-            defaultWidth: 360,
-            defaultHeight: 165,
+            defaultWidth: 412,
+            defaultHeight: 200,
             defaultVariant: "default",
             variants: {
                 "default": { file: "faces/macos/MacPlayerFace.qml", icon: "1", label: "macOS" }
