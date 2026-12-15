@@ -17,7 +17,7 @@ PopupWindow {
 
     visible: open
     anchor.window: barWindow
-    anchor.rect.x: Math.max(12, Math.min((barWindow ? barWindow.width : 1920) - implicitWidth - 14, anchorX - implicitWidth + 32))
+    anchor.rect.x: Math.max(12, (barWindow ? barWindow.width : 1920) - implicitWidth - 14)
     anchor.rect.y: anchorY
     implicitWidth: 340
     implicitHeight: ccCol.implicitHeight + 16
@@ -342,7 +342,7 @@ PopupWindow {
                 Layout.fillWidth: true
                 spacing: 10
 
-                // Left column: Wi-Fi, Screenshot/Record, Focus, (Terminal + Theme circles)
+                // Left column: Wi-Fi pill, (Bluetooth + AirDrop/Settings circles), Focus pill
                 ColumnLayout {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
@@ -362,18 +362,34 @@ PopupWindow {
                         onRightClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings"); }
                     }
 
-                    GlassPill {
-                        icon: "󰹑"
-                        title: ccPopup.isRu ? "Снимок" : "Record"
-                        subtitle: ccPopup.isRu ? "Экран" : "Screen"
-                        active: false
-                        onIconClicked: {
-                            ccPopup.closeRequested();
-                            Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]);
+                    RowLayout {
+                        Layout.alignment: Qt.AlignHCenter
+                        spacing: 14
+
+                        GlassCircleBtn {
+                            Layout.preferredWidth: 64
+                            Layout.preferredHeight: 64
+                            btnSize: 64
+                            icon: "󰂯"
+                            active: ccPopup.btOn
+                            activeColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.90 : 0.92)
+                            activeIconColor: ThemeBackend.mauve
+                            onClicked: ccPopup.ccPage = "bluetooth"
+                            onRightClicked: {
+                                ccPopup.btOn = !ccPopup.btOn;
+                                Quickshell.execDetached(["bluetoothctl", "power", ccPopup.btOn ? "on" : "off"]);
+                            }
                         }
-                        onClicked: {
-                            ccPopup.closeRequested();
-                            Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]);
+
+                        GlassCircleBtn {
+                            Layout.preferredWidth: 64
+                            Layout.preferredHeight: 64
+                            btnSize: 64
+                            icon: "󰀻"
+                            active: true
+                            activeColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.90 : 0.92)
+                            activeIconColor: ThemeBackend.mauve
+                            onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("launcher"); }
                         }
                     }
 
@@ -393,34 +409,9 @@ PopupWindow {
                             if (typeof NotificationManager !== "undefined" && NotificationManager.dnd !== undefined) NotificationManager.dnd = ccPopup.dndOn;
                         }
                     }
-
-                    RowLayout {
-                        Layout.alignment: Qt.AlignHCenter
-                        spacing: 16
-
-                        GlassCircleBtn {
-                            Layout.preferredWidth: 56
-                            Layout.preferredHeight: 56
-                            btnSize: 56
-                            icon: "󰆍"
-                            onClicked: {
-                                ccPopup.closeRequested();
-                                Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]);
-                            }
-                        }
-
-                        GlassCircleBtn {
-                            Layout.preferredWidth: 56
-                            Layout.preferredHeight: 56
-                            btnSize: 56
-                            icon: "󰔎"
-                            active: false
-                            onClicked: Config.set("color_mode", ccPopup.isDark ? "light" : "dark")
-                        }
-                    }
                 }
 
-                // Right column: Now Playing (122px), Wallpapers pill, Bluetooth pill
+                // Right column: Now Playing (130px = 56 + 10 + 64) + (Widgets + Terminal circles)
                 ColumnLayout {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
@@ -428,7 +419,7 @@ PopupWindow {
 
                     GlassCard {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 122
+                        Layout.preferredHeight: 130
                         radius: 26
 
                         ColumnLayout {
@@ -535,27 +526,28 @@ PopupWindow {
                         }
                     }
 
-                    GlassPill {
-                        icon: "󰸉"
-                        title: ccPopup.isRu ? "Обои" : "Wallpapers"
-                        subtitle: ccPopup.isRu ? "Выбрать" : "Auto"
-                        active: false
-                        onIconClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
-                        onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
-                    }
+                    RowLayout {
+                        Layout.alignment: Qt.AlignHCenter
+                        spacing: 16
 
-                    GlassPill {
-                        icon: "󰂯"
-                        title: "Bluetooth"
-                        subtitle: ccPopup.btOn ? (ccPopup.btConnectedName !== "" ? ccPopup.btConnectedName : (ccPopup.isRu ? "Вкл." : "On")) : (ccPopup.isRu ? "Выкл." : "Off")
-                        active: ccPopup.btOn
-                        hasArrow: true
-                        onIconClicked: {
-                            ccPopup.btOn = !ccPopup.btOn;
-                            Quickshell.execDetached(["bluetoothctl", "power", ccPopup.btOn ? "on" : "off"]);
+                        GlassCircleBtn {
+                            Layout.preferredWidth: 56
+                            Layout.preferredHeight: 56
+                            btnSize: 56
+                            icon: "󰕮"
+                            onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings", "widgets"); }
                         }
-                        onClicked: ccPopup.ccPage = "bluetooth"
-                        onRightClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings"); }
+
+                        GlassCircleBtn {
+                            Layout.preferredWidth: 56
+                            Layout.preferredHeight: 56
+                            btnSize: 56
+                            icon: "󰆍"
+                            onClicked: {
+                                ccPopup.closeRequested();
+                                Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]);
+                            }
+                        }
                     }
                 }
             }
@@ -727,6 +719,50 @@ PopupWindow {
                             }
                         }
                         Text { text: "󰃠"; font.family: ThemeBackend.iconFont; font.pixelSize: 15; color: ThemeBackend.text }
+                    }
+                }
+            }
+
+            // Bottom 1x4 circular quick actions (Theme, Wallpapers, Clipboard, Screenshot)
+            RowLayout {
+                Layout.alignment: Qt.AlignHCenter
+                spacing: 14
+
+                GlassCircleBtn {
+                    Layout.preferredWidth: 64
+                    Layout.preferredHeight: 64
+                    btnSize: 64
+                    icon: "󰔎"
+                    active: ccPopup.isDark
+                    activeColor: ThemeBackend.mauve
+                    activeIconColor: ThemeBackend.crust
+                    onClicked: Config.set("color_mode", ccPopup.isDark ? "light" : "dark")
+                }
+
+                GlassCircleBtn {
+                    Layout.preferredWidth: 64
+                    Layout.preferredHeight: 64
+                    btnSize: 64
+                    icon: "󰸉"
+                    onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
+                }
+
+                GlassCircleBtn {
+                    Layout.preferredWidth: 64
+                    Layout.preferredHeight: 64
+                    btnSize: 64
+                    icon: "󰅌"
+                    onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("clipboard"); }
+                }
+
+                GlassCircleBtn {
+                    Layout.preferredWidth: 64
+                    Layout.preferredHeight: 64
+                    btnSize: 64
+                    icon: "󰹑"
+                    onClicked: {
+                        ccPopup.closeRequested();
+                        Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]);
                     }
                 }
             }
