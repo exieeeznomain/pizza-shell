@@ -122,9 +122,18 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: 12
-            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.72) : Qt.rgba(0.10, 0.11, 0.14, 0.66)
-            border.width: 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.65) : Qt.rgba(1, 1, 1, 0.22)
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.38) : Qt.rgba(0.08, 0.09, 0.12, 0.42)
+
+            WallpaperBlur {
+                id: menuBgBlur
+                z: -1
+                anchors.fill: parent
+                opacity: 0.55
+                standalone: true
+                screenOverride: root.barWindow ? root.barWindow.screen : null
+                surfaceEnabled: menuPopup.visible
+                radius: parent.radius
+            }
 
             ColumnLayout {
                 id: menuCol
@@ -202,9 +211,18 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: 24
-            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.64) : Qt.rgba(0.10, 0.11, 0.15, 0.58)
-            border.width: 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.72) : Qt.rgba(1, 1, 1, 0.28)
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.32) : Qt.rgba(0.08, 0.09, 0.12, 0.36)
+
+            WallpaperBlur {
+                id: volBgBlur
+                z: -1
+                anchors.fill: parent
+                opacity: 0.58
+                standalone: true
+                screenOverride: root.barWindow ? root.barWindow.screen : null
+                surfaceEnabled: volumePopup.visible
+                radius: parent.radius
+            }
 
             ColumnLayout {
                 anchors.fill: parent
