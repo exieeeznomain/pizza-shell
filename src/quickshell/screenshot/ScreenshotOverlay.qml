@@ -910,7 +910,7 @@ ShellOverlayWindow {
             id: toolbar
             z: 30
 
-            property real totalHeight: s(96)
+            property real totalHeight: s(52)
             property bool fitsOutsideBottom: (root.selY + root.selH + totalHeight + s(15)) <= root.height
 
             property bool shouldShow: root.hasSelection && !root.isSelecting && !root.isScanningQr && !root.showQrPopup && !root.isColorPickerMode
@@ -930,10 +930,16 @@ ShellOverlayWindow {
 
             Rectangle {
                 anchors.fill: parent
-                color: ThemeBackend.isLight ? Qt.rgba(0.95, 0.96, 0.98, 0.86) : Qt.rgba(0.11, 0.12, 0.14, 0.84)
-                radius: s(24)
-                border.width: 1
-                border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22)
+                color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.97, 0.99, 0.48) : Qt.rgba(0.08, 0.09, 0.11, 0.44)
+                radius: s(26)
+
+                WallpaperBlur {
+                    z: -1
+                    anchors.fill: parent
+                    alwaysOn: true
+                    surfaceEnabled: toolbar.visible
+                    radius: parent.radius
+                }
 
                 MouseArea {
                     anchors.fill: parent
@@ -1287,8 +1293,7 @@ ShellOverlayWindow {
 
             Row {
                 id: toolbarRow
-                anchors.top: parent.top
-                anchors.topMargin: s(10)
+                anchors.verticalCenter: parent.verticalCenter
                 anchors.horizontalCenter: parent.horizontalCenter
                 height: root.s(36)
                 spacing: s(4)
@@ -1489,30 +1494,22 @@ ShellOverlayWindow {
                 }
 
                 Item {
-                    width: s(36); height: parent.height
-                    MacToolBtn {
+                    width: s(12)
+                    height: parent.height
+                    Rectangle {
                         anchors.centerIn: parent
-                        iconText: "󰅖"
-                        onClicked: root.deactivate()
+                        width: 1
+                        height: s(20)
+                        color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.18)
                     }
                 }
-            }
-
-            Item {
-                id: captureSection
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: s(10)
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: parent.width - s(24)
-                height: s(34)
-                z: 10
 
                 Rectangle {
                     id: macCaptureBtn
-                    anchors.centerIn: parent
-                    width: Math.max(s(120), capLbl.implicitWidth + s(32))
-                    height: s(32)
-                    radius: s(16)
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.max(s(84), capLbl.implicitWidth + s(26))
+                    height: s(34)
+                    radius: s(17)
                     color: actionArea.pressed
                         ? (root.isVideoMode ? "#d70015" : "#0066cc")
                         : (actionArea.containsMouse ? (root.isVideoMode ? "#ff6961" : "#409cff") : (root.isVideoMode ? "#ff453a" : "#0a84ff"))
@@ -1536,6 +1533,15 @@ ShellOverlayWindow {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: root.executeCapture(false, root.isVideoMode)
+                    }
+                }
+
+                Item {
+                    width: s(36); height: parent.height
+                    MacToolBtn {
+                        anchors.centerIn: parent
+                        iconText: "󰅖"
+                        onClicked: root.deactivate()
                     }
                 }
             }
