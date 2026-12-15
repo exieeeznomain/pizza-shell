@@ -55,24 +55,6 @@ var SURFACES = {
             "right": { anchor: "center" }
         }
     },
-    "wallpaper": {
-        id: "wallpaper",
-        aliases: [],
-        host: "master",
-        comp: "wallpaper/WallpaperPicker.qml",
-        barRelative: false,
-        draggable: false,
-        preservePosition: false,
-        exclusiveGroup: "popover",
-        w: "fill",
-        h: 650,
-        pos: {
-            "top": { anchor: "center-left" },
-            "bottom": { anchor: "center-left" },
-            "left": { anchor: "center-left" },
-            "right": { anchor: "center-left" }
-        }
-    },
     "music": {
         id: "music",
         aliases: ["media"],
