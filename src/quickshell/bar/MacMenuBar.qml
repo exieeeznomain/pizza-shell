@@ -162,6 +162,8 @@ Item {
     property int volumePopupX: 0
     property bool batteryPopupOpen: false
     property int batteryPopupX: 0
+    property bool controlCenterOpen: false
+    property int controlCenterX: 0
 
     function toggleMenu(idx, item) {
         if (openMenuIndex === idx) {
@@ -192,6 +194,30 @@ Item {
         { text: isRu ? "Заблокировать экран" : "Lock Screen", icon: "󰌾", shortcut: "^⌘Q", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/lock.sh"]) },
         { text: (isRu ? "Завершить сеанс " : "Log Out ") + (Quickshell.env("USER") || "user") + "...", icon: "󰍃", shortcut: "⇧⌘Q", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/exit.sh"]) }
     ]
+
+    Loader {
+        id: ccLoader
+        active: true
+        source: "MacControlCenter.qml"
+        onLoaded: {
+            if (item) {
+                item.barWindow = Qt.binding(() => root.barWindow);
+                item.open = Qt.binding(() => root.controlCenterOpen);
+                item.anchorX = Qt.binding(() => root.controlCenterX);
+                item.anchorY = Qt.binding(() => Math.round(root.height + 8));
+            }
+        }
+    }
+
+    Connections {
+        target: ccLoader.item
+        ignoreUnknownSignals: true
+        function onOpenChanged() {
+            if (ccLoader.item && !ccLoader.item.open && root.controlCenterOpen) {
+                root.controlCenterOpen = false;
+            }
+        }
+    }
 
     PopupWindow {
         id: applePopup
@@ -1014,8 +1040,18 @@ Item {
             }
 
             Item {
-                width: 20
+                id: ccIconBtn
+                width: 24
                 height: root.height
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 24
+                    height: 20
+                    radius: 10
+                    color: root.controlCenterOpen
+                        ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22))
+                        : "transparent"
+                }
                 Text {
                     anchors.centerIn: parent
                     text: "󰖩"
@@ -1036,8 +1072,18 @@ Item {
             }
 
             Item {
-                width: 20
+                id: ccIconBtn
+                width: 24
                 height: root.height
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 24
+                    height: 20
+                    radius: 10
+                    color: root.controlCenterOpen
+                        ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22))
+                        : "transparent"
+                }
                 Text {
                     anchors.centerIn: parent
                     text: "󰍉"
@@ -1056,8 +1102,18 @@ Item {
             }
 
             Item {
-                width: 20
+                id: ccIconBtn
+                width: 24
                 height: root.height
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 24
+                    height: 20
+                    radius: 10
+                    color: root.controlCenterOpen
+                        ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22))
+                        : "transparent"
+                }
                 Column {
                     anchors.centerIn: parent
                     spacing: 2
@@ -1099,7 +1155,11 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         root.openMenuIndex = -1;
-                        ShellRouter.toggle("system");
+                        root.appleMenuOpen = false;
+                        root.volumePopupOpen = false;
+                        root.batteryPopupOpen = false;
+                        root.controlCenterX = Math.round(ccIconBtn.mapToItem(root, 0, 0).x);
+                        root.controlCenterOpen = !root.controlCenterOpen;
                     }
                 }
             }
