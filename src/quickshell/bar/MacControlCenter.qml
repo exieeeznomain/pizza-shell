@@ -15,9 +15,9 @@ PopupWindow {
 
     visible: open
     anchor.window: barWindow
-    anchor.rect.x: Math.max(12, Math.min((barWindow ? barWindow.width : 1920) - implicitWidth - 80, anchorX - 330))
+    anchor.rect.x: Math.max(12, Math.min((barWindow ? barWindow.width : 1920) - implicitWidth - 110, anchorX - 340))
     anchor.rect.y: anchorY
-    implicitWidth: 346
+    implicitWidth: 328
     implicitHeight: ccCol.implicitHeight + 24
     color: "transparent"
 
@@ -27,7 +27,9 @@ PopupWindow {
     readonly property string trackTitle: player && player.trackTitle ? player.trackTitle : (isRu ? "Исполняется" : "Not Playing")
     readonly property string trackArtist: player && player.trackArtist ? player.trackArtist : (isRu ? "Медиаплеер" : "Media Player")
     readonly property string artUrl: player && player.trackArtUrl ? player.trackArtUrl : ""
-    property real briVal: (typeof Brightness !== "undefined" && !isNaN(Brightness.value)) ? Brightness.value : 0.75
+    property real briVal: (typeof Brightness !== "undefined" && !isNaN(Brightness.value))
+        ? Math.max(0.05, Math.min(1.0, Brightness.value > 1.0 ? Brightness.value / 100.0 : Brightness.value))
+        : 0.75
     property bool wifiOn: true
     property string wifiSsid: "Wi-Fi"
     property bool btOn: true
@@ -54,10 +56,10 @@ PopupWindow {
     Rectangle {
         id: outerBackdrop
         anchors.fill: parent
-        radius: 30
-        color: ccPopup.isDark ? Qt.rgba(0.11, 0.11, 0.13, 0.34) : Qt.rgba(0.95, 0.96, 0.98, 0.30)
+        radius: 32
+        color: ccPopup.isDark ? Qt.rgba(0.08, 0.08, 0.10, 0.14) : Qt.rgba(0.95, 0.96, 0.98, 0.14)
         border.width: 1
-        border.color: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.18 : 0.38)
+        border.color: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.10 : 0.22)
 
         WallpaperBlur {
             z: -2
@@ -65,7 +67,8 @@ PopupWindow {
             standalone: true
             screenOverride: ccPopup.barWindow ? ccPopup.barWindow.screen : null
             surfaceEnabled: ccPopup.open
-            radius: 30
+            radius: 32
+            opacity: 0.65
         }
     }
 
@@ -241,11 +244,11 @@ PopupWindow {
                 }
 
                 RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 10
+                    Layout.alignment: Qt.AlignHCenter
+                    spacing: 12
 
                     GlassCircleBtn {
-                        Layout.fillWidth: true
+                        Layout.preferredWidth: 64
                         Layout.preferredHeight: 64
                         btnSize: 64
                         icon: "󰂯"
@@ -260,7 +263,7 @@ PopupWindow {
                     }
 
                     GlassCircleBtn {
-                        Layout.fillWidth: true
+                        Layout.preferredWidth: 64
                         Layout.preferredHeight: 64
                         btnSize: 64
                         icon: "󰀻"
@@ -402,11 +405,11 @@ PopupWindow {
                 }
 
                 RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 10
+                    Layout.alignment: Qt.AlignHCenter
+                    spacing: 16
 
                     GlassCircleBtn {
-                        Layout.fillWidth: true
+                        Layout.preferredWidth: 54
                         Layout.preferredHeight: 54
                         btnSize: 54
                         iconSize: 20
@@ -415,7 +418,7 @@ PopupWindow {
                     }
 
                     GlassCircleBtn {
-                        Layout.fillWidth: true
+                        Layout.preferredWidth: 54
                         Layout.preferredHeight: 54
                         btnSize: 54
                         iconSize: 20
@@ -453,17 +456,20 @@ PopupWindow {
                     spacing: 8
                     Text { text: "󰃞"; font.family: ThemeBackend.iconFont; font.pixelSize: 14; color: ThemeBackend.subtext0 }
                     Item {
+                        id: briSlider
                         Layout.fillWidth: true
                         Layout.preferredHeight: 16
+                        readonly property real briFrac: Math.max(0.0, Math.min(1.0, ccPopup.briVal))
                         Rectangle {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             height: 6
                             radius: 3
+                            clip: true
                             color: Qt.rgba(1, 1, 1, 0.28)
                             Rectangle {
-                                width: parent.width * ccPopup.briVal
+                                width: parent.width * briSlider.briFrac
                                 height: parent.height
                                 radius: 3
                                 color: "#ffffff"
@@ -471,7 +477,7 @@ PopupWindow {
                         }
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
-                            x: Math.max(0, Math.min(parent.width - width, parent.width * ccPopup.briVal - width / 2))
+                            x: Math.max(0, Math.min(briSlider.width - width, briSlider.width * briSlider.briFrac - width / 2))
                             width: 24
                             height: 14
                             radius: 7
@@ -535,18 +541,20 @@ PopupWindow {
                         }
                     }
                     Item {
+                        id: volSlider
                         Layout.fillWidth: true
                         Layout.preferredHeight: 16
-                        property real volFrac: (typeof Audio !== "undefined") ? Math.min(1.0, Math.max(0.0, Audio.sinkVolumePercent / 100.0)) : 0.5
+                        readonly property real volFrac: (typeof Audio !== "undefined") ? Math.min(1.0, Math.max(0.0, Audio.sinkVolumePercent / 100.0)) : 0.5
                         Rectangle {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             height: 6
                             radius: 3
+                            clip: true
                             color: Qt.rgba(1, 1, 1, 0.28)
                             Rectangle {
-                                width: parent.width * parent.parent.volFrac
+                                width: parent.width * volSlider.volFrac
                                 height: parent.height
                                 radius: 3
                                 color: "#ffffff"
@@ -554,7 +562,7 @@ PopupWindow {
                         }
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
-                            x: Math.max(0, Math.min(parent.width - width, parent.width * parent.parent.volFrac - width / 2))
+                            x: Math.max(0, Math.min(volSlider.width - width, volSlider.width * volSlider.volFrac - width / 2))
                             width: 24
                             height: 14
                             radius: 7
