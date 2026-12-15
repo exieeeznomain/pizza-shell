@@ -240,46 +240,47 @@ void main() {
         if (length(grad) > 0.0001) g = normalize(grad);
     }
 
-    // 0-ss/MacShell convex squircle bezel -> surface normal (flat on nested items)
+    // Real Apple Liquid Glass convex squircle bezel -> surface normal
     float u = clamp(t / bz, 0.0, 1.0);
     float om = 1.0 - u;
     float om4 = om * om * om * om;
-    float slope = min((om * om * om) / pow(max(1.0 - om4, 1e-3), 0.75), 4.5) * smoothstep(0.0, 0.6, t) * (1.0 - isNested);
+    float slope = min((om * om * om) / pow(max(1.0 - om4, 1e-3), 0.75), 5.2) * smoothstep(0.0, 0.5, t) * (1.0 - isNested);
     vec3 n = normalize(vec3(g * slope, 1.0));
 
-    // Snell's law refraction (macOS Tahoe edge lensing, bounded smoothly to prevent edge clamping)
+    // Snell's law refraction + chromatic dispersion along curved bezel
     vec3 rd = refract(vec3(0.0, 0.0, -1.0), n, 1.0 / max(ior, 1.01));
-    vec2 rawDisp = rd.xy / max(-rd.z, 0.22) * thickness * 1.45 * (1.0 + 0.35 * energy + 0.3 * motion) * (1.0 - isNested);
-    float maxDisp = max(min(bz * 1.25, min(itemSize.x, itemSize.y) * 0.45), 2.0);
+    vec2 rawDisp = rd.xy / max(-rd.z, 0.20) * thickness * 1.65 * (1.0 + 0.35 * energy + 0.3 * motion) * (1.0 - isNested);
+    float maxDisp = max(min(bz * 1.45, min(itemSize.x, itemSize.y) * 0.48), 2.0);
     float dispLen = length(rawDisp);
     vec2 disp = dispLen > 0.001 ? rawDisp * (maxDisp * tanh(dispLen / maxDisp) / dispLen) : vec2(0.0);
 
     float baseBlur = max(frost * 2.8, 0.0);
-    float rad = baseBlur * mix(0.45, 1.0, smoothstep(0.0, bz, t));
+    float rad = baseBlur * mix(0.32, 1.0, smoothstep(0.0, bz, t));
     int taps = (t >= bz && isNested > 0.5) ? 12 : TAPS;
-    vec3 col = blurredMacShell(p, disp, 0.025 * (1.0 - isNested), rad, taps);
+    vec3 col = blurredMacShell(p, disp, 0.055 * (1.0 - isNested), rad, taps);
 
-    // Clear luminous macOS Tahoe glass tint (bright white frost in light mode, clean luminous glass in dark mode)
+    // Luminous Apple Liquid Glass tint
     float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
     col = mix(vec3(l), col, saturation);
     float tintLuma = dot(tintColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-    float tintMix = tintLuma > 0.72 ? clamp(tintAmount * 0.68, 0.0, 0.78) : clamp(tintAmount * 0.35, 0.0, 0.65);
+    float tintMix = tintLuma > 0.72 ? clamp(tintAmount * 0.65, 0.0, 0.75) : clamp(tintAmount * 0.32, 0.0, 0.60);
     col = mix(col, tintColor.rgb, tintMix);
-    col += (tintLuma > 0.72 ? 0.065 : 0.045) * (1.0 - isNested);
+    col += (tintLuma > 0.72 ? 0.065 : 0.04) * (1.0 - isNested);
 
-    // Soft top-down ambient light
+    // Soft 3D dome ambient light + inner bezel depth
     float ty = clamp((p.y + itemSize.y * 0.5) / max(itemSize.y, 1.0), 0.0, 1.0);
-    col += (1.0 - ty) * 0.032 * (1.0 - isNested);
+    col += (1.0 - ty) * 0.04 * (1.0 - isNested);
 
-    // macOS Tahoe directional specular rim + soft inner meniscus sheen
+    // Authentic Apple Liquid Glass directional specular rim + inner meniscus glow
     vec2 L = normalize(vec2(-0.7071, -0.7071));
     float facing = dot(g, L);
-    float spec = pow(max(facing, 0.0), 3.2) * 0.72 + pow(max(-facing, 0.0), 3.8) * 0.36;
-    float hair = exp(-t / 0.85);
-    float meniscus = exp(-t / 3.2) * 0.06 * spec;
-    float rimScale = mix(1.0, 0.28, isNested);
-    float edgeHi = (hair * (0.035 + spec) * 0.52 + meniscus) * rim * rimScale;
-    col = mix(col, vec3(0.97, 0.985, 1.0), clamp(edgeHi, 0.0, 0.72));
+    float spec = pow(max(facing, 0.0), 2.8) * 0.85 + pow(max(-facing, 0.0), 3.4) * 0.48;
+    float hair = exp(-t / 0.95);
+    float meniscus = exp(-t / 4.2) * (0.04 + 0.10 * spec);
+    float effRim = max(rim, 0.45);
+    float rimScale = mix(1.0, 0.32, isNested);
+    float edgeHi = (hair * (0.06 + spec) * 0.62 + meniscus) * effRim * rimScale;
+    col = mix(col, vec3(0.98, 0.99, 1.0), clamp(edgeHi, 0.0, 0.82));
 
     col += energy * 0.025;
 
