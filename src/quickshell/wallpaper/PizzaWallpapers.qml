@@ -24,9 +24,10 @@ Item {
         return false;
     }
 
-    property string activeTab: "all" // "all", "fav", "hist", "video"
+    property string activeTab: "all" // "all", "macos", "fav", "hist", "video"
     property string query: ""
     property var allItems: []
+    property var macosItems: []
     property var filteredItems: []
     property string currentName: ""
     property var historyList: []
@@ -45,7 +46,14 @@ Item {
     function applyFilter() {
         const q = query.trim().toLowerCase();
         let out = [];
-        if (activeTab === "hist") {
+        if (activeTab === "macos") {
+            for (let i = 0; i < macosItems.length; i++) {
+                const it = macosItems[i];
+                if (q === "" || it.name.toLowerCase().indexOf(q) >= 0) {
+                    out.push(it);
+                }
+            }
+        } else if (activeTab === "hist") {
             for (let h = 0; h < historyList.length; h++) {
                 const hn = historyList[h];
                 const found = allItems.find(it => it.name === hn);
@@ -101,6 +109,7 @@ Item {
         if (visible) {
             ctxMenu.visible = false;
             refreshList();
+            macosProc.running = true;
             curProc.running = true;
             histProc.running = true;
             Qt.callLater(() => root.forceActiveFocus());
@@ -140,6 +149,22 @@ Item {
                     root.allItems = [];
                 }
                 root.applyFilter();
+            }
+        }
+    }
+
+    Process {
+        id: macosProc
+        command: ["/home/exieeez/Project/pizza-shell/bin/pizza-wallpapers", "--json", "/home/exieeez/Project/pizza-shell/src/assets/wallpapers/macos"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const arr = JSON.parse(text.trim());
+                    root.macosItems = Array.isArray(arr) ? arr : [];
+                } catch (e) {
+                    root.macosItems = [];
+                }
+                if (root.activeTab === "macos") root.applyFilter();
             }
         }
     }
@@ -203,6 +228,7 @@ Item {
                         Repeater {
                             model: [
                                 { id: "all", label: root.isRu ? "Все" : "All" },
+                                { id: "macos", label: "macOS" },
                                 { id: "fav", label: root.isRu ? "Избранное" : "Favorites" },
                                 { id: "hist", label: root.isRu ? "История" : "History" },
                                 { id: "video", label: root.isRu ? "Видео" : "Video" }
