@@ -109,24 +109,6 @@ var SURFACES = {
             "right": { anchor: "left" }
         }
     },
-    "system": {
-        id: "system",
-        aliases: ["syspanel"],
-        host: "master",
-        comp: "syspanel/SystemPanel.qml",
-        barRelative: false,
-        draggable: false,
-        preservePosition: false,
-        exclusiveGroup: "popover",
-        w: 500,
-        h: "fill",
-        pos: {
-            "top": { anchor: "right" },
-            "bottom": { anchor: "right" },
-            "left": { anchor: "right" },
-            "right": { anchor: "left" }
-        }
-    },
     "hidden": {
         id: "hidden",
         aliases: [],
