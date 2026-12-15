@@ -198,7 +198,7 @@ PopoutMenuWindow {
                                 const id = modelData.id;
                                 if (id === "wallpapers") ShellRouter.toggle("wallpaper");
                                 else if (id === "random_wall") desktopMenuWindow.shuffleWallpaper();
-                                else if (id === "edit_widgets") ShellRouter.toggle("settings", "widgets");
+                                else if (id === "edit_widgets") Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "redactor", "toggle"]);
                                 else if (id === "theme_mode") Config.set("color_mode", desktopMenuWindow.isDark ? "light" : "dark");
                                 else if (id === "terminal") Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]);
                                 else if (id === "settings") ShellRouter.toggle("settings");
