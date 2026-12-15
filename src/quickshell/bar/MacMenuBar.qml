@@ -749,65 +749,52 @@ Item {
                         }
                     }
 
-                    ColumnLayout {
+                    Item {
+                        id: macVolTrack
                         Layout.fillWidth: true
-                        spacing: 5
+                        Layout.preferredHeight: 18
 
-                        Item {
-                            id: macVolTrack
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 12
+                        readonly property real volFrac: (typeof Audio !== "undefined") ? (Audio.sinkMuted ? 0 : Math.max(0, Math.min(1, Audio.sinkVolumePercent / 100))) : 0.5
 
-                            readonly property real volFrac: (typeof Audio !== "undefined") ? (Audio.sinkMuted ? 0 : Math.max(0, Math.min(1, Audio.sinkVolumePercent / 100))) : 0.5
+                        Rectangle {
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            height: 6
+                            radius: 3
+                            clip: true
+                            color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.16) : Qt.rgba(1, 1, 1, 0.24)
 
                             Rectangle {
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.verticalCenter: parent.verticalCenter
-                                height: 4
-                                radius: 2
-                                color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.18) : Qt.rgba(1, 1, 1, 0.24)
-
-                                Rectangle {
-                                    width: parent.width * macVolTrack.volFrac
-                                    height: parent.height
-                                    radius: 2
-                                    color: ThemeBackend.text
-                                }
-                            }
-
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onPressed: mouse => {
-                                    if (typeof Audio !== "undefined" && Audio.effectiveSink) {
-                                        Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), false);
-                                    }
-                                }
-                                onPositionChanged: mouse => {
-                                    if (pressed && typeof Audio !== "undefined" && Audio.effectiveSink) {
-                                        Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), true);
-                                    }
-                                }
+                                width: parent.width * macVolTrack.volFrac
+                                height: parent.height
+                                radius: 3
+                                color: ThemeBackend.isLight ? "#0A84FF" : "#ffffff"
                             }
                         }
 
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: 0
-                            Repeater {
-                                model: 16
-                                Item {
-                                    Layout.fillWidth: true
-                                    height: 3
-                                    Rectangle {
-                                        anchors.centerIn: parent
-                                        width: 2.5
-                                        height: 2.5
-                                        radius: 1.25
-                                        color: ThemeBackend.text
-                                        opacity: 0.45
-                                    }
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            x: Math.max(0, Math.min(macVolTrack.width - width, macVolTrack.width * macVolTrack.volFrac - width / 2))
+                            width: 24
+                            height: 14
+                            radius: 7
+                            color: "#ffffff"
+                            border.width: ThemeBackend.isLight ? 1 : 0
+                            border.color: Qt.rgba(0, 0, 0, 0.12)
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onPressed: mouse => {
+                                if (typeof Audio !== "undefined" && Audio.effectiveSink) {
+                                    Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), false);
+                                }
+                            }
+                            onPositionChanged: mouse => {
+                                if (pressed && typeof Audio !== "undefined" && Audio.effectiveSink) {
+                                    Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), true);
                                 }
                             }
                         }

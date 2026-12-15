@@ -455,29 +455,29 @@ PopupWindow {
                     Item {
                         id: volSlider
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 14
+                        Layout.preferredHeight: 16
                         readonly property real volFrac: (typeof Audio !== "undefined") ? Math.min(1.0, Math.max(0.0, Audio.sinkVolumePercent / 100.0)) : 0.5
                         Rectangle {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
-                            height: 3
-                            radius: 1
+                            height: 6
+                            radius: 3
                             clip: true
-                            color: Qt.rgba(1, 1, 1, 0.28)
+                            color: Qt.rgba(1, 1, 1, 0.26)
                             Rectangle {
                                 width: parent.width * volSlider.volFrac
                                 height: parent.height
-                                radius: 1
+                                radius: 3
                                 color: "#ffffff"
                             }
                         }
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
                             x: Math.max(0, Math.min(volSlider.width - width, volSlider.width * volSlider.volFrac - width / 2))
-                            width: 10
-                            height: 10
-                            radius: 5
+                            width: 22
+                            height: 14
+                            radius: 7
                             color: "#ffffff"
                         }
                         MouseArea {
@@ -547,29 +547,29 @@ PopupWindow {
                     Item {
                         id: briSlider
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 14
+                        Layout.preferredHeight: 16
                         readonly property real briFrac: Math.max(0.0, Math.min(1.0, ccPopup.briVal))
                         Rectangle {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
-                            height: 3
-                            radius: 1
+                            height: 6
+                            radius: 3
                             clip: true
-                            color: Qt.rgba(1, 1, 1, 0.28)
+                            color: Qt.rgba(1, 1, 1, 0.26)
                             Rectangle {
                                 width: parent.width * briSlider.briFrac
                                 height: parent.height
-                                radius: 1
+                                radius: 3
                                 color: "#ffffff"
                             }
                         }
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
                             x: Math.max(0, Math.min(briSlider.width - width, briSlider.width * briSlider.briFrac - width / 2))
-                            width: 10
-                            height: 10
-                            radius: 5
+                            width: 22
+                            height: 14
+                            radius: 7
                             color: "#ffffff"
                         }
                         MouseArea {
