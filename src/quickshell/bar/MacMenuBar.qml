@@ -76,10 +76,20 @@ Item {
         {
             label: isRu ? "Окно" : "Window",
             items: [
-                { text: isRu ? "Закрыть окно" : "Close Window", icon: "󰅖", action: () => {
+                { text: isRu ? "Заполнить экран" : "Fill", icon: "󰊓", shortcut: "^fnF", action: () => Quickshell.execDetached(["niri", "msg", "action", "maximize-column"]) },
+                { text: isRu ? "Во весь экран" : "Fullscreen", icon: "󰁌", shortcut: "⌃⌘F", action: () => Quickshell.execDetached(["niri", "msg", "action", "fullscreen-window"]) },
+                { text: isRu ? "Поместить в центре" : "Center", icon: "󰘖", shortcut: "^fnC", action: () => Quickshell.execDetached(["niri", "msg", "action", "center-column"]) },
+                { sep: true },
+                { text: isRu ? "Сдвинуть влево" : "Move Left", icon: "󰁍", action: () => Quickshell.execDetached(["niri", "msg", "action", "move-column-left"]) },
+                { text: isRu ? "Сдвинуть вправо" : "Move Right", icon: "󰁔", action: () => Quickshell.execDetached(["niri", "msg", "action", "move-column-right"]) },
+                { text: isRu ? "Плавающее окно" : "Toggle Floating", icon: "󰖲", action: () => Quickshell.execDetached(["niri", "msg", "action", "toggle-window-floating"]) },
+                { sep: true },
+                { text: isRu ? "Рабочий стол вверх" : "Workspace Up", icon: "󰁝", action: () => Quickshell.execDetached(["niri", "msg", "action", "focus-workspace-up"]) },
+                { text: isRu ? "Рабочий стол вниз" : "Workspace Down", icon: "󰁅", action: () => Quickshell.execDetached(["niri", "msg", "action", "focus-workspace-down"]) },
+                { sep: true },
+                { text: isRu ? "Закрыть окно" : "Close Window", icon: "󰅖", shortcut: "⌘W", action: () => {
                     if (ToplevelManager.activeToplevel) ToplevelManager.activeToplevel.close();
-                }},
-                { text: isRu ? "Пункт управления" : "Control Center", icon: "󰨇", action: () => ShellRouter.toggle("system") }
+                }}
             ]
         }
     ]
@@ -237,7 +247,7 @@ Item {
         anchor.window: root.barWindow
         anchor.rect.x: Math.round(root.openMenuX)
         anchor.rect.y: Math.round(root.height + 4)
-        implicitWidth: 220
+        implicitWidth: 250
         implicitHeight: menuCol.implicitHeight + 12
         color: "transparent"
 
@@ -274,46 +284,70 @@ Item {
                         ? root.menusModel[root.openMenuIndex].items
                         : []
 
-                    delegate: Rectangle {
+                    delegate: Item {
                         required property var modelData
                         Layout.fillWidth: true
-                        height: 28
-                        radius: 6
-                        color: itemMa.containsMouse ? ThemeBackend.mauve : "transparent"
+                        height: modelData.sep ? 9 : 28
 
-                        RowLayout {
-                            anchors.fill: parent
+                        Rectangle {
+                            visible: !!modelData.sep
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.left: parent.left
+                            anchors.right: parent.right
                             anchors.leftMargin: 10
                             anchors.rightMargin: 10
-                            spacing: 8
-
-                            Text {
-                                text: modelData.icon || ""
-                                font.family: ThemeBackend.iconFont
-                                font.pixelSize: 13
-                                color: itemMa.containsMouse ? ThemeBackend.crust : ThemeBackend.text
-                            }
-
-                            Text {
-                                Layout.fillWidth: true
-                                text: modelData.text || ""
-                                font.family: ThemeBackend.fontFamily
-                                font.weight: Font.Medium
-                                font.pixelSize: 13
-                                color: itemMa.containsMouse ? ThemeBackend.crust : ThemeBackend.text
-                                elide: Text.ElideRight
-                            }
+                            height: 1
+                            color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.12) : Qt.rgba(1, 1, 1, 0.14)
                         }
 
-                        MouseArea {
-                            id: itemMa
+                        Rectangle {
+                            visible: !modelData.sep
                             anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: {
-                                const fn = modelData.action;
-                                root.openMenuIndex = -1;
-                                if (typeof fn === "function") fn();
+                            radius: 7
+                            color: itemMa.containsMouse ? "#0a84ff" : "transparent"
+
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 10
+                                anchors.rightMargin: 10
+                                spacing: 8
+
+                                Text {
+                                    text: modelData.icon || ""
+                                    font.family: ThemeBackend.iconFont
+                                    font.pixelSize: 13
+                                    color: itemMa.containsMouse ? "#ffffff" : ThemeBackend.text
+                                }
+
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: modelData.text || ""
+                                    font.family: ThemeBackend.fontFamily
+                                    font.weight: Font.Medium
+                                    font.pixelSize: 13
+                                    color: itemMa.containsMouse ? "#ffffff" : ThemeBackend.text
+                                    elide: Text.ElideRight
+                                }
+
+                                Text {
+                                    visible: !!(modelData.shortcut)
+                                    text: modelData.shortcut || ""
+                                    font.family: ThemeBackend.fontFamily
+                                    font.pixelSize: 11
+                                    color: itemMa.containsMouse ? Qt.rgba(1, 1, 1, 0.85) : ThemeBackend.subtext0
+                                }
+                            }
+
+                            MouseArea {
+                                id: itemMa
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    const fn = modelData.action;
+                                    root.openMenuIndex = -1;
+                                    if (typeof fn === "function") fn();
+                                }
                             }
                         }
                     }
