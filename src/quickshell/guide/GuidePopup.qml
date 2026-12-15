@@ -1390,7 +1390,6 @@ Item {
             WallpaperBlur {
                 z: -2
                 anchors.fill: parent
-                standalone: true
                 alwaysOn: true
                 surfaceEnabled: root.visible
                 radius: root.s(16)

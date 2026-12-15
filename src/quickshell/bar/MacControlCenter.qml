@@ -58,6 +58,7 @@ PopupWindow {
         property color rimColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.32 : 0.58)
         color: "transparent"
         WallpaperBlur {
+            id: cardBlur
             z: -1
             anchors.fill: parent
             standalone: true
@@ -69,6 +70,11 @@ PopupWindow {
             tint: 0.0
             rim: 0.95
             bezelSize: 20
+        }
+        Connections {
+            target: ccPopup
+            function onOpenChanged() { if (ccPopup.open) cardBlur.refreshGeometry(); }
+            function onAnchorXChanged() { cardBlur.refreshGeometry(); }
         }
         Rectangle {
             anchors.fill: parent
@@ -199,6 +205,8 @@ PopupWindow {
 
     ColumnLayout {
         id: ccCol
+        readonly property Item glassCoordSpace: ccCol
+        readonly property point glassCoordOffset: Qt.point(ccPopup.anchor.rect.x, ccPopup.anchor.rect.y)
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
