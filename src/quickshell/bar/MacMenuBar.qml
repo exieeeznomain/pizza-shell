@@ -92,6 +92,8 @@ Item {
 
     property int openMenuIndex: -1
     property real openMenuX: 0
+    property bool volumePopupOpen: false
+    property int volumePopupX: 0
 
     function toggleMenu(idx, item) {
         if (openMenuIndex === idx) {
@@ -178,6 +180,143 @@ Item {
                                 root.openMenuIndex = -1;
                                 if (typeof fn === "function") fn();
                             }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    PopupWindow {
+        id: volumePopup
+        visible: root.volumePopupOpen
+        anchor.window: root.barWindow
+        anchor.rect.x: Math.max(8, Math.min((root.barWindow ? root.barWindow.width : 1920) - 312, root.volumePopupX - 240))
+        anchor.rect.y: Math.round(root.height + 8)
+        implicitWidth: 300
+        implicitHeight: 82
+        color: "transparent"
+
+        onVisibleChanged: if (!visible) root.volumePopupOpen = false
+
+        Rectangle {
+            anchors.fill: parent
+            radius: 24
+            color: ThemeBackend.isLight ? Qt.rgba(0.95, 0.96, 0.98, 0.86) : Qt.rgba(0.12, 0.13, 0.17, 0.78)
+            border.width: 1
+            border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.65) : Qt.rgba(1, 1, 1, 0.24)
+
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.leftMargin: 18
+                anchors.rightMargin: 18
+                anchors.topMargin: 14
+                anchors.bottomMargin: 12
+                spacing: 8
+
+                Text {
+                    Layout.fillWidth: true
+                    text: (typeof Audio !== "undefined" && Audio.effectiveSink)
+                        ? (Audio.effectiveSink.description || Audio.effectiveSink.nickname || Audio.effectiveSink.name || "Speakers")
+                        : "Speakers"
+                    font.family: ThemeBackend.fontFamily
+                    font.weight: Font.DemiBold
+                    font.pixelSize: 14
+                    color: ThemeBackend.text
+                    elide: Text.ElideRight
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 10
+
+                    Text {
+                        text: (typeof Audio !== "undefined" && Audio.sinkMuted) ? "󰖁" : "󰕿"
+                        font.family: ThemeBackend.iconFont
+                        font.pixelSize: 15
+                        color: ThemeBackend.text
+                        MouseArea {
+                            anchors.fill: parent
+                            anchors.margins: -6
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: if (typeof Audio !== "undefined" && Audio.effectiveSink) Audio.toggleMute(Audio.effectiveSink)
+                        }
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 5
+
+                        Item {
+                            id: macVolTrack
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 12
+
+                            readonly property real volFrac: (typeof Audio !== "undefined") ? (Audio.sinkMuted ? 0 : Math.max(0, Math.min(1, Audio.sinkVolumePercent / 100))) : 0.5
+
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                height: 4
+                                radius: 2
+                                color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.18) : Qt.rgba(1, 1, 1, 0.24)
+
+                                Rectangle {
+                                    width: parent.width * macVolTrack.volFrac
+                                    height: parent.height
+                                    radius: 2
+                                    color: ThemeBackend.text
+                                }
+                            }
+
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onPressed: mouse => {
+                                    if (typeof Audio !== "undefined" && Audio.effectiveSink) {
+                                        Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), false);
+                                    }
+                                }
+                                onPositionChanged: mouse => {
+                                    if (pressed && typeof Audio !== "undefined" && Audio.effectiveSink) {
+                                        Audio.setVolumeAndUnmute(Audio.effectiveSink, Math.round(Math.max(0, Math.min(1, mouse.x / width)) * 100), true);
+                                    }
+                                }
+                            }
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 0
+                            Repeater {
+                                model: 16
+                                Item {
+                                    Layout.fillWidth: true
+                                    height: 3
+                                    Rectangle {
+                                        anchors.centerIn: parent
+                                        width: 2.5
+                                        height: 2.5
+                                        radius: 1.25
+                                        color: ThemeBackend.text
+                                        opacity: 0.45
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Text {
+                        text: "󰕾"
+                        font.family: ThemeBackend.iconFont
+                        font.pixelSize: 16
+                        color: ThemeBackend.text
+                        MouseArea {
+                            anchors.fill: parent
+                            anchors.margins: -6
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: if (typeof Audio !== "undefined" && Audio.effectiveSink) Audio.setVolumeAndUnmute(Audio.effectiveSink, 100, false)
                         }
                     }
                 }
@@ -385,6 +524,37 @@ Item {
                     onClicked: {
                         root.openMenuIndex = -1;
                         ShellRouter.toggle("system");
+                    }
+                }
+            }
+
+            Item {
+                id: volIconBtn
+                width: 26
+                height: root.height
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 26
+                    height: 20
+                    radius: 10
+                    color: root.volumePopupOpen
+                        ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22))
+                        : "transparent"
+                }
+                Text {
+                    anchors.centerIn: parent
+                    text: (typeof Audio !== "undefined" && (Audio.sinkMuted || Audio.sinkVolumePercent === 0)) ? "󰖁" : ((typeof Audio !== "undefined" && Audio.sinkVolumePercent < 50) ? "󰖀" : "󰕾")
+                    font.family: ThemeBackend.iconFont
+                    font.pixelSize: 14
+                    color: ThemeBackend.text
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.openMenuIndex = -1;
+                        root.volumePopupX = Math.round(volIconBtn.mapToItem(root, 0, 0).x);
+                        root.volumePopupOpen = !root.volumePopupOpen;
                     }
                 }
             }
