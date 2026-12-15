@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
@@ -31,6 +32,24 @@ Item {
         }
         if (name === "") return "Finder";
         return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+
+    property var firefoxBookmarks: []
+
+    Process {
+        id: bookmarksLoader
+        command: ["python3", "-c", "import glob,shutil,sqlite3,json,os\ndbs=glob.glob(os.path.expanduser('~/.config/mozilla/firefox/*/places.sqlite'))+glob.glob(os.path.expanduser('~/.mozilla/firefox/*/places.sqlite'))\nout=[]\nif dbs:\n tmp='/tmp/pizza_places.sqlite'\n shutil.copy2(dbs[0],tmp)\n con=sqlite3.connect(tmp)\n for t,u in con.execute(\"SELECT COALESCE(NULLIF(b.title,''),p.url),p.url FROM moz_bookmarks b JOIN moz_places p ON b.fk=p.id WHERE b.type=1 AND p.url LIKE 'http%' ORDER BY b.dateAdded DESC LIMIT 14\"):\n  out.append({'title':t,'url':u})\nprint(json.dumps(out,ensure_ascii=False))"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const arr = JSON.parse(text.trim());
+                    root.firefoxBookmarks = Array.isArray(arr) ? arr : [];
+                } catch (e) {
+                    root.firefoxBookmarks = [];
+                }
+            }
+        }
     }
 
     readonly property var menusModel: [
@@ -72,6 +91,27 @@ Item {
                 { text: isRu ? "Загрузки" : "Downloads", icon: "󰇚", action: () => Quickshell.execDetached(["ski", Quickshell.env("HOME") + "/Downloads"]) },
                 { text: isRu ? "Документы" : "Documents", icon: "󰈙", action: () => Quickshell.execDetached(["ski", Quickshell.env("HOME") + "/Documents"]) }
             ]
+        },
+        {
+            label: isRu ? "Закладки" : "Bookmarks",
+            items: {
+                let list = [
+                    { text: isRu ? "Открыть Firefox" : "Open Firefox", icon: "󰈹", action: () => Quickshell.execDetached(["firefox"]) },
+                    { sep: true }
+                ];
+                for (let i = 0; i < root.firefoxBookmarks.length; i++) {
+                    const bm = root.firefoxBookmarks[i];
+                    list.push({
+                        text: String(bm.title || bm.url),
+                        icon: "󰖟",
+                        action: () => Quickshell.execDetached(["firefox", String(bm.url)])
+                    });
+                }
+                if (root.firefoxBookmarks.length === 0) {
+                    list.push({ text: isRu ? "Закладки не найдены" : "No bookmarks", icon: "󰃀", action: () => {} });
+                }
+                return list;
+            }
         },
         {
             label: isRu ? "Окно" : "Window",
