@@ -20,10 +20,30 @@ Item {
     visible: opacity > 0
     Behavior on opacity { NumberAnimation { duration: 150 } }
 
-    SelectionOutline {
+    Rectangle {
         anchors.fill: parent
-        running: frame.active && frame.opacity > 0.001
-        lineWidth: frame.baseLineWidth * frame.unit
+        radius: 22 * frame.unit
+        color: "transparent"
+        border.width: Math.max(1.5, frame.baseLineWidth * frame.unit)
+        border.color: Qt.rgba(1, 1, 1, 0.78)
+
+        Repeater {
+            model: [
+                { ax: 0, ay: 0 }, { ax: 1, ay: 0 },
+                { ax: 0, ay: 1 }, { ax: 1, ay: 1 }
+            ]
+            delegate: Rectangle {
+                required property var modelData
+                width: 10 * frame.unit
+                height: 10 * frame.unit
+                radius: 5 * frame.unit
+                color: "#ffffff"
+                border.width: 1
+                border.color: Qt.rgba(0, 0, 0, 0.28)
+                x: modelData.ax === 0 ? -width / 2 + 4 * frame.unit : parent.width - width / 2 - 4 * frame.unit
+                y: modelData.ay === 0 ? -height / 2 + 4 * frame.unit : parent.height - height / 2 - 4 * frame.unit
+            }
+        }
     }
 
     Repeater {
