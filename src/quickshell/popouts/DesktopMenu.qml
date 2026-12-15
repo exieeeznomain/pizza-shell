@@ -1,7 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
 import "../reusables"
@@ -13,7 +11,7 @@ PopoutMenuWindow {
 
     screen: DesktopMenuController.screen
     WlrLayershell.namespace: "desktopmenu"
-    WlrLayershell.layer: WlrLayer.Bottom
+    WlrLayershell.layer: WlrLayer.Overlay
     focusable: desktopMenuWindow.isVisible
 
     menuOpen: DesktopMenuController.isVisible
@@ -21,26 +19,23 @@ PopoutMenuWindow {
     anchorY: DesktopMenuController.targetY
     menuX: clampedX
     menuY: clampedY
-    menuWidth: s(170)
-    menuHeight: contentCol.implicitHeight
+    menuWidth: s(224)
+    menuHeight: menuCard.implicitHeight
     closeDuration: 75
 
     readonly property bool isVisible: DesktopMenuController.isVisible
     readonly property bool isWidgetMode: DesktopMenuController.mode === "widget"
+    readonly property bool isDark: !ThemeBackend.isLight
+    readonly property bool isRu: I18n.currentLang === "ru"
     readonly property real targetX: DesktopMenuController.targetX
     readonly property real targetY: DesktopMenuController.targetY
-    readonly property bool isNightLightActive: Gamma.anyEnabled
 
     onMenuOpenChanged: {
-        if (menuOpen) {
-            rootContainerItem.forceActiveFocus();
-        }
+        if (menuOpen) rootContainerItem.forceActiveFocus();
     }
 
     Component.onCompleted: {
-        if (menuOpen) {
-            Qt.callLater(function() { rootContainerItem.forceActiveFocus(); });
-        }
+        if (menuOpen) Qt.callLater(() => rootContainerItem.forceActiveFocus());
     }
 
     Connections {
@@ -67,26 +62,7 @@ PopoutMenuWindow {
         onActivated: DesktopMenuController.hide()
     }
 
-    readonly property real cornerRadius: (typeof ThemeBackend !== "undefined" && ThemeBackend.borderRadius !== undefined && ThemeBackend.borderRadius !== null)
-        ? ThemeBackend.borderRadius
-        : s(12)
-
-    readonly property real iconBoxRadius: Math.max(0, Math.min(cornerRadius, s(22)))
-    readonly property real rowBoxRadius: Math.max(0, Math.min(cornerRadius, s(18.5)))
-    readonly property real iconButtonRadius: Math.max(s(8), iconBoxRadius - s(4))
-    readonly property real rowButtonRadius: Math.max(s(8), rowBoxRadius - s(4))
-
-    readonly property color menuBackgroundColor: (typeof ThemeBackend !== "undefined" && ThemeBackend.base) ? ThemeBackend.base : "#1e1e2e"
-    readonly property color buttonColor: (typeof ThemeBackend !== "undefined" && ThemeBackend.surface0) ? ThemeBackend.surface0 : "#313244"
-    readonly property color primaryButtonColor: {
-        if (typeof ThemeBackend !== "undefined" && ThemeBackend.primary) return ThemeBackend.primary;
-        if (typeof ThemeBackend !== "undefined" && ThemeBackend.blue) return ThemeBackend.blue;
-        return "#89b4fa";
-    }
-    readonly property color primaryTextColor: (typeof ThemeBackend !== "undefined" && ThemeBackend.base) ? ThemeBackend.base : "#1e1e2e"
-
-    property real menuOffset: s(3)
-
+    property real menuOffset: s(4)
     readonly property var dockInfo: SurfaceRegistry.dockAvoidance(desktopMenuWindow.screen)
     readonly property real dockLeft: (dockInfo.enabled && !dockInfo.autohide && dockInfo.position === "left") ? dockInfo.thickness : 0
     readonly property real dockRight: (dockInfo.enabled && !dockInfo.autohide && dockInfo.position === "right") ? dockInfo.thickness : 0
@@ -99,9 +75,7 @@ PopoutMenuWindow {
         let maxRight = desktopMenuWindow.width - margin - dockRight;
         let minLeft = margin + dockLeft;
         let off = (targetX + w > maxRight) ? -menuOffset : menuOffset;
-        if (targetX + w > maxRight) {
-            return Math.max(minLeft, targetX - w + off);
-        }
+        if (targetX + w > maxRight) return Math.max(minLeft, targetX - w + off);
         return Math.max(minLeft, Math.min(maxRight - w, targetX + off));
     }
 
@@ -111,346 +85,124 @@ PopoutMenuWindow {
         let maxBottom = desktopMenuWindow.height - margin - dockBottom;
         let minTop = margin + dockTop;
         let off = (targetY + h > maxBottom) ? -menuOffset : menuOffset;
-        if (targetY + h > maxBottom) {
-            return Math.max(minTop, targetY - h + off);
-        }
+        if (targetY + h > maxBottom) return Math.max(minTop, targetY - h + off);
         return Math.max(minTop, Math.min(maxBottom - h, targetY + off));
-    }
-
-    readonly property bool alignRight: (targetX + menuWidth > desktopMenuWindow.width - s(8))
-
-    Timer {
-        id: reloadTimer
-        interval: 50
-        repeat: false
-        onTriggered: ShellRouter.reload()
-    }
-
-    function toggleNightLight() {
-        if (typeof Sounds !== "undefined" && typeof Sounds.playSfx === "function") {
-            Sounds.playSfx("system/quick_click.wav");
-        }
-        Gamma.toggleAll();
     }
 
     function shuffleWallpaper() {
         let scr = desktopMenuWindow.screen || DesktopMenuController.screen;
         let scrName = (scr && scr.name) ? scr.name : "all";
-
-        let scrW = desktopMenuWindow.width > 0 ? desktopMenuWindow.width : ((scr && scr.geometry && scr.geometry.width) ? scr.geometry.width : 1920);
-        let scrH = desktopMenuWindow.height > 0 ? desktopMenuWindow.height : ((scr && scr.geometry && scr.geometry.height) ? scr.geometry.height : 1080);
-        let posX = Math.max(desktopMenuWindow.clampedX, Math.min(desktopMenuWindow.clampedX + desktopMenuWindow.menuWidth, desktopMenuWindow.targetX));
-        let posY = Math.max(desktopMenuWindow.clampedY, Math.min(desktopMenuWindow.clampedY + desktopMenuWindow.menuHeight, desktopMenuWindow.targetY));
-        let normX = scrW > 0 ? Math.max(0.0, Math.min(1.0, posX / scrW)) : 0.5;
-        let normY = scrH > 0 ? Math.max(0.0, Math.min(1.0, posY / scrH)) : 0.5;
-
-        DesktopMenuController.menuOriginX = normX;
-        DesktopMenuController.menuOriginY = normY;
-        DesktopMenuController.isMenuShuffle = true;
-
-        Wallpaper.shuffle(scrName, "circle:" + normX + ":" + normY);
+        if (typeof Wallpaper.setRandomWallpaper === "function") {
+            Wallpaper.setRandomWallpaper(scrName, "fade");
+        }
     }
 
-    function lockScreen() {
-        DesktopMenuController.hide();
-        let dir = (typeof Caching !== "undefined" && Caching.serpantinumDir) ? Caching.serpantinumDir : "";
-        let scriptPath = dir ? (dir + "/scripts/lock.sh") : "lock.sh";
-        Quickshell.execDetached(["bash", scriptPath]);
-    }
+    // Unified macOS Tahoe 26 Liquid Glass Context Menu
+    Rectangle {
+        id: menuCard
+        width: desktopMenuWindow.menuWidth
+        implicitHeight: contentCol.implicitHeight + s(12)
+        radius: s(14)
+        color: desktopMenuWindow.isDark ? Qt.rgba(0.08, 0.09, 0.11, 0.44) : Qt.rgba(0.96, 0.97, 0.99, 0.48)
+        border.width: 1
+        border.color: desktopMenuWindow.isDark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(0, 0, 0, 0.12)
 
-    function openRedactor(selectedWidgetId) {
-        DesktopMenuController.hide();
-        let targetId = selectedWidgetId !== undefined ? String(selectedWidgetId) : "";
-        let mon = (desktopMenuWindow.screen && desktopMenuWindow.screen.name) ? desktopMenuWindow.screen.name : ((DesktopMenuController.screen && DesktopMenuController.screen.name) ? DesktopMenuController.screen.name : "");
-        WidgetSync.openRedactor(mon, targetId);
-    }
+        WallpaperBlur {
+            z: -1
+            anchors.fill: parent
+            alwaysOn: true
+            surfaceEnabled: desktopMenuWindow.isVisible
+            radius: parent.radius
+        }
 
-    function openGuide(tab) {
-        DesktopMenuController.hide();
-        let targetTab = tab !== undefined ? String(tab).trim() : "";
-        ShellRouter.toggle("settings", targetTab, desktopMenuWindow.screen);
-    }
-
-    AttachedSurface {
-        readonly property real ledgeRadius: Math.min(desktopMenuWindow.rowBoxRadius, Math.max(0, clickButtonsBox.width - iconButtonsBox.width))
-        readonly property real topR: desktopMenuWindow.iconBoxRadius
-        readonly property real bottomR: desktopMenuWindow.rowBoxRadius
-        color: Qt.alpha(desktopMenuWindow.menuBackgroundColor, ThemeBackend.elementOpacity)
-        filletRadius: ledgeRadius
-        rects: [
-            { x: iconRowLayout.x + iconButtonsBox.x, y: iconRowLayout.y + iconButtonsBox.y, w: iconButtonsBox.width, h: iconButtonsBox.height, r: [topR, topR, 0, 0] },
-            { x: clickButtonsBox.x, y: clickButtonsBox.y, w: clickButtonsBox.width, h: settingsBox.y + settingsBox.height - clickButtonsBox.y, r: [desktopMenuWindow.alignRight ? ledgeRadius : 0, desktopMenuWindow.alignRight ? 0 : ledgeRadius, bottomR, bottomR] }
-        ]
-    }
-
-    Column {
-        id: contentCol
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: parent.top
-        spacing: 0
-
-        RowLayout {
-            id: iconRowLayout
+        ColumnLayout {
+            id: contentCol
             anchors.left: parent.left
             anchors.right: parent.right
-            spacing: 0
+            anchors.top: parent.top
+            anchors.margins: s(6)
+            spacing: s(2)
 
-            Item {
-                visible: desktopMenuWindow.alignRight
-                Layout.fillWidth: true
-            }
+            Repeater {
+                model: desktopMenuWindow.isWidgetMode
+                    ? [
+                        { id: "edit_widgets", label: desktopMenuWindow.isRu ? "Редактировать виджеты..." : "Edit Widgets...", icon: "󰕮" },
+                        { id: "wallpapers", label: desktopMenuWindow.isRu ? "Сменить обои..." : "Change Wallpaper...", icon: "󰸉" },
+                        { sep: true },
+                        { id: "settings", label: desktopMenuWindow.isRu ? "Настройки виджетов..." : "Widget Settings...", icon: "󰒓" }
+                    ]
+                    : [
+                        { id: "wallpapers", label: desktopMenuWindow.isRu ? "Сменить обои..." : "Change Wallpaper...", icon: "󰸉" },
+                        { id: "random_wall", label: desktopMenuWindow.isRu ? "Случайные обои" : "Random Wallpaper", icon: "󰒟" },
+                        { id: "edit_widgets", label: desktopMenuWindow.isRu ? "Редактировать виджеты..." : "Edit Widgets...", icon: "󰕮" },
+                        { sep: true },
+                        { id: "theme_mode", label: desktopMenuWindow.isDark ? (desktopMenuWindow.isRu ? "Светлая тема" : "Light Mode") : (desktopMenuWindow.isRu ? "Тёмная тема" : "Dark Mode"), icon: "󰔎" },
+                        { id: "terminal", label: desktopMenuWindow.isRu ? "Новый терминал" : "New Terminal", icon: "󰆍" },
+                        { sep: true },
+                        { id: "settings", label: desktopMenuWindow.isRu ? "Системные настройки..." : "System Settings...", icon: "󰒓" }
+                    ]
 
-            Rectangle {
-                id: iconButtonsBox
-                Layout.fillWidth: !desktopMenuWindow.isWidgetMode
-                Layout.preferredWidth: iconRow.implicitWidth + desktopMenuWindow.s(8)
-                Layout.preferredHeight: iconRow.implicitHeight + desktopMenuWindow.s(8)
-                color: "transparent"
-                radius: desktopMenuWindow.iconBoxRadius
-                clip: true
+                delegate: Item {
+                    required property var modelData
+                    Layout.fillWidth: true
+                    height: modelData.sep ? s(9) : s(30)
 
-                Row {
-                    id: iconRow
-                    anchors.centerIn: parent
-                    spacing: desktopMenuWindow.s(3)
-
-                    IconButton {
-                        visible: desktopMenuWindow.isWidgetMode
-                        width: desktopMenuWindow.s(36)
-                        height: desktopMenuWindow.s(36)
-                        size: height
-                        cornerRadius: desktopMenuWindow.iconButtonRadius
-                        accentColor: desktopMenuWindow.primaryButtonColor
-                        bgOpacity: ThemeBackend.elementOpacity
-                        textColor: desktopMenuWindow.primaryTextColor
-                        buttonIcon: "󰏫"
-                        iconFontSize: desktopMenuWindow.s(16)
-                        onClicked: desktopMenuWindow.openRedactor(DesktopMenuController.targetWidgetId)
+                    Rectangle {
+                        visible: Boolean(modelData.sep)
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.leftMargin: s(8)
+                        anchors.rightMargin: s(8)
+                        height: 1
+                        color: desktopMenuWindow.isDark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(0, 0, 0, 0.10)
                     }
 
-                    IconButton {
-                        visible: !desktopMenuWindow.isWidgetMode
-                        width: desktopMenuWindow.s(36)
-                        height: desktopMenuWindow.s(36)
-                        size: height
-                        cornerRadius: desktopMenuWindow.iconButtonRadius
-                        accentColor: desktopMenuWindow.primaryButtonColor
-                        bgOpacity: ThemeBackend.elementOpacity
-                        textColor: desktopMenuWindow.primaryTextColor
-                        buttonIcon: "󰒝"
-                        iconFontSize: desktopMenuWindow.s(16)
-                        onClicked: {
-                            desktopMenuWindow.shuffleWallpaper();
-                            DesktopMenuController.hide();
-                        }
-                    }
+                    Rectangle {
+                        visible: !modelData.sep
+                        anchors.fill: parent
+                        radius: s(8)
+                        color: itemMa.containsMouse ? ThemeBackend.mauve : "transparent"
 
-                    IconButton {
-                        id: nightLightBtn
-                        visible: !desktopMenuWindow.isWidgetMode
-                        width: desktopMenuWindow.s(36)
-                        height: desktopMenuWindow.s(36)
-                        size: height
-                        cornerRadius: desktopMenuWindow.iconButtonRadius
-                        accentColor: desktopMenuWindow.isNightLightActive ? ((typeof ThemeBackend !== "undefined" && ThemeBackend.peach) ? ThemeBackend.peach : "#fab387") : desktopMenuWindow.buttonColor
-                        bgOpacity: ThemeBackend.elementOpacity
-                        textColor: desktopMenuWindow.isNightLightActive ? ((typeof ThemeBackend !== "undefined" && ThemeBackend.crust) ? ThemeBackend.crust : ((typeof ThemeBackend !== "undefined" && ThemeBackend.base) ? ThemeBackend.base : "#1e1e2e")) : ((typeof ThemeBackend !== "undefined" && ThemeBackend.text) ? ThemeBackend.text : "#cdd6f4")
-                        buttonIcon: "󰖔"
-                        iconOffsetY: -1
-                        iconFontSize: desktopMenuWindow.s(16)
-                        onClicked: desktopMenuWindow.toggleNightLight()
-                    }
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: s(10)
+                            anchors.rightMargin: s(10)
+                            spacing: s(8)
 
-                    IconButton {
-                        id: reloadBtn
-                        visible: !desktopMenuWindow.isWidgetMode
-                        width: desktopMenuWindow.s(36)
-                        height: desktopMenuWindow.s(36)
-                        size: height
-                        cornerRadius: desktopMenuWindow.iconButtonRadius
-                        accentColor: desktopMenuWindow.buttonColor
-                        bgOpacity: ThemeBackend.elementOpacity
-                        textColor: ThemeBackend.text
-                        buttonIcon: "󰑐"
-                        iconFontSize: desktopMenuWindow.s(16)
-                        onClicked: {
-                            DesktopMenuController.hide();
-                            reloadTimer.restart();
-                        }
-                    }
-
-                    IconButton {
-                        id: lockBtn
-                        visible: !desktopMenuWindow.isWidgetMode
-                        width: desktopMenuWindow.s(36)
-                        height: desktopMenuWindow.s(36)
-                        size: height
-                        cornerRadius: desktopMenuWindow.iconButtonRadius
-                        accentColor: desktopMenuWindow.buttonColor
-                        bgOpacity: ThemeBackend.elementOpacity
-                        textColor: ThemeBackend.text
-                        buttonIcon: ""
-                        iconFontSize: desktopMenuWindow.s(16)
-                        onClicked: desktopMenuWindow.lockScreen()
-                    }
-
-                    DeleteButton {
-                        visible: desktopMenuWindow.isWidgetMode
-                        width: desktopMenuWindow.s(36)
-                        height: desktopMenuWindow.s(36)
-                        size: height
-                        cornerRadius: desktopMenuWindow.iconButtonRadius
-                        accentColor: (typeof ThemeBackend !== "undefined" && ThemeBackend.red) ? Qt.rgba(ThemeBackend.red.r, ThemeBackend.red.g, ThemeBackend.red.b, 0.22) : "#452026"
-                        bgOpacity: ThemeBackend.elementOpacity
-                        textColor: (typeof ThemeBackend !== "undefined" && ThemeBackend.red) ? ThemeBackend.red : "#f38ba8"
-                        onClicked: {
-                            let wId = DesktopMenuController.targetWidgetId;
-                            if (wId) {
-                                let mon = (desktopMenuWindow.screen && desktopMenuWindow.screen.name) ? desktopMenuWindow.screen.name : ((DesktopMenuController.screen && DesktopMenuController.screen.name) ? DesktopMenuController.screen.name : "");
-                                if (typeof WidgetSync !== "undefined") {
-                                    WidgetSync.removeWidget(mon, wId);
-                                }
+                            Text {
+                                text: modelData.icon || ""
+                                font.family: ThemeBackend.iconFont
+                                font.pixelSize: s(14)
+                                color: itemMa.containsMouse ? ThemeBackend.crust : ThemeBackend.text
                             }
-                            DesktopMenuController.hide();
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: modelData.label || ""
+                                font.family: ThemeBackend.fontFamily
+                                font.weight: Font.Medium
+                                font.pixelSize: s(12)
+                                color: itemMa.containsMouse ? ThemeBackend.crust : ThemeBackend.text
+                                elide: Text.ElideRight
+                            }
                         }
-                    }
-                }
-            }
 
-            Item {
-                visible: !desktopMenuWindow.alignRight
-                Layout.fillWidth: true
-            }
-        }
-
-        Rectangle {
-            id: clickButtonsBox
-            width: parent.width
-            height: clickButtonsCol.implicitHeight + desktopMenuWindow.s(8)
-            color: "transparent"
-            radius: desktopMenuWindow.rowBoxRadius
-            clip: true
-
-            Column {
-                id: clickButtonsCol
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.margins: desktopMenuWindow.s(4)
-                spacing: desktopMenuWindow.s(2)
-
-                ClickButton {
-                    visible: desktopMenuWindow.isWidgetMode
-                    width: parent.width
-                    height: desktopMenuWindow.s(29)
-                    cornerRadius: desktopMenuWindow.rowButtonRadius
-                    contentAlignment: Qt.AlignLeft
-                    horizontalPadding: desktopMenuWindow.s(10)
-                    buttonIcon: "󰕰"
-                    iconFontSize: desktopMenuWindow.s(15)
-                    textFontSize: desktopMenuWindow.s(12)
-                    buttonText: I18n.t("guide.display.widgets.open", "Open redactor")
-                    accentColor: desktopMenuWindow.primaryButtonColor
-                    bgOpacity: ThemeBackend.elementOpacity
-                    flatRest: true
-                    textColor: desktopMenuWindow.primaryTextColor
-                    onClicked: desktopMenuWindow.openRedactor("")
-                }
-
-                ClickButton {
-                    visible: !desktopMenuWindow.isWidgetMode
-                    width: parent.width
-                    height: desktopMenuWindow.s(29)
-                    cornerRadius: desktopMenuWindow.rowButtonRadius
-                    contentAlignment: Qt.AlignLeft
-                    horizontalPadding: desktopMenuWindow.s(10)
-                    buttonIcon: "󰸉"
-                    iconFontSize: desktopMenuWindow.s(15)
-                    textFontSize: desktopMenuWindow.s(12)
-                    buttonText: I18n.t("guide.theme.wallpaper.select_wallpaper", "Select wallpaper")
-                    accentColor: desktopMenuWindow.buttonColor
-                    bgOpacity: ThemeBackend.elementOpacity
-                    flatRest: true
-                    textColor: ThemeBackend.text
-                    onClicked: {
-                        DesktopMenuController.hide();
-                        ShellRouter.toggle("wallpaper", "", desktopMenuWindow.screen);
-                    }
-                }
-
-                ClickButton {
-                    visible: !desktopMenuWindow.isWidgetMode
-                    width: parent.width
-                    height: desktopMenuWindow.s(29)
-                    cornerRadius: desktopMenuWindow.rowButtonRadius
-                    contentAlignment: Qt.AlignLeft
-                    horizontalPadding: desktopMenuWindow.s(10)
-                    buttonIcon: "󰕰"
-                    iconFontSize: desktopMenuWindow.s(15)
-                    textFontSize: desktopMenuWindow.s(12)
-                    buttonText: I18n.t("guide.display.widgets.open", "Widget redactor")
-                    accentColor: desktopMenuWindow.buttonColor
-                    bgOpacity: ThemeBackend.elementOpacity
-                    flatRest: true
-                    textColor: ThemeBackend.text
-                    onClicked: desktopMenuWindow.openRedactor("")
-                }
-
-                ClickButton {
-                    visible: !desktopMenuWindow.isWidgetMode
-                    width: parent.width
-                    height: desktopMenuWindow.s(29)
-                    cornerRadius: desktopMenuWindow.rowButtonRadius
-                    contentAlignment: Qt.AlignLeft
-                    horizontalPadding: desktopMenuWindow.s(10)
-                    buttonIcon: "󰏘"
-                    iconFontSize: desktopMenuWindow.s(15)
-                    textFontSize: desktopMenuWindow.s(12)
-                    buttonText: I18n.t("guide.tabs.theme", "Theme")
-                    accentColor: desktopMenuWindow.buttonColor
-                    bgOpacity: ThemeBackend.elementOpacity
-                    flatRest: true
-                    textColor: ThemeBackend.text
-                    onClicked: desktopMenuWindow.openGuide("theme")
-                }
-            }
-        }
-
-        Rectangle {
-            id: settingsBox
-            width: parent.width
-            height: settingsCol.implicitHeight + desktopMenuWindow.s(8)
-            color: "transparent"
-            radius: desktopMenuWindow.rowBoxRadius
-            clip: true
-
-            Column {
-                id: settingsCol
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.margins: desktopMenuWindow.s(4)
-
-                ClickButton {
-                    width: parent.width
-                    height: desktopMenuWindow.s(29)
-                    cornerRadius: desktopMenuWindow.rowButtonRadius
-                    contentAlignment: Qt.AlignLeft
-                    horizontalPadding: desktopMenuWindow.s(10)
-                    buttonIcon: "󰒓"
-                    iconFontSize: desktopMenuWindow.s(15)
-                    textFontSize: desktopMenuWindow.s(12)
-                    buttonText: I18n.t("widgets.guide.name", "Settings")
-                    accentColor: desktopMenuWindow.buttonColor
-                    bgOpacity: ThemeBackend.elementOpacity
-                    flatRest: true
-                    textColor: ThemeBackend.text
-                    onClicked: {
-                        if (desktopMenuWindow.isWidgetMode) {
-                            desktopMenuWindow.openGuide("display_widgets");
-                        } else {
-                            desktopMenuWindow.openGuide("");
+                        MouseArea {
+                            id: itemMa
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                DesktopMenuController.hide();
+                                const id = modelData.id;
+                                if (id === "wallpapers") ShellRouter.toggle("wallpaper");
+                                else if (id === "random_wall") desktopMenuWindow.shuffleWallpaper();
+                                else if (id === "edit_widgets") ShellRouter.toggle("settings", "widgets");
+                                else if (id === "theme_mode") Config.set("color_mode", desktopMenuWindow.isDark ? "light" : "dark");
+                                else if (id === "terminal") Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]);
+                                else if (id === "settings") ShellRouter.toggle("settings");
+                            }
                         }
                     }
                 }
