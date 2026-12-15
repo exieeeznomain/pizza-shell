@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Services.SystemTray
+import Quickshell.Services.UPower
 import "../reusables"
 import "../"
 
@@ -94,6 +95,8 @@ Item {
     property real openMenuX: 0
     property bool volumePopupOpen: false
     property int volumePopupX: 0
+    property bool batteryPopupOpen: false
+    property int batteryPopupX: 0
 
     function toggleMenu(idx, item) {
         if (openMenuIndex === idx) {
@@ -189,6 +192,170 @@ Item {
                                 root.openMenuIndex = -1;
                                 if (typeof fn === "function") fn();
                             }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    PopupWindow {
+        id: batteryPopup
+        visible: root.batteryPopupOpen
+        anchor.window: root.barWindow
+        anchor.rect.x: Math.max(8, Math.min((root.barWindow ? root.barWindow.width : 1920) - 292, root.batteryPopupX - 200))
+        anchor.rect.y: Math.round(root.height + 8)
+        implicitWidth: 280
+        implicitHeight: batPopCol.implicitHeight + 24
+        color: "transparent"
+
+        onVisibleChanged: if (!visible) root.batteryPopupOpen = false
+
+        Rectangle {
+            anchors.fill: parent
+            radius: 20
+            color: "transparent"
+
+            WallpaperBlur {
+                z: -1
+                anchors.fill: parent
+                opacity: 0.90
+                standalone: true
+                screenOverride: root.barWindow ? root.barWindow.screen : null
+                surfaceEnabled: batteryPopup.visible
+                radius: parent.radius
+            }
+
+            ColumnLayout {
+                id: batPopCol
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: 14
+                spacing: 8
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    Text {
+                        text: root.isRu ? "Аккумулятор" : "Battery"
+                        font.family: ThemeBackend.fontFamily
+                        font.weight: Font.Bold
+                        font.pixelSize: 13
+                        color: ThemeBackend.text
+                    }
+                    Item { Layout.fillWidth: true }
+                    Text {
+                        text: ((typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? SysData.batteryCapacity : 100) + "%"
+                        font.family: ThemeBackend.fontFamily
+                        font.weight: Font.DemiBold
+                        font.pixelSize: 13
+                        color: ThemeBackend.subtext0
+                    }
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    readonly property bool chg: typeof SysData !== "undefined" && SysData.isCharging
+                    text: root.isRu
+                        ? ("Источник питания: " + (chg ? "Адаптер питания" : "Аккумулятор"))
+                        : ("Power Source: " + (chg ? "Power Adapter" : "Battery"))
+                    font.family: ThemeBackend.fontFamily
+                    font.pixelSize: 12
+                    color: ThemeBackend.subtext0
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 1
+                    color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.10) : Qt.rgba(1, 1, 1, 0.14)
+                }
+
+                Text {
+                    text: root.isRu ? "Режим питания" : "Power Mode"
+                    font.family: ThemeBackend.fontFamily
+                    font.weight: Font.DemiBold
+                    font.pixelSize: 12
+                    color: ThemeBackend.subtext0
+                }
+
+                Repeater {
+                    model: PowerProfiles.hasPerformanceProfile ? [
+                        { label: root.isRu ? "Энергосбережение" : "Low Power", icon: "󰌪", prof: PowerProfile.PowerSaver },
+                        { label: root.isRu ? "Сбалансированный" : "Automatic", icon: "󰗑", prof: PowerProfile.Balanced },
+                        { label: root.isRu ? "Производительность" : "High Power", icon: "󰓅", prof: PowerProfile.Performance }
+                    ] : [
+                        { label: root.isRu ? "Энергосбережение" : "Low Power", icon: "󰌪", prof: PowerProfile.PowerSaver },
+                        { label: root.isRu ? "Сбалансированный" : "Automatic", icon: "󰗑", prof: PowerProfile.Balanced }
+                    ]
+
+                    delegate: Rectangle {
+                        required property var modelData
+                        readonly property bool isCur: PowerProfiles.profile === modelData.prof
+                        Layout.fillWidth: true
+                        height: 28
+                        radius: 8
+                        color: isCur ? "#0a84ff" : (pMa.containsMouse ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)) : "transparent")
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 10
+                            anchors.rightMargin: 10
+                            spacing: 8
+                            Text {
+                                text: modelData.icon
+                                font.family: ThemeBackend.iconFont
+                                font.pixelSize: 13
+                                color: isCur ? "#ffffff" : ThemeBackend.text
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: modelData.label
+                                font.family: ThemeBackend.fontFamily
+                                font.weight: Font.Medium
+                                font.pixelSize: 12
+                                color: isCur ? "#ffffff" : ThemeBackend.text
+                            }
+                        }
+
+                        MouseArea {
+                            id: pMa
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: PowerProfiles.profile = modelData.prof
+                        }
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 1
+                    color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.10) : Qt.rgba(1, 1, 1, 0.14)
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 26
+                    radius: 8
+                    color: batSetMa.containsMouse ? "#0a84ff" : "transparent"
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.left: parent.left
+                        anchors.leftMargin: 8
+                        text: root.isRu ? "Настройки аккумулятора..." : "Battery Settings..."
+                        font.family: ThemeBackend.fontFamily
+                        font.weight: Font.Medium
+                        font.pixelSize: 12
+                        color: batSetMa.containsMouse ? "#ffffff" : ThemeBackend.text
+                    }
+                    MouseArea {
+                        id: batSetMa
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            root.batteryPopupOpen = false;
+                            ShellRouter.toggle("settings", "idle");
                         }
                     }
                 }
@@ -505,9 +672,19 @@ Item {
             }
 
             Item {
+                id: batIconBtn
                 visible: typeof SysData !== "undefined" && !SystemInfo.isDesktop
-                width: batRow.implicitWidth + 4
+                width: batRow.implicitWidth + 8
                 height: root.height
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: parent.width
+                    height: 20
+                    radius: 10
+                    color: root.batteryPopupOpen
+                        ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.22))
+                        : "transparent"
+                }
                 Row {
                     id: batRow
                     anchors.centerIn: parent
@@ -569,7 +746,9 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         root.openMenuIndex = -1;
-                        ShellRouter.toggle("network", "wifi");
+                        root.volumePopupOpen = false;
+                        root.batteryPopupX = Math.round(batIconBtn.mapToItem(root, 0, 0).x);
+                        root.batteryPopupOpen = !root.batteryPopupOpen;
                     }
                 }
             }
@@ -620,7 +799,9 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         root.openMenuIndex = -1;
-                        ShellRouter.toggle("network", "wifi");
+                        root.volumePopupOpen = false;
+                        root.batteryPopupX = Math.round(batIconBtn.mapToItem(root, 0, 0).x);
+                        root.batteryPopupOpen = !root.batteryPopupOpen;
                     }
                 }
             }
