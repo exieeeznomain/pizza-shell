@@ -18,7 +18,7 @@ Item {
     readonly property bool isVertical: barWindow ? barWindow.isVertical : false
     readonly property bool barAtBottom: !!barWindow && barWindow.barPosition === "bottom"
     readonly property bool barAtRight: !!barWindow && barWindow.barPosition === "right"
-    readonly property bool isMacMenuBar: !isVertical && !barAtBottom && isFill && ThemeBackend.liquidGlass && barWindow && barWindow.barHeight <= 36
+    readonly property bool isMacMenuBar: true
     readonly property real mainSize: isVertical ? height : width
 
     property string barStyle: {

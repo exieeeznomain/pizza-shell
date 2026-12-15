@@ -70,24 +70,6 @@ SettingsBlob {
 
     SettingsRow {
         rootObj: section.tab.rootObj
-        settingId: "theme_macos_layout"
-        icon: "󰀵"
-        title: I18n.currentLang === "ru" ? "Режим macOS (1 в 1)" : "macOS Layout (1:1)"
-        description: I18n.currentLang === "ru"
-            ? "Переносит панель вверх, плавающий док вниз и включает Liquid Glass"
-            : "Moves menu bar to top, floating dock to bottom, and enables Liquid Glass"
-        searchKeywords: "macos layout top bar bottom dock floating liquid glass toggle"
-
-        Toggle {
-            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-            checked: section.macLayoutActive
-            accentColor: ThemeBackend.mauve
-            onToggled: section.setMacLayout(!section.macLayoutActive)
-        }
-    }
-
-    SettingsRow {
-        rootObj: section.tab.rootObj
         settingId: "color_mode"
         icon: "󰔎"
         title: I18n.t("guide.theme.mode.title", "Color mode")
