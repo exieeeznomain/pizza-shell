@@ -248,6 +248,9 @@ Item {
     Connections {
         target: ccLoader.item
         ignoreUnknownSignals: true
+        function onCloseRequested() {
+            root.controlCenterOpen = false;
+        }
         function onOpenChanged() {
             if (ccLoader.item && !ccLoader.item.open && root.controlCenterOpen) {
                 root.controlCenterOpen = false;

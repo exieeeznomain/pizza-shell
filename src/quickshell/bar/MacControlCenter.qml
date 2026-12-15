@@ -12,6 +12,7 @@ PopupWindow {
     property bool open: false
     property int anchorX: 1600
     property int anchorY: 36
+    signal closeRequested()
 
     visible: open
     anchor.window: barWindow
@@ -52,10 +53,9 @@ PopupWindow {
         }
     }
 
-    // Clear, refractive Liquid Glass surface
+    // Exact same Liquid Glass as desktop widgets (no harsh QML white borders)
     component GlassCard: Rectangle {
-        property color tintColor: ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.14)
-        property color rimColor: Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.32 : 0.58)
+        property color tintColor: "transparent"
         color: "transparent"
         WallpaperBlur {
             id: cardBlur
@@ -66,10 +66,6 @@ PopupWindow {
             screenOverride: ccPopup.barWindow ? ccPopup.barWindow.screen : null
             surfaceEnabled: ccPopup.open
             radius: parent.radius
-            blurStrength: 0.35
-            tint: 0.0
-            rim: 0.95
-            bezelSize: 20
         }
         Connections {
             target: ccPopup
@@ -80,8 +76,6 @@ PopupWindow {
             anchors.fill: parent
             radius: parent.radius
             color: parent.tintColor
-            border.width: 1
-            border.color: parent.rimColor
         }
     }
 
@@ -101,8 +95,8 @@ PopupWindow {
         Layout.preferredHeight: 56
         radius: 28
         tintColor: pillMa.containsMouse
-            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.30)
-            : (ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.14))
+            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.12 : 0.24)
+            : "transparent"
 
         RowLayout {
             anchors.fill: parent
@@ -152,6 +146,7 @@ PopupWindow {
 
         MouseArea {
             id: pillMa
+            z: 10
             anchors.fill: parent
             hoverEnabled: true
             acceptedButtons: Qt.LeftButton | Qt.RightButton
@@ -179,8 +174,8 @@ PopupWindow {
         height: btnSize
         radius: btnSize / 2
         tintColor: cMa.containsMouse
-            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.16 : 0.32)
-            : (active ? activeColor : (ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.14)))
+            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
+            : (active ? activeColor : "transparent")
 
         Text {
             anchors.centerIn: parent
@@ -192,6 +187,7 @@ PopupWindow {
 
         MouseArea {
             id: cMa
+            z: 10
             anchors.fill: parent
             hoverEnabled: true
             acceptedButtons: Qt.LeftButton | Qt.RightButton
@@ -233,7 +229,7 @@ PopupWindow {
                         ccPopup.wifiOn = !ccPopup.wifiOn;
                         Quickshell.execDetached(["nmcli", "radio", "wifi", ccPopup.wifiOn ? "on" : "off"]);
                     }
-                    onRightClicked: { ccPopup.open = false; ShellRouter.toggle("settings"); }
+                    onRightClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings"); }
                 }
 
                 GlassPill {
@@ -242,7 +238,7 @@ PopupWindow {
                     subtitle: ccPopup.isRu ? "Экран" : "Screen"
                     active: false
                     onClicked: {
-                        ccPopup.open = false;
+                        ccPopup.closeRequested();
                         Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]);
                     }
                 }
@@ -272,7 +268,7 @@ PopupWindow {
                         btnSize: 56
                         icon: "󰆍"
                         onClicked: {
-                            ccPopup.open = false;
+                            ccPopup.closeRequested();
                             Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]);
                         }
                     }
@@ -408,7 +404,7 @@ PopupWindow {
                     title: ccPopup.isRu ? "Обои" : "Wallpapers"
                     subtitle: ccPopup.isRu ? "Выбрать" : "Auto"
                     active: false
-                    onClicked: { ccPopup.open = false; ShellRouter.toggle("settings", "wallpaper"); }
+                    onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
                 }
 
                 GlassPill {
@@ -420,7 +416,7 @@ PopupWindow {
                         ccPopup.btOn = !ccPopup.btOn;
                         Quickshell.execDetached(["bluetoothctl", "power", ccPopup.btOn ? "on" : "off"]);
                     }
-                    onRightClicked: { ccPopup.open = false; ShellRouter.toggle("settings"); }
+                    onRightClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings"); }
                 }
             }
         }
@@ -604,8 +600,8 @@ PopupWindow {
             implicitHeight: 30
             radius: 15
             tintColor: editMa.containsMouse
-                ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.16 : 0.30)
-                : (ccPopup.isDark ? Qt.rgba(0, 0, 0, 0.16) : Qt.rgba(1, 1, 1, 0.16))
+                ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.14 : 0.26)
+                : "transparent"
 
             Text {
                 id: editLbl
@@ -622,7 +618,7 @@ PopupWindow {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onClicked: { ccPopup.open = false; ShellRouter.toggle("settings"); }
+                onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings"); }
             }
         }
     }
