@@ -11,7 +11,14 @@ GuideTab {
     id: keybindsTabRoot
 
     readonly property bool isRu: typeof I18n !== "undefined" && I18n.currentLang === "ru"
-    readonly property string keybindsPath: Quickshell.env("HOME") + "/.config/niri/config/keybinds.kdl"
+    readonly property string activeCompositor: typeof Compositor !== "undefined" ? Compositor.name : "niri"
+    readonly property string keybindsPath: {
+        const home = Quickshell.env("HOME");
+        if (activeCompositor === "hyprland") return home + "/.config/hypr/pizza-shell.conf";
+        if (activeCompositor === "mango") return home + "/.config/mango/pizza-shell.conf";
+        if (activeCompositor === "sway") return home + "/.config/sway/pizza-shell.conf";
+        return home + "/.config/niri/config/keybinds.kdl";
+    }
     property string searchQuery: ""
     property var parsedSections: []
 
@@ -98,9 +105,29 @@ GuideTab {
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i].trim();
             if (line === "" || line === "binds {" || line === "}") continue;
-            if (line.startsWith("//")) {
+            if (line.startsWith("//") || line.startsWith("#")) {
                 if (current.items.length > 0) sections.push(current);
-                current = { title: friendlyCategory(line.slice(2)), items: [] };
+                current = { title: friendlyCategory(line.replace(/^(\/\/|#)\s*/, "")), items: [] };
+                continue;
+            }
+            if (keybindsTabRoot.activeCompositor === "hyprland" || keybindsTabRoot.activeCompositor === "mango") {
+                const mh = line.match(/^bind[a-z]*\s*=\s*([^,]+),\s*([^,]+),\s*(.+)$/);
+                if (mh) {
+                    const mods = mh[1].trim().replace(/\s+/g, "+");
+                    const key = mh[2].trim();
+                    const combo = mods !== "" ? (mods + "+" + key) : key;
+                    const act = mh[3].trim();
+                    current.items.push({ combo: combo, keys: combo.split("+"), title: friendlyAction(act), rawAction: act });
+                }
+                continue;
+            }
+            if (keybindsTabRoot.activeCompositor === "sway") {
+                const ms = line.match(/^bindsym(?:\s+--[a-z-]+)*\s+(\S+)\s+(.+)$/);
+                if (ms) {
+                    const combo = ms[1].trim();
+                    const act = ms[2].trim();
+                    current.items.push({ combo: combo, keys: combo.split("+"), title: friendlyAction(act), rawAction: act });
+                }
                 continue;
             }
             const m = line.match(/^([A-Za-z0-9_+]+)(?:\s+[^\{]+)?\s*\{\s*(.+?)\s*;?\s*\}$/);
