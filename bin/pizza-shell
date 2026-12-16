@@ -2,6 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+export PATH="${SCRIPT_DIR}:${HOME}/.local/bin:${PATH}"
 SHELL_QML="${SCRIPT_DIR}/../src/quickshell/Shell.qml"
 
 case "${1:-}" in

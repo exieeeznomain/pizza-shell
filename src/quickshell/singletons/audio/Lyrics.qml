@@ -40,8 +40,8 @@ Item {
     function getMemCache() {
         try {
             if (typeof globalThis !== "undefined" && globalThis) {
-                if (!globalThis._pizza-shellLyrics) globalThis._pizza-shellLyrics = {};
-                return globalThis._pizza-shellLyrics;
+                if (!globalThis._pizzaShellLyrics) globalThis._pizzaShellLyrics = {};
+                return globalThis._pizzaShellLyrics;
             }
         } catch(e) {}
         if (!root.localCache) root.localCache = {};

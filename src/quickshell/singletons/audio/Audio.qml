@@ -43,7 +43,7 @@ Singleton {
         objects: root.trackedNodes
     }
 
-    function isPizza ShellStream(node) {
+    function isPizzaShellStream(node) {
         if (!node || !node.properties) return false;
         let p = node.properties;
         let appId = p["application.id"] || "";
@@ -81,7 +81,7 @@ Singleton {
         for (const n of root.pipewireNodes()) {
             if (n.isStream && n.audio
                 && n.properties?.["application.id"] !== "org.PulseAudio.pavucontrol"
-                && !isPizza ShellStream(n)) {
+                && !isPizzaShellStream(n)) {
                 arr.push(n);
             }
         }
