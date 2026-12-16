@@ -705,12 +705,20 @@ PopupWindow {
                                 cursorShape: Qt.PointingHandCursor
                                 onPressed: mouse => {
                                     ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
-                                    Quickshell.execDetached(["brightnessctl", "set", Math.round(ccPopup.briVal * 100) + "%"]);
+                                    if (typeof Brightness !== "undefined" && typeof Brightness.set === "function") {
+                                        Brightness.set(Math.round(ccPopup.briVal * 100));
+                                    } else {
+                                        Quickshell.execDetached(["serpantinum-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
+                                    }
                                 }
                                 onPositionChanged: mouse => {
                                     if (pressed) {
                                         ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
-                                        Quickshell.execDetached(["brightnessctl", "set", Math.round(ccPopup.briVal * 100) + "%"]);
+                                        if (typeof Brightness !== "undefined" && typeof Brightness.set === "function") {
+                                            Brightness.set(Math.round(ccPopup.briVal * 100));
+                                        } else {
+                                            Quickshell.execDetached(["serpantinum-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
+                                        }
                                     }
                                 }
                             }
