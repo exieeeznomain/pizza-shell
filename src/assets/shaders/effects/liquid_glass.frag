@@ -50,7 +50,7 @@ layout(std140, binding = 0) uniform buf {
 
 layout(binding = 1) uniform sampler2D src;
 
-const int TAPS = 24;
+const int TAPS = 12;
 const float GOLDEN = 2.39996323;
 const float GRAIN = 0.002;
 

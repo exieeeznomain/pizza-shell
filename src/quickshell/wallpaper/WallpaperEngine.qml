@@ -694,8 +694,8 @@ ShellRoot {
                             asynchronous: true
                             visible: !barWindow.isVideoA && barWindow.pathA !== ""
                             cache: false
-                            sourceSize.width: parent.width > 0 ? Math.ceil(parent.width * (Screen.devicePixelRatio || 1)) : 0
-                            sourceSize.height: parent.height > 0 ? Math.ceil(parent.height * (Screen.devicePixelRatio || 1)) : 0
+                            sourceSize.width: parent.width > 0 ? Math.min(1920, Math.ceil(parent.width * (Screen.devicePixelRatio || 1))) : 0
+                            sourceSize.height: parent.height > 0 ? Math.min(1080, Math.ceil(parent.height * (Screen.devicePixelRatio || 1))) : 0
                         }
 
                         Loader {
@@ -776,8 +776,8 @@ ShellRoot {
                             asynchronous: true
                             visible: !barWindow.isVideoB && barWindow.pathB !== ""
                             cache: false
-                            sourceSize.width: parent.width > 0 ? Math.ceil(parent.width * (Screen.devicePixelRatio || 1)) : 0
-                            sourceSize.height: parent.height > 0 ? Math.ceil(parent.height * (Screen.devicePixelRatio || 1)) : 0
+                            sourceSize.width: parent.width > 0 ? Math.min(1920, Math.ceil(parent.width * (Screen.devicePixelRatio || 1))) : 0
+                            sourceSize.height: parent.height > 0 ? Math.min(1080, Math.ceil(parent.height * (Screen.devicePixelRatio || 1))) : 0
                         }
 
                         Loader {

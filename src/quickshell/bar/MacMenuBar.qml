@@ -19,7 +19,7 @@ Item {
 
     property date now: new Date()
     Timer {
-        interval: 1000
+        interval: 10000
         running: root.visible
         repeat: true
         onTriggered: root.now = new Date()
