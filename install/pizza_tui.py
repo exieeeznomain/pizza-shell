@@ -77,7 +77,7 @@ def render_logo():
                 if rgba:
                     cols = 24
                     rows = 12
-                    sampled = logo_pixel._sample_rgba(rgba, rgba[0], rgba[1], cols, rows * 2)
+                    sampled = logo_pixel._sample_rgba(rgba[2], rgba[0], rgba[1], cols, rows * 2)
                     pixels = sampled[2] if isinstance(sampled, tuple) else sampled
                     for ry in range(rows):
                         row_str = []
