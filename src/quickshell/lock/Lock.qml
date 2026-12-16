@@ -64,9 +64,15 @@ Scope {
         root.defaultPamConfig = pam.config;
         noFpPamBuilder.running = true;
         pamServiceProbe.running = true;
+        if (typeof ShellRouter !== "undefined" && typeof ShellRouter.registerLock === "function") {
+            ShellRouter.registerLock(root);
+        }
     }
 
     Component.onDestruction: {
+        if (typeof ShellRouter !== "undefined" && typeof ShellRouter.unregisterLock === "function") {
+            ShellRouter.unregisterLock(root);
+        }
         Quickshell.execDetached(["rm", "-f", Caching.getRunDir("lock") + "/locked"]);
     }
 
@@ -457,18 +463,6 @@ Scope {
         }
         function restartAuth(): void {
             if (rootLock.locked) root.restartAuth();
-        }
-    }
-
-    Component.onCompleted: {
-        if (typeof ShellRouter !== "undefined" && typeof ShellRouter.registerLock === "function") {
-            ShellRouter.registerLock(root);
-        }
-    }
-
-    Component.onDestruction: {
-        if (typeof ShellRouter !== "undefined" && typeof ShellRouter.unregisterLock === "function") {
-            ShellRouter.unregisterLock(root);
         }
     }
 
