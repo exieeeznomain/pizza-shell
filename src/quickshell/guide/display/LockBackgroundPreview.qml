@@ -67,7 +67,10 @@ Item {
             visible: opacity > 0 && source !== ""
             opacity: preview.tab.customBackgroundActive ? 0.0 : 1.0
             Behavior on opacity { NumberAnimation { duration: 250 } }
-            source: (opacity > 0 || !preview.tab.customBackgroundActive) && preview.wallpaperPath !== "" && !preview.wallpaperIsVideo ? "file://" + preview.wallpaperPath : ""
+            source: {
+                let p = (!preview.tab.customBackgroundActive ? (preview.wallpaperPath || preview.shownPath) : "");
+                return (p !== "" && !preview.wallpaperIsVideo) ? ("file://" + p) : "";
+            }
             fillMode: Image.PreserveAspectCrop
             asynchronous: true
             smooth: true
@@ -178,7 +181,8 @@ Item {
 
         Switch {
             Layout.preferredHeight: rootObj.s(32)
-            Layout.preferredWidth: rootObj.s(220)
+            Layout.preferredWidth: rootObj.s(200)
+            Layout.minimumWidth: rootObj.s(170)
             accentColor: ThemeBackend.mauve
             baseColor: ThemeBackend.surface0
             textColor: ThemeBackend.text
@@ -193,31 +197,32 @@ Item {
             onToggled: (idx) => preview.tab.setBackgroundMode(idx === 0 ? "follow" : "custom")
         }
 
-        Item { Layout.fillWidth: true }
-
         ColumnLayout {
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             spacing: rootObj.s(1)
+            clip: true
 
             Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignRight
                 text: preview.shownPath === "" ? I18n.t("guide.display.lockscreen.background.none", "No background selected") : (preview.shownPath.split("/").pop() || preview.shownPath)
                 font.family: ThemeBackend.fontFamily
                 font.pixelSize: rootObj.s(12)
                 font.weight: Font.Bold
                 color: "#ffffff"
-                Layout.alignment: Qt.AlignRight
-                elide: Text.ElideLeft
-                Layout.maximumWidth: rootObj.s(320)
+                elide: Text.ElideMiddle
             }
 
             Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignRight
                 text: Caching.home !== "" ? preview.shownPath.replace(Caching.home, "~") : preview.shownPath
                 font.family: ThemeBackend.fontFamily
                 font.pixelSize: rootObj.s(10)
                 color: Qt.rgba(1, 1, 1, 0.75)
-                Layout.alignment: Qt.AlignRight
-                elide: Text.ElideLeft
-                Layout.maximumWidth: rootObj.s(320)
+                elide: Text.ElideMiddle
                 visible: text !== ""
             }
         }

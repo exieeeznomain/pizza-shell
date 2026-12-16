@@ -25,7 +25,7 @@ DisplayLockscreenState {
 
                 ClickButton {
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                    maxWidth: rootObj.s(160)
+                    maxWidth: rootObj.s(250)
                     implicitHeight: rootObj.s(32)
                     cornerRadius: ThemeBackend.borderRadius
                     buttonText: I18n.t("guide.display.lockscreen.edit.button", "Edit lock screen")
