@@ -1,113 +1,190 @@
 import QtQuick
-import QtQuick.Window
+import QtQuick.Layouts
+import QtQuick.Effects
 import "../"
 import "../reusables"
-import "redactor"
-import "redactor/elements"
 
 Item {
     id: dashboard
     required property var screenRoot
-    readonly property var passwordInput: panelView.passwordInput ? panelView.passwordInput : (fallbackPassword.item ? fallbackPassword.item.input : null)
-
-    readonly property real fit: Math.min(width / LockLayoutStore.refW, height / LockLayoutStore.refH)
-    readonly property real coreWidth: Math.min(LockLayoutStore.panelW, screenRoot.s(440))
-    readonly property real shellWidth: dashboard.coreWidth + screenRoot.wingsReveal * (LockLayoutStore.panelW - dashboard.coreWidth)
-    readonly property real panelLeft: LockLayoutStore.panelX >= 0 ? LockLayoutStore.panelX : (LockLayoutStore.refW - LockLayoutStore.panelW) / 2
-    readonly property real panelTop: LockLayoutStore.panelY >= 0 ? LockLayoutStore.panelY : (LockLayoutStore.refH - LockLayoutStore.panelH) / 2
+    readonly property alias passwordInput: passField
 
     anchors.fill: parent
 
-    Item {
-        width: LockLayoutStore.refW
-        height: LockLayoutStore.refH
-        anchors.centerIn: parent
-        scale: dashboard.fit
-
-        Rectangle {
-            id: mainDashboardShellShadow
-            x: mainDashboardShell.x
-            y: mainDashboardShell.y + screenRoot.s(1.5)
-            width: mainDashboardShell.width
-            height: mainDashboardShell.height
-            radius: mainDashboardShell.radius
-            color: Qt.rgba(0, 0, 0, 0.14 * LockLayoutStore.panelOpacity)
-            opacity: mainDashboardShell.opacity
-            scale: mainDashboardShell.scale
-            visible: mainDashboardShell.visible
-            transform: Scale {
-                origin.x: mainDashboardShell.width / 2
-                origin.y: mainDashboardShell.height / 2
-                xScale: screenRoot.isUnlocking ? screenRoot.foldScaleX : 1.0
-                yScale: screenRoot.isUnlocking ? screenRoot.foldScaleY : 1.0
-            }
-        }
-
-        Rectangle {
-            id: mainDashboardShell
-            x: dashboard.panelLeft + (LockLayoutStore.panelW - dashboard.shellWidth) / 2
-            y: dashboard.panelTop + (screenRoot.inputActive ? 0 : screenRoot.s(90))
-            width: dashboard.shellWidth
-            height: LockLayoutStore.panelH
-            radius: ThemeBackend.borderRadius * 1.5
-            color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * LockLayoutStore.panelOpacity)
-            clip: true
-
-            opacity: screenRoot.centerReveal
-            scale: 0.92 + (screenRoot.centerReveal * 0.08)
-            visible: opacity > 0.01
-
-            transform: Scale {
-                origin.x: mainDashboardShell.width / 2
-                origin.y: mainDashboardShell.height / 2
-                xScale: screenRoot.isUnlocking ? screenRoot.foldScaleX : 1.0
-                yScale: screenRoot.isUnlocking ? screenRoot.foldScaleY : 1.0
-            }
-
-            Behavior on y { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-
-            WallpaperBlur {
-                z: -1
-                anchors.fill: parent
-                radius: mainDashboardShell.radius
-                opacity: LockLayoutStore.panelOpacity
-                screenOverride: screenRoot.surface.screen
-                useSnapshot: true
-            }
-
-            LockLayoutView {
-                id: panelView
-                x: (mainDashboardShell.width - LockLayoutStore.panelW) / 2
-                width: LockLayoutStore.panelW
-                height: LockLayoutStore.panelH
-                scope: "panel"
-                reveal: screenRoot.wingsReveal
-                coreLeft: (LockLayoutStore.panelW - dashboard.coreWidth) / 2
-                coreRight: (LockLayoutStore.panelW + dashboard.coreWidth) / 2
-                ctx: dashboard.screenRoot
-            }
-        }
-    }
-
-    Loader {
-        id: fallbackPassword
-        active: panelView.passwordInput === null
-        width: screenRoot.s(380)
-        height: screenRoot.s(44)
+    ColumnLayout {
+        id: loginStack
+        anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        y: parent.height / 2
-        visible: screenRoot.centerReveal > 0.01
-        sourceComponent: LockPasswordElement { ctx: dashboard.screenRoot }
+        anchors.bottomMargin: screenRoot.s(76)
+        spacing: screenRoot.s(10)
 
-        onLoaded: item.ctx = Qt.binding(() => dashboard.screenRoot)
+        transform: Scale {
+            origin.x: loginStack.width / 2
+            origin.y: loginStack.height / 2
+            xScale: screenRoot.isUnlocking ? screenRoot.foldScaleX : 1.0
+            yScale: screenRoot.isUnlocking ? screenRoot.foldScaleY : 1.0
+        }
+
+        // Circular User Avatar
+        Item {
+            Layout.alignment: Qt.AlignHCenter
+            width: screenRoot.s(48)
+            height: screenRoot.s(48)
+
+            Rectangle {
+                anchors.fill: parent
+                radius: width / 2
+                color: Qt.rgba(1, 1, 1, 0.22)
+                border.width: 1
+                border.color: Qt.rgba(1, 1, 1, 0.35)
+                visible: avatarImg.status !== Image.Ready
+
+                Text {
+                    anchors.centerIn: parent
+                    text: (screenRoot.currentUser || "U").charAt(0).toUpperCase()
+                    font.family: ThemeBackend.sfProFont
+                    font.pixelSize: screenRoot.s(20)
+                    font.weight: Font.DemiBold
+                    color: "#ffffff"
+                }
+            }
+
+            Image {
+                id: avatarImg
+                anchors.fill: parent
+                source: screenRoot.faceIconPath
+                fillMode: Image.PreserveAspectCrop
+                smooth: true
+                mipmap: true
+                visible: false
+            }
+
+            MultiEffect {
+                anchors.fill: avatarImg
+                source: avatarImg
+                visible: avatarImg.status === Image.Ready
+                maskEnabled: true
+                maskSource: ShaderEffectSource {
+                    sourceItem: Rectangle {
+                        width: screenRoot.s(48)
+                        height: screenRoot.s(48)
+                        radius: width / 2
+                    }
+                }
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                radius: width / 2
+                color: "transparent"
+                border.width: 1
+                border.color: Qt.rgba(1, 1, 1, 0.30)
+            }
+        }
+
+        // Username
+        Text {
+            Layout.alignment: Qt.AlignHCenter
+            text: screenRoot.currentUser
+            font.family: ThemeBackend.sfProFont
+            font.pixelSize: screenRoot.s(14)
+            font.weight: Font.DemiBold
+            color: "#ffffff"
+            style: Text.Raised
+            styleColor: Qt.rgba(0, 0, 0, 0.30)
+        }
+
+        // Translucent macOS Password Pill
+        RowLayout {
+            Layout.alignment: Qt.AlignHCenter
+            spacing: screenRoot.s(8)
+
+            PasswordInput {
+                id: passField
+                implicitWidth: screenRoot.s(196)
+                implicitHeight: screenRoot.s(30)
+                lockBoxColor: Qt.rgba(1, 1, 1, 0.28)
+                baseColor: Qt.rgba(1, 1, 1, 0.22)
+                hoverColor: Qt.rgba(1, 1, 1, 0.26)
+                focusColor: Qt.rgba(1, 1, 1, 0.26)
+                activeColor: Qt.rgba(1, 1, 1, 0.28)
+                accentColor: Qt.rgba(1, 1, 1, 0.45)
+                textColor: "#ffffff"
+                subTextColor: Qt.rgba(1, 1, 1, 0.65)
+                errorColor: "#ff6961"
+                busyColor: Qt.rgba(1, 1, 1, 0.70)
+                cornerRadius: screenRoot.s(15)
+                horizontalPadding: screenRoot.s(14)
+                fontFamily: ThemeBackend.sfProFont
+                fontPixelSize: screenRoot.s(12)
+                horizontalAlignment: TextInput.AlignLeft
+                placeholderText: I18n.currentLang === "ru" ? "Введите пароль" : "Enter Password"
+                showCaret: true
+                enabled: !screenRoot.isPlayingIntro && !screenRoot.isUnlocking
+                hasError: screenRoot.lockUI.failed
+                isBusy: screenRoot.lockUI.authenticating
+                isWidgetVisible: screenRoot.rootLock.locked
+
+                onActiveFocusChanged: {
+                    if (!activeFocus && screenRoot.rootLock.locked && !screenRoot.isUnlocking) {
+                        Qt.callLater(screenRoot.restoreFocus);
+                    }
+                }
+
+                onAccepted: (finalText) => {
+                    screenRoot.lockUI.submitPassword(finalText);
+                }
+
+                Component.onCompleted: {
+                    passField.text = screenRoot.lockUI.passwordText;
+                }
+
+                Connections {
+                    target: screenRoot.lockUI
+                    function onPasswordTextChanged() {
+                        if (passField.text !== screenRoot.lockUI.passwordText) {
+                            passField.text = screenRoot.lockUI.passwordText;
+                        }
+                    }
+                }
+
+                onCleared: {
+                    screenRoot.lockUI.passwordText = "";
+                }
+
+                onTextEdited: (newText) => {
+                    screenRoot.lockUI.passwordText = newText;
+                    if (!screenRoot.inputActive) screenRoot.inputActive = true;
+                }
+            }
+        }
+
+        // Helper / status label below password pill
+        Text {
+            Layout.alignment: Qt.AlignHCenter
+            text: {
+                if (screenRoot.lockUI.failed) {
+                    return I18n.currentLang === "ru" ? "Неверный пароль" : "Incorrect password";
+                }
+                if (screenRoot.lockUI.authenticating) {
+                    return I18n.currentLang === "ru" ? "Проверка..." : "Unlocking...";
+                }
+                return I18n.currentLang === "ru" ? "Нажмите Enter для входа" : "Touch ID or Enter Password";
+            }
+            font.family: ThemeBackend.sfProFont
+            font.pixelSize: screenRoot.s(11)
+            color: screenRoot.lockUI.failed ? "#ff8a80" : Qt.rgba(1, 1, 1, 0.78)
+            style: Text.Raised
+            styleColor: Qt.rgba(0, 0, 0, 0.30)
+        }
     }
 
     Connections {
         target: screenRoot.lockUI
         function onFailedChanged() {
-            if (screenRoot.lockUI.failed && dashboard.passwordInput) {
-                dashboard.passwordInput.triggerShake();
-                dashboard.passwordInput.clear();
+            if (screenRoot.lockUI.failed) {
+                passField.triggerShake();
+                passField.clear();
                 screenRoot.restoreFocus();
             }
         }
