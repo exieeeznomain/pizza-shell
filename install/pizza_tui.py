@@ -191,6 +191,18 @@ def draw_menu(mode_idx, cursor_idx, opts, compositors, comp_idx, cached_logo=Non
 
 
 def run_steps(mode_idx, opts, compositor, preview=False):
+    if not preview and mode_idx == 0 and (opts[0]["checked"] or opts[2]["checked"]):
+        clear()
+        print()
+        render_logo()
+        print()
+        msg = "Для установки пакетов и настройки PAM требуются права sudo:"
+        print(center_line(f"{WHITE}{msg}{RESET}", len(msg)))
+        print()
+        show_cursor()
+        subprocess.run(["sudo", "-v"], check=False)
+        hide_cursor()
+
     clear()
     print()
     render_logo()
