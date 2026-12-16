@@ -629,10 +629,6 @@ FocusScope {
                 id: dashboard
                 screenRoot: lockScreenRoot
             }
-
-            LockPowerControls {
-                screenRoot: lockScreenRoot
-            }
     }
     }
 

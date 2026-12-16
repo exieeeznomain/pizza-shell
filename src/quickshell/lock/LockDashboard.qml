@@ -31,12 +31,13 @@ Item {
             width: screenRoot.s(220)
             height: screenRoot.s(36)
             radius: height / 2
-            color: passField.hasFocus ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(1, 1, 1, 0.16)
-            border.width: passField.hasFocus ? 2 : 1
+            readonly property bool focusedState: passField.hasFocus || passField.activeFocus || (screenRoot.rootLock.locked && !screenRoot.isUnlocking)
+            color: focusedState ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(1, 1, 1, 0.16)
+            border.width: focusedState ? 2 : 1
             border.color: screenRoot.lockUI.failed
                 ? "#ff6961"
-                : (passField.hasFocus ? Qt.rgba(1, 1, 1, 0.85) : Qt.rgba(1, 1, 1, 0.32))
-            scale: passField.hasFocus ? 1.04 : 1.0
+                : (focusedState ? Qt.rgba(1, 1, 1, 0.85) : Qt.rgba(1, 1, 1, 0.32))
+            scale: focusedState ? 1.04 : 1.0
 
             Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack; easing.overshoot: 1.4 } }
             Behavior on color { ColorAnimation { duration: 160 } }
