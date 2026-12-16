@@ -27,7 +27,7 @@ Item {
 
     Timer {
         id: lockDelayTimer
-        interval: 60
+        interval: 150
         repeat: false
         onTriggered: PizzaCore.lockScreen()
     }

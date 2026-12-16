@@ -86,53 +86,15 @@ Item {
             color: Qt.rgba(1, 1, 1, 0.90)
         }
 
-        Item {
+        Text {
             Layout.alignment: Qt.AlignHCenter
-            implicitWidth: clockMask.implicitWidth
-            implicitHeight: clockMask.implicitHeight
-
-            WallpaperBlur {
-                id: clockGlassBg
-                anchors.fill: parent
-                screenOverride: screenRoot.surface.screen
-                useSnapshot: true
-                standalone: true
-                surfaceEnabled: true
-                blurStrength: 0.75
-                rim: 0.9
-                visible: false
-            }
-
-            Text {
-                id: clockMask
-                anchors.centerIn: parent
-                text: Qt.formatTime(clockModule.currentTime, "HH:mm")
-                font.family: ThemeBackend.sfProFont
-                font.pixelSize: screenRoot.s(108)
-                font.weight: Font.Bold
-                font.letterSpacing: -screenRoot.s(2)
-                lineHeight: 0.92
-                color: "#ffffff"
-                visible: false
-            }
-
-            MultiEffect {
-                anchors.fill: clockMask
-                source: clockGlassBg
-                maskEnabled: true
-                maskSource: clockMask
-                maskThresholdMin: 0.3
-                maskSpreadAtMin: 0.5
-            }
-
-            // Frosted Liquid Glass tint over clock digits
-            Text {
-                anchors.centerIn: parent
-                text: clockMask.text
-                font: clockMask.font
-                lineHeight: clockMask.lineHeight
-                color: Qt.rgba(0.84, 0.96, 1.0, 0.55)
-            }
+            text: Qt.formatTime(clockModule.currentTime, "HH:mm")
+            font.family: ThemeBackend.sfProFont
+            font.pixelSize: screenRoot.s(108)
+            font.weight: Font.Bold
+            font.letterSpacing: -screenRoot.s(2)
+            lineHeight: 0.92
+            color: Qt.rgba(0.86, 0.96, 1.0, 0.62)
         }
     }
 }

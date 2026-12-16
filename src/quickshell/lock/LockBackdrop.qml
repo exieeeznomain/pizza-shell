@@ -38,9 +38,9 @@ Item {
             anchors.fill: parent
             source: screenRoot.wallpaperSource
             fillMode: Image.PreserveAspectCrop
-            asynchronous: false
+            asynchronous: true
             cache: true
-            sourceSize: Qt.size(Math.ceil(parent.width * (Screen.devicePixelRatio || 1)), Math.ceil(parent.height * (Screen.devicePixelRatio || 1)))
+            sourceSize: Qt.size(Math.min(2560, Math.ceil(parent.width)), Math.min(1440, Math.ceil(parent.height)))
             onStatusChanged: {
                 if (status === Image.Error) {
                     let defaultPath = "file://" + Caching.getCacheDir("wallpaper") + "/current_wallpaper.png";
@@ -85,9 +85,9 @@ Item {
             anchors.fill: parent
             source: screenRoot.wallpaperSource
             fillMode: Image.PreserveAspectCrop
-            asynchronous: false
+            asynchronous: true
             cache: true
-            sourceSize: Qt.size(Math.ceil(parent.width * (Screen.devicePixelRatio || 1)), Math.ceil(parent.height * (Screen.devicePixelRatio || 1)))
+            sourceSize: Qt.size(Math.min(2560, Math.ceil(parent.width)), Math.min(1440, Math.ceil(parent.height)))
 
             Component.onCompleted: if (status === Image.Ready || String(source) === "") backdrop.wallpaperSettled = true
 
