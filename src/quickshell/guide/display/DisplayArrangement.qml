@@ -14,10 +14,10 @@ Rectangle {
     readonly property real originX: (scene.width - spanX * ratio)/2 - leftEdge * ratio
     readonly property real originY: (scene.height - spanY * ratio)/2 - topEdge * ratio
     Layout.fillWidth: true
-    implicitHeight: tab.rootObj.s(219)
-    radius: tab.rootObj.s(15)
-    color: ThemeBackend.isLight ? "#68ffffff" : "#42000000"
-    border.color: Qt.alpha(ThemeBackend.text, 0.10)
+    implicitHeight: tab.rootObj.s(210)
+    radius: tab.rootObj.s(12)
+    color: ThemeBackend.isLight ? Qt.alpha("#000000", 0.03) : Qt.alpha("#ffffff", 0.03)
+    border.width: 0
 
     function drop(output, dx, dy) {
         const r = output.logical;
@@ -70,37 +70,27 @@ Rectangle {
                 width: Math.max(4,rect.width*map.ratio-4)
                 height: Math.max(4,rect.height*map.ratio-4)
                 z: drag.pressed ? 2 : 1
-                radius: 8
-                color: "#14161e"
-                border.width: chosen ? 3 : 1
-                border.color: chosen ? "#48aaff" : "#708899aa"
+                radius: 7
+                color: ThemeBackend.isLight ? "#e6e8ee" : "#1c1e24"
+                border.width: chosen ? 2 : 1
+                border.color: chosen ? ThemeBackend.text : Qt.alpha(ThemeBackend.text, 0.18)
                 Rectangle {
-                    anchors.fill: parent
-                    anchors.margins: 5
-                    radius: 4
-                    gradient: Gradient {
-                        GradientStop { position: 0; color: "#348aff" }
-                        GradientStop { position: 0.65; color: "#3447ad" }
-                        GradientStop { position: 1; color: "#562d86" }
-                    }
-                    Rectangle {
-                        visible: screenTile.modelData.primary
-                        anchors { top: parent.top; left: parent.left; right: parent.right }
-                        height: 5
-                        radius: 2
-                        color: "white"
-                    }
-                    Text {
-                        anchors.centerIn: parent
-                        width: parent.width-6
-                        horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
-                        text: screenTile.modelData.name
-                        color: "white"
-                        font.family: ThemeBackend.sfProFont
-                        font.weight: Font.DemiBold
-                        font.pixelSize: map.tab.rootObj.s(12)
-                    }
+                    visible: screenTile.modelData.primary
+                    anchors { top: parent.top; left: parent.left; right: parent.right; margins: 4 }
+                    height: 3
+                    radius: 1.5
+                    color: Qt.alpha(ThemeBackend.text, 0.65)
+                }
+                Text {
+                    anchors.centerIn: parent
+                    width: parent.width - 10
+                    horizontalAlignment: Text.AlignHCenter
+                    elide: Text.ElideRight
+                    text: screenTile.modelData.name
+                    color: ThemeBackend.text
+                    font.family: ThemeBackend.sfProFont
+                    font.weight: Font.DemiBold
+                    font.pixelSize: map.tab.rootObj.s(12)
                 }
                 MouseArea {
                     id: drag

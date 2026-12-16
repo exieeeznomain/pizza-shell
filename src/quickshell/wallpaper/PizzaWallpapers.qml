@@ -155,7 +155,7 @@ Item {
 
     Process {
         id: macosProc
-        command: ["/home/exieeez/Project/pizza-shell/bin/pizza-wallpapers", "--json", "/home/exieeez/Project/pizza-shell/src/assets/wallpapers/macos"]
+        command: [Caching.srcDir + "/../bin/pizza-wallpapers", "--json", Caching.srcDir + "/assets/wallpapers/macos"]
         stdout: StdioCollector {
             onStreamFinished: {
                 try {

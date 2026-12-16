@@ -24,16 +24,8 @@ Rectangle {
     property real currentTemp: monSettings && monSettings.temperature !== undefined ? monSettings.temperature : 50
     property real currentScale: modelData.scale !== undefined ? modelData.scale : 1.0
 
-    readonly property color cardTint: monitorPowered ? Qt.alpha(ThemeBackend.surface0, 0.4) : Qt.darker(Qt.alpha(ThemeBackend.surface0, 0.4), 1.1)
-    color: monDelegateGlass.active ? "transparent" : cardTint
-
-    GlassFill {
-        id: monDelegateGlass
-        anchors.fill: parent
-        radius: parent.radius
-        tintColor: monDelegate.cardTint
-        tintAmount: 0.25
-    }
+    readonly property color cardTint: "transparent"
+    color: "transparent"
 
     property real targetHeight: boxLayout.implicitHeight + rootObj.s(24)
     property bool appeared: !tab.animateCards
@@ -119,7 +111,7 @@ Rectangle {
             settingId: "display_monitor_enable_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display monitor screen output enable disable power on off " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: "transparent"
             icon: "󰐥"
             title: I18n.t("guide.display.enable.title", "Enable Monitor")
             description: I18n.t("guide.display.enable.desc", "Turn display output on or off")
@@ -193,7 +185,7 @@ Rectangle {
                     settingId: "display_gamma_schedule_" + monDelegate.monName
                     section: monDelegate.monName
                     searchKeywords: "display night light blue light gamma schedule sunset sunrise automatic " + monDelegate.monName
-                    baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                    baseColor: "transparent"
                     icon: "󰥔"
                     title: I18n.t("guide.display.schedule.title")
                     description: I18n.t("guide.display.schedule.desc") + " " + monDelegate.tab.scheduleDescription
@@ -242,7 +234,7 @@ Rectangle {
                         settingId: "display_gamma_temp_" + monDelegate.monName
                         section: monDelegate.monName
                         searchKeywords: "display color temperature kelvin warm night light blue light gamma " + monDelegate.monName
-                        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                        baseColor: "transparent"
                         icon: "󰔏"
                         title: I18n.t("guide.display.temperature.title")
                         description: I18n.t("guide.display.temperature.desc")
@@ -286,7 +278,7 @@ Rectangle {
             settingId: "display_uiscale_" + monDelegate.monName
             section: monDelegate.monName
             searchKeywords: "display ui scale scaling hidpi dpi fractional zoom monitor " + monDelegate.monName
-            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+            baseColor: "transparent"
             icon: "󰍍"
             title: I18n.t("guide.display.uiscale.title")
             description: I18n.t("guide.display.uiscale.desc")

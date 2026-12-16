@@ -5,44 +5,44 @@ Item {
     id: icon
     required property string section
     property bool tile: true
-    property color ink: "white"
+    property color ink: ThemeBackend.text
     implicitWidth: 24
     implicitHeight: implicitWidth
 
     // Symbol offsets in the bundled SF Pro Display Regular private-use range.
-    readonly property var symbol: {
+    readonly property int symbolCode: {
         switch (section) {
-        case "welcome": return [927, "#f07821"];
+        case "welcome": return 927;
         case "general_main":
-        case "general": return [2251, "#828a97"];
-        case "general_weather": return [428, "#039ee7"];
+        case "general": return 2251;
+        case "general_weather": return 428;
         case "display_general":
-        case "display": return [946, "#1478ed"];
-        case "display_lockscreen": return [929, "#506683"];
+        case "display": return 946;
+        case "display_lockscreen": return 929;
         case "theme_appearance":
-        case "theme": return [2, "#5856d6"];
-        case "theme_apps": return [503, "#7057cf"];
-        case "bar": return [3338, "#008da4"];
+        case "theme": return 2;
+        case "theme_apps": return 503;
+        case "bar": return 3338;
         case "notifications_main":
-        case "notifications": return [730, "#f03249"];
-        case "notifications_styles": return [1808, "#ea354c"];
-        case "screenshot": return [799, "#2684dc"];
-        case "wellbeing": return [1416, "#9253db"];
-        default: return [373, "#727e90"];
+        case "notifications": return 730;
+        case "notifications_styles": return 1808;
+        case "screenshot": return 799;
+        case "wellbeing": return 1416;
+        default: return 373;
         }
     }
 
     Rectangle {
         anchors.fill: parent
         visible: icon.tile
-        radius: width * 0.26
-        color: icon.symbol[1]
+        radius: width * 0.25
+        color: Qt.alpha(ThemeBackend.text, 0.07)
     }
     Text {
         anchors.centerIn: parent
-        text: String.fromCodePoint(0x100000 + icon.symbol[0])
+        text: String.fromCodePoint(0x100000 + icon.symbolCode)
         font.family: ThemeBackend.sfProFont
-        font.pixelSize: Math.round(icon.width * (icon.tile ? 0.59 : 0.76))
-        color: icon.ink
+        font.pixelSize: Math.round(icon.width * (icon.tile ? 0.56 : 0.76))
+        color: icon.tile ? ThemeBackend.text : icon.ink
     }
 }

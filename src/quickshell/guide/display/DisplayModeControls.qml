@@ -42,7 +42,7 @@ ColumnLayout {
         signal picked(int index)
         rootObj: controls.tab.rootObj
         section: controls.output.name
-        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        baseColor: "transparent"
         Dropdown {
             id: picker
             Layout.alignment: Qt.AlignVCenter

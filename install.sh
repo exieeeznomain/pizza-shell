@@ -135,6 +135,12 @@ stage_system() {
     mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/pizza-shell/wallpaper"
     mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell"
     mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/pizza-shell"
+
+    local wp_cache="${XDG_CACHE_HOME:-$HOME/.cache}/pizza-shell/wallpaper"
+    local default_wp="$ROOT_DIR/src/assets/wallpapers/macos/26-Tahoe-Dark-6K.png"
+    if [ -f "$default_wp" ] && [ ! -f "$wp_cache/current_wallpaper.png" ]; then
+        cp -f "$default_wp" "$wp_cache/current_wallpaper.png" || true
+    fi
 }
 
 comment_conflicting_lines() {
