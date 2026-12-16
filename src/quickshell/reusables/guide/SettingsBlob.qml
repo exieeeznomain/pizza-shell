@@ -9,25 +9,19 @@ Rectangle {
 
     readonly property bool isSettingsBlob: true
 
-    property real cornerRadius: ThemeBackend.borderRadius
-    property color baseColor: Qt.alpha(ThemeBackend.surface0, 0.4)
+    property real cornerRadius: Scaler.s(12)
+    property color baseColor: ThemeBackend.isLight ? "#ffffff" : "#2a2a2d"
 
     default property alias content: blobCol.data
 
     radius: root.cornerRadius
-    color: blobGlass.active ? "transparent" : root.baseColor
+    color: root.baseColor
+    border.width: 1
+    border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.07)
     clip: true
 
     implicitHeight: blobCol.implicitHeight
     Layout.preferredHeight: implicitHeight
-
-    GlassFill {
-        id: blobGlass
-        anchors.fill: parent
-        radius: root.cornerRadius
-        tintColor: ThemeBackend.surface0
-        tintAmount: 0.26
-    }
 
     ColumnLayout {
         id: blobCol

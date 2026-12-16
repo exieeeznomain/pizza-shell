@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import "reusables"
 import "widgets"
+import "guide"
 import "notifications/weather"
 import "notifications/battery"
 
@@ -62,6 +63,7 @@ ShellRoot {
     Lock {}
     WidgetRedactor {}
     LockRedactor {}
+    SettingsWindow {}
 
     IdleLazyLoader {
         wanted: LauncherController.isVisible

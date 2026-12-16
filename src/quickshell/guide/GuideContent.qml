@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../"
@@ -12,9 +13,9 @@ Item {
     Rectangle {
         z: -1
         anchors.fill: parent
-        color: ThemeBackend.isLight ? Qt.rgba(0.97, 0.97, 0.98, 0.76) : Qt.rgba(0.11, 0.11, 0.12, 0.76)
-        topRightRadius: popup.s(16)
-        bottomRightRadius: popup.s(16)
+        color: ThemeBackend.isLight ? "#f5f5f7" : "#1c1c1e"
+        topRightRadius: popup.s(14)
+        bottomRightRadius: popup.s(14)
     }
 
     // macOS System Settings top header (< | > + section title)
@@ -30,6 +31,16 @@ Item {
         height: popup.s(34)
         z: 5
         spacing: popup.s(12)
+
+        MouseArea {
+            anchors.fill: parent
+            z: -1
+            onPressed: {
+                if (Window.window && typeof Window.window.startSystemMove === "function") {
+                    Window.window.startSystemMove();
+                }
+            }
+        }
 
         Rectangle {
             Layout.preferredWidth: popup.s(56)

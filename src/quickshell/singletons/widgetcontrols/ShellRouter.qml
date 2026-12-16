@@ -8,7 +8,18 @@ QtObject {
     id: router
 
     property var masterWindow: null
+    property var settingsWindow: null
     property var idleService: null
+
+    function registerSettingsWindow(win) {
+        if (win) router.settingsWindow = win;
+    }
+
+    function unregisterSettingsWindow(win) {
+        if (!win || router.settingsWindow === win) {
+            router.settingsWindow = null;
+        }
+    }
 
     function registerMaster(win) {
         if (win) router.masterWindow = win;
@@ -215,6 +226,16 @@ QtObject {
     function embeddedSettings(action, tab, screen) {
         let act = action || "toggle";
         let t = (tab !== undefined && tab !== null) ? String(tab) : "";
+        if (router.settingsWindow) {
+            if (act === "close") {
+                router.settingsWindow.closeSettings();
+            } else if (act === "open") {
+                router.settingsWindow.openSettings(t);
+            } else {
+                router.settingsWindow.toggleSettings(t);
+            }
+            return;
+        }
         let mw = router.masterWindow;
         if (!mw) return;
 

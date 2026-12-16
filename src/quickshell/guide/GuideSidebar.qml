@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -126,12 +127,12 @@ Rectangle {
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     width: popup.compact ? popup.s(64) : popup.s(232)
-    color: ThemeBackend.isLight ? Qt.rgba(0.94, 0.94, 0.96, 0.60) : Qt.rgba(0.17, 0.17, 0.18, 0.55)
+    color: ThemeBackend.isLight ? Qt.rgba(0.92, 0.92, 0.94, 0.96) : Qt.rgba(0.15, 0.15, 0.17, 0.96)
 
-    topLeftRadius: !I18n.rtl ? popup.s(16) : 0
-    bottomLeftRadius: !I18n.rtl ? popup.s(16) : 0
-    topRightRadius: I18n.rtl ? popup.s(16) : 0
-    bottomRightRadius: I18n.rtl ? popup.s(16) : 0
+    topLeftRadius: !I18n.rtl ? popup.s(14) : 0
+    bottomLeftRadius: !I18n.rtl ? popup.s(14) : 0
+    topRightRadius: I18n.rtl ? popup.s(14) : 0
+    bottomRightRadius: I18n.rtl ? popup.s(14) : 0
 
     Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
@@ -162,26 +163,40 @@ Rectangle {
         anchors.margins: popup.s(12)
         spacing: popup.s(8)
 
-        // macOS Traffic Lights
-        Row {
+        // macOS Traffic Lights + drag handle
+        Item {
             visible: !popup.compact
             Layout.fillWidth: true
-            Layout.leftMargin: popup.s(4)
-            Layout.topMargin: popup.s(2)
-            spacing: popup.s(8)
+            Layout.preferredHeight: popup.s(20)
 
-            Rectangle {
-                width: popup.s(12); height: width; radius: width / 2
-                color: "#ff5f57"
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: popup.close() }
+            MouseArea {
+                anchors.fill: parent
+                onPressed: {
+                    if (Window.window && typeof Window.window.startSystemMove === "function") {
+                        Window.window.startSystemMove();
+                    }
+                }
             }
-            Rectangle {
-                width: popup.s(12); height: width; radius: width / 2
-                color: "#febc2e"
-            }
-            Rectangle {
-                width: popup.s(12); height: width; radius: width / 2
-                color: "#28c840"
+
+            Row {
+                anchors.left: parent.left
+                anchors.leftMargin: popup.s(4)
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: popup.s(8)
+
+                Rectangle {
+                    width: popup.s(12); height: width; radius: width / 2
+                    color: "#ff5f57"
+                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: popup.closePopup() }
+                }
+                Rectangle {
+                    width: popup.s(12); height: width; radius: width / 2
+                    color: "#febc2e"
+                }
+                Rectangle {
+                    width: popup.s(12); height: width; radius: width / 2
+                    color: "#28c840"
+                }
             }
         }
 

@@ -1364,31 +1364,22 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: root.s(16)
-            color: "transparent"
+            radius: root.s(14)
+            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.96, 0.97, 0.98) : Qt.rgba(0.11, 0.11, 0.12, 0.97)
             border.width: 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.22) : Qt.rgba(1, 1, 1, 0.16)
+            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.16) : Qt.rgba(1, 1, 1, 0.12)
+            clip: true
             property Item glassBackdropItem: null
 
             // Inner macOS highlight edge
             Rectangle {
                 anchors.fill: parent
                 anchors.margins: 1
-                radius: root.s(15)
+                radius: root.s(13)
                 color: "transparent"
                 border.width: 1
-                border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.65) : Qt.rgba(1, 1, 1, 0.14)
+                border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.70) : Qt.rgba(1, 1, 1, 0.06)
                 z: 50
-            }
-
-            WallpaperBlur {
-                z: -2
-                anchors.fill: parent
-                alwaysOn: true
-                surfaceEnabled: root.visible
-                radius: root.s(16)
-                blurStrength: 0.55
-                rim: 0.85
             }
 
             GuideSidebar {

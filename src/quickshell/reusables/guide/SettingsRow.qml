@@ -330,7 +330,7 @@ Rectangle {
     property real stackBelowWidth: 560
     readonly property bool stacked: !root.fillControlWidth && root.width < root.s(root.stackBelowWidth)
     property bool showDivider: false
-    property color dividerColor: Qt.alpha(ThemeBackend.surface1, 0.3)
+    property color dividerColor: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.07)
 
     property bool clickable: false
 
@@ -361,7 +361,11 @@ Rectangle {
         return base;
     }
     readonly property bool glassActive: rowGlassLoader.item !== null && rowGlassLoader.item.active
-    color: root.highlightFlash > 0.001 ? Qt.alpha(ThemeBackend.mauve, root.highlightFlash * 0.16) : (ThemeBackend.isLight ? "#f5f5f7" : "#2c2c2e")
+    color: root.highlightFlash > 0.001
+        ? Qt.alpha(ThemeBackend.mauve, root.highlightFlash * 0.16)
+        : (root.inBlob ? "transparent" : (ThemeBackend.isLight ? "#ffffff" : "#2a2a2d"))
+    border.width: root.inBlob ? 0 : 1
+    border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.07)
     clip: true
 
     implicitHeight: contentCol.implicitHeight + root.verticalPadding * 2
