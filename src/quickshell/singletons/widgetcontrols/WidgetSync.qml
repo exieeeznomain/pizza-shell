@@ -18,6 +18,7 @@ QtObject {
     signal bringToFrontRequested(string monitor, string widgetId)
     signal redactModeChanged(string monitor, bool active)
     signal redactorOpenRequested(string monitor, string widgetId)
+    signal redactorToggleRequested(string monitor, string widgetId)
 
     function matchesMonitor(a: string, b: string): bool {
         let sa = String(a || "").trim().toLowerCase();
@@ -93,5 +94,9 @@ QtObject {
 
     function openRedactor(monitor: string, widgetId: string): void {
         root.redactorOpenRequested(monitor || "", widgetId || "");
+    }
+
+    function toggleRedactor(monitor: string, widgetId: string): void {
+        root.redactorToggleRequested(monitor || "", widgetId || "");
     }
 }

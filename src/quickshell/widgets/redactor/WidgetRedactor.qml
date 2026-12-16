@@ -76,6 +76,14 @@ Scope {
         function onRedactorOpenRequested(monitor, widgetId) {
             root.open(monitor, widgetId);
         }
+        function onRedactorToggleRequested(monitor, widgetId) {
+            let mon = (monitor && typeof monitor === "string") ? monitor.trim() : "";
+            if (root.isActive && (mon === "" || mon === root.targetMonitorName)) {
+                root.close();
+            } else {
+                root.open(mon, widgetId);
+            }
+        }
     }
 
     RedactorIpc { target: "redactor" }

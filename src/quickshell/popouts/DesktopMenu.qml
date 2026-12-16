@@ -194,11 +194,12 @@ PopoutMenuWindow {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
+                                const mon = (DesktopMenuController.screen && DesktopMenuController.screen.name) ? DesktopMenuController.screen.name : "";
                                 DesktopMenuController.hide();
                                 const id = modelData.id;
                                 if (id === "wallpapers") ShellRouter.toggle("wallpaper");
                                 else if (id === "random_wall") desktopMenuWindow.shuffleWallpaper();
-                                else if (id === "edit_widgets") Quickshell.execDetached(["pizza-shell", "ipc", "call", "redactor", "toggle"]);
+                                else if (id === "edit_widgets") WidgetSync.toggleRedactor(mon, "");
                                 else if (id === "theme_mode") Config.set("color_mode", desktopMenuWindow.isDark ? "light" : "dark");
                                 else if (id === "terminal") Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]);
                                 else if (id === "settings") ShellRouter.toggle("settings");
