@@ -128,10 +128,14 @@ def render_logo():
 
 
 def draw_progress(pct, label):
-    bar_w = 38
+    w = term_width()
+    bar_w = min(32, max(16, w // 3))
+    max_lbl = max(10, w - bar_w - 12)
+    lbl = label if len(label) <= max_lbl else (label[:max_lbl - 1] + "…")
     filled = int(round(bar_w * max(0.0, min(1.0, pct / 100.0))))
     bar = f"{BLUE}{'━' * filled}{GRAY}{'─' * (bar_w - filled)}{RESET}"
-    sys.stdout.write("\r\x1b[K" + center_line(f"{bar}  {WHITE}{pct:3d}%{RESET}  {GRAY}{label}{RESET}", bar_w + 8 + len(label)))
+    line = f"{bar}  {WHITE}{pct:3d}%{RESET}  {GRAY}{lbl}{RESET}"
+    sys.stdout.write("\r\x1b[K" + center_line(line, bar_w + 7 + len(lbl)))
     sys.stdout.flush()
 
 
