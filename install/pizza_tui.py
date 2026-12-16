@@ -77,13 +77,12 @@ def render_logo():
                 if rgba:
                     cols = 24
                     rows = 12
-                    sampled = logo_pixel._sample_rgba(rgba[2], rgba[0], rgba[1], cols, rows * 2)
-                    pixels = sampled[2] if isinstance(sampled, tuple) else sampled
+                    pixels = logo_pixel._sample_rgba(rgba[2], rgba[0], rgba[1], cols, rows * 2)
                     for ry in range(rows):
                         row_str = []
                         for cx in range(cols):
-                            tr, tg, tb, ta = pixels[(ry * 2) * cols + cx]
-                            br, bg_, bb, ba = pixels[(ry * 2 + 1) * cols + cx]
+                            tr, tg, tb, ta = pixels[ry * 2][cx]
+                            br, bg_, bb, ba = pixels[ry * 2 + 1][cx]
                             top_on = ta >= 48
                             bot_on = ba >= 48
                             if top_on and bot_on:
