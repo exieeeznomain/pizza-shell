@@ -300,6 +300,11 @@ if [ "$COMMAND" == "start" ]; then
         exit 1
     fi
 
+    if [ -n "$MAIN_QML" ] && pgrep -f "quickshell.*$MAIN_QML" >/dev/null 2>&1; then
+        echo "$(t "daemon.already_running")"
+        exit 0
+    fi
+
     if [ "$LEGACY_PID_FILE" != "$DAEMON_PID_FILE" ]; then
         for legacy_pid in $(legacy_daemon_pids); do
             terminate_and_wait "$legacy_pid" 3

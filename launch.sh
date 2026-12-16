@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -e
-serpantinumd stop 2>/dev/null || true
-pkill -x quickshell 2>/dev/null || true
-sleep 0.5
-exec quickshell --log-rules "quickshell.dbus.properties.warning=false;quickshell.service.sni.watcher.warning=false" -p /home/exieeez/Project/pizza-shell/src/quickshell/Shell.qml
+project="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
+main="$project/src/quickshell/Shell.qml"
+
+# Keep the running shell under its current supervisor (never spawn a second instance).
+if pgrep -f "quickshell.*${main}" >/dev/null 2>&1 || qs list -p "$main" 2>/dev/null | grep -q '^Instance '; then
+    exec qs ipc -p "$main" call main forceReload
+fi
+exec "$project/bin/serpantinumd" start
