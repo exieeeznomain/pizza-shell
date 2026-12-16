@@ -128,9 +128,9 @@ ShellRoot {
     }
 
     Component.onCompleted: {
-        Qt.application.organization = "serpantinum";
-        Qt.application.domain = "serpantinum.org";
-        Qt.application.name = "serpantinum";
+        Qt.application.organization = "pizza-shell";
+        Qt.application.domain = "pizzamacos.dev";
+        Qt.application.name = "pizza-shell";
         FirstLaunch.checkFirstLaunch();
         SysNotif.checkBattery();
         WeatherAlerts.isQuietNow();
