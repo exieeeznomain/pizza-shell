@@ -126,8 +126,8 @@ RefCountedService {
             property JsonStreamProcess proc: JsonStreamProcess {
                 active: true
                 command: track.legacy
-                    ? ["serpantinum-core", "watch", "sysinfo", "--interval", String(track.interval)]
-                    : ["serpantinum-core", "watch", "history", "--interval", String(track.interval), "--count", String(root.historySize)]
+                    ? ["pizza-core", "watch", "sysinfo", "--interval", String(track.interval)]
+                    : ["pizza-core", "watch", "history", "--interval", String(track.interval), "--count", String(root.historySize)]
                 messageHandler: function(data) { track.pushObject(data); }
                 onExited: {
                     if (track.legacy || track.answered) return;
@@ -187,14 +187,14 @@ RefCountedService {
     JsonStreamProcess {
         id: streamProc
         active: root.active && !root._restartingStream
-        command: ["serpantinum-core", "watch", "sysinfo", "--interval", String(root.streamInterval)]
+        command: ["pizza-core", "watch", "sysinfo", "--interval", String(root.streamInterval)]
         messageHandler: function(data) { root.applyUsageObject(data, true); }
     }
 
     Process {
         id: fetchProc
         running: false
-        command: ["serpantinum-core", "sysinfo"]
+        command: ["pizza-core", "sysinfo"]
         stdout: StdioCollector {
             onStreamFinished: root.applyUsage(this.text, false)
         }

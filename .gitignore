@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 tools/pizza-wallpapers/target/
+tools/pizza-core/target/
+

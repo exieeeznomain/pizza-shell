@@ -30,7 +30,7 @@ ShellOverlayWindow {
     property string query: ""
 
     function refreshClips() {
-        const baseCmd = ["serpantinum-core", "clipboard", "list", "0", "50"];
+        const baseCmd = ["pizza-core", "clipboard", "list", "0", "50"];
         clipFetcher.command = cacheDir ? baseCmd.concat(["--cache-dir", cacheDir]) : baseCmd;
         clipFetcher.running = true;
     }
@@ -52,12 +52,12 @@ ShellOverlayWindow {
     }
 
     function copyClip(id) {
-        Quickshell.execDetached(["serpantinum-core", "clipboard", "copy", String(id)]);
+        Quickshell.execDetached(["pizza-core", "clipboard", "copy", String(id)]);
         ClipboardController.hide();
     }
 
     function pinClip(id) {
-        const baseCmd = ["serpantinum-core", "clipboard", "pin", String(id)];
+        const baseCmd = ["pizza-core", "clipboard", "pin", String(id)];
         Quickshell.execDetached(cacheDir ? baseCmd.concat(["--cache-dir", cacheDir]) : baseCmd);
         for (let i = 0; i < allClips.length; i++) {
             if (String(allClips[i].id) === String(id)) {
@@ -69,14 +69,14 @@ ShellOverlayWindow {
     }
 
     function deleteClip(id) {
-        const baseCmd = ["serpantinum-core", "clipboard", "delete", String(id)];
+        const baseCmd = ["pizza-core", "clipboard", "delete", String(id)];
         Quickshell.execDetached(cacheDir ? baseCmd.concat(["--cache-dir", cacheDir]) : baseCmd);
         allClips = allClips.filter(c => String(c.id) !== String(id));
         applyFilter();
     }
 
     function clearAll() {
-        const baseCmd = ["serpantinum-core", "clipboard", "wipe"];
+        const baseCmd = ["pizza-core", "clipboard", "wipe"];
         Quickshell.execDetached(cacheDir ? baseCmd.concat(["--cache-dir", cacheDir]) : baseCmd);
         allClips = [];
         applyFilter();

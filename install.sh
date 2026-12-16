@@ -102,7 +102,7 @@ cp -f "${REPO_DIR}/src/assets/fonts/SymbolsNerdFontMono-Regular.ttf" "${FONT_DIR
 fc-cache -f "$FONT_DIR" 2>/dev/null || true
 ok "Fonts installed to ${FONT_DIR}"
 
-# 2. Build Rust wallpaper backend (pizza-wallpapers)
+# 2. Build Rust wallpaper & core backends (pizza-wallpapers, pizza-core)
 if [[ -f "${REPO_DIR}/tools/pizza-wallpapers/Cargo.toml" ]] && command -v cargo &>/dev/null; then
     log "Building pizza-wallpapers Rust backend..."
     (cd "${REPO_DIR}/tools/pizza-wallpapers" && cargo build --release)
@@ -110,6 +110,14 @@ if [[ -f "${REPO_DIR}/tools/pizza-wallpapers/Cargo.toml" ]] && command -v cargo 
     cp -f "${REPO_DIR}/tools/pizza-wallpapers/target/release/pizza-wallpapers" "${REPO_DIR}/bin/pizza-wallpapers"
     chmod +x "${REPO_DIR}/bin/pizza-wallpapers"
     ok "Built bin/pizza-wallpapers"
+fi
+if [[ -f "${REPO_DIR}/tools/pizza-core/Cargo.toml" ]] && command -v cargo &>/dev/null; then
+    log "Building pizza-core Rust backend..."
+    (cd "${REPO_DIR}/tools/pizza-core" && cargo build --release)
+    mkdir -p "${REPO_DIR}/bin"
+    cp -f "${REPO_DIR}/tools/pizza-core/target/release/pizza-core" "${REPO_DIR}/bin/pizza-core"
+    chmod +x "${REPO_DIR}/bin/pizza-core"
+    ok "Built bin/pizza-core"
 fi
 
 # 3. Compile Liquid Glass shader if qsb is available
@@ -128,6 +136,8 @@ fi
 mkdir -p "$LOCAL_BIN"
 chmod +x "${REPO_DIR}/bin/pizza-shell" "${REPO_DIR}/bin/serpantinum" "${REPO_DIR}/bin/serpantinumd" "${REPO_DIR}/launch.sh" 2>/dev/null || true
 ln -sf "${REPO_DIR}/bin/pizza-shell" "${LOCAL_BIN}/pizza-shell"
+ln -sf "${REPO_DIR}/bin/pizza-shelld" "${LOCAL_BIN}/pizza-shelld"
+ln -sf "${REPO_DIR}/bin/pizza-core" "${LOCAL_BIN}/pizza-core"
 ln -sf "${REPO_DIR}/bin/serpantinum" "${LOCAL_BIN}/serpantinum"
 ok "Linked pizza-shell into ${LOCAL_BIN}"
 

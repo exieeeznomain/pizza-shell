@@ -217,7 +217,7 @@ Item {
         id: idleHelperProc
         running: Caching.qsDir !== ""
         stdinEnabled: true
-        command: ["serpantinum-core", "watch", "idle", Caching.getRunDir("lock") + "/locked"]
+        command: ["pizza-core", "watch", "idle", Caching.getRunDir("lock") + "/locked"]
         stdout: SplitParser {
             onRead: data => {
                 let line = data.trim();

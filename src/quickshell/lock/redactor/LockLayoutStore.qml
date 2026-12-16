@@ -456,7 +456,7 @@ QtObject {
     }
 
     property Process fingerprintProbe: Process {
-        command: ["serpantinum-core", "system", "fingerprint"]
+        command: ["pizza-core", "system", "fingerprint"]
         running: true
         onExited: (exitCode) => root.setFingerprintSupported(exitCode === 0)
     }

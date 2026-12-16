@@ -463,7 +463,7 @@ HostedPanel {
     Process {
         id: networkWatcher
         running: popupWindowRoot.visible
-        command: ["serpantinum-core", "watch", "network"]
+        command: ["pizza-core", "watch", "network"]
         stdout: SplitParser {
             onRead: data => {
                 let state;

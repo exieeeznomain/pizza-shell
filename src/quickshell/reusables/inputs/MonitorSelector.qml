@@ -126,7 +126,7 @@ Row {
     Process {
         id: monitorDetector
         running: false
-        command: ["serpantinum-core", "monitors"]
+        command: ["pizza-core", "monitors"]
         stdout: StdioCollector {
             onStreamFinished: {
                 let names = [];

@@ -724,7 +724,7 @@ PopupWindow {
                                     if (typeof Brightness !== "undefined" && typeof Brightness.set === "function") {
                                         Brightness.set(Math.round(ccPopup.briVal * 100));
                                     } else {
-                                        Quickshell.execDetached(["serpantinum-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
+                                        Quickshell.execDetached(["pizza-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
                                     }
                                 }
                                 onPositionChanged: mouse => {
@@ -733,7 +733,7 @@ PopupWindow {
                                         if (typeof Brightness !== "undefined" && typeof Brightness.set === "function") {
                                             Brightness.set(Math.round(ccPopup.briVal * 100));
                                         } else {
-                                            Quickshell.execDetached(["serpantinum-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
+                                            Quickshell.execDetached(["pizza-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
                                         }
                                     }
                                 }

@@ -366,7 +366,7 @@ GuideTab {
                 cornerRadius: rootObj.s(7)
                 onClicked: {
                     Quickshell.execDetached([
-                        "serpantinum-core", "notify",
+                        "pizza-core", "notify",
                         "--urgency",
                         "critical",
                         "--",
