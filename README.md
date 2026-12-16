@@ -1,14 +1,14 @@
 <div align="center">
-  <img src="src/assets/pizza-logo.png" width="128" alt="Pizza Shell Logo" />
+  <img src="src/assets/pizza-logo.png" width="120" alt="Pizza Shell" />
   <h1>Pizza Shell</h1>
-  <p><strong>Стильная десктоп-оболочка для Wayland в эстетике macOS Liquid Glass</strong></p>
+  <p>Wayland desktop shell built with Quickshell (Qt6/QML) and Rust.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Open%20Source-Yes-ff7a00?style=for-the-badge" alt="Open Source" />
-    <img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge" alt="License AGPL-3.0" />
-    <img src="https://img.shields.io/badge/Version-0.1--beta-orange?style=for-the-badge" alt="Version 0.1-beta" />
-    <img src="https://img.shields.io/badge/Wayland-Quickshell-6e56cf?style=for-the-badge" alt="Wayland Quickshell" />
-    <img src="https://img.shields.io/badge/Core-Rust%20%2B%20QML-de5b2b?style=for-the-badge" alt="Rust + QML" />
+    <img src="https://img.shields.io/badge/Open%20Source-Yes-ff7a00?style=flat-square" alt="Open Source" />
+    <img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square" alt="License AGPL-3.0" />
+    <img src="https://img.shields.io/badge/Version-0.1--beta-orange?style=flat-square" alt="Version 0.1-beta" />
+    <img src="https://img.shields.io/badge/Wayland-Quickshell-6e56cf?style=flat-square" alt="Wayland Quickshell" />
+    <img src="https://img.shields.io/badge/Core-Rust%20%2B%20QML-de5b2b?style=flat-square" alt="Rust + QML" />
   </p>
 
   <p>
@@ -18,87 +18,66 @@
   </p>
 </div>
 
----
+## Overview
 
-## Что такое Pizza Shell
+Desktop shell for Wayland compositors with a macOS-inspired layout (menu bar, control center, dock, spotlight launcher, lockscreen, floating settings).
 
-**Pizza Shell** — это современная оболочка рабочего стола для Linux (Wayland), построенная на **Quickshell (Qt6/QML)** с собственными системными утилитами на **Rust** (`pizza-core`, `pizza-wallpapers`) и шейдерами **Liquid Glass**.
+Components:
+- `src/quickshell/` - QML UI, shaders (`liquid_glass.frag`), compositor state backends
+- `tools/pizza-core/` - Rust helper (`pizza-core`) for system control and metrics
+- `tools/pizza-wallpapers/` - Rust wallpaper picker/indexer (`pizza-wallpapers`, defaults to `26-Tahoe-Dark-6K.png`)
+- `bin/pizza-shell`, `bin/pizza-shelld`, `bin/pizza-cli` - daemon and CLI wrappers
 
-Интерфейс выполнен в чистой эстетике **macOS**:
-- **Menu Bar & Control Center** — верхняя панель меню в стиле macOS, статус-бар, управление Wi-Fi, Bluetooth, яркостью, звуком и эквалайзером.
-- **Плавающий Dock** — панель приложений с плавными анимациями и быстрым переключением.
-- **Spotlight Launcher** — быстрый поиск приложений, файлов, команд и системных действий (`Mod+Space`).
-- **Экран блокировки в стиле macOS** — часы с эффектом Liquid Glass, статус батареи/сети, ввод пароля через PAM.
-- **Настройки (Floating Settings)** — плавающее окно настроек со шрифтом SF Pro Display, однотонными иконками, редактором биндов и настройками дисплеев.
-- **Обои и виджеты** — встроенная галерея `pizza-wallpapers` с подборкой обоев macOS (по умолчанию **26 Tahoe Dark 6K**) и редактор виджетов рабочего стола.
+## Install
 
----
-
-## Быстрая установка
-
-Установщик сам проверит базовые инструменты (`git`, `python3`), скачает репозиторий, покажет этапы установки и аккуратно подключит конфиг без конфликтов со старыми настройками (создав `.pizza-bak` для существующих файлов):
+Quick install (checks `git`/`python3`, clones repo, builds Rust binaries, compiles shaders, configures PAM and compositor):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/exieeeznomain/pizza-shell/master/install/get.sh | bash
 ```
 
----
+Existing compositor configs are backed up as `*.pizza-bak` before adding `pizza-shell` includes.
 
-## Установка на Arch Linux (и производные)
-
-Если хотите поставить вручную через `pacman` и `yay`/`paru`:
+### Manual install on Arch Linux
 
 ```bash
-# 1. Зависимости
 sudo pacman -Sy --needed git base-devel rust cargo jq curl unzip \
   qt6-base qt6-declarative qt6-shadertools qt6-5compat \
   brightnessctl pamixer playerctl networkmanager bluez bluez-utils \
   grim slurp wl-clipboard cliphist wf-recorder matugen swww libnotify python
 
-# Quickshell (из AUR)
 yay -S --needed quickshell-git
 
-# 2. Клонирование и запуск установщика
 git clone https://github.com/exieeeznomain/pizza-shell.git
 cd pizza-shell
 ./install.sh
 ```
 
-> Также установщик автоматически поддерживает **Fedora (`dnf`)** и **Debian / Ubuntu (`apt`)**.  
-> На **NixOS** зависимости и `quickshell` нужно объявить в конфигурации Nix, после чего можно запускать `bin/pizza-shelld start`.
+`install.sh` also supports Fedora (`dnf`) and Debian/Ubuntu (`apt-get`). On NixOS, declare `quickshell`, Qt6, and Rust tools in your Nix configuration and run `bin/pizza-shelld start`.
 
----
+## Compositors
 
-## Поддерживаемые композиторы (Wayland)
+Requires Wayland with `wlr-layer-shell` (X11 is not supported):
 
-| Композитор | Автонастройка в `install.sh` | Воркспейсы и окна | Настройка мониторов |
-| :--- | :---: | :---: | :---: |
-| **Niri** | ✅ | ✅ | ✅ (полная раскладка, режим, Гц, масштаб) |
-| **Hyprland** | ✅ | ✅ | Базовая |
-| **MangoWC** | ✅ | ✅ | Базовая |
-| **Sway** | ✅ | ✅ | Базовая |
+- `niri`: full support (workspaces, windows, display arrangement/mode/scale/refresh rate, autostart & keybinds)
+- `hyprland`, `mango`, `sway`: autostart, keybinds, workspaces/focus, basic output controls
+- Other `wlr-layer-shell` compositors: shell UI runs, workspace and display management are limited
 
-> На других Wayland-композиторах с поддержкой `wlr-layer-shell` оболочка также запускается, но интеграция воркспейсов и мониторов там ограничена. X11 не поддерживается.
+## CLI
 
----
-
-## Основные команды CLI
-
-После установки (в новом терминале или после `source ~/.bashrc`):
+Available after opening a new shell or running `source ~/.bashrc`:
 
 ```bash
-pizza-shell start       # Запустить оболочку
-pizza-shell stop        # Остановить оболочку
-pizza-shell restart     # Перезапустить оболочку
-pizza-shell reload      # Перезагрузить конфигурацию QML
-pizza-shell status      # Проверить статус фоновой службы
-pizza-shell settings    # Открыть окно настроек
-pizza-shell wallpapers  # Открыть выбор обоев
-pizza-shell lock        # Заблокировать экран
+pizza-shell start
+pizza-shell stop
+pizza-shell restart
+pizza-shell reload
+pizza-shell status
+pizza-shell settings
+pizza-shell wallpapers
+pizza-shell lock
 ```
 
----
+## License
 
-## Лицензия
-
-Проект распространяется под открытой лицензией **[AGPL-3.0](LICENSE.md)**.
+[AGPL-3.0](LICENSE.md)
