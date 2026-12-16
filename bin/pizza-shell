@@ -12,7 +12,7 @@ case "${1:-}" in
     exec "${SCRIPT_DIR}/serpantinum" ipc call main embeddedSettings toggle "${2:-}"
     ;;
   lock)
-    exec "${SCRIPT_DIR}/serpantinum" ipc call lock activate
+    exec "${SCRIPT_DIR}/serpantinum" ipc call lock activateStatic
     ;;
   wallpapers)
     exec "${SCRIPT_DIR}/serpantinum" ipc call main toggle wallpaper

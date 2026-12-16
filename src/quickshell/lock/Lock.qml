@@ -450,7 +450,7 @@ Scope {
     IpcHandler {
         target: "lock"
         function activate(): void {
-            root.lock();
+            root.lockStatic();
         }
         function activateStatic(): void {
             root.lockStatic();
