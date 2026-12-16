@@ -9,8 +9,8 @@
   },
   "templates": [
     {
-      "input": "serpantinum.toml",
-      "output": "$XDG_CONFIG_HOME/atuin/themes/serpantinum.toml"
+      "input": "pizza-shell.toml",
+      "output": "$XDG_CONFIG_HOME/atuin/themes/pizza-shell.toml"
     }
   ],
   "integrate": [
@@ -18,7 +18,7 @@
       "type": "line",
       "file": "$XDG_CONFIG_HOME/atuin/config.toml",
       "section": "theme",
-      "line": "name = \"serpantinum\"",
+      "line": "name = \"pizza-shell\"",
       "disable": "^\\s*name\\s*=",
       "create": true
     }

@@ -14,7 +14,7 @@ SUPPORTED_FORMAT = 1
 ALLOWED_TOP_DIRS = ("bin", "src", "install", "config", "compositors")
 ALLOWED_ROOT_FILES = ("version.txt", "LICENSE.md")
 EXCLUDED_PREFIXES = ("install/tests/",)
-REQUIRED_BINARIES = ("serpantinum-core", "serpantinum-audio", "serpantinum-gamma")
+REQUIRED_BINARIES = ("pizza-shell-core", "pizza-shell-audio", "pizza-shell-gamma")
 VALID_MODES = ("644", "755")
 ENGINE_PREFIX = "src/scripts/update/"
 MIGRATIONS_PREFIX = "src/scripts/update/migrations/"
@@ -168,7 +168,7 @@ def validate_manifest(data: dict) -> dict:
     if fmt > SUPPORTED_FORMAT:
         raise UnsupportedFormatError(f"unsupported manifest format: {fmt}")
 
-    if data.get("name") != "serpantinum":
+    if data.get("name") != "pizza-shell":
         raise ManifestError(f"unexpected manifest name: {data.get('name')!r}")
 
     tag = data.get("tag")

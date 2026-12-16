@@ -14,7 +14,7 @@ Scope {
         active: PolkitService.isActive
         opacity: 0.55
         blockInput: true
-        namespace: "serpantinum-polkit-dim"
+        namespace: "pizza-shell-polkit-dim"
         onClicked: PolkitService.cancel()
     }
 
@@ -23,7 +23,7 @@ Scope {
 
         property var _resolvedScreen: null
 
-        WlrLayershell.namespace: "serpantinum-polkit"
+        WlrLayershell.namespace: "pizza-shell-polkit"
         screen: _resolvedScreen
         overlayOpen: PolkitService.isActive
         visible: PolkitService.isActive

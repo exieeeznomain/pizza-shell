@@ -40,7 +40,7 @@ country="$(pick_place "$bdc" '.countryName')"
 code="$(pick_place "$bdc" '.countryCode | strings | ascii_upcase')"
 
 if [[ -z "$city" ]]; then
-    nom="$(curl -sL --max-time 10 -A "serpantinum-location/1.0" "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=${geo_lat}&lon=${geo_lon}&accept-language=${geo_lang}")"
+    nom="$(curl -sL --max-time 10 -A "pizza-shell-location/1.0" "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=${geo_lat}&lon=${geo_lon}&accept-language=${geo_lang}")"
     city="$(pick_place "$nom" '.address | .city, .town, .village, .municipality, .hamlet, .county')"
     [[ -z "$region" ]] && region="$(pick_place "$nom" '.address | .state, .region')"
     [[ -z "$country" ]] && country="$(pick_place "$nom" '.address.country')"

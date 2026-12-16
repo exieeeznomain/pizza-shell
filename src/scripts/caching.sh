@@ -25,11 +25,11 @@ export QS_LOG_DIR="${QS_LOG_DIR:-$QS_RUN_DIR/logs}"
 export QS_CONFIG_DIR="${QS_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/pizza-shell}"
 export QS_SETTINGS="${QS_SETTINGS:-$QS_CONFIG_DIR/settings.json}"
 
-if [[ ! -d "$QS_STATE_DIR" && -d "${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum" ]]; then
-    cp -a "${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum" "$QS_STATE_DIR" 2>/dev/null || true
+if [[ ! -d "$QS_STATE_DIR" && -d "${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell" ]]; then
+    cp -a "${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell" "$QS_STATE_DIR" 2>/dev/null || true
 fi
-if [[ ! -d "$QS_CACHE_DIR" && -d "${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum" ]]; then
-    cp -a "${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum" "$QS_CACHE_DIR" 2>/dev/null || true
+if [[ ! -d "$QS_CACHE_DIR" && -d "${XDG_CACHE_HOME:-$HOME/.cache}/pizza-shell" ]]; then
+    cp -a "${XDG_CACHE_HOME:-$HOME/.cache}/pizza-shell" "$QS_CACHE_DIR" 2>/dev/null || true
 fi
 
 [[ -d "$QS_LOG_DIR" && -d "$QS_CACHE_DIR" && -d "$QS_STATE_DIR" ]] || mkdir -p "$QS_CACHE_DIR" "$QS_STATE_DIR" "$QS_RUN_DIR" "$QS_LOG_DIR"
@@ -63,7 +63,7 @@ fi
 
 qs_ensure_cache "focustime"
 
-if [ -z "${SERPANTINUM_INSTALLER:-}" ]; then
+if [ -z "${PIZZA_INSTALLER:-}" ]; then
     ver=""
     if [ -f "$PIZZA_SRC_DIR/version.txt" ]; then
         read -r ver < "$PIZZA_SRC_DIR/version.txt" 2>/dev/null
@@ -71,18 +71,18 @@ if [ -z "${SERPANTINUM_INSTALLER:-}" ]; then
         read -r ver < "${PIZZA_SRC_DIR%/*}/version.txt" 2>/dev/null
     fi
     if [ ! -f "$QS_STATE_DIR/version" ]; then
-        [ -z "$ver" ] && ver="${SERPANTINUM_VERSION:-2.0.0}"
-        printf 'SERPANTINUM_VERSION="%s"\n' "$ver" > "$QS_STATE_DIR/version"
+        [ -z "$ver" ] && ver="${PIZZA_VERSION:-2.0.0}"
+        printf 'PIZZA_VERSION="%s"\n' "$ver" > "$QS_STATE_DIR/version"
     elif [ -n "$ver" ]; then
         _ver_match=0
         _prev_ver=""
-        _target_line="SERPANTINUM_VERSION=\"$ver\""
+        _target_line="PIZZA_VERSION=\"$ver\""
         while IFS= read -r _line; do
             if [ "$_line" = "$_target_line" ]; then
                 _ver_match=1
                 break
-            elif [[ "$_line" == SERPANTINUM_VERSION=* ]]; then
-                _prev_ver="${_line#SERPANTINUM_VERSION=}"
+            elif [[ "$_line" == PIZZA_VERSION=* ]]; then
+                _prev_ver="${_line#PIZZA_VERSION=}"
                 _prev_ver="${_prev_ver//\"/}"
                 _prev_ver="${_prev_ver//\'/}"
                 _prev_ver="${_prev_ver// /}"
@@ -91,11 +91,11 @@ if [ -z "${SERPANTINUM_INSTALLER:-}" ]; then
         if [ "$_ver_match" -eq 0 ]; then
             tmp="$QS_STATE_DIR/version.tmp.$$"
             {
-                printf 'SERPANTINUM_VERSION="%s"\n' "$ver"
+                printf 'PIZZA_VERSION="%s"\n' "$ver"
                 [ -n "$_prev_ver" ] && printf 'PREVIOUS_VERSION="%s"\n' "$_prev_ver"
                 while IFS= read -r _line; do
                     case "$_line" in
-                        SERPANTINUM_VERSION=*|PREVIOUS_VERSION=*) ;;
+                        PIZZA_VERSION=*|PREVIOUS_VERSION=*) ;;
                         *) printf '%s\n' "$_line" ;;
                     esac
                 done < "$QS_STATE_DIR/version"

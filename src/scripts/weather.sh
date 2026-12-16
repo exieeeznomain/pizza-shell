@@ -131,7 +131,7 @@ load_general_settings() {
 }
 
 current_lang() {
-    if [[ "${SERPANTINUM_INSTALLER:-0}" == "1" && -n "${_I18N_INSTALLER_LANG:-}" ]]; then
+    if [[ "${PIZZA_INSTALLER:-0}" == "1" && -n "${_I18N_INSTALLER_LANG:-}" ]]; then
         printf '%s' "$_I18N_INSTALLER_LANG"
         return
     fi

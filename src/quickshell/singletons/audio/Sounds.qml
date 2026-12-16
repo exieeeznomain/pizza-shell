@@ -52,7 +52,7 @@ Item {
 
     function _reallyPlay(filePath, vol, dur) {
         let cleanPath = filePath.startsWith("file://") ? filePath.substring(7) : filePath;
-        let propsJson = "{\"application.id\":\"serpantinum-sfx\",\"application.name\":\"serpantinum-sfx\",\"media.role\":\"event\"}";
+        let propsJson = "{\"application.id\":\"pizza-shell-sfx\",\"application.name\":\"pizza-shell-sfx\",\"media.role\":\"event\"}";
         try {
             if (dur > 0) {
                 Quickshell.execDetached(["sh", "-c",
@@ -83,7 +83,7 @@ Item {
         let volFlag = "--volume=" + finalVol;
 
         let id = root.nextHandleId++;
-        let propsJson = "{\"application.id\":\"serpantinum-sfx\",\"application.name\":\"serpantinum-sfx\",\"media.role\":\"event\"}";
+        let propsJson = "{\"application.id\":\"pizza-shell-sfx\",\"application.name\":\"pizza-shell-sfx\",\"media.role\":\"event\"}";
 
         let script;
         if (doLoop) {

@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Նախազգուշացման հրաման",
         "desc": "Գործողությունից առաջ կատարվող հրամանն ու ժամանակային շեղումը",
-        "placeholder": "օր.՝ serpantinum-core notify 'warning'"
+        "placeholder": "օր.՝ pizza-shell-core notify 'warning'"
       },
       "before_command": {
         "title": "Նախորդող հրաման",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Վերսկսման հրաման",
         "desc": "Կատարվում է օգտատիրոջ ակտիվության վերսկսման ժամանակ",
-        "placeholder": "օր.՝ serpantinum-core notify 'resumed'"
+        "placeholder": "օր.՝ pizza-shell-core notify 'resumed'"
       },
       "dim": {
         "title": "Մգացնել էկրանը",
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "Ընտրեք Pizza Shell թեման հավելվածի կարգավորումներում",
           "restart": "Նոր գույները տեսնելու համար վերագործարկեք բաց պատուհանները",
-          "neovim": "Օգտագործելու համար գործարկեք :colorscheme serpantinum",
+          "neovim": "Օգտագործելու համար գործարկեք :colorscheme pizza-shell",
           "helix": "Նոր գույները տեսնելու համար բաց խմբագրիչներում գործարկեք :config-reload",
-          "fastfetch": "Օգտագործելու համար գործարկեք fastfetch -c serpantinum",
+          "fastfetch": "Օգտագործելու համար գործարկեք fastfetch -c pizza-shell",
           "spicetify": "Գործարկեք spicetify config current_theme Pizza Shell, ապա spicetify apply",
           "discord": "Միացրեք Pizza Shell-ը հաճախորդի թեմաների կարգավորումներում",
-          "emacs": "Գործարկեք M-x load-theme serpantinum՝ այն օգտագործելու համար",
+          "emacs": "Գործարկեք M-x load-theme pizza-shell՝ այն օգտագործելու համար",
           "steam": "Տեղադրեք Material-Theme-ը Millennium-ով, ապա ընտրեք Matugen-ը դրա գույների կարգավորումներում",
-          "heroic": "Heroic-ում սահմանեք անհատական թեմաների ուղին դրա թեմաների թղթապանակին, ապա ընտրեք serpantinum",
+          "heroic": "Heroic-ում սահմանեք անհատական թեմաների ուղին դրա թեմաների թղթապանակին, ապա ընտրեք pizza-shell",
           "telegram": "Բեռնեք թեմայի ֆայլը Telegram-ի զրույցի կարգավորումներից"
         },
         "list": {
@@ -1636,7 +1636,7 @@
       "app_name": "Թարմացում",
       "update_available_title": "Թարմացում է հասանելի",
       "failed_title": "Թարմացումը ձախողվեց",
-      "available_body": "Pizza Shell {version}-ը հասանելի է։ Տեղադրելու համար գործարկեք serpantinum update։",
+      "available_body": "Pizza Shell {version}-ը հասանելի է։ Տեղադրելու համար գործարկեք pizza-shell update։",
       "ready_body": "Pizza Shell {version}-ը պատրաստ է։ Վերագործարկեք թարմացնելու համար։",
       "needs_system_body": "Pizza Shell {version}-ի տեղադրումն ավարտելու համար անհրաժեշտ է ձեր գաղտնաբառը։",
       "action_restart": "Վերագործարկել հիմա",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Տարբերակ {version}-ը հասանելի է",
-      "available_cli": "Տեղադրելու համար տերմինալում գործարկեք serpantinum update։",
+      "available_cli": "Տեղադրելու համար տերմինալում գործարկեք pizza-shell update։",
       "downloading": "Թարմացումը ներբեռնվում է…",
       "ready": "Տարբերակ {version}-ը պատրաստ է",
       "needs_system_title": "Թարմացման համար գաղտնաբառ է պետք",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Սեղմեք Enter՝ այս պատուհանը փակելու համար։",
-      "not_found": "Տերմինալի հավելված չի գտնվել։ Բացեք տերմինալ և գործարկեք serpantinum update։"
+      "not_found": "Տերմինալի հավելված չի գտնվել։ Բացեք տերմինալ և գործարկեք pizza-shell update։"
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Օգտագործում՝ serpantinum [command] [options...]",
+    "usage": "Օգտագործում՝ pizza-shell [command] [options...]",
     "description": "Աշխատասեղանի թաղանթ Wayland կոմպոզիտորների համար։",
     "commands": "Հրամաններ՝",
     "script_commands": "Սկրիպտի հրամաններ՝",
@@ -2391,21 +2391,21 @@
     "examples": "Օրինակներ՝",
     "daemon_stopped": "Pizza Shell-ի սպասարկիչը կանգնեցված է։",
     "daemon_restarted": "Pizza Shell-ի սպասարկիչը վերագործարկված է։",
-    "starting_daemon": "Սպասարկիչը չի աշխատում։ serpantinumd-ը գործարկվում է հետնամասում...",
+    "starting_daemon": "Սպասարկիչը չի աշխատում։ pizza-shelld-ը գործարկվում է հետնամասում...",
     "error_missing_qml": "Սխալ՝ գործարկման թիրախը նշված չէ։",
-    "launch_usage": "Օգտագործում՝ serpantinum launch <start> [args...]",
+    "launch_usage": "Օգտագործում՝ pizza-shell launch <start> [args...]",
     "error_qml_not_found": "Սխալ՝ {DIR}-ում չհաջողվեց գտնել {NAME}.qml-ը",
     "error_shell_qml_not_found": "Սխալ՝ չհաջողվեց գտնել shell.qml-ի ուղին {DIR}-ում",
     "error_unknown_command": "Սխալ՝ անհայտ հրաման՝ «{CMD}»։",
     "error_unknown_target": "Սխալ՝ անհայտ թիրախ՝ «{TARGET}»։",
     "launch_help": {
-      "usage": "Օգտագործում՝ serpantinum launch <start> [arguments...]",
+      "usage": "Օգտագործում՝ pizza-shell launch <start> [arguments...]",
       "description": "Առանձին բաղադրիչներն անմիջապես գործարկել runner ռեժիմով։",
       "available_targets": "Հասանելի թիրախներ՝",
       "target_start": "Գործարկել սկզբնական կարգավորման միջերեսը"
     },
     "msg_help": {
-      "usage": "Օգտագործում՝ serpantinum msg <command|workspace> [arguments...]",
+      "usage": "Օգտագործում՝ pizza-shell msg <command|workspace> [arguments...]",
       "description": "Անմիջապես ուղարկել դասավորության, աշխատատարածքի և պատուհանների կառավարման հաղորդագրություններ։",
       "available_commands": "Հասանելի հաղորդագրություններ՝",
       "cmd_workspace": "Անցնել <num> աշխատատարածքին (ակտիվ պատուհանն ուղարկելու համար ավելացրեք 'move')",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Փակել թաղանթի ցանկացած ակտիվ վերադիր շերտ"
     },
     "ipc_help": {
-      "usage": "Օգտագործում՝ serpantinum ipc call <target> <method> [arguments...]",
+      "usage": "Օգտագործում՝ pizza-shell ipc call <target> <method> [arguments...]",
       "description": "IPC կանչն անմիջապես ուղարկել աշխատող Quickshell նմուշին։"
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Սխալ՝ անհայտ հավելված '{ID}'։",
     "update_desc": "Ստուգել, ներբեռնել, կիրառել կամ հետ գլորել Pizza Shell-ի թարմացումները",
     "update": {
-      "help_usage": "Օգտագործում․ serpantinum update [check|status|rollback] [ընտրանքներ]",
+      "help_usage": "Օգտագործում․ pizza-shell update [check|status|rollback] [ընտրանքներ]",
       "help_desc": "Ստուգել, ներբեռնել, կիրառել կամ հետ գլորել Pizza Shell-ի թարմացումները։",
       "help_cmd_update": "Ստուգել, ներբեռնել, անհրաժեշտության դեպքում կատարել համակարգային քայլեր և վերագործարկել",
       "help_cmd_check": "Ստուգել հասանելի թարմացումները առանց ներբեռնելու",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Pizza Shell-ի հրամանների հղումները վերականգնվում են։ Կարող է պահանջվել ադմինիստրատորի թույլտվություն։",
       "links_repaired": "Հրամանների հղումները վերականգնվեցին։",
       "repair_failed": "Չհաջողվեց վերականգնել հրամանների հղումները։",
-      "requirements_missing": "Pizza Shell {version}-ին դեռ անհրաժեշտ են համակարգային բաղադրիչներ, որոնք չտեղադրվեցին։ Ստուգեք վերևի զգուշացումները, ապա կրկին գործարկեք serpantinum update։"
+      "requirements_missing": "Pizza Shell {version}-ին դեռ անհրաժեշտ են համակարգային բաղադրիչներ, որոնք չտեղադրվեցին։ Ստուգեք վերևի զգուշացումները, ապա կրկին գործարկեք pizza-shell update։"
     }
   },
   "daemon": {
@@ -2499,7 +2499,7 @@
     "shutting_down": "Pizza Shell-ի սպասարկիչն անջատվում է...",
     "launching": "Pizza Shell-ի սպասարկիչը գործարկվում է...",
     "cli": {
-      "usage": "Օգտագործում՝ serpantinumd <command> [options...]",
+      "usage": "Օգտագործում՝ pizza-shelld <command> [options...]",
       "description": "Pizza Shell աշխատասեղանի թաղանթի հետնամասային սպասարկիչ։",
       "commands": "Հրամաններ՝",
       "cmd_start": "Գործարկել սպասարկիչն ու հետնամասային աշխատիչները",
@@ -2579,7 +2579,7 @@
       "menu_exit": "Դուրս գալ",
       "menu_uninstall": "Ապատեղադրել",
       "uninstall_title": "Վստա՞հ եք, որ ցանկանում եք ապատեղադրել Pizza Shell-ը",
-      "uninstall_removes": "Կհեռացվեն շելը, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM թեման, ինչպես նաև Pizza Shell-ի կարգավորումները, վիճակը և քեշը, իսկ հավելվածների, Qt-ի և SDDM-ի տեսքը կվերադառնա համակարգային լռելյայնին։",
+      "uninstall_removes": "Կհեռացվեն շելը, pizza-shell-core, pizza-shell-audio, pizza-shell-gamma, SDDM թեման, ինչպես նաև Pizza Shell-ի կարգավորումները, վիճակը և քեշը, իսկ հավելվածների, Qt-ի և SDDM-ի տեսքը կվերադառնա համակարգային լռելյայնին։",
       "uninstall_keeps": "Ski-ը, կոմպոզիտորները, դրանց կարգավորումները, պաստառները և համակարգային փաթեթները մնում են անփոփոխ։",
       "uninstall_cancel": "Ոչ, հետ",
       "uninstall_confirm": "Այո, ապատեղադրել Pizza Shell-ը",
@@ -2589,7 +2589,7 @@
       "buy_coffee": "Եթե ձեզ դուր է գալիս այս նախագիծը, կարող եք ինձ սուրճ հյուրասիրել։",
       "installed_success": "✔ Pizza Shell {ver} ({commit})-ը հաջողությամբ տեղադրվեց։",
       "failed_packages": "Հետևյալ փաթեթների տեղադրման ժամանակ սխալներ առաջացան՝",
-      "restart_prompt": "Սկսելու համար վերագործարկեք կոմպոզիտորը կամ կատարեք 'serpantinumd start' հրամանը։",
+      "restart_prompt": "Սկսելու համար վերագործարկեք կոմպոզիտորը կամ կատարեք 'pizza-shelld start' հրամանը։",
       "ask_reboot": "Ցանկանո՞ւմ եք վերագործարկել։ [y/n] ",
       "section_system": "Համակարգ",
       "section_links": "Հղումներ",
@@ -2670,7 +2670,7 @@
       "pkg_count_short": "{count} փաթեթ",
       "hint_fast_forward": "Արագ առաջ տալ",
       "preview_mode_switched": "Նախադիտման ռեժիմ՝ {mode}",
-      "self_update_hint": "Հաջորդ անգամ գործարկեք serpantinum update կամ պարզապես վերագործարկեք, երբ շելը հայտնի, որ թարմացումը պատրաստ է։"
+      "self_update_hint": "Հաջորդ անգամ գործարկեք pizza-shell update կամ պարզապես վերագործարկեք, երբ շելը հայտնի, որ թարմացումը պատրաստ է։"
     },
     "deps": {
       "syncing": "Համակարգային փաթեթների համաժամացում և թարմացում (pacman -syyu)...",
@@ -2697,7 +2697,7 @@
       "sddm_no_backend": "/usr/local/bin, /usr/bin կամ /bin թղթապանակներում չի գտնվել ո՛չ Xorg, ո՛չ մուտքի էկրանի համար աջակցվող Wayland կոմպոզիտոր (kwin_wayland/weston)։",
       "sddm_skipped": "SDDM-ի կարգավորումը բաց է թողնվել. օգտագործելի էկրանի սերվեր կամ մուտքի կոմպոզիտոր չի գտնվել։ Ընթացիկ էկրանի կառավարիչը չի փոփոխվել։",
       "waiting_lock": "Սպասում է ֆոնային թարմացման ավարտին...",
-      "links_failed": "Չհաջողվեց ստեղծել հրամանների հղումները {dir}-ում։ Գործարկեք serpantinum update՝ դրանք ուղղելու համար։"
+      "links_failed": "Չհաջողվեց ստեղծել հրամանների հղումները {dir}-ում։ Գործարկեք pizza-shell update՝ դրանք ուղղելու համար։"
     },
     "audio": {
       "building": "Այս համակարգի համար պատրաստի աուդիո շարժիչ չկա, կառուցվում է սկզբնական կոդից...",

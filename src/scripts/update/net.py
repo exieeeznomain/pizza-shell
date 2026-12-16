@@ -17,7 +17,7 @@ from typing import Callable
 from store import HashMismatchError
 
 
-DEFAULT_MANIFEST_URL = "https://github.com/ilyamiro/serpantinum/releases/latest/download/manifest.json"
+DEFAULT_MANIFEST_URL = "https://github.com/ilyamiro/pizza-shell/releases/latest/download/manifest.json"
 DEFAULT_TIMEOUT = 15
 DEFAULT_RETRIES = 3
 DEFAULT_BACKOFF = (1.0, 3.0, 9.0)
@@ -35,17 +35,17 @@ class NetworkError(RuntimeError):
 
 
 def manifest_url() -> str:
-    override = os.environ.get("SERPANTINUM_UPDATE_URL", "").strip()
+    override = os.environ.get("PIZZA_UPDATE_URL", "").strip()
     return override or DEFAULT_MANIFEST_URL
 
 
 def user_agent(engine_version: str) -> str:
     ver = engine_version.strip() if engine_version else "0.0.0"
-    return f"serpantinum-updater/{ver}"
+    return f"pizza-shell-updater/{ver}"
 
 
 def retry_backoff() -> tuple[float, ...]:
-    raw = os.environ.get("SERPANTINUM_UPDATE_RETRY_DELAY", "").strip()
+    raw = os.environ.get("PIZZA_UPDATE_RETRY_DELAY", "").strip()
     if raw:
         try:
             val = max(0.0, float(raw))

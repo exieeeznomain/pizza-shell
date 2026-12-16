@@ -12,7 +12,7 @@ else
 fi
 
 if [ -f "$LOCK_SCRIPT" ]; then
-    LOCK_MARKER="${QS_RUN_LOCK:-${QS_RUN_DIR:-${XDG_RUNTIME_DIR:-/tmp}/serpantinum}/lock}/locked"
+    LOCK_MARKER="${QS_RUN_LOCK:-${QS_RUN_DIR:-${XDG_RUNTIME_DIR:-/tmp}/pizza-shell}/lock}/locked"
     ( source "$LOCK_SCRIPT" ) &
     for _ in {1..5}; do
         [ -f "$LOCK_MARKER" ] && break

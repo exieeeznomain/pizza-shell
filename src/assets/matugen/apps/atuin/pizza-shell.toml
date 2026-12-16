@@ -1,5 +1,5 @@
 [theme]
-name = "serpantinum"
+name = "pizza-shell"
 
 [colors]
 AlertInfo = "{{colors.secondary.default.hex}}"

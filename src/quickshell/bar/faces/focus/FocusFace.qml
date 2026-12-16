@@ -23,7 +23,7 @@ BarFaceBase {
     }
 
     readonly property string displayText: isPreview ? "Pizza Shell" : CurrentFocus.displayText
-    readonly property string appClass: isPreview ? "serpantinum" : CurrentFocus.appClass
+    readonly property string appClass: isPreview ? "pizza-shell" : CurrentFocus.appClass
     readonly property bool isFocused: isPreview ? true : CurrentFocus.isFocused
     readonly property bool isFaceVisible: isFocused
 

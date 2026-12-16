@@ -214,11 +214,21 @@ def run_steps(mode_idx, opts, compositor, preview=False):
     print(center_line(f"{WHITE}{BOLD}Выполняется операция...{RESET}", 23))
     print("\n")
 
+    install_sh = os.path.join(REPO_DIR, "install.sh")
     steps = []
     if mode_idx == 2:
         steps = [
-            (30, "Удаление бинарников из ~/.local/bin...", ["rm", "-f", os.path.expanduser("~/.local/bin/pizza-shell"), os.path.expanduser("~/.local/bin/serpantinum")]),
-            (70, "Удаление шрифтов PizzaShell...", ["rm", "-rf", os.path.expanduser("~/.local/share/fonts/PizzaShell")]),
+            (30, "Удаление бинарников из ~/.local/bin...", ["rm", "-f",
+                os.path.expanduser("~/.local/bin/pizza-shell"),
+                os.path.expanduser("~/.local/bin/pizza-cli"),
+                os.path.expanduser("~/.local/bin/pizza-shelld"),
+                os.path.expanduser("~/.local/bin/pizza-core"),
+                os.path.expanduser("~/.local/bin/pizza-wallpapers"),
+            ]),
+            (70, "Удаление шрифтов Pizza Shell...", ["rm", "-rf",
+                os.path.expanduser("~/.local/share/fonts/pizza-shell"),
+                os.path.expanduser("~/.local/share/fonts/PizzaShell"),
+            ]),
             (100, "Удаление конфигов композиторов...", ["rm", "-f",
                 os.path.expanduser("~/.config/niri/config/pizza-shell.kdl"),
                 os.path.expanduser("~/.config/hypr/pizza-shell.conf"),
@@ -228,29 +238,51 @@ def run_steps(mode_idx, opts, compositor, preview=False):
         ]
     elif mode_idx == 1:
         steps = [
-            (40, "Обновление репозитория из GitHub...", ["git", "-C", REPO_DIR, "pull", "--ff-only"]),
-            (80, "Применение конфигурации...", [os.path.join(REPO_DIR, "install.sh"), "--skip-deps", f"--compositor={compositor}"]),
+            (15, "Обновление репозитория из GitHub...", ["git", "-C", REPO_DIR, "pull", "--ff-only"]),
+            (40, "Сборка pizza-wallpapers...", [install_sh, "--only=wallpapers"]),
+            (65, "Сборка pizza-core и шейдера...", [install_sh, "--only=core"]),
+            (80, "Обновление бинарников и PAM...", [install_sh, "--only=system"]),
+            (92, f"Обновление конфига ({compositor})...", [install_sh, "--only=compositor", f"--compositor={compositor}"]),
             (100, "Перезагрузка Pizza Shell...", [os.path.join(REPO_DIR, "bin", "pizza-shell"), "reload"]),
         ]
     else:
-        skip = [] if opts[0]["checked"] else ["--skip-deps"]
-        steps = [
-            (35, "Подготовка зависимостей и шрифтов...", [os.path.join(REPO_DIR, "install.sh"), f"--compositor={compositor}"] + skip),
-            (100, "Завершение настройки...", ["true"]),
-        ]
+        if opts[0]["checked"]:
+            steps.append((18, "Установка системных зависимостей...", [install_sh, "--only=deps", f"--compositor={compositor}"]))
+        steps.extend([
+            (36, "Установка шрифтов SF Pro Display...", [install_sh, "--only=fonts"]),
+            (56, "Сборка pizza-wallpapers...", [install_sh, "--only=wallpapers"]),
+            (76, "Сборка pizza-core и шейдера Liquid Glass...", [install_sh, "--only=core"]),
+            (90, "Настройка PAM и установка бинарников...", [install_sh, "--only=system"]),
+        ])
+        if opts[2]["checked"]:
+            steps.append((100, f"Настройка композитора ({compositor})...", [install_sh, "--only=compositor", f"--compositor={compositor}"]))
+        else:
+            steps.append((100, "Завершение установки...", ["true"]))
 
+    failed_step = None
+    prev_pct = 0
     for pct, label, cmd in steps:
-        draw_progress(max(5, pct - 15), label)
+        draw_progress(max(prev_pct, pct - 8), label)
         if preview:
             import time
-            time.sleep(0.45)
+            time.sleep(0.35)
         else:
-            subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+            res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, check=False)
+            if res.returncode != 0 and failed_step is None:
+                failed_step = (label, (res.stderr or "").strip().splitlines()[-1:] or [""])
         draw_progress(pct, label)
+        prev_pct = pct
 
     print("\n\n")
-    done_txt = "Удаление завершено!" if mode_idx == 2 else "Установка Pizza Shell завершена!"
-    print(center_line(f"{GREEN}{BOLD}✓  {done_txt}{RESET}", len(done_txt) + 3))
+    if failed_step:
+        err_msg = f"Ошибка на этапе: {failed_step[0]}"
+        print(center_line(f"{ORANGE}{BOLD}!  {err_msg}{RESET}", len(err_msg) + 3))
+        if failed_step[1] and failed_step[1][0]:
+            detail = failed_step[1][0][:76]
+            print(center_line(f"{GRAY}{detail}{RESET}", len(detail)))
+    else:
+        done_txt = "Удаление завершено!" if mode_idx == 2 else "Установка Pizza Shell завершена!"
+        print(center_line(f"{GREEN}{BOLD}✓  {done_txt}{RESET}", len(done_txt) + 3))
     print()
     reb = "Перезагрузить компьютер сейчас? [y/N]: "
     show_cursor()

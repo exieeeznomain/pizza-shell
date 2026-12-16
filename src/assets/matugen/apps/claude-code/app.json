@@ -10,8 +10,8 @@
   },
   "templates": [
     {
-      "input": "serpantinum.json",
-      "output": "$HOME/.claude/themes/serpantinum.json"
+      "input": "pizza-shell.json",
+      "output": "$HOME/.claude/themes/pizza-shell.json"
     }
   ]
 }

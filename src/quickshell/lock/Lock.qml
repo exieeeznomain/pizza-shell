@@ -133,21 +133,21 @@ Scope {
         command: [
             "bash",
             "-c",
-            "test -e \"${1:-/etc/pam.d}/serpantinum\"",
+            "test -e \"${1:-/etc/pam.d}/pizza-shell\"",
             "pam-probe",
             pam.configDirectory
         ]
         onExited: (exitCode) => {
             if (exitCode !== 0) return;
-            pam.config = "serpantinum";
-            fpPam.config = "serpantinum";
-            root.defaultPamConfig = "serpantinum";
+            pam.config = "quickshell";
+            fpPam.config = "quickshell";
+            root.defaultPamConfig = "quickshell";
         }
     }
 
     Process {
         id: noFpPamBuilder
-        command: ["bash", Caching.srcDir + "/scripts/system/pam_without_fingerprint.sh", root.defaultPamDir, root.noFpPamDir, "serpantinum"]
+        command: ["bash", Caching.srcDir + "/scripts/system/pam_without_fingerprint.sh", root.defaultPamDir, root.noFpPamDir, "quickshell"]
         onExited: (exitCode) => root.noFpPamReady = exitCode === 0
     }
 
@@ -236,7 +236,7 @@ Scope {
     function applyPasswordConfig() {
         if (root.usesNoFpPassword()) {
             pam.configDirectory = root.noFpPamDir;
-            pam.config = "serpantinum-nofp";
+            pam.config = "quickshell-nofp";
         } else {
             pam.configDirectory = root.defaultPamDir;
             pam.config = root.defaultPamConfig;

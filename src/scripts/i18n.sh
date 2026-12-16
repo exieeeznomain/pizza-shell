@@ -22,7 +22,7 @@ detect_system_language() {
 }
 
 get_current_language() {
-    if [[ "${SERPANTINUM_INSTALLER:-0}" == "1" && -n "${_I18N_INSTALLER_LANG:-}" ]]; then
+    if [[ "${PIZZA_INSTALLER:-0}" == "1" && -n "${_I18N_INSTALLER_LANG:-}" ]]; then
         printf '%s' "$_I18N_INSTALLER_LANG"
         return
     fi
@@ -126,6 +126,6 @@ t() {
     printf '%s' "$translated"
 }
 
-if [[ "${SERPANTINUM_INSTALLER:-0}" == "1" && -z "${_I18N_INSTALLER_LANG:-}" ]] && command -v jq &>/dev/null; then
+if [[ "${PIZZA_INSTALLER:-0}" == "1" && -z "${_I18N_INSTALLER_LANG:-}" ]] && command -v jq &>/dev/null; then
     export _I18N_INSTALLER_LANG="$(get_current_language)"
 fi

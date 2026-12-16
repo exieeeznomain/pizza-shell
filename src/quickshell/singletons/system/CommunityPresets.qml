@@ -10,8 +10,8 @@ import "PresetLayout.js" as Layout
 Item {
     id: root
 
-    readonly property string apiBase: (Quickshell.env("SERPANTINUM_PRESETS_API") || "https://api.serpantinum.dev").replace(/\/+$/, "")
-    readonly property string siteBase: (Quickshell.env("SERPANTINUM_SITE") || "https://serpantinum.dev").replace(/\/+$/, "")
+    readonly property string apiBase: (Quickshell.env("PIZZA_PRESETS_API") || "https://api.pizza-shell.local").replace(/\/+$/, "")
+    readonly property string siteBase: (Quickshell.env("PIZZA_SITE") || "https://github.com/exieeeznomain/pizza-shell").replace(/\/+$/, "")
     readonly property string siteOrigin: (root.siteBase.match(/^https?:\/\/[^\/]+/) || [root.siteBase])[0]
     readonly property string uploadUrl: root.siteBase + "/presets/upload"
     readonly property string browseUrl: root.siteBase + "/presets"
@@ -290,13 +290,13 @@ Item {
     }
 
     function wallpaperCopyPath(id) {
-        return Wallpaper.wallpaperDir + "/serpantinum-" + id + ".jpg";
+        return Wallpaper.wallpaperDir + "/pizza-shell-" + id + ".jpg";
     }
 
     readonly property var videoExtensions: ["mp4", "webm", "mkv", "mov"]
 
     function videoCopyPath(id, file) {
-        return Wallpaper.wallpaperDir + "/serpantinum-" + id + "." + String(file).split(".").pop();
+        return Wallpaper.wallpaperDir + "/pizza-shell-" + id + "." + String(file).split(".").pop();
     }
 
     function videoFile(preset) {
@@ -611,7 +611,7 @@ Item {
         let video = wallVideo ? "video." + file.wallpaper.split(".").pop() : "";
         let stored = {
             format: 1,
-            kind: "serpantinum-preset",
+            kind: "pizza-shell-preset",
             id: file.id,
             name: String(doc.name || "").trim().slice(0, 40) || file.id,
             description: "",
@@ -733,7 +733,7 @@ Item {
         }
         let doc = {
             format: 1,
-            kind: "serpantinum-preset",
+            kind: "pizza-shell-preset",
             name: String(preset.name || preset.id || ""),
             shellVersion: root.shellVersion,
             palette: preset.palette || ((preset.settings || {}).theme || {}).colors || {},
@@ -766,7 +766,7 @@ Item {
         + "dl \"$3\" preset.json 1M || fail 10\n"
         + "dl \"$4\" preview.jpg 2M || fail 11\n"
         + "dl \"$5\" wallpaper.jpg 15M || fail 12\n"
-        + "jq -e --arg id \"$2\" '.kind == \"serpantinum-preset\" and .format == 1 and .id == $id' \"$tmp/preset.json\" >/dev/null 2>&1 || fail 13\n"
+        + "jq -e --arg id \"$2\" '.kind == \"pizza-shell-preset\" and .format == 1 and .id == $id' \"$tmp/preset.json\" >/dev/null 2>&1 || fail 13\n"
         + "[ \"$(sha256sum \"$tmp/wallpaper.jpg\" | cut -d' ' -f1)\" = \"$6\" ] || fail 14\n"
         + "for f in preview.jpg wallpaper.jpg; do [ \"$(file -b --mime-type \"$tmp/$f\")\" = image/jpeg ] || fail 15; done\n"
         + "imgs=$(jq -r '(.images // {}) | to_entries[] | .key as $k | (.value.file // \"\") as $f | select(($k | test(\"^image-[0-9]$\")) and ($f | test(\"^image-[0-9][.](jpg|png)$\")) and ($f | startswith($k + \".\")) and ((.value.sha256 // \"\") | test(\"^[0-9a-f]{64}$\"))) | $f + \" \" + .value.sha256' \"$tmp/preset.json\") || fail 13\n"
@@ -918,12 +918,12 @@ Item {
         + "server.serve_forever()\n"
 
     readonly property string handlerRegisterScript: "data=\"${XDG_DATA_HOME:-$HOME/.local/share}\"\n"
-        + "f=\"$data/applications/serpantinum-url.desktop\"\n"
-        + "mime=\"$data/mime/packages/serpantinum-preset.xml\"\n"
+        + "f=\"$data/applications/pizza-shell-url.desktop\"\n"
+        + "mime=\"$data/mime/packages/pizza-shell-preset.xml\"\n"
         + "qs=\"$(command -v quickshell 2>/dev/null)\"\n"
         + "want=\"Exec=bash \\\"$1\\\" %u\"\n"
-        + "[ -n \"$qs\" ] && want=\"Exec=env \\\"SERPANTINUM_QUICKSHELL=$qs\\\" bash \\\"$1\\\" %u\"\n"
-        + "types=\"MimeType=x-scheme-handler/serpantinum;application/x-serpantinum-preset;\"\n"
+        + "[ -n \"$qs\" ] && want=\"Exec=env \\\"PIZZA_QUICKSHELL=$qs\\\" bash \\\"$1\\\" %u\"\n"
+        + "types=\"MimeType=x-scheme-handler/pizza-shell;application/x-pizza-shell-preset;\"\n"
         + "if ! printf '%s\\n' \"$2\" | cmp -s - \"$mime\" 2>/dev/null; then\n"
         + "    mkdir -p \"$(dirname \"$mime\")\" && printf '%s\\n' \"$2\" > \"$mime\" && command -v update-mime-database >/dev/null 2>&1 && update-mime-database \"$data/mime\"\n"
         + "fi\n"
@@ -932,13 +932,13 @@ Item {
         + "    printf '[Desktop Entry]\\nType=Application\\nName=Pizza Shell\\nNoDisplay=true\\nTerminal=false\\n%s\\n%s\\n' \"$want\" \"$types\" > \"$f\" || exit 1\n"
         + "fi\n"
         + "apps=\"${XDG_CONFIG_HOME:-$HOME/.config}/mimeapps.list\"\n"
-        + "for t in x-scheme-handler/serpantinum application/x-serpantinum-preset; do\n"
+        + "for t in x-scheme-handler/pizza-shell application/x-pizza-shell-preset; do\n"
         + "    if command -v gio >/dev/null 2>&1; then\n"
-        + "        gio mime \"$t\" 2>/dev/null | head -n 1 | grep -qF serpantinum-url.desktop || gio mime \"$t\" serpantinum-url.desktop >/dev/null 2>&1\n"
+        + "        gio mime \"$t\" 2>/dev/null | head -n 1 | grep -qF pizza-shell-url.desktop || gio mime \"$t\" pizza-shell-url.desktop >/dev/null 2>&1\n"
         + "    elif command -v xdg-mime >/dev/null 2>&1; then\n"
-        + "        grep -qxF -- \"$t=serpantinum-url.desktop\" \"$apps\" 2>/dev/null || xdg-mime default serpantinum-url.desktop \"$t\"\n"
+        + "        grep -qxF -- \"$t=pizza-shell-url.desktop\" \"$apps\" 2>/dev/null || xdg-mime default pizza-shell-url.desktop \"$t\"\n"
         + "    fi\n"
-        + "    if [ -f \"$apps\" ] && awk -v key=\"$t\" -v app=\"serpantinum-url.desktop\" '\n"
+        + "    if [ -f \"$apps\" ] && awk -v key=\"$t\" -v app=\"pizza-shell-url.desktop\" '\n"
         + "        /^\\[/ { inside = ($0 == \"[Added Associations]\"); next }\n"
         + "        inside && index($0, key \"=\") == 1 {\n"
         + "            v = substr($0, length(key) + 2)\n"
@@ -950,7 +950,7 @@ Item {
         + "        continue\n"
         + "    fi\n"
         + "    mkdir -p \"$(dirname \"$apps\")\" && touch \"$apps\" || continue\n"
-        + "    awk -v key=\"$t\" -v app=\"serpantinum-url.desktop\" '\n"
+        + "    awk -v key=\"$t\" -v app=\"pizza-shell-url.desktop\" '\n"
         + "        function add() { if (!done) print key \"=\" app \";\"; done = 1 }\n"
         + "        /^\\[/ { if (inside) add(); inside = ($0 == \"[Added Associations]\"); if (inside) seen = 1; print; next }\n"
         + "        inside && index($0, key \"=\") == 1 {\n"
@@ -966,7 +966,7 @@ Item {
 
     readonly property string presetMimeXml: "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
         + "<mime-info xmlns=\"http://www.freedesktop.org/standards/shared-mime-info\">\n"
-        + "  <mime-type type=\"application/x-serpantinum-preset\">\n"
+        + "  <mime-type type=\"application/x-pizza-shell-preset\">\n"
         + "    <comment>Pizza Shell preset</comment>\n"
         + "    <sub-class-of type=\"application/zip\"/>\n"
         + "    <glob pattern=\"*.serp.zip\" weight=\"60\"/>\n"
@@ -1015,7 +1015,7 @@ Item {
         + "        sys.exit(5)\n"
         + "    with open(os.path.join(dest, 'preset.json'), encoding='utf-8') as f:\n"
         + "        doc = json.load(f)\n"
-        + "    if not isinstance(doc, dict) or doc.get('kind') != 'serpantinum-preset' or doc.get('format') != 1:\n"
+        + "    if not isinstance(doc, dict) or doc.get('kind') != 'pizza-shell-preset' or doc.get('format') != 1:\n"
         + "        sys.exit(5)\n"
         + "    snap = doc.get('snapshot') if isinstance(doc.get('snapshot'), dict) else {}\n"
         + "\n"

@@ -179,10 +179,10 @@ get_installed_version() {
     local version_file="${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell/version"
     local ver=""
     if [ -f "$version_file" ]; then
-        ver=$(awk -F= '/^SERPANTINUM_VERSION=/{gsub(/["'\'' ]/, "", $2); print $2}' "$version_file")
+        ver=$(awk -F= '/^PIZZA_VERSION=/{gsub(/["'\'' ]/, "", $2); print $2}' "$version_file")
     fi
-    if [ -z "$ver" ] && [ -n "$SERPANTINUM_VERSION" ]; then
-        ver="$SERPANTINUM_VERSION"
+    if [ -z "$ver" ] && [ -n "$PIZZA_VERSION" ]; then
+        ver="$PIZZA_VERSION"
     fi
     if [ -z "$ver" ]; then
         if [ -n "$PIZZA_SRC_DIR" ] && [ -f "$PIZZA_SRC_DIR/version.txt" ]; then
@@ -311,7 +311,7 @@ while [[ "$1" == -* ]]; do
     case "$1" in
         -v|--verbose)
             VERBOSE=true
-            export SERPANTINUM_VERBOSE=true
+            export PIZZA_VERBOSE=true
             shift
             ;;
         -V|--version)
@@ -798,13 +798,13 @@ if [[ "$1" == "launch" ]]; then
     esac
 
     shift 2
-    export SERPANTINUM_LAUNCH_ARGS="$*"
+    export PIZZA_LAUNCH_ARGS="$*"
 
     QML_FILE=$(find "$PIZZA_SRC_DIR/quickshell" -type f -name "${QML_NAME}.qml" 2>/dev/null | head -n 1)
 
     if [ -n "$QML_FILE" ]; then
         ensure_daemon
-        export SERPANTINUM_TARGET_FILE="$QML_FILE"
+        export PIZZA_TARGET_FILE="$QML_FILE"
         QS_LOG_RULES="quickshell.dbus.properties.warning=false;quickshell.service.sni.watcher.warning=false"
         [ -n "${QT_LOGGING_RULES:-}" ] && QS_LOG_RULES="${QS_LOG_RULES};${QT_LOGGING_RULES}"
         exec quickshell --log-rules "$QS_LOG_RULES" -p "$PIZZA_SRC_DIR/quickshell/Runner.qml"

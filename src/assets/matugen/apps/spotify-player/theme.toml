@@ -1,5 +1,5 @@
 [[themes]]
-name = "serpantinum"
+name = "pizza-shell"
 
 [themes.palette]
 background = "{{colors.surface.default.hex}}"

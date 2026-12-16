@@ -3,7 +3,7 @@
 SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 PIZZA_SRC_DIR="$(dirname "$SCRIPT_DIR")"
 
-STATE_DIR="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum}"
+STATE_DIR="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell}"
 SEEN_FILE="$STATE_DIR/whats_new.seen"
 
 installed_version() {

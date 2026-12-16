@@ -77,7 +77,7 @@ Item {
                 { text: isRu ? "Новая вкладка" : "New Tab", icon: "󰝜", shortcut: "⌘T", action: () => Quickshell.execDetached(["firefox", "--new-tab", "about:newtab"]) },
                 { sep: true },
                 { text: isRu ? "Открыть файл..." : "Open File...", icon: "󰉋", shortcut: "⌘O", action: () => Quickshell.execDetached(["ski"]) },
-                { text: isRu ? "Снимок экрана" : "Screenshot", icon: "󰄀", shortcut: "⇧⌘S", action: () => Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "screenshot"]) },
+                { text: isRu ? "Снимок экрана" : "Screenshot", icon: "󰄀", shortcut: "⇧⌘S", action: () => Quickshell.execDetached(["pizza-shell", "screenshot"]) },
                 { sep: true },
                 { text: isRu ? "Закрыть окно" : "Close Window", icon: "󰅖", shortcut: "⌘W", action: () => {
                     if (ToplevelManager.activeToplevel) ToplevelManager.activeToplevel.close();
@@ -91,7 +91,7 @@ Item {
                 { text: isRu ? "Буфер обмена" : "Clipboard", icon: "󰅌", shortcut: "⌘V", action: () => ShellRouter.toggle("clipboard") },
                 { sep: true },
                 { text: isRu ? "Поиск Spotlight" : "Spotlight Search", icon: "󰍉", shortcut: "⌘F", action: () => ShellRouter.toggle("launcher") },
-                { text: isRu ? "Снимок экрана" : "Screenshot", icon: "󰄀", shortcut: "⇧⌘S", action: () => Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "screenshot"]) },
+                { text: isRu ? "Снимок экрана" : "Screenshot", icon: "󰄀", shortcut: "⇧⌘S", action: () => Quickshell.execDetached(["pizza-shell", "screenshot"]) },
                 { sep: true },
                 { text: isRu ? "Эмодзи и символы" : "Emoji & Symbols", icon: "󰞅", shortcut: "fn E", action: () => ShellRouter.toggle("launcher") }
             ]

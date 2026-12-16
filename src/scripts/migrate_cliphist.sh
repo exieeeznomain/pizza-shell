@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-MARKER="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum}/cliphist-migrated"
+MARKER="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell}/cliphist-migrated"
 [ -f "$MARKER" ] && exit 0
 
 SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
@@ -9,8 +9,8 @@ QS_CACHE_FAST=1 source "$SCRIPT_DIR/caching.sh"
 MARKER="$QS_STATE_DIR/cliphist-migrated"
 CORE_VERSION_NEEDED="0.9.0"
 [ -f "$MARKER" ] && exit 0
-command -v serpantinum-core >/dev/null 2>&1 || exit 0
-core_version="$(serpantinum-core --version 2>/dev/null)"
+command -v pizza-shell-core >/dev/null 2>&1 || exit 0
+core_version="$(pizza-shell-core --version 2>/dev/null)"
 core_version="${core_version##* }"
 [ -n "$core_version" ] || exit 0
 [ "$(printf '%s\n%s\n' "$CORE_VERSION_NEEDED" "$core_version" | sort -V | head -n 1)" = "$CORE_VERSION_NEEDED" ] || exit 0

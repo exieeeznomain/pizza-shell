@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-MARKER="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum}/niri-overview-migrated"
+MARKER="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell}/niri-overview-migrated"
 [ -f "$MARKER" ] && exit 0
 
 SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
@@ -23,7 +23,7 @@ grep -rqs --include='*.kdl' 'wallpaper-overview' "$NIRI_DIR" && finish
 [ -L "$CONFIG" ] && finish
 [ -w "$CONFIG" ] && [ -w "$NIRI_DIR" ] || finish
 
-TMP="$NIRI_DIR/.config.kdl.serpantinum-migrate"
+TMP="$NIRI_DIR/.config.kdl.pizza-shell-migrate"
 cp -p "$CONFIG" "$TMP" || finish
 cat >> "$TMP" <<'EOF'
 

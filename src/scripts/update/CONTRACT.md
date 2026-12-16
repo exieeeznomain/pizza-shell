@@ -1,12 +1,12 @@
-# Serpantinum update engine contract
+# Pizza Shell update engine contract
 
-This document describes the frozen contract between a running Serpantinum release and any future release it downloads. Everything outside this contract may evolve freely in later releases because the running version bootstraps the new release's own update engine to stage and classify the update.
+This document describes the frozen contract between a running Pizza Shell release and any future release it downloads. Everything outside this contract may evolve freely in later releases because the running version bootstraps the new release's own update engine to stage and classify the update.
 
 ## Frozen bootstrap contract
 
 1. **Manifest URL**
-   - Default: `https://github.com/ilyamiro/serpantinum/releases/latest/download/manifest.json`
-   - Override: `SERPANTINUM_UPDATE_URL`
+   - Default: `https://github.com/ilyamiro/pizza-shell/releases/latest/download/manifest.json`
+   - Override: `PIZZA_UPDATE_URL`
 
 2. **Frozen manifest keys** (meaning and types must never break across manifest formats)
    - `format`: positive integer (`1`, `2`, ...)
@@ -17,7 +17,7 @@ This document describes the frozen contract between a running Serpantinum releas
    - `files[path].sha256` and `files[path].mode` (`"644"` or `"755"`) for every path listed in `engine.files`
 
 3. **Frozen `stage` subcommand**
-   The running engine downloads and SHA-256 verifies every file in `engine.files`, places them in `${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum/update/engine-<version>/`, and invokes:
+   The running engine downloads and SHA-256 verifies every file in `engine.files`, places them in `${XDG_CACHE_HOME:-$HOME/.cache}/pizza-shell/update/engine-<version>/`, and invokes:
 
    ```sh
    python3 -I <cache>/engine-<version>/<engine.entry> stage \
@@ -35,14 +35,14 @@ These environment variables are read only by the update engine and shell integra
 
 | Variable | Effect | Default |
 |---|---|---|
-| `SERPANTINUM_UPDATE_URL` | Override manifest URL | `https://github.com/ilyamiro/serpantinum/releases/latest/download/manifest.json` |
-| `SERPANTINUM_TELEMETRY_URL` | Override telemetry endpoint | Production Cloudflare worker URL |
-| `SERPANTINUM_UPDATE_CHECK_INTERVAL` | Seconds between background checks | `3600` |
-| `SERPANTINUM_UPDATE_CONFIRM_DELAY` | Seconds after shell load before `confirm` | `20` |
-| `SERPANTINUM_UPDATE_CRASH_WINDOW` | Crash-guard window in seconds | `30` |
-| `SERPANTINUM_SYSTEM_PREFIX` | Override `/usr/local` link prefix in host tests | `/usr/local` |
-| `SERPANTINUM_OS_RELEASE` | Override `/etc/os-release` path in host tests | `/etc/os-release` |
-| `SERPANTINUM_DAEMON_PID_FILE` | Override the daemon PID file path in host tests | `$XDG_RUNTIME_DIR/serpantinumd.pid` |
+| `PIZZA_UPDATE_URL` | Override manifest URL | `https://github.com/ilyamiro/pizza-shell/releases/latest/download/manifest.json` |
+| `PIZZA_TELEMETRY_URL` | Override telemetry endpoint | Production Cloudflare worker URL |
+| `PIZZA_UPDATE_CHECK_INTERVAL` | Seconds between background checks | `3600` |
+| `PIZZA_UPDATE_CONFIRM_DELAY` | Seconds after shell load before `confirm` | `20` |
+| `PIZZA_UPDATE_CRASH_WINDOW` | Crash-guard window in seconds | `30` |
+| `PIZZA_SYSTEM_PREFIX` | Override `/usr/local` link prefix in host tests | `/usr/local` |
+| `PIZZA_OS_RELEASE` | Override `/etc/os-release` path in host tests | `/etc/os-release` |
+| `PIZZA_DAEMON_PID_FILE` | Override the daemon PID file path in host tests | `$XDG_RUNTIME_DIR/pizza-shelld.pid` |
 
 ## Migrations note
 

@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Comando preavviso",
         "desc": "Tempo di anticipo e comando da eseguire prima di avviare l'azione",
-        "placeholder": "es. serpantinum-core notify 'avviso'"
+        "placeholder": "es. pizza-shell-core notify 'avviso'"
       },
       "before_command": {
         "title": "Prima del comando",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Comando al ripristino",
         "desc": "Eseguito quando l'utente ritorna ad usare il dispositivo",
-        "placeholder": "es. serpantinum-core notify 'ripristinato'"
+        "placeholder": "es. pizza-shell-core notify 'ripristinato'"
       },
       "dim": {
         "title": "Oscura schermo",
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "Scegli il tema Pizza Shell nelle impostazioni dell'app",
           "restart": "Riavvia le finestre aperte per vedere i nuovi colori",
-          "neovim": "Esegui :colorscheme serpantinum per usarlo",
+          "neovim": "Esegui :colorscheme pizza-shell per usarlo",
           "helix": "Esegui :config-reload negli editor aperti per vedere i nuovi colori",
-          "fastfetch": "Esegui fastfetch -c serpantinum per usarlo",
+          "fastfetch": "Esegui fastfetch -c pizza-shell per usarlo",
           "spicetify": "Esegui spicetify config current_theme Pizza Shell, poi spicetify apply",
           "discord": "Attiva Pizza Shell nelle impostazioni dei temi del client",
-          "emacs": "Esegui M-x load-theme serpantinum per usarlo",
+          "emacs": "Esegui M-x load-theme pizza-shell per usarlo",
           "steam": "Installa Material-Theme con Millennium, poi scegli Matugen nelle sue impostazioni colore",
-          "heroic": "Imposta il percorso dei temi personalizzati di Heroic sulla sua cartella dei temi, poi scegli serpantinum",
+          "heroic": "Imposta il percorso dei temi personalizzati di Heroic sulla sua cartella dei temi, poi scegli pizza-shell",
           "telegram": "Carica il file del tema dalle impostazioni chat di Telegram"
         },
         "list": {
@@ -1636,7 +1636,7 @@
       "app_name": "Aggiorna",
       "update_available_title": "Aggiornamento disponibile",
       "failed_title": "Aggiornamento non riuscito",
-      "available_body": "Pizza Shell {version} è disponibile. Esegui serpantinum update per installarlo.",
+      "available_body": "Pizza Shell {version} è disponibile. Esegui pizza-shell update per installarlo.",
       "ready_body": "Pizza Shell {version} è pronto. Riavvia per aggiornare.",
       "needs_system_body": "Pizza Shell {version} richiede la tua password per completare l'installazione.",
       "action_restart": "Riavvia ora",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "La versione {version} è disponibile",
-      "available_cli": "Esegui serpantinum update in un terminale per installarlo.",
+      "available_cli": "Esegui pizza-shell update in un terminale per installarlo.",
       "downloading": "Download aggiornamento…",
       "ready": "La versione {version} è pronta",
       "needs_system_title": "L'aggiornamento richiede la password",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Premi Invio per chiudere questa finestra.",
-      "not_found": "Nessuna app terminale trovata. Apri un terminale ed esegui serpantinum update."
+      "not_found": "Nessuna app terminale trovata. Apri un terminale ed esegui pizza-shell update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Uso: serpantinum [comando] [opzioni...]",
+    "usage": "Uso: pizza-shell [comando] [opzioni...]",
     "description": "Una shell desktop per compositor Wayland.",
     "commands": "Comandi:",
     "script_commands": "Comandi Script:",
@@ -2391,21 +2391,21 @@
     "examples": "Esempi:",
     "daemon_stopped": "Demone di Pizza Shell arrestato",
     "daemon_restarted": "Demone di Pizza Shell riavviato.",
-    "starting_daemon": "Demone non in esecuzione. Avvio di serpantinumd in background...",
+    "starting_daemon": "Demone non in esecuzione. Avvio di pizza-shelld in background...",
     "error_missing_qml": "Errore: target da avviare mancante.",
-    "launch_usage": "Uso: serpantinum launch <start> [argomenti...]",
+    "launch_usage": "Uso: pizza-shell launch <start> [argomenti...]",
     "error_qml_not_found": "Errore: impossibile trovare {NAME}.qml in {DIR}",
     "error_shell_qml_not_found": "Errore: impossibile trovare il percorso di shell.qml in {DIR}",
     "error_unknown_command": "Errore: comando sconosciuto '{CMD}'.",
     "error_unknown_target": "Errore: target sconosciuto '{TARGET}'.",
     "launch_help": {
-      "usage": "Uso: serpantinum launch <start> [argomenti...]",
+      "usage": "Uso: pizza-shell launch <start> [argomenti...]",
       "description": "Avvia componenti autonomi direttamente in modalità esecuzione.",
       "available_targets": "Target disponibili:",
       "target_start": "Avvia l'interfaccia di configurazione iniziale"
     },
     "msg_help": {
-      "usage": "Uso: serpantinum msg <comando|workspace> [argomenti...]",
+      "usage": "Uso: pizza-shell msg <comando|workspace> [argomenti...]",
       "description": "Invia direttamente messaggi di gestione per layout, workspace e finestre.",
       "available_commands": "Messaggi disponibili:",
       "cmd_workspace": "Passa al workspace <num> (aggiungi 'move' per inviare la finestra attiva)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Chiude qualsiasi overlay attivo della shell"
     },
     "ipc_help": {
-      "usage": "Uso: serpantinum ipc call <target> <metodo> [argomenti...]",
+      "usage": "Uso: pizza-shell ipc call <target> <metodo> [argomenti...]",
       "description": "Invia una chiamata IPC direttamente all'istanza quickshell in esecuzione."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Errore: app sconosciuta '{ID}'.",
     "update_desc": "Controlla, scarica, applica o ripristina gli aggiornamenti di Pizza Shell",
     "update": {
-      "help_usage": "Uso: serpantinum update [check|status|rollback] [opzioni]",
+      "help_usage": "Uso: pizza-shell update [check|status|rollback] [opzioni]",
       "help_desc": "Controlla, scarica, applica o ripristina gli aggiornamenti di Pizza Shell.",
       "help_cmd_update": "Controlla, scarica, applica eventuali passaggi di sistema e riavvia",
       "help_cmd_check": "Controlla gli aggiornamenti disponibili senza scaricare",
@@ -2491,16 +2491,16 @@
       "repairing_links": "Riparazione dei collegamenti ai comandi di Pizza Shell. Potrebbe essere richiesta l'autorizzazione di amministratore.",
       "links_repaired": "Collegamenti ai comandi riparati.",
       "repair_failed": "Impossibile riparare i collegamenti ai comandi.",
-      "requirements_missing": "Pizza Shell {version} richiede ancora componenti di sistema che non sono stati installati. Controlla gli avvisi sopra, poi esegui di nuovo serpantinum update."
+      "requirements_missing": "Pizza Shell {version} richiede ancora componenti di sistema che non sono stati installati. Controlla gli avvisi sopra, poi esegui di nuovo pizza-shell update."
     }
   },
   "daemon": {
     "already_running": "Il demone è già in esecuzione. Uscita...",
-    "shutting_down": "Arresto del demone serpantinum...",
-    "launching": "Avvio del demone serpantinum...",
+    "shutting_down": "Arresto del demone pizza-shell...",
+    "launching": "Avvio del demone pizza-shell...",
     "cli": {
-      "usage": "Uso: serpantinumd <comando> [opzioni...]",
-      "description": "Demone di servizio in background per la shell desktop serpantinum.",
+      "usage": "Uso: pizza-shelld <comando> [opzioni...]",
+      "description": "Demone di servizio in background per la shell desktop pizza-shell.",
       "commands": "Comandi:",
       "cmd_start": "Avvia il servizio demone e i processi in background",
       "cmd_stop": "Arresta il servizio demone in esecuzione",
@@ -2579,7 +2579,7 @@
       "menu_exit": "Esci",
       "menu_uninstall": "Disinstalla",
       "uninstall_title": "Vuoi davvero disinstallare Pizza Shell?",
-      "uninstall_removes": "Verranno rimossi la shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, il tema SDDM e le impostazioni, lo stato e la cache di Pizza Shell, e le app con tema, Qt e SDDM torneranno ai valori predefiniti di sistema.",
+      "uninstall_removes": "Verranno rimossi la shell, pizza-shell-core, pizza-shell-audio, pizza-shell-gamma, il tema SDDM e le impostazioni, lo stato e la cache di Pizza Shell, e le app con tema, Qt e SDDM torneranno ai valori predefiniti di sistema.",
       "uninstall_keeps": "Ski, i compositor, le loro configurazioni, gli sfondi e i pacchetti di sistema restano invariati.",
       "uninstall_cancel": "No, torna indietro",
       "uninstall_confirm": "Sì, disinstalla Pizza Shell",
@@ -2589,7 +2589,7 @@
       "buy_coffee": "Se ti piace questo progetto, offrimi un caffè!",
       "installed_success": "✔ Pizza Shell {ver} ({commit}) installato con successo.",
       "failed_packages": "Si sono verificati errori durante l'installazione dei seguenti pacchetti:",
-      "restart_prompt": "Riavvia il compositor o esegui 'serpantinumd start' per iniziare.",
+      "restart_prompt": "Riavvia il compositor o esegui 'pizza-shelld start' per iniziare.",
       "ask_reboot": "Vuoi riavviare ora? [y/n] ",
       "section_system": "Sistema",
       "section_links": "Collegamenti",
@@ -2670,7 +2670,7 @@
       "pkg_count_short": "{count} pacch.",
       "hint_fast_forward": "Avanzamento rapido",
       "preview_mode_switched": "Modalità anteprima: {mode}",
-      "self_update_hint": "La prossima volta esegui serpantinum update oppure riavvia quando la shell segnala che un aggiornamento è pronto."
+      "self_update_hint": "La prossima volta esegui pizza-shell update oppure riavvia quando la shell segnala che un aggiornamento è pronto."
     },
     "deps": {
       "syncing": "Sincronizzazione e aggiornamento dei pacchetti di sistema (pacman -syyu)...",
@@ -2697,7 +2697,7 @@
       "sddm_no_backend": "Né Xorg né un compositor Wayland supportato per la schermata di accesso (kwin_wayland/weston) sono stati trovati in /usr/local/bin, /usr/bin o /bin.",
       "sddm_skipped": "Configurazione di SDDM saltata: nessun server grafico o compositor di accesso utilizzabile trovato. Il display manager attuale resta invariato.",
       "waiting_lock": "In attesa del completamento di un aggiornamento in background...",
-      "links_failed": "Impossibile creare i collegamenti ai comandi in {dir}. Esegui serpantinum update per ripararli."
+      "links_failed": "Impossibile creare i collegamenti ai comandi in {dir}. Esegui pizza-shell update per ripararli."
     },
     "audio": {
       "building": "Nessun motore audio precompilato per questo sistema, compilazione dai sorgenti...",

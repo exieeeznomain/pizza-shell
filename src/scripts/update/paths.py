@@ -72,21 +72,21 @@ class UpdatePaths:
             resolved_base = Path(base).resolve()
         else:
             derived = derive_base_from_tree(resolved_tree)
-            resolved_base = derived if derived is not None else (xdg_data_home() / "serpantinum")
+            resolved_base = derived if derived is not None else (xdg_data_home() / "pizza-shell")
 
         if state_dir is not None:
             resolved_state = Path(state_dir).resolve()
         else:
             qs_state = os.environ.get("QS_STATE_DIR", "").strip()
-            resolved_state = Path(qs_state) if qs_state else (xdg_state_home() / "serpantinum")
+            resolved_state = Path(qs_state) if qs_state else (xdg_state_home() / "pizza-shell")
 
         qs_cache = os.environ.get("QS_CACHE_DIR", "").strip()
-        resolved_cache = Path(qs_cache) if qs_cache else (xdg_cache_home() / "serpantinum")
+        resolved_cache = Path(qs_cache) if qs_cache else (xdg_cache_home() / "pizza-shell")
 
         qs_config = os.environ.get("QS_CONFIG_DIR", "").strip()
         resolved_config = Path(qs_config) if qs_config else (xdg_config_home() / "pizza-shell")
 
-        sys_prefix = os.environ.get("SERPANTINUM_SYSTEM_PREFIX", "").strip() or "/usr/local"
+        sys_prefix = os.environ.get("PIZZA_SYSTEM_PREFIX", "").strip() or "/usr/local"
 
         return cls(
             base=resolved_base,

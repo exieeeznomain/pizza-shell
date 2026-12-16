@@ -15,7 +15,7 @@
       "app_name": "アップデート",
       "update_available_title": "更新があります",
       "failed_title": "更新に失敗しました",
-      "available_body": "Pizza Shell {version} が利用可能です。インストールするには serpantinum update を実行してください。",
+      "available_body": "Pizza Shell {version} が利用可能です。インストールするには pizza-shell update を実行してください。",
       "ready_body": "Pizza Shell {version} の準備ができました。再起動して更新します。",
       "needs_system_body": "Pizza Shell {version} のインストールを完了するにはパスワードが必要です。",
       "action_restart": "今すぐ再起動",
@@ -30,7 +30,7 @@
     },
     "about": {
       "available": "バージョン {version} が利用可能です",
-      "available_cli": "インストールするには、ターミナルで serpantinum update を実行してください。",
+      "available_cli": "インストールするには、ターミナルで pizza-shell update を実行してください。",
       "downloading": "更新をダウンロードしています…",
       "ready": "バージョン {version} の準備ができました",
       "needs_system_title": "更新にはパスワードが必要です",
@@ -59,7 +59,7 @@
     },
     "terminal": {
       "close_prompt": "Enter キーを押してこのウィンドウを閉じます。",
-      "not_found": "ターミナルアプリが見つかりません。ターミナルを開いて serpantinum update を実行してください。"
+      "not_found": "ターミナルアプリが見つかりません。ターミナルを開いて pizza-shell update を実行してください。"
     }
   },
   "polkit": {
@@ -754,7 +754,7 @@
     }
   },
   "cli": {
-    "usage": "使用法: serpantinum [コマンド] [オプション...]",
+    "usage": "使用法: pizza-shell [コマンド] [オプション...]",
     "description": "Wayland コンポジター向けデスクトップシェル。",
     "commands": "コマンド:",
     "script_commands": "スクリプトコマンド:",
@@ -770,21 +770,21 @@
     "examples": "使用例:",
     "daemon_stopped": "Pizza Shell デーモンを停止しました。",
     "daemon_restarted": "Pizza Shell デーモンを再起動しました。",
-    "starting_daemon": "デーモンが実行されていません。バックグラウンドで serpantinumd を起動中...",
+    "starting_daemon": "デーモンが実行されていません。バックグラウンドで pizza-shelld を起動中...",
     "error_missing_qml": "エラー: 起動対象が指定されていません。",
-    "launch_usage": "使用法: serpantinum launch <start> [引数...]",
+    "launch_usage": "使用法: pizza-shell launch <start> [引数...]",
     "error_qml_not_found": "エラー: {DIR} 内で {NAME}.qml を解決できませんでした",
     "error_shell_qml_not_found": "エラー: {DIR} 内で shell.qml へのパスを解決できませんでした",
     "error_unknown_command": "エラー: 不明なコマンド '{CMD}' です。",
     "error_unknown_target": "エラー: 不明な対象 '{TARGET}' です。",
     "launch_help": {
-      "usage": "使用法: serpantinum launch <start> [引数...]",
+      "usage": "使用法: pizza-shell launch <start> [引数...]",
       "description": "ランナーモードでスタンドアロンコンポーネントを直接起動します。",
       "available_targets": "利用可能な対象:",
       "target_start": "初期設定インターフェースを起動"
     },
     "msg_help": {
-      "usage": "使用法: serpantinum msg <command|workspace> [引数...]",
+      "usage": "使用法: pizza-shell msg <command|workspace> [引数...]",
       "description": "レイアウト、ワークスペース、ウィンドウ管理メッセージを直接送信します。",
       "available_commands": "利用可能なメッセージ:",
       "cmd_workspace": "ワークスペース <num> に切り替え ('move' を付加するとアクティブウィンドウを移動)",
@@ -793,7 +793,7 @@
       "cmd_close": "アクティブなシェルオーバーレイを閉じる"
     },
     "ipc_help": {
-      "usage": "使用法: serpantinum ipc call <target> <method> [引数...]",
+      "usage": "使用法: pizza-shell ipc call <target> <method> [引数...]",
       "description": "実行中の quickshell インスタンスに直接 IPC 呼び出しを送信します。"
     },
     "scripts": {
@@ -833,7 +833,7 @@
     "error_unknown_app": "エラー: 不明なアプリ '{ID}'。",
     "update_desc": "Pizza Shell の更新を確認、ダウンロード、適用、またはロールバックする",
     "update": {
-      "help_usage": "使い方: serpantinum update [check|status|rollback] [オプション]",
+      "help_usage": "使い方: pizza-shell update [check|status|rollback] [オプション]",
       "help_desc": "Pizza Shell の更新を確認、ダウンロード、適用、またはロールバックします。",
       "help_cmd_update": "確認・ダウンロードし、必要ならシステム手順を実行して再起動する",
       "help_cmd_check": "ダウンロードせずに利用可能な更新を確認する",
@@ -870,16 +870,16 @@
       "repairing_links": "Pizza Shell のコマンドリンクを修復しています。管理者権限が必要な場合があります。",
       "links_repaired": "コマンドリンクを修復しました。",
       "repair_failed": "コマンドリンクを修復できませんでした。",
-      "requirements_missing": "Pizza Shell {version} には、インストールできなかったシステムコンポーネントがまだ必要です。上の警告を確認してから、serpantinum update をもう一度実行してください。"
+      "requirements_missing": "Pizza Shell {version} には、インストールできなかったシステムコンポーネントがまだ必要です。上の警告を確認してから、pizza-shell update をもう一度実行してください。"
     }
   },
   "daemon": {
     "already_running": "デーモンは既に実行中です。終了します...",
-    "shutting_down": "serpantinum デーモンをシャットダウン中...",
-    "launching": "serpantinum デーモンを起動中...",
+    "shutting_down": "pizza-shell デーモンをシャットダウン中...",
+    "launching": "pizza-shell デーモンを起動中...",
     "cli": {
-      "usage": "使用法: serpantinumd <コマンド> [オプション...]",
-      "description": "serpantinum デスクトップシェルのバックグラウンドサービスデーモン。",
+      "usage": "使用法: pizza-shelld <コマンド> [オプション...]",
+      "description": "pizza-shell デスクトップシェルのバックグラウンドサービスデーモン。",
       "commands": "コマンド:",
       "cmd_start": "デーモンサービスを開始し、バックグラウンドワーカーを起動",
       "cmd_stop": "実行中のデーモンサービスを停止",
@@ -958,7 +958,7 @@
       "menu_exit": "終了",
       "menu_uninstall": "アンインストール",
       "uninstall_title": "Pizza Shell をアンインストールしてもよろしいですか？",
-      "uninstall_removes": "シェル、serpantinum-core, serpantinum-audio, serpantinum-gamma、SDDM テーマ、および Pizza Shell の設定・状態・キャッシュが削除され、テーマを適用したアプリ、Qt、SDDM はシステムの既定に戻ります。",
+      "uninstall_removes": "シェル、pizza-shell-core, pizza-shell-audio, pizza-shell-gamma、SDDM テーマ、および Pizza Shell の設定・状態・キャッシュが削除され、テーマを適用したアプリ、Qt、SDDM はシステムの既定に戻ります。",
       "uninstall_keeps": "Ski、コンポジター、その設定、壁紙、システムパッケージは変更されません。",
       "uninstall_cancel": "いいえ、戻る",
       "uninstall_confirm": "はい、Pizza Shell をアンインストール",
@@ -968,7 +968,7 @@
       "buy_coffee": "このプロジェクトを気に入っていただけたら、コーヒーを一杯奢ってください！",
       "installed_success": "✔ Pizza Shell {ver} ({commit}) が正常にインストールされました。",
       "failed_packages": "以下のパッケージのインストール中にエラーが発生しました:",
-      "restart_prompt": "開始するにはコンポジターを再起動するか、'serpantinumd start' を実行してください。",
+      "restart_prompt": "開始するにはコンポジターを再起動するか、'pizza-shelld start' を実行してください。",
       "ask_reboot": "再起動しますか？ [y/n] ",
       "section_system": "システム",
       "section_links": "リンク",
@@ -1049,7 +1049,7 @@
       "pkg_count_short": "{count} パッケージ",
       "hint_fast_forward": "早送り",
       "preview_mode_switched": "プレビューモード: {mode}",
-      "self_update_hint": "次回からは serpantinum update を実行するか、シェルの更新準備完了通知に従って再起動するだけで更新できます。"
+      "self_update_hint": "次回からは pizza-shell update を実行するか、シェルの更新準備完了通知に従って再起動するだけで更新できます。"
     },
     "steps": {
       "prepare": "テレメトリと環境を準備",
@@ -1094,7 +1094,7 @@
       "sddm_no_backend": "/usr/local/bin、/usr/bin、/bin のいずれにも Xorg と、ログイン画面用に対応する Wayland コンポジター（kwin_wayland/weston）が見つかりませんでした。",
       "sddm_skipped": "SDDM のセットアップをスキップしました。使用可能なディスプレイサーバーまたはログイン用コンポジターが見つかりません。現在のディスプレイマネージャーは変更されません。",
       "waiting_lock": "バックグラウンド更新の完了を待っています...",
-      "links_failed": "{dir} にコマンドリンクを作成できませんでした。serpantinum update を実行して修復してください。"
+      "links_failed": "{dir} にコマンドリンクを作成できませんでした。pizza-shell update を実行して修復してください。"
     },
     "audio": {
       "building": "このシステム用のビルド済みオーディオエンジンがないため、ソースからビルドしています...",
@@ -1391,7 +1391,7 @@
       "warning_command": {
         "title": "警告コマンド",
         "desc": "アクションの前に実行するオフセットとコマンド",
-        "placeholder": "例: serpantinum-core notify 'warning'"
+        "placeholder": "例: pizza-shell-core notify 'warning'"
       },
       "before_command": {
         "title": "直前コマンド",
@@ -1401,7 +1401,7 @@
       "resume_command": {
         "title": "復帰時コマンド",
         "desc": "ユーザーのアクティビティが再開されたときに実行されます",
-        "placeholder": "例: serpantinum-core notify 'resumed'"
+        "placeholder": "例: pizza-shell-core notify 'resumed'"
       },
       "dim": {
         "title": "画面の減光",
@@ -2323,14 +2323,14 @@
         "hint": {
           "select_in_app": "アプリの設定で Pizza Shell テーマを選択してください",
           "restart": "新しい色を反映するには開いているウィンドウを再起動してください",
-          "neovim": ":colorscheme serpantinum を実行すると使えます",
+          "neovim": ":colorscheme pizza-shell を実行すると使えます",
           "helix": "新しい色を反映するには開いているエディターで :config-reload を実行してください",
-          "fastfetch": "fastfetch -c serpantinum を実行すると使えます",
+          "fastfetch": "fastfetch -c pizza-shell を実行すると使えます",
           "spicetify": "spicetify config current_theme Pizza Shell を実行してから spicetify apply を実行してください",
           "discord": "クライアントのテーマ設定で Pizza Shell を有効にしてください",
-          "emacs": "M-x load-theme serpantinum を実行すると使えます",
+          "emacs": "M-x load-theme pizza-shell を実行すると使えます",
           "steam": "Millennium で Material-Theme をインストールし、その色設定で Matugen を選択してください",
-          "heroic": "Heroic のカスタムテーマのパスをテーマフォルダーに設定し、serpantinum を選択してください",
+          "heroic": "Heroic のカスタムテーマのパスをテーマフォルダーに設定し、pizza-shell を選択してください",
           "telegram": "Telegram のチャット設定からテーマファイルを読み込んでください"
         },
         "list": {

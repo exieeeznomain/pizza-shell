@@ -94,9 +94,9 @@ def run_pending_migrations(
         backup_dir.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ)
         env["PIZZA_SRC_DIR"] = str(Path(tree_root).resolve() / "src")
-        env["SERPANTINUM_STATE_DIR"] = str(paths.state_dir)
-        env["SERPANTINUM_CONFIG_DIR"] = str(paths.config_dir)
-        env["SERPANTINUM_BACKUP_DIR"] = str(backup_dir)
+        env["PIZZA_STATE_DIR"] = str(paths.state_dir)
+        env["PIZZA_CONFIG_DIR"] = str(paths.config_dir)
+        env["PIZZA_BACKUP_DIR"] = str(backup_dir)
 
         logger.info(f"running {scope} migration {mid}")
         try:

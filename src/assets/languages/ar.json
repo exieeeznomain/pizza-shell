@@ -46,7 +46,7 @@
     "ipc_desc": "توجيه نداءات IPC مباشرة إلى واجهة Shell",
     "ipc_help": {
       "description": "إرسال نداء IPC مباشرة إلى مثيل quickshell قيد التشغيل.",
-      "usage": "الاستخدام: serpantinum ipc call <هدف> <دالة> [وسائط...]"
+      "usage": "الاستخدام: pizza-shell ipc call <هدف> <دالة> [وسائط...]"
     },
     "kill_desc": "إيقاف خدمة الخلفية قيد التشغيل بشكل نظيف",
     "restart_desc": "إعادة تشغيل خدمة الخلفية",
@@ -55,9 +55,9 @@
       "available_targets": "الأهداف المتاحة:",
       "description": "تشغيل مكونات مستقلة مباشرة في وضع runner.",
       "target_start": "تشغيل واجهة البدء والإعداد الأولي",
-      "usage": "الاستخدام: serpantinum launch <start> [وسائط...]"
+      "usage": "الاستخدام: pizza-shell launch <start> [وسائط...]"
     },
-    "launch_usage": "الاستخدام: serpantinum launch <start> [وسائط...]",
+    "launch_usage": "الاستخدام: pizza-shell launch <start> [وسائط...]",
     "msg_desc": "إرسال أوامر أو التبديل بين مساحات العمل إلى مدير الواجهة",
     "msg_help": {
       "available_commands": "الرسائل المتاحة:",
@@ -66,7 +66,7 @@
       "cmd_toggle": "تبديل حالة لوحة واجهة مدارة",
       "cmd_workspace": "التبديل إلى مساحة العمل <رقم> (أضف 'move' لنقل النافذة النشطة)",
       "description": "إرسال رسائل إدارة التخطيط، مساحات العمل والنوافذ مباشرة.",
-      "usage": "الاستخدام: serpantinum msg <أمر|مساحة_عمل> [وسائط...]"
+      "usage": "الاستخدام: pizza-shell msg <أمر|مساحة_عمل> [وسائط...]"
     },
     "options": "الخيارات:",
     "script_commands": "أوامر السكربتات:",
@@ -90,8 +90,8 @@
       "lock_redactor": "تبديل محرر تخطيط شاشة القفل أو فتحه أو إغلاقه",
       "colorpicker": "التقط لونًا من الشاشة وانسخه إلى الحافظة"
     },
-    "starting_daemon": "خدمة الخلفية لا تعمل. جارٍ بدء serpantinumd في الخلفية...",
-    "usage": "الاستخدام: serpantinum [أمر] [خيارات...]",
+    "starting_daemon": "خدمة الخلفية لا تعمل. جارٍ بدء pizza-shelld في الخلفية...",
+    "usage": "الاستخدام: pizza-shell [أمر] [خيارات...]",
     "verbose_desc": "تفعيل المخرجات التفصيلية في السجلات",
     "version_desc": "عرض معلومات الإصدار ثم الخروج",
     "usage_label": "الاستخدام:",
@@ -111,7 +111,7 @@
     "error_unknown_app": "خطأ: تطبيق غير معروف '{ID}'.",
     "update_desc": "التحقق من تحديثات Pizza Shell أو تنزيلها أو تطبيقها أو التراجع عنها",
     "update": {
-      "help_usage": "الاستخدام: serpantinum update [check|status|rollback] [خيارات]",
+      "help_usage": "الاستخدام: pizza-shell update [check|status|rollback] [خيارات]",
       "help_desc": "التحقق من تحديثات Pizza Shell أو تنزيلها أو تطبيقها أو التراجع عنها.",
       "help_cmd_update": "تحقق، نزّل، نفّذ خطوات النظام عند الحاجة وأعد التشغيل",
       "help_cmd_check": "تحقق من التحديثات المتوفرة دون تنزيل",
@@ -148,7 +148,7 @@
       "repairing_links": "جارٍ إصلاح روابط أوامر Pizza Shell. قد تكون صلاحية المسؤول مطلوبة.",
       "links_repaired": "تم إصلاح روابط الأوامر.",
       "repair_failed": "تعذّر إصلاح روابط الأوامر.",
-      "requirements_missing": "لا يزال Pizza Shell {version} يحتاج إلى مكونات نظام لم يتم تثبيتها. راجع التحذيرات أعلاه، ثم شغّل serpantinum update مرة أخرى."
+      "requirements_missing": "لا يزال Pizza Shell {version} يحتاج إلى مكونات نظام لم يتم تثبيتها. راجع التحذيرات أعلاه، ثم شغّل pizza-shell update مرة أخرى."
     }
   },
   "clipboard": {
@@ -176,7 +176,7 @@
       "status_stopped": "خدمة خلفية Pizza Shell لا تعمل.",
       "stopped": "تم إيقاف خدمة خلفية Pizza Shell.",
       "unknown_arg": "وسيطة غير معروفة: '{ARG}'",
-      "usage": "الاستخدام: serpantinumd [start|stop|restart|status]"
+      "usage": "الاستخدام: pizza-shelld [start|stop|restart|status]"
     },
     "launching": "جارٍ إطلاق خدمة خلفية Pizza Shell...",
     "shutting_down": "جارٍ إيقاف خدمة خلفية Pizza Shell...",
@@ -1143,7 +1143,7 @@
       },
       "resume_command": {
         "desc": "يُنفذ فور استئناف المستخدم لنشاطه",
-        "placeholder": "مثال: serpantinum-core notify 'تم استئناف النشاط'",
+        "placeholder": "مثال: pizza-shell-core notify 'تم استئناف النشاط'",
         "title": "أمر الاستئناف"
       },
       "suspend": {
@@ -1152,7 +1152,7 @@
       },
       "warning_command": {
         "desc": "المهلة الزمنية والأمر التحذيري قبل تنفيذ الإجراء",
-        "placeholder": "مثال: serpantinum-core notify 'تحذير خمول'",
+        "placeholder": "مثال: pizza-shell-core notify 'تحذير خمول'",
         "title": "أمر التحذير"
       },
       "lock_on_sleep": {
@@ -1552,14 +1552,14 @@
         "hint": {
           "select_in_app": "اختر سمة Pizza Shell في إعدادات التطبيق",
           "restart": "أعد تشغيل النوافذ المفتوحة لرؤية الألوان الجديدة",
-          "neovim": "نفّذ ‎:colorscheme serpantinum لاستخدامها",
+          "neovim": "نفّذ ‎:colorscheme pizza-shell لاستخدامها",
           "helix": "نفّذ ‎:config-reload في المحررات المفتوحة لرؤية الألوان الجديدة",
-          "fastfetch": "نفّذ fastfetch -c serpantinum لاستخدامه",
+          "fastfetch": "نفّذ fastfetch -c pizza-shell لاستخدامه",
           "spicetify": "نفّذ spicetify config current_theme Pizza Shell ثم spicetify apply",
           "discord": "فعّل Pizza Shell في إعدادات سمات العميل",
-          "emacs": "نفّذ M-x load-theme serpantinum لاستخدامه",
+          "emacs": "نفّذ M-x load-theme pizza-shell لاستخدامه",
           "steam": "ثبّت Material-Theme عبر Millennium، ثم اختر Matugen في إعدادات الألوان الخاصة به",
-          "heroic": "اضبط مسار السمات المخصصة في Heroic على مجلد السمات الخاص به، ثم اختر serpantinum",
+          "heroic": "اضبط مسار السمات المخصصة في Heroic على مجلد السمات الخاص به، ثم اختر pizza-shell",
           "telegram": "حمّل ملف السمة من إعدادات الدردشة في Telegram"
         },
         "list": {
@@ -1831,7 +1831,7 @@
       "sddm_no_backend": "لم يتم العثور على Xorg ولا على مركّب Wayland مدعوم لشاشة تسجيل الدخول (kwin_wayland/weston) في /usr/local/bin أو /usr/bin أو /bin.",
       "sddm_skipped": "تم تخطي إعداد SDDM: لم يتم العثور على خادم عرض أو مركّب لشاشة تسجيل الدخول صالح للاستخدام. لم يتم تغيير مدير العرض الحالي.",
       "waiting_lock": "بانتظار انتهاء التحديث في الخلفية...",
-      "links_failed": "تعذّر إنشاء روابط الأوامر في {dir}. شغّل serpantinum update لإصلاحها."
+      "links_failed": "تعذّر إنشاء روابط الأوامر في {dir}. شغّل pizza-shell update لإصلاحها."
     },
     "deps": {
       "all_installed": "-> جميع الحزم مثبتة بالفعل! تخطي مرحلة تنزيل الحزم.",
@@ -1875,7 +1875,7 @@
       "menu_exit": "خروج",
       "menu_uninstall": "إلغاء التثبيت",
       "uninstall_title": "هل أنت متأكد من أنك تريد إلغاء تثبيت Pizza Shell؟",
-      "uninstall_removes": "سيؤدي هذا إلى إزالة الواجهة وserpantinum-core, serpantinum-audio, serpantinum-gamma وسمة SDDM وإعدادات Pizza Shell وحالته وذاكرته المؤقتة، وإعادة التطبيقات المنسّقة وQt وSDDM إلى الإعدادات الافتراضية للنظام.",
+      "uninstall_removes": "سيؤدي هذا إلى إزالة الواجهة وpizza-shell-core, pizza-shell-audio, pizza-shell-gamma وسمة SDDM وإعدادات Pizza Shell وحالته وذاكرته المؤقتة، وإعادة التطبيقات المنسّقة وQt وSDDM إلى الإعدادات الافتراضية للنظام.",
       "uninstall_keeps": "لن يتم المساس بـ Ski والمؤلفات وإعداداتها والخلفيات وحزم النظام.",
       "uninstall_cancel": "لا، رجوع",
       "uninstall_confirm": "نعم، ألغِ تثبيت Pizza Shell",
@@ -1893,7 +1893,7 @@
       "packages_header": "حزم الاعتماديات المطلوبة:",
       "packages_prompt": "تثبيت الحزم المفقودة الآن؟",
       "reddit": "ريديت:",
-      "restart_prompt": "أعد تشغيل مدير النوافذ أو نفذ 'serpantinumd start' للبدء.",
+      "restart_prompt": "أعد تشغيل مدير النوافذ أو نفذ 'pizza-shelld start' للبدء.",
       "sddm_detected_active": "تم اكتشاف مدير الجلسات النشط: {dm}",
       "sddm_detected_none": "مدير الجلسات المكتشف النشط/الممكن: لا يوجد",
       "sddm_opt_disable": "تعطيل {dm} وتمكين SDDM",
@@ -1990,7 +1990,7 @@
       "pkg_count_short": "{count} حزمة",
       "hint_fast_forward": "تقديم سريع",
       "preview_mode_switched": "نمط المعاينة: {mode}",
-      "self_update_hint": "في المرة القادمة، شغّل serpantinum update أو أعد التشغيل عندما تخبرك الواجهة بأن التحديث جاهز."
+      "self_update_hint": "في المرة القادمة، شغّل pizza-shell update أو أعد التشغيل عندما تخبرك الواجهة بأن التحديث جاهز."
     },
     "steps": {
       "prepare": "تهيئة القياس عن بُعد والبيئة",
@@ -2474,7 +2474,7 @@
       "app_name": "التحديث",
       "update_available_title": "يتوفر تحديث",
       "failed_title": "فشل التحديث",
-      "available_body": "Pizza Shell {version} متوفر الآن. شغّل serpantinum update لتثبيته.",
+      "available_body": "Pizza Shell {version} متوفر الآن. شغّل pizza-shell update لتثبيته.",
       "ready_body": "Pizza Shell {version} جاهز. أعد التشغيل للتحديث.",
       "needs_system_body": "يحتاج Pizza Shell {version} إلى كلمة المرور لإكمال التثبيت.",
       "action_restart": "إعادة التشغيل الآن",
@@ -2489,7 +2489,7 @@
     },
     "about": {
       "available": "الإصدار {version} متوفر",
-      "available_cli": "شغّل serpantinum update في طرفية لتثبيته.",
+      "available_cli": "شغّل pizza-shell update في طرفية لتثبيته.",
       "downloading": "جارٍ تنزيل التحديث…",
       "ready": "الإصدار {version} جاهز",
       "needs_system_title": "التحديث يحتاج إلى كلمة المرور",
@@ -2518,7 +2518,7 @@
     },
     "terminal": {
       "close_prompt": "اضغط Enter لإغلاق هذه النافذة.",
-      "not_found": "لم يُعثر على تطبيق طرفية. افتح طرفية وشغّل serpantinum update."
+      "not_found": "لم يُعثر على تطبيق طرفية. افتح طرفية وشغّل pizza-shell update."
     }
   },
   "volumepopup": {

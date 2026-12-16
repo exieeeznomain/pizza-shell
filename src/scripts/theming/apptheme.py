@@ -15,9 +15,9 @@ from pathlib import Path
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 CATEGORIES = ("system", "terminals", "editors", "tools", "apps")
-MARK_BEGIN = ">>> serpantinum theme >>>"
-MARK_END = "<<< serpantinum theme <<<"
-MARK_DISABLED = "serpantinum-disabled: "
+MARK_BEGIN = ">>> pizza-shell theme >>>"
+MARK_END = "<<< pizza-shell theme <<<"
+MARK_DISABLED = "pizza-shell-disabled: "
 HEADER_RE = re.compile(r"^\[(.*)\]\s*(?:[#;].*)?$")
 STATE_VERSION = 1
 MATUGEN_TIMEOUT = 60
@@ -53,24 +53,24 @@ class Context:
         self.cache_home = _xdg("XDG_CACHE_HOME", ".cache")
         self.state_home = _xdg("XDG_STATE_HOME", ".local/state")
         qs_state = os.environ.get("QS_STATE_DIR", "")
-        self.state_dir = Path(qs_state) if qs_state and os.path.isabs(qs_state) else self.state_home / "serpantinum"
+        self.state_dir = Path(qs_state) if qs_state and os.path.isabs(qs_state) else self.state_home / "pizza-shell"
         self.work = self.state_dir / "matugen"
         qs_run = os.environ.get("QS_RUN_DIR", "")
         xdg_runtime = os.environ.get("XDG_RUNTIME_DIR", "")
         if qs_run and os.path.isabs(qs_run):
             self.run_work = Path(qs_run) / "matugen"
         elif xdg_runtime and os.path.isabs(xdg_runtime):
-            self.run_work = Path(xdg_runtime) / "serpantinum" / "matugen"
+            self.run_work = Path(xdg_runtime) / "pizza-shell" / "matugen"
         else:
             self.run_work = self.work
         self.palette = self.work / "palette.json"
         self.state_file = self.work / "apps-state.json"
         settings = os.environ.get("QS_SETTINGS", "")
         self.settings = Path(settings) if settings and os.path.isabs(settings) else Path(os.environ.get("QS_CONFIG_DIR") or self.config_home / "pizza-shell") / "settings.json"
-        builtin = os.environ.get("SERPANTINUM_APPTHEME_BUILTIN", "")
+        builtin = os.environ.get("PIZZA_APPTHEME_BUILTIN", "")
         self.builtin_dir = Path(builtin) if builtin else Path(__file__).resolve().parent.parent.parent / "assets" / "matugen" / "apps"
-        self.user_dir = self.config_home / "serpantinum" / "matugen" / "apps"
-        self.matugen = os.environ.get("SERPANTINUM_MATUGEN", "matugen")
+        self.user_dir = self.config_home / "pizza-shell" / "matugen" / "apps"
+        self.matugen = os.environ.get("PIZZA_MATUGEN", "matugen")
         data_dirs = os.environ.get("XDG_DATA_DIRS", "") or "/usr/local/share:/usr/share"
         self.data_dirs = [Path(p) for p in data_dirs.split(":") if p and os.path.isabs(p)]
         config_dirs = os.environ.get("XDG_CONFIG_DIRS", "") or "/etc/xdg"

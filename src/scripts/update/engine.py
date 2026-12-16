@@ -107,7 +107,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     paths = UpdatePaths.resolve(base=args.base, state_dir=args.state, tree_root=args.tree_root)
     if args.delay:
         interval = 3600.0
-        raw_iv = os.environ.get("SERPANTINUM_UPDATE_CHECK_INTERVAL", "").strip()
+        raw_iv = os.environ.get("PIZZA_UPDATE_CHECK_INTERVAL", "").strip()
         if raw_iv:
             try:
                 interval = max(1.0, float(raw_iv))

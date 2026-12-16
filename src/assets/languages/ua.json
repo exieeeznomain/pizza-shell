@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Команда попередження",
         "desc": "Зміщення і команда, що виконується перед дією",
-        "placeholder": "напр. serpantinum-core notify 'попередження'"
+        "placeholder": "напр. pizza-shell-core notify 'попередження'"
       },
       "before_command": {
         "title": "Команда перед дією",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Команда відновлення",
         "desc": "Виконується під час відновлення активності",
-        "placeholder": "напр. serpantinum-core notify 'відновлено'"
+        "placeholder": "напр. pizza-shell-core notify 'відновлено'"
       },
       "dim": {
         "title": "Затемнення екрана",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "Шрифт",
-        "desc": "Оберіть типовий шрифт для serpantinum",
+        "desc": "Оберіть типовий шрифт для pizza-shell",
         "select": "Обрати..."
       },
       "radius": {
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "Виберіть тему Pizza Shell у налаштуваннях застосунку",
           "restart": "Перезапустіть відкриті вікна, щоб побачити нові кольори",
-          "neovim": "Виконайте :colorscheme serpantinum, щоб використати її",
+          "neovim": "Виконайте :colorscheme pizza-shell, щоб використати її",
           "helix": "Виконайте :config-reload у відкритих редакторах, щоб побачити нові кольори",
-          "fastfetch": "Виконайте fastfetch -c serpantinum, щоб використати його",
+          "fastfetch": "Виконайте fastfetch -c pizza-shell, щоб використати його",
           "spicetify": "Виконайте spicetify config current_theme Pizza Shell, потім spicetify apply",
           "discord": "Увімкніть Pizza Shell у налаштуваннях тем клієнта",
-          "emacs": "Виконайте M-x load-theme serpantinum, щоб використати її",
+          "emacs": "Виконайте M-x load-theme pizza-shell, щоб використати її",
           "steam": "Встановіть Material-Theme через Millennium, потім виберіть Matugen у його налаштуваннях кольорів",
-          "heroic": "Вкажіть у Heroic шлях до власних тем у його теці тем, потім виберіть serpantinum",
+          "heroic": "Вкажіть у Heroic шлях до власних тем у його теці тем, потім виберіть pizza-shell",
           "telegram": "Завантажте файл теми в налаштуваннях чатів Telegram"
         },
         "list": {
@@ -1637,7 +1637,7 @@
       "app_name": "Оновлення",
       "update_available_title": "Доступне оновлення",
       "failed_title": "Помилка оновлення",
-      "available_body": "Доступна версія Pizza Shell {version}. Виконайте serpantinum update, щоб установити її.",
+      "available_body": "Доступна версія Pizza Shell {version}. Виконайте pizza-shell update, щоб установити її.",
       "ready_body": "Pizza Shell {version} готовий. Перезапустіть для оновлення.",
       "needs_system_body": "Для завершення встановлення Pizza Shell {version} потрібен ваш пароль.",
       "action_restart": "Перезапустити зараз",
@@ -1652,7 +1652,7 @@
     },
     "about": {
       "available": "Доступна версія {version}",
-      "available_cli": "Щоб установити її, виконайте serpantinum update у терміналі.",
+      "available_cli": "Щоб установити її, виконайте pizza-shell update у терміналі.",
       "downloading": "Завантаження оновлення…",
       "ready": "Версія {version} готова",
       "needs_system_title": "Для оновлення потрібен пароль",
@@ -1681,7 +1681,7 @@
     },
     "terminal": {
       "close_prompt": "Натисніть Enter, щоб закрити вікно.",
-      "not_found": "Застосунок терміналу не знайдено. Відкрийте термінал і виконайте serpantinum update."
+      "not_found": "Застосунок терміналу не знайдено. Відкрийте термінал і виконайте pizza-shell update."
     }
   },
   "polkit": {
@@ -2211,7 +2211,7 @@
     },
     "guide": {
       "name": "Налаштування",
-      "desc": "Налаштування serpantinum"
+      "desc": "Налаштування pizza-shell"
     },
     "calendar": {
       "name": "Календар і годинник",
@@ -2376,7 +2376,7 @@
     }
   },
   "cli": {
-    "usage": "Використання: serpantinum [команда] [опції...]",
+    "usage": "Використання: pizza-shell [команда] [опції...]",
     "description": "Оболонка робочого столу для композиторів wayland.",
     "commands": "Команди:",
     "script_commands": "Команди скриптів:",
@@ -2390,23 +2390,23 @@
     "version_desc": "Показати інформацію про версію і вийти",
     "help_desc": "Показати цю довідку і вийти",
     "examples": "Приклади:",
-    "daemon_stopped": "Службу serpantinum зупинено.",
-    "daemon_restarted": "Службу serpantinum перезапущено.",
-    "starting_daemon": "Службу не запущено. Запуск serpantinumd у фоновому режимі...",
+    "daemon_stopped": "Службу pizza-shell зупинено.",
+    "daemon_restarted": "Службу pizza-shell перезапущено.",
+    "starting_daemon": "Службу не запущено. Запуск pizza-shelld у фоновому режимі...",
     "error_missing_qml": "Помилка: не вказано ціль для запуску.",
-    "launch_usage": "Використання: serpantinum launch <start> [аргументи...]",
+    "launch_usage": "Використання: pizza-shell launch <start> [аргументи...]",
     "error_qml_not_found": "Помилка: не вдалося знайти {NAME}.qml у {DIR}",
     "error_shell_qml_not_found": "Помилка: не вдалося визначити шлях до shell.qml у {DIR}",
     "error_unknown_command": "Помилка: невідома команда '{CMD}'.",
     "error_unknown_target": "Помилка: невідома ціль '{TARGET}'.",
     "launch_help": {
-      "usage": "Використання: serpantinum launch <start> [аргументи...]",
+      "usage": "Використання: pizza-shell launch <start> [аргументи...]",
       "description": "Запуск автономних компонентів напряму в режимі runner.",
       "available_targets": "Доступні цілі:",
       "target_start": "Запустити інтерфейс початкового налаштування"
     },
     "msg_help": {
-      "usage": "Використання: serpantinum msg <команда|робочийпростір> [аргументи...]",
+      "usage": "Використання: pizza-shell msg <команда|робочийпростір> [аргументи...]",
       "description": "Надсилання повідомлень розмітки, робочих просторів і керування вікнами напряму.",
       "available_commands": "Доступні повідомлення:",
       "cmd_workspace": "Перемкнутися на робочий простір <номер> (додайте 'move', щоб перемістити активне вікно)",
@@ -2415,7 +2415,7 @@
       "cmd_close": "Закрити будь-який активний оверлей оболонки"
     },
     "ipc_help": {
-      "usage": "Використання: serpantinum ipc call <ціль> <метод> [аргументи...]",
+      "usage": "Використання: pizza-shell ipc call <ціль> <метод> [аргументи...]",
       "description": "Надіслати виклик IPC напряму запущеному екземпляру quickshell."
     },
     "scripts": {
@@ -2455,7 +2455,7 @@
     "error_unknown_app": "Помилка: невідомий застосунок '{ID}'.",
     "update_desc": "Перевірка, завантаження, встановлення або відкат оновлень Pizza Shell",
     "update": {
-      "help_usage": "Використання: serpantinum update [check|status|rollback] [параметри]",
+      "help_usage": "Використання: pizza-shell update [check|status|rollback] [параметри]",
       "help_desc": "Перевірка, завантаження, встановлення або відкат оновлень Pizza Shell.",
       "help_cmd_update": "Перевірити, завантажити, виконати системні кроки за потреби та перезапустити",
       "help_cmd_check": "Перевірити доступні оновлення без завантаження",
@@ -2492,16 +2492,16 @@
       "repairing_links": "Відновлення посилань на команди Pizza Shell. Може знадобитися пароль адміністратора.",
       "links_repaired": "Посилання на команди відновлено.",
       "repair_failed": "Не вдалося відновити посилання на команди.",
-      "requirements_missing": "Для Pizza Shell {version} досі бракує системних компонентів, які не вдалося встановити. Перегляньте попередження вище й знову запустіть serpantinum update."
+      "requirements_missing": "Для Pizza Shell {version} досі бракує системних компонентів, які не вдалося встановити. Перегляньте попередження вище й знову запустіть pizza-shell update."
     }
   },
   "daemon": {
     "already_running": "Службу вже запущено. Вихід...",
-    "shutting_down": "Завершення роботи служби serpantinum...",
-    "launching": "Запуск служби serpantinum...",
+    "shutting_down": "Завершення роботи служби pizza-shell...",
+    "launching": "Запуск служби pizza-shell...",
     "cli": {
-      "usage": "Використання: serpantinumd <команда> [опції...]",
-      "description": "Фонова служба для оболонки робочого столу serpantinum.",
+      "usage": "Використання: pizza-shelld <команда> [опції...]",
+      "description": "Фонова служба для оболонки робочого столу pizza-shell.",
       "commands": "Команди:",
       "cmd_start": "Запустити службу та фонові процеси",
       "cmd_stop": "Зупинити запущену службу",
@@ -2511,9 +2511,9 @@
       "opt_vulkan": "Відмальовувати оболонку через Vulkan замість OpenGL",
       "opt_version": "Показати інформацію про версію і вийти",
       "opt_help": "Показати цю довідку і вийти",
-      "stopped": "Службу serpantinum зупинено.",
-      "status_running": "Службу serpantinum запущено (PID: {PID}).",
-      "status_stopped": "Службу serpantinum не запущено.",
+      "stopped": "Службу pizza-shell зупинено.",
+      "status_running": "Службу pizza-shell запущено (PID: {PID}).",
+      "status_stopped": "Службу pizza-shell не запущено.",
       "unknown_arg": "Невідомий аргумент: {ARG}"
     },
     "app_name": "Pizza Shell",
@@ -2580,7 +2580,7 @@
       "menu_exit": "Вихід",
       "menu_uninstall": "Видалити",
       "uninstall_title": "Ви впевнені, що хочете видалити Pizza Shell?",
-      "uninstall_removes": "Буде видалено оболонку, serpantinum-core, serpantinum-audio, serpantinum-gamma, тему SDDM, а також налаштування, стан і кеш Pizza Shell; оформлення застосунків, Qt і SDDM повернеться до системного за замовчуванням.",
+      "uninstall_removes": "Буде видалено оболонку, pizza-shell-core, pizza-shell-audio, pizza-shell-gamma, тему SDDM, а також налаштування, стан і кеш Pizza Shell; оформлення застосунків, Qt і SDDM повернеться до системного за замовчуванням.",
       "uninstall_keeps": "Ski, композитори, їхні конфігурації, шпалери та системні пакети залишаться без змін.",
       "uninstall_cancel": "Ні, назад",
       "uninstall_confirm": "Так, видалити Pizza Shell",
@@ -2590,7 +2590,7 @@
       "buy_coffee": "Якщо вам подобається цей проєкт, пригостіть автора кавою!",
       "installed_success": "✔ Pizza Shell {ver} ({commit}) успішно встановлено.",
       "failed_packages": "Під час встановлення таких пакетів виникли помилки:",
-      "restart_prompt": "Перезапустіть композитор або виконайте 'serpantinumd start' для початку роботи.",
+      "restart_prompt": "Перезапустіть композитор або виконайте 'pizza-shelld start' для початку роботи.",
       "ask_reboot": "Перезавантажити систему зараз? [y/n] ",
       "section_system": "Система",
       "section_links": "Посилання",
@@ -2671,7 +2671,7 @@
       "pkg_count_short": "{count} пак.",
       "hint_fast_forward": "Прискорити",
       "preview_mode_switched": "Режим перегляду: {mode}",
-      "self_update_hint": "Наступного разу запустіть serpantinum update або просто перезапустіть оболонку, коли вона повідомить про готовність оновлення."
+      "self_update_hint": "Наступного разу запустіть pizza-shell update або просто перезапустіть оболонку, коли вона повідомить про готовність оновлення."
     },
     "deps": {
       "syncing": "Синхронізація та оновлення системних пакетів (pacman -syyu)...",
@@ -2698,7 +2698,7 @@
       "sddm_no_backend": "Ні Xorg, ні підтримуваний композитор Wayland для екрана входу (kwin_wayland/weston) не знайдено в /usr/local/bin, /usr/bin або /bin.",
       "sddm_skipped": "Налаштування SDDM пропущено: не знайдено придатний дисплейний сервер або композитор екрана входу. Поточний дисплейний менеджер не змінено.",
       "waiting_lock": "Очікування завершення фонового оновлення...",
-      "links_failed": "Не вдалося створити посилання на команди в {dir}. Запустіть serpantinum update, щоб виправити їх."
+      "links_failed": "Не вдалося створити посилання на команди в {dir}. Запустіть pizza-shell update, щоб виправити їх."
     },
     "audio": {
       "building": "Для цієї системи немає готового аудіодвигуна, збирання з вихідного коду...",

@@ -24,7 +24,7 @@ from tree import read_link_target, read_tree_manifest, verify_tree
 from versions import is_newer, is_valid_version
 
 
-CURL_INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/ilyamiro/serpantinum/master/install/get.sh | bash"
+CURL_INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/ilyamiro/pizza-shell/master/install/get.sh | bash"
 
 
 class Translator:
@@ -92,13 +92,13 @@ class Translator:
 
 
 def _daemon_pid_files() -> list[Path]:
-    override = os.environ.get("SERPANTINUM_DAEMON_PID_FILE", "").strip()
+    override = os.environ.get("PIZZA_DAEMON_PID_FILE", "").strip()
     if override:
         return [Path(override)]
     run_dir = Path(os.environ.get("XDG_RUNTIME_DIR", "").strip() or "/tmp")
     if not run_dir.is_dir():
         run_dir = Path("/tmp")
-    return [run_dir / "serpantinumd.pid", Path("/tmp/serpantinumd.pid")]
+    return [run_dir / "pizza-shelld.pid", Path("/tmp/pizza-shelld.pid")]
 
 
 def _is_daemon_running() -> bool:
@@ -187,10 +187,10 @@ def _print_help(tr: Translator) -> None:
     print("")
     print(tr.t("cli.update.help_desc"))
     print("")
-    print(f"  serpantinum update [--yes] [--no-restart]    {tr.t('cli.update.help_cmd_update')}")
-    print(f"  serpantinum update check [--json]            {tr.t('cli.update.help_cmd_check')}")
-    print(f"  serpantinum update status [--json]           {tr.t('cli.update.help_cmd_status')}")
-    print(f"  serpantinum update rollback [--yes]          {tr.t('cli.update.help_cmd_rollback')}")
+    print(f"  pizza-shell update [--yes] [--no-restart]    {tr.t('cli.update.help_cmd_update')}")
+    print(f"  pizza-shell update check [--json]            {tr.t('cli.update.help_cmd_check')}")
+    print(f"  pizza-shell update status [--json]           {tr.t('cli.update.help_cmd_status')}")
+    print(f"  pizza-shell update rollback [--yes]          {tr.t('cli.update.help_cmd_rollback')}")
 
 
 def _current_tree_valid(paths: UpdatePaths) -> bool:
@@ -231,7 +231,7 @@ def _repair_links(paths: UpdatePaths, tr: Translator) -> bool:
             else:
                 try:
                     link_dir.mkdir(parents=True, exist_ok=True)
-                    tmp = link_dir / f".{name}.serpantinum-tmp"
+                    tmp = link_dir / f".{name}.pizza-shell-tmp"
                     if tmp.is_symlink() or tmp.exists():
                         tmp.unlink()
                     os.symlink(target, tmp)

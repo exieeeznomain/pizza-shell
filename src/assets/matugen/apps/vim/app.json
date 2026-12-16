@@ -11,8 +11,8 @@
   },
   "templates": [
     {
-      "input": "serpantinum.vim",
-      "output": "$HOME/.vim/colors/serpantinum.vim"
+      "input": "pizza-shell.vim",
+      "output": "$HOME/.vim/colors/pizza-shell.vim"
     }
   ]
 }

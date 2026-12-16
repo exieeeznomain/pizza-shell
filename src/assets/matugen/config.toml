@@ -2,5 +2,5 @@
 reload_apps = false
 
 [templates.quickshell]
-input_path = "templates/serpantinum_matugen_colors.json.template"
-output_path = "~/.local/state/serpantinum/qs_colors.json"
+input_path = "templates/pizza-shell_matugen_colors.json.template"
+output_path = "~/.local/state/pizza-shell/qs_colors.json"

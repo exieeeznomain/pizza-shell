@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Naredba upozorenja",
         "desc": "Vremenski odmak i naredba koju treba izvršiti prije radnje",
-        "placeholder": "npr. serpantinum-core notify 'warning'"
+        "placeholder": "npr. pizza-shell-core notify 'warning'"
       },
       "before_command": {
         "title": "Naredba prije radnje",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Naredba za nastavak",
         "desc": "Izvršava se kada se aktivnost korisnika nastavi",
-        "placeholder": "npr. serpantinum-core notify 'resumed'"
+        "placeholder": "npr. pizza-shell-core notify 'resumed'"
       },
       "dim": {
         "title": "Zatamni zaslon",
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "Odaberite temu Pizza Shell u postavkama aplikacije",
           "restart": "Ponovno pokrenite otvorene prozore da biste vidjeli nove boje",
-          "neovim": "Pokrenite :colorscheme serpantinum da biste je upotrijebili",
+          "neovim": "Pokrenite :colorscheme pizza-shell da biste je upotrijebili",
           "helix": "Pokrenite :config-reload u otvorenim uređivačima da biste vidjeli nove boje",
-          "fastfetch": "Pokrenite fastfetch -c serpantinum da biste je upotrijebili",
+          "fastfetch": "Pokrenite fastfetch -c pizza-shell da biste je upotrijebili",
           "spicetify": "Pokrenite spicetify config current_theme Pizza Shell, a zatim spicetify apply",
           "discord": "Omogućite Pizza Shell u postavkama teme klijenta",
-          "emacs": "Pokrenite M-x load-theme serpantinum da biste je upotrijebili",
+          "emacs": "Pokrenite M-x load-theme pizza-shell da biste je upotrijebili",
           "steam": "Instalirajte Material-Theme s Millenniumom, a zatim u postavkama boja odaberite Matugen",
-          "heroic": "Postavite prilagođenu putanju tema aplikacije Heroic na njezin direktorij tema, a zatim odaberite serpantinum",
+          "heroic": "Postavite prilagođenu putanju tema aplikacije Heroic na njezin direktorij tema, a zatim odaberite pizza-shell",
           "telegram": "Učitajte datoteku teme u postavkama razgovora aplikacije Telegram"
         },
         "list": {
@@ -1636,7 +1636,7 @@
       "app_name": "Ažuriranje",
       "update_available_title": "Dostupno ažuriranje",
       "failed_title": "Ažuriranje nije uspjelo",
-      "available_body": "Pizza Shell {version} je dostupan. Pokrenite serpantinum update da biste ga instalirali.",
+      "available_body": "Pizza Shell {version} je dostupan. Pokrenite pizza-shell update da biste ga instalirali.",
       "ready_body": "Pizza Shell {version} je spreman. Ponovno pokrenite za ažuriranje.",
       "needs_system_body": "Pizza Shell {version} treba vašu lozinku za dovršetak instalacije.",
       "action_restart": "Ponovno pokreni sada",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Verzija {version} je dostupna",
-      "available_cli": "Pokrenite serpantinum update u terminalu da biste ga instalirali.",
+      "available_cli": "Pokrenite pizza-shell update u terminalu da biste ga instalirali.",
       "downloading": "Preuzimanje ažuriranja…",
       "ready": "Verzija {version} je spremna",
       "needs_system_title": "Ažuriranje zahtijeva vašu lozinku",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Pritisnite Enter da biste zatvorili ovaj prozor.",
-      "not_found": "Nije pronađena aplikacija terminala. Otvorite terminal i pokrenite serpantinum update."
+      "not_found": "Nije pronađena aplikacija terminala. Otvorite terminal i pokrenite pizza-shell update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Upotreba: serpantinum [naredba] [opcije...]",
+    "usage": "Upotreba: pizza-shell [naredba] [opcije...]",
     "description": "Ljuska radne površine za Waylandove upravitelje kompozicije.",
     "commands": "Naredbe:",
     "script_commands": "Naredbe skripte:",
@@ -2391,21 +2391,21 @@
     "examples": "Primjeri:",
     "daemon_stopped": "Pizza Shell servis je zaustavljen.",
     "daemon_restarted": "Pizza Shell servis je ponovno pokrenut.",
-    "starting_daemon": "Servis nije pokrenut. Pokreće se serpantinumd u pozadini...",
+    "starting_daemon": "Servis nije pokrenut. Pokreće se pizza-shelld u pozadini...",
     "error_missing_qml": "Pogreška: nedostaje odredište za pokretanje.",
-    "launch_usage": "Upotreba: serpantinum launch <start> [argumenti...]",
+    "launch_usage": "Upotreba: pizza-shell launch <start> [argumenti...]",
     "error_qml_not_found": "Pogreška: nije moguće pronaći {NAME}.qml u {DIR}",
     "error_shell_qml_not_found": "Pogreška: nije moguće pronaći putanju do shell.qml u {DIR}",
     "error_unknown_command": "Pogreška: nepoznata naredba '{CMD}'.",
     "error_unknown_target": "Pogreška: nepoznato odredište '{TARGET}'.",
     "launch_help": {
-      "usage": "Upotreba: serpantinum launch <start> [argumenti...]",
+      "usage": "Upotreba: pizza-shell launch <start> [argumenti...]",
       "description": "Pokreni samostalne komponente izravno u načinu pokretača.",
       "available_targets": "Dostupna odredišta:",
       "target_start": "Pokreni sučelje za početno postavljanje"
     },
     "msg_help": {
-      "usage": "Upotreba: serpantinum msg <command|workspace> [argumenti...]",
+      "usage": "Upotreba: pizza-shell msg <command|workspace> [argumenti...]",
       "description": "Izravno šalji poruke za upravljanje rasporedom, radnim prostorima i prozorima.",
       "available_commands": "Dostupne poruke:",
       "cmd_workspace": "Prijeđi na radni prostor <num> (dodaj 'move' za premještanje aktivnog prozora)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Zatvori sve aktivne slojeve ljuske"
     },
     "ipc_help": {
-      "usage": "Upotreba: serpantinum ipc call <target> <method> [argumenti...]",
+      "usage": "Upotreba: pizza-shell ipc call <target> <method> [argumenti...]",
       "description": "Izravno pošalji IPC poziv pokrenutoj instanci Quickshella."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Pogreška: nepoznata aplikacija '{ID}'.",
     "update_desc": "Provjeri, preuzmi, primijeni ili vrati ažuriranja Pizza Shella",
     "update": {
-      "help_usage": "Upotreba: serpantinum update [check|status|rollback] [opcije]",
+      "help_usage": "Upotreba: pizza-shell update [check|status|rollback] [opcije]",
       "help_desc": "Provjeri, preuzmi, primijeni ili vrati ažuriranja Pizza Shella.",
       "help_cmd_update": "Provjeri, preuzmi, primijeni sistemske korake ako treba i ponovno pokreni",
       "help_cmd_check": "Provjeri dostupna ažuriranja bez preuzimanja",
@@ -2491,15 +2491,15 @@
       "repairing_links": "Popravljanje poveznica naredbi Pizza Shella. Možda će biti potrebna administratorska dozvola.",
       "links_repaired": "Poveznice naredbi su popravljene.",
       "repair_failed": "Nije moguće popraviti poveznice naredbi.",
-      "requirements_missing": "Pizza Shell {version} još treba sistemske komponente koje se nisu instalirale. Provjerite upozorenja iznad, zatim ponovno pokrenite serpantinum update."
+      "requirements_missing": "Pizza Shell {version} još treba sistemske komponente koje se nisu instalirale. Provjerite upozorenja iznad, zatim ponovno pokrenite pizza-shell update."
     }
   },
   "daemon": {
     "already_running": "Servis je već pokrenut. Izlaz...",
-    "shutting_down": "Zaustavljanje servisa serpantinum...",
-    "launching": "Pokretanje servisa serpantinum...",
+    "shutting_down": "Zaustavljanje servisa pizza-shell...",
+    "launching": "Pokretanje servisa pizza-shell...",
     "cli": {
-      "usage": "Upotreba: serpantinumd <naredba> [opcije...]",
+      "usage": "Upotreba: pizza-shelld <naredba> [opcije...]",
       "description": "Pozadinski servis za ljusku radne površine Pizza Shell.",
       "commands": "Naredbe:",
       "cmd_start": "Pokreni servis i pokreni pozadinske procese",
@@ -2579,7 +2579,7 @@
       "menu_exit": "Izlaz",
       "menu_uninstall": "Deinstaliraj",
       "uninstall_title": "Jeste li sigurni da želite deinstalirati Pizza Shell?",
-      "uninstall_removes": "Bit će uklonjeni ljuska, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM tema te postavke, stanje i predmemorija Pizza Shella, a izgled aplikacija, Qt-a i SDDM-a bit će vraćen na zadane postavke sustava.",
+      "uninstall_removes": "Bit će uklonjeni ljuska, pizza-shell-core, pizza-shell-audio, pizza-shell-gamma, SDDM tema te postavke, stanje i predmemorija Pizza Shella, a izgled aplikacija, Qt-a i SDDM-a bit će vraćen na zadane postavke sustava.",
       "uninstall_keeps": "Ski, kompozitori, njihove konfiguracije, pozadine i sistemski paketi ostaju netaknuti.",
       "uninstall_cancel": "Ne, natrag",
       "uninstall_confirm": "Da, deinstaliraj Pizza Shell",
@@ -2589,7 +2589,7 @@
       "buy_coffee": "Ako vam se projekt sviđa, razmislite o tome da mi kupite kavu!",
       "installed_success": "✔ Pizza Shell {ver} ({commit}) uspješno je instaliran.",
       "failed_packages": "Došlo je do pogrešaka pri instalaciji sljedećih paketa:",
-      "restart_prompt": "Ponovno pokrenite upravitelj kompozicije ili pokrenite 'serpantinumd start' da biste započeli.",
+      "restart_prompt": "Ponovno pokrenite upravitelj kompozicije ili pokrenite 'pizza-shelld start' da biste započeli.",
       "ask_reboot": "Želite li ponovno pokrenuti sustav? [y/n] ",
       "section_system": "Sustav",
       "section_links": "Poveznice",
@@ -2670,7 +2670,7 @@
       "pkg_count_short": "{count} pak.",
       "hint_fast_forward": "Premotaj naprijed",
       "preview_mode_switched": "Način pregleda: {mode}",
-      "self_update_hint": "Sljedeći put pokrenite serpantinum update ili jednostavno ponovno pokrenite kada ljuska javi da je ažuriranje spremno."
+      "self_update_hint": "Sljedeći put pokrenite pizza-shell update ili jednostavno ponovno pokrenite kada ljuska javi da je ažuriranje spremno."
     },
     "deps": {
       "syncing": "Sinkronizacija i ažuriranje sistemskih paketa (pacman -syyu)...",
@@ -2715,7 +2715,7 @@
       "sddm_no_backend": "Ni Xorg ni podržani Waylandov kompozitor za zaslon dobrodošlice (kwin_wayland/weston) nisu pronađeni u direktorijima /usr/local/bin, /usr/bin ili /bin.",
       "sddm_skipped": "Preskače se postavljanje SDDM-a: nije pronađen upotrebljiv poslužitelj zaslona ni kompozitor za zaslon dobrodošlice. Trenutačni upravitelj zaslona ostaje nepromijenjen.",
       "waiting_lock": "Čekanje završetka pozadinskog ažuriranja...",
-      "links_failed": "Nije moguće stvoriti poveznice naredbi u {dir}. Pokrenite serpantinum update da biste ih popravili."
+      "links_failed": "Nije moguće stvoriti poveznice naredbi u {dir}. Pokrenite pizza-shell update da biste ih popravili."
     },
     "gamma": {
       "installing": "Instaliranje filtra plavog svjetla Pizza Shell...",

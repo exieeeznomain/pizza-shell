@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "预警命令",
         "desc": "操作触发前执行的偏移时间与命令",
-        "placeholder": "例如 serpantinum-core notify '警告'"
+        "placeholder": "例如 pizza-shell-core notify '警告'"
       },
       "before_command": {
         "title": "前置命令",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "恢复命令",
         "desc": "用户活动恢复时执行的命令",
-        "placeholder": "例如 serpantinum-core notify '已恢复'"
+        "placeholder": "例如 pizza-shell-core notify '已恢复'"
       },
       "dim": {
         "title": "调暗屏幕",
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "在应用设置中选择 Pizza Shell 主题",
           "restart": "重新启动已打开的窗口以查看新颜色",
-          "neovim": "运行 :colorscheme serpantinum 以使用",
+          "neovim": "运行 :colorscheme pizza-shell 以使用",
           "helix": "在已打开的编辑器中运行 :config-reload 以查看新颜色",
-          "fastfetch": "运行 fastfetch -c serpantinum 以使用",
+          "fastfetch": "运行 fastfetch -c pizza-shell 以使用",
           "spicetify": "运行 spicetify config current_theme Pizza Shell，然后运行 spicetify apply",
           "discord": "在客户端的主题设置中启用 Pizza Shell",
-          "emacs": "运行 M-x load-theme serpantinum 即可使用",
+          "emacs": "运行 M-x load-theme pizza-shell 即可使用",
           "steam": "使用 Millennium 安装 Material-Theme，然后在其颜色设置中选择 Matugen",
-          "heroic": "将 Heroic 的自定义主题路径设为其主题文件夹，然后选择 serpantinum",
+          "heroic": "将 Heroic 的自定义主题路径设为其主题文件夹，然后选择 pizza-shell",
           "telegram": "在 Telegram 的聊天设置中加载主题文件"
         },
         "list": {
@@ -1636,7 +1636,7 @@
       "app_name": "更新",
       "update_available_title": "有可用更新",
       "failed_title": "更新失败",
-      "available_body": "Pizza Shell {version} 已发布。运行 serpantinum update 进行安装。",
+      "available_body": "Pizza Shell {version} 已发布。运行 pizza-shell update 进行安装。",
       "ready_body": "Pizza Shell {version} 已就绪，重启以完成更新。",
       "needs_system_body": "Pizza Shell {version} 需要您的密码以完成安装。",
       "action_restart": "立即重启",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "版本 {version} 可用",
-      "available_cli": "在终端中运行 serpantinum update 进行安装。",
+      "available_cli": "在终端中运行 pizza-shell update 进行安装。",
       "downloading": "正在下载更新…",
       "ready": "版本 {version} 已就绪",
       "needs_system_title": "更新需要您的密码",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "按 Enter 键关闭此窗口。",
-      "not_found": "未找到终端应用。请打开终端并运行 serpantinum update。"
+      "not_found": "未找到终端应用。请打开终端并运行 pizza-shell update。"
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Usage: serpantinum [command] [options...]",
+    "usage": "Usage: pizza-shell [command] [options...]",
     "description": "专为 Wayland 合成器打造的桌面 Shell。",
     "commands": "命令：",
     "script_commands": "脚本命令：",
@@ -2391,21 +2391,21 @@
     "examples": "示例：",
     "daemon_stopped": "Pizza Shell 守护进程已停止。",
     "daemon_restarted": "Pizza Shell 守护进程已重启。",
-    "starting_daemon": "守护进程未运行。正在后台启动 serpantinumd...",
+    "starting_daemon": "守护进程未运行。正在后台启动 pizza-shelld...",
     "error_missing_qml": "错误：缺少要启动的目标。",
-    "launch_usage": "Usage: serpantinum launch <start> [args...]",
+    "launch_usage": "Usage: pizza-shell launch <start> [args...]",
     "error_qml_not_found": "Error: could not resolve {NAME}.qml in {DIR}",
     "error_shell_qml_not_found": "Error: could not resolve path to shell.qml in {DIR}",
     "error_unknown_command": "Error: unknown command '{CMD}'.",
     "error_unknown_target": "Error: unknown target '{TARGET}'.",
     "launch_help": {
-      "usage": "Usage: serpantinum launch <start> [arguments...]",
+      "usage": "Usage: pizza-shell launch <start> [arguments...]",
       "description": "直接在运行器模式下启动独立组件。",
       "available_targets": "可用目标：",
       "target_start": "启动初始设置引导界面"
     },
     "msg_help": {
-      "usage": "Usage: serpantinum msg <command|workspace> [arguments...]",
+      "usage": "Usage: pizza-shell msg <command|workspace> [arguments...]",
       "description": "直接发送布局、工作区和窗口管理消息。",
       "available_commands": "可用消息：",
       "cmd_workspace": "切换至工作区 <num>（追加 'move' 将活动窗口一并移至该工作区）",
@@ -2414,7 +2414,7 @@
       "cmd_close": "关闭任何当前活动 Shell 覆盖层"
     },
     "ipc_help": {
-      "usage": "Usage: serpantinum ipc call <target> <method> [arguments...]",
+      "usage": "Usage: pizza-shell ipc call <target> <method> [arguments...]",
       "description": "直接向正在运行的 quickshell 实例发送 IPC 调用。"
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "错误：未知应用 '{ID}'。",
     "update_desc": "检查、下载、应用或回滚 Pizza Shell 更新",
     "update": {
-      "help_usage": "用法: serpantinum update [check|status|rollback] [选项]",
+      "help_usage": "用法: pizza-shell update [check|status|rollback] [选项]",
       "help_desc": "检查、下载、应用或回滚 Pizza Shell 更新。",
       "help_cmd_update": "检查、下载、按需执行系统步骤并重启",
       "help_cmd_check": "仅检查可用更新而不下载",
@@ -2491,16 +2491,16 @@
       "repairing_links": "正在修复 Pizza Shell 命令链接，可能需要管理员权限。",
       "links_repaired": "命令链接已修复。",
       "repair_failed": "无法修复命令链接。",
-      "requirements_missing": "Pizza Shell {version} 仍需要未能安装的系统组件。请查看上方的警告，然后重新运行 serpantinum update。"
+      "requirements_missing": "Pizza Shell {version} 仍需要未能安装的系统组件。请查看上方的警告，然后重新运行 pizza-shell update。"
     }
   },
   "daemon": {
     "already_running": "守护进程已在运行。正在退出...",
-    "shutting_down": "正在关闭 serpantinum 守护进程...",
-    "launching": "正在启动 serpantinum 守护进程...",
+    "shutting_down": "正在关闭 pizza-shell 守护进程...",
+    "launching": "正在启动 pizza-shell 守护进程...",
     "cli": {
-      "usage": "Usage: serpantinumd <command> [options...]",
-      "description": "serpantinum 桌面 shell 的后台服务守护进程。",
+      "usage": "Usage: pizza-shelld <command> [options...]",
+      "description": "pizza-shell 桌面 shell 的后台服务守护进程。",
       "commands": "命令：",
       "cmd_start": "启动守护进程服务并启动后台工作程序",
       "cmd_stop": "停止正在运行的守护进程服务",
@@ -2579,7 +2579,7 @@
       "menu_exit": "退出",
       "menu_uninstall": "卸载",
       "uninstall_title": "确定要卸载 Pizza Shell 吗？",
-      "uninstall_removes": "这将删除 Shell、serpantinum-core, serpantinum-audio, serpantinum-gamma、SDDM 主题以及 Pizza Shell 的设置、状态和缓存，并将已主题化的应用、Qt 和 SDDM 恢复为系统默认外观。",
+      "uninstall_removes": "这将删除 Shell、pizza-shell-core, pizza-shell-audio, pizza-shell-gamma、SDDM 主题以及 Pizza Shell 的设置、状态和缓存，并将已主题化的应用、Qt 和 SDDM 恢复为系统默认外观。",
       "uninstall_keeps": "Ski、合成器及其配置、壁纸和系统软件包将保持不变。",
       "uninstall_cancel": "不，返回",
       "uninstall_confirm": "是，卸载 Pizza Shell",
@@ -2589,7 +2589,7 @@
       "buy_coffee": "如果您喜欢本项目，请考虑请我喝杯咖啡！",
       "installed_success": "✔ Pizza Shell {ver} ({commit}) 安装成功。",
       "failed_packages": "以下软件包在安装过程中遇到错误：",
-      "restart_prompt": "重启您的合成器或运行 'serpantinumd start' 即可开始。",
+      "restart_prompt": "重启您的合成器或运行 'pizza-shelld start' 即可开始。",
       "ask_reboot": "是否立即重启？[y/n] ",
       "section_system": "系统",
       "section_links": "链接",
@@ -2670,7 +2670,7 @@
       "pkg_count_short": "{count} 个包",
       "hint_fast_forward": "快进",
       "preview_mode_switched": "预览模式：{mode}",
-      "self_update_hint": "下次只需运行 serpantinum update，或在桌面提示更新就绪时重启即可。"
+      "self_update_hint": "下次只需运行 pizza-shell update，或在桌面提示更新就绪时重启即可。"
     },
     "deps": {
       "syncing": "正在同步并更新系统软件包 (pacman -Syyu)...",
@@ -2697,7 +2697,7 @@
       "sddm_no_backend": "在 /usr/local/bin、/usr/bin 或 /bin 中既未找到 Xorg，也未找到登录界面支持的 Wayland 合成器（kwin_wayland/weston）。",
       "sddm_skipped": "已跳过 SDDM 设置：未找到可用的显示服务器或登录合成器。当前显示管理器保持不变。",
       "waiting_lock": "正在等待后台更新完成...",
-      "links_failed": "无法在 {dir} 中创建命令链接。请运行 serpantinum update 进行修复。"
+      "links_failed": "无法在 {dir} 中创建命令链接。请运行 pizza-shell update 进行修复。"
     },
     "audio": {
       "building": "此系统没有预编译的音频引擎，正在从源代码构建...",

@@ -78,7 +78,7 @@ def read_state_kv(path: Path) -> dict[str, str]:
 
 def read_system_rev(paths: UpdatePaths) -> int:
     kv = read_state_kv(paths.version_state_file)
-    raw = kv.get("SERPANTINUM_SYSTEM_REV", "")
+    raw = kv.get("PIZZA_SYSTEM_REV", "")
     try:
         return int(raw)
     except ValueError:
@@ -152,7 +152,7 @@ def read_current_version_and_manifest(paths: UpdatePaths) -> tuple[str | None, d
             continue
 
     kv = read_state_kv(paths.version_state_file)
-    return kv.get("SERPANTINUM_VERSION") or None, manifest_data
+    return kv.get("PIZZA_VERSION") or None, manifest_data
 
 
 def read_current_libexec_versions(current_manifest: dict | None) -> dict[str, str]:

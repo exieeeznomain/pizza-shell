@@ -98,7 +98,7 @@ Scope {
         opacity: 0.55
         blockInput: true
         duration: 250
-        namespace: "serpantinum-wellbeing-dim"
+        namespace: "pizza-shell-wellbeing-dim"
     }
 
     Variants {
@@ -121,7 +121,7 @@ Scope {
 
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.exclusionMode: ExclusionMode.Ignore
-            WlrLayershell.namespace: "serpantinum-wellbeing-limit"
+            WlrLayershell.namespace: "pizza-shell-wellbeing-limit"
             WlrLayershell.keyboardFocus: overlayScope.shown ? Compositor.interactiveKeyboardFocus : WlrKeyboardFocus.None
 
             Rectangle {

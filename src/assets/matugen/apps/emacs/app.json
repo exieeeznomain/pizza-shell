@@ -10,8 +10,8 @@
   },
   "templates": [
     {
-      "input": "serpantinum-theme.el",
-      "output": "$XDG_CONFIG_HOME/emacs/serpantinum-theme.el",
+      "input": "pizza-shell-theme.el",
+      "output": "$XDG_CONFIG_HOME/emacs/pizza-shell-theme.el",
       "when": {
         "path": [
           "$XDG_CONFIG_HOME/emacs"
@@ -19,8 +19,8 @@
       }
     },
     {
-      "input": "serpantinum-theme.el",
-      "output": "$HOME/.emacs.d/serpantinum-theme.el",
+      "input": "pizza-shell-theme.el",
+      "output": "$HOME/.emacs.d/pizza-shell-theme.el",
       "when": {
         "path": [
           "$HOME/.emacs.d"
@@ -28,8 +28,8 @@
       }
     },
     {
-      "input": "serpantinum-theme.el",
-      "output": "$XDG_CONFIG_HOME/doom/themes/serpantinum-theme.el",
+      "input": "pizza-shell-theme.el",
+      "output": "$XDG_CONFIG_HOME/doom/themes/pizza-shell-theme.el",
       "when": {
         "path": [
           "$XDG_CONFIG_HOME/doom"
@@ -38,6 +38,6 @@
     }
   ],
   "reload": [
-    "command -v emacsclient >/dev/null 2>&1 && timeout 3 emacsclient -e \"(when (custom-theme-enabled-p 'serpantinum) (load-theme 'serpantinum t))\" >/dev/null 2>&1; true"
+    "command -v emacsclient >/dev/null 2>&1 && timeout 3 emacsclient -e \"(when (custom-theme-enabled-p 'pizza-shell) (load-theme 'pizza-shell t))\" >/dev/null 2>&1; true"
   ]
 }

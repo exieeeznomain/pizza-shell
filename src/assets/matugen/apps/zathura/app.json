@@ -10,15 +10,15 @@
   },
   "templates": [
     {
-      "input": "serpantinum",
-      "output": "$XDG_CONFIG_HOME/zathura/serpantinum"
+      "input": "pizza-shell",
+      "output": "$XDG_CONFIG_HOME/zathura/pizza-shell"
     }
   ],
   "integrate": [
     {
       "type": "line",
       "file": "$XDG_CONFIG_HOME/zathura/zathurarc",
-      "line": "include serpantinum",
+      "line": "include pizza-shell",
       "create": true
     }
   ]

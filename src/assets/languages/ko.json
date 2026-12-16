@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "경고 명령",
         "desc": "동작 실행 전 오프셋과 실행할 명령",
-        "placeholder": "예: serpantinum-core notify 'warning'"
+        "placeholder": "예: pizza-shell-core notify 'warning'"
       },
       "before_command": {
         "title": "사전 명령",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "복귀 명령",
         "desc": "사용자 활동이 재개될 때 실행됩니다",
-        "placeholder": "예: serpantinum-core notify 'resumed'"
+        "placeholder": "예: pizza-shell-core notify 'resumed'"
       },
       "dim": {
         "title": "화면 어둡게",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "글꼴",
-        "desc": "serpantinum이 사용할 기본 글꼴을 선택합니다",
+        "desc": "pizza-shell이 사용할 기본 글꼴을 선택합니다",
         "select": "선택..."
       },
       "radius": {
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "앱 설정에서 Pizza Shell 테마를 선택하세요",
           "restart": "새 색상을 보려면 열린 창을 다시 시작하세요",
-          "neovim": ":colorscheme serpantinum을 실행해 사용하세요",
+          "neovim": ":colorscheme pizza-shell을 실행해 사용하세요",
           "helix": "새 색상을 보려면 열린 편집기에서 :config-reload를 실행하세요",
-          "fastfetch": "fastfetch -c serpantinum을 실행해 사용하세요",
+          "fastfetch": "fastfetch -c pizza-shell을 실행해 사용하세요",
           "spicetify": "spicetify config current_theme Pizza Shell을 실행한 뒤 spicetify apply를 실행하세요",
           "discord": "클라이언트의 테마 설정에서 Pizza Shell을 켜세요",
-          "emacs": "M-x load-theme serpantinum을 실행하면 사용할 수 있습니다",
+          "emacs": "M-x load-theme pizza-shell을 실행하면 사용할 수 있습니다",
           "steam": "Millennium으로 Material-Theme을 설치한 다음 색상 설정에서 Matugen을 선택하세요",
-          "heroic": "Heroic의 사용자 테마 경로를 테마 폴더로 지정한 다음 serpantinum을 선택하세요",
+          "heroic": "Heroic의 사용자 테마 경로를 테마 폴더로 지정한 다음 pizza-shell을 선택하세요",
           "telegram": "Telegram 채팅 설정에서 테마 파일을 불러오세요"
         },
         "list": {
@@ -1636,7 +1636,7 @@
       "app_name": "업데이트",
       "update_available_title": "업데이트 가능",
       "failed_title": "업데이트 실패",
-      "available_body": "Pizza Shell {version}을(를) 사용할 수 있습니다. 설치하려면 serpantinum update를 실행하세요.",
+      "available_body": "Pizza Shell {version}을(를) 사용할 수 있습니다. 설치하려면 pizza-shell update를 실행하세요.",
       "ready_body": "Pizza Shell {version} 준비 완료. 재시작하여 업데이트하세요.",
       "needs_system_body": "Pizza Shell {version} 설치를 완료하려면 비밀번호가 필요합니다.",
       "action_restart": "지금 다시 시작",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "버전 {version} 사용 가능",
-      "available_cli": "설치하려면 터미널에서 serpantinum update를 실행하세요.",
+      "available_cli": "설치하려면 터미널에서 pizza-shell update를 실행하세요.",
       "downloading": "업데이트 다운로드 중…",
       "ready": "버전 {version} 준비 완료",
       "needs_system_title": "업데이트에 비밀번호가 필요합니다",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "이 창을 닫으려면 Enter 키를 누르세요.",
-      "not_found": "터미널 앱을 찾을 수 없습니다. 터미널을 열고 serpantinum update를 실행하세요."
+      "not_found": "터미널 앱을 찾을 수 없습니다. 터미널을 열고 pizza-shell update를 실행하세요."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "사용법: serpantinum [명령] [옵션...]",
+    "usage": "사용법: pizza-shell [명령] [옵션...]",
     "description": "wayland 컴포지터용 데스크톱 셸입니다.",
     "commands": "명령:",
     "script_commands": "스크립트 명령:",
@@ -2391,21 +2391,21 @@
     "examples": "예시:",
     "daemon_stopped": "Pizza Shell 데몬이 중지되었습니다.",
     "daemon_restarted": "Pizza Shell 데몬이 다시 시작되었습니다.",
-    "starting_daemon": "데몬이 실행 중이 아닙니다. serpantinumd를 백그라운드에서 시작합니다...",
+    "starting_daemon": "데몬이 실행 중이 아닙니다. pizza-shelld를 백그라운드에서 시작합니다...",
     "error_missing_qml": "오류: 실행할 대상이 지정되지 않았습니다.",
-    "launch_usage": "사용법: serpantinum launch <start> [인자...]",
+    "launch_usage": "사용법: pizza-shell launch <start> [인자...]",
     "error_qml_not_found": "오류: {DIR}에서 {NAME}.qml을 찾을 수 없습니다",
     "error_shell_qml_not_found": "오류: {DIR}에서 shell.qml 경로를 찾을 수 없습니다",
     "error_unknown_command": "오류: 알 수 없는 명령 '{CMD}'.",
     "error_unknown_target": "오류: 알 수 없는 대상 '{TARGET}'.",
     "launch_help": {
-      "usage": "사용법: serpantinum launch <start> [인자...]",
+      "usage": "사용법: pizza-shell launch <start> [인자...]",
       "description": "독립 실행 컴포넌트를 러너 모드로 바로 실행합니다.",
       "available_targets": "사용 가능한 대상:",
       "target_start": "초기 설정 인터페이스를 실행합니다"
     },
     "msg_help": {
-      "usage": "사용법: serpantinum msg <명령|작업공간> [인자...]",
+      "usage": "사용법: pizza-shell msg <명령|작업공간> [인자...]",
       "description": "레이아웃, 작업 공간, 창 관리 메시지를 직접 전송합니다.",
       "available_commands": "사용 가능한 메시지:",
       "cmd_workspace": "<num>번 작업 공간으로 전환합니다 ('move'를 덧붙이면 활성 창도 함께 이동)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "활성화된 셸 오버레이를 닫습니다"
     },
     "ipc_help": {
-      "usage": "사용법: serpantinum ipc call <대상> <메서드> [인자...]",
+      "usage": "사용법: pizza-shell ipc call <대상> <메서드> [인자...]",
       "description": "실행 중인 quickshell 인스턴스에 IPC 호출을 직접 전송합니다."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "오류: 알 수 없는 앱 '{ID}'.",
     "update_desc": "Pizza Shell 업데이트 확인, 다운로드, 적용 또는 롤백",
     "update": {
-      "help_usage": "사용법: serpantinum update [check|status|rollback] [옵션]",
+      "help_usage": "사용법: pizza-shell update [check|status|rollback] [옵션]",
       "help_desc": "Pizza Shell 업데이트를 확인, 다운로드, 적용 또는 롤백합니다.",
       "help_cmd_update": "확인, 다운로드 후 필요 시 시스템 단계를 실행하고 다시 시작",
       "help_cmd_check": "다운로드하지 않고 사용 가능한 업데이트 확인",
@@ -2491,16 +2491,16 @@
       "repairing_links": "Pizza Shell 명령 링크를 복구하는 중입니다. 관리자 권한이 필요할 수 있습니다.",
       "links_repaired": "명령 링크를 복구했습니다.",
       "repair_failed": "명령 링크를 복구할 수 없습니다.",
-      "requirements_missing": "Pizza Shell {version}에 설치되지 않은 시스템 구성 요소가 아직 필요합니다. 위의 경고를 확인한 뒤 serpantinum update를 다시 실행하세요."
+      "requirements_missing": "Pizza Shell {version}에 설치되지 않은 시스템 구성 요소가 아직 필요합니다. 위의 경고를 확인한 뒤 pizza-shell update를 다시 실행하세요."
     }
   },
   "daemon": {
     "already_running": "데몬이 이미 실행 중입니다. 종료합니다...",
-    "shutting_down": "serpantinum 데몬을 종료하는 중...",
-    "launching": "serpantinum 데몬을 시작하는 중...",
+    "shutting_down": "pizza-shell 데몬을 종료하는 중...",
+    "launching": "pizza-shell 데몬을 시작하는 중...",
     "cli": {
-      "usage": "사용법: serpantinumd <명령> [옵션...]",
-      "description": "serpantinum 데스크톱 셸의 백그라운드 서비스 데몬입니다.",
+      "usage": "사용법: pizza-shelld <명령> [옵션...]",
+      "description": "pizza-shell 데스크톱 셸의 백그라운드 서비스 데몬입니다.",
       "commands": "명령:",
       "cmd_start": "데몬 서비스를 시작하고 백그라운드 작업자를 실행합니다",
       "cmd_stop": "실행 중인 데몬 서비스를 중지합니다",
@@ -2579,7 +2579,7 @@
       "menu_exit": "종료",
       "menu_uninstall": "제거",
       "uninstall_title": "Pizza Shell을 제거하시겠습니까?",
-      "uninstall_removes": "셸, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM 테마와 Pizza Shell 설정, 상태, 캐시가 삭제되고, 테마가 적용된 앱, Qt, SDDM은 시스템 기본값으로 되돌아갑니다.",
+      "uninstall_removes": "셸, pizza-shell-core, pizza-shell-audio, pizza-shell-gamma, SDDM 테마와 Pizza Shell 설정, 상태, 캐시가 삭제되고, 테마가 적용된 앱, Qt, SDDM은 시스템 기본값으로 되돌아갑니다.",
       "uninstall_keeps": "Ski, 컴포지터, 컴포지터 설정, 배경화면, 시스템 패키지는 그대로 유지됩니다.",
       "uninstall_cancel": "아니요, 돌아가기",
       "uninstall_confirm": "예, Pizza Shell 제거",
@@ -2589,7 +2589,7 @@
       "buy_coffee": "이 프로젝트가 마음에 드셨다면 커피 한 잔 사 주세요!",
       "installed_success": "✔ Pizza Shell {ver} ({commit}) 설치가 완료되었습니다.",
       "failed_packages": "다음 패키지를 설치하는 중 오류가 발생했습니다:",
-      "restart_prompt": "컴포지터를 다시 시작하거나 'serpantinumd start'를 실행해 시작하세요.",
+      "restart_prompt": "컴포지터를 다시 시작하거나 'pizza-shelld start'를 실행해 시작하세요.",
       "ask_reboot": "다시 시작하시겠습니까? [y/n] ",
       "section_system": "시스템",
       "section_links": "링크",
@@ -2670,7 +2670,7 @@
       "pkg_count_short": "패키지 {count}개",
       "hint_fast_forward": "빨리 감기",
       "preview_mode_switched": "미리 보기 모드: {mode}",
-      "self_update_hint": "다음부터는 serpantinum update를 실행하거나 셸이 업데이트 준비를 알릴 때 다시 시작하면 됩니다."
+      "self_update_hint": "다음부터는 pizza-shell update를 실행하거나 셸이 업데이트 준비를 알릴 때 다시 시작하면 됩니다."
     },
     "steps": {
       "prepare": "텔레메트리 및 환경 준비",
@@ -2715,7 +2715,7 @@
       "sddm_no_backend": "/usr/local/bin, /usr/bin, /bin에서 Xorg와 로그인 화면용으로 지원되는 Wayland 컴포지터(kwin_wayland/weston)를 모두 찾을 수 없습니다.",
       "sddm_skipped": "SDDM 설정을 건너뜁니다. 사용 가능한 디스플레이 서버 또는 로그인 컴포지터를 찾을 수 없습니다. 현재 디스플레이 매니저는 변경되지 않습니다.",
       "waiting_lock": "백그라운드 업데이트가 완료되기를 기다리는 중...",
-      "links_failed": "{dir}에 명령 링크를 만들 수 없습니다. serpantinum update를 실행해 복구하세요."
+      "links_failed": "{dir}에 명령 링크를 만들 수 없습니다. pizza-shell update를 실행해 복구하세요."
     },
     "audio": {
       "building": "이 시스템용 사전 빌드 오디오 엔진이 없어 소스에서 빌드하는 중...",

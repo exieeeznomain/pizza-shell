@@ -78,7 +78,7 @@ Item {
         currentName = item.name;
         Wallpaper.setWallpaper("all", item.path, "fade");
         historyList = [item.name].concat(historyList.filter(x => x !== item.name)).slice(0, 80);
-        Quickshell.execDetached(["sh", "-c", "mkdir -p ~/.cache/serpantinum/wallpaper && grep -vxF \"$1\" ~/.cache/serpantinum/wallpaper/history.txt 2>/dev/null | { echo \"$1\"; cat; } | head -n 80 > ~/.cache/serpantinum/wallpaper/history.tmp && mv ~/.cache/serpantinum/wallpaper/history.tmp ~/.cache/serpantinum/wallpaper/history.txt", "sh", item.name]);
+        Quickshell.execDetached(["sh", "-c", "mkdir -p ~/.cache/pizza-shell/wallpaper && grep -vxF \"$1\" ~/.cache/pizza-shell/wallpaper/history.txt 2>/dev/null | { echo \"$1\"; cat; } | head -n 80 > ~/.cache/pizza-shell/wallpaper/history.tmp && mv ~/.cache/pizza-shell/wallpaper/history.tmp ~/.cache/pizza-shell/wallpaper/history.txt", "sh", item.name]);
     }
 
     function toggleFav(item) {
@@ -92,9 +92,9 @@ Item {
         }
         applyFilter();
         if (nextFav) {
-            Quickshell.execDetached(["sh", "-c", "mkdir -p ~/.cache/serpantinum/wallpaper && grep -vxF \"$1\" ~/.cache/serpantinum/wallpaper/favorites.txt 2>/dev/null | { echo \"$1\"; cat; } > ~/.cache/serpantinum/wallpaper/fav.tmp && mv ~/.cache/serpantinum/wallpaper/fav.tmp ~/.cache/serpantinum/wallpaper/favorites.txt", "sh", item.name]);
+            Quickshell.execDetached(["sh", "-c", "mkdir -p ~/.cache/pizza-shell/wallpaper && grep -vxF \"$1\" ~/.cache/pizza-shell/wallpaper/favorites.txt 2>/dev/null | { echo \"$1\"; cat; } > ~/.cache/pizza-shell/wallpaper/fav.tmp && mv ~/.cache/pizza-shell/wallpaper/fav.tmp ~/.cache/pizza-shell/wallpaper/favorites.txt", "sh", item.name]);
         } else {
-            Quickshell.execDetached(["sh", "-c", "grep -vxF \"$1\" ~/.cache/serpantinum/wallpaper/favorites.txt 2>/dev/null > ~/.cache/serpantinum/wallpaper/fav.tmp && mv ~/.cache/serpantinum/wallpaper/fav.tmp ~/.cache/serpantinum/wallpaper/favorites.txt", "sh", item.name]);
+            Quickshell.execDetached(["sh", "-c", "grep -vxF \"$1\" ~/.cache/pizza-shell/wallpaper/favorites.txt 2>/dev/null > ~/.cache/pizza-shell/wallpaper/fav.tmp && mv ~/.cache/pizza-shell/wallpaper/fav.tmp ~/.cache/pizza-shell/wallpaper/favorites.txt", "sh", item.name]);
         }
     }
 
@@ -171,7 +171,7 @@ Item {
 
     Process {
         id: curProc
-        command: ["sh", "-c", "cat ~/.cache/serpantinum/wallpaper/current_*_name 2>/dev/null | head -n1"]
+        command: ["sh", "-c", "cat ~/.cache/pizza-shell/wallpaper/current_*_name 2>/dev/null | head -n1"]
         stdout: StdioCollector {
             onStreamFinished: root.currentName = text.trim()
         }
@@ -179,7 +179,7 @@ Item {
 
     Process {
         id: histProc
-        command: ["sh", "-c", "cat ~/.cache/serpantinum/wallpaper/history.txt 2>/dev/null"]
+        command: ["sh", "-c", "cat ~/.cache/pizza-shell/wallpaper/history.txt 2>/dev/null"]
         stdout: StdioCollector {
             onStreamFinished: {
                 root.historyList = text.trim() ? text.trim().split("\n") : [];

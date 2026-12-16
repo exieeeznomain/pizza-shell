@@ -1,6 +1,6 @@
 [meta]
-name = "Serpantinum"
-description = "Colors from the Serpantinum shell"
+name = "Pizza Shell"
+description = "Colors from the Pizza Shell shell"
 variant = "{{mode}}"
 
 [colors.core]

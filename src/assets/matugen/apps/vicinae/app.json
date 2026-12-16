@@ -10,8 +10,8 @@
   },
   "templates": [
     {
-      "input": "serpantinum.toml",
-      "output": "$XDG_DATA_HOME/vicinae/themes/serpantinum.toml"
+      "input": "pizza-shell.toml",
+      "output": "$XDG_DATA_HOME/vicinae/themes/pizza-shell.toml"
     }
   ]
 }

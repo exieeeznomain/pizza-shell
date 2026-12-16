@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Uyarı komutu",
         "desc": "Eylemden önce çalıştırılacak uzaklık ve komut",
-        "placeholder": "örn. serpantinum-core notify 'uyarı'"
+        "placeholder": "örn. pizza-shell-core notify 'uyarı'"
       },
       "before_command": {
         "title": "Önceki komut",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Devam etme komutu",
         "desc": "Kullanıcı etkinliği devam ettiğinde çalıştırılır",
-        "placeholder": "örn. serpantinum-core notify 'devam edildi'"
+        "placeholder": "örn. pizza-shell-core notify 'devam edildi'"
       },
       "dim": {
         "title": "Ekranı karart",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "Yazı Tipi",
-        "desc": "serpantinum tarafından kullanılan varsayılanı seçin",
+        "desc": "pizza-shell tarafından kullanılan varsayılanı seçin",
         "select": "Seç..."
       },
       "radius": {
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "Uygulama ayarlarında Pizza Shell temasını seçin",
           "restart": "Yeni renkleri görmek için açık pencereleri yeniden başlatın",
-          "neovim": "Kullanmak için :colorscheme serpantinum çalıştırın",
+          "neovim": "Kullanmak için :colorscheme pizza-shell çalıştırın",
           "helix": "Yeni renkleri görmek için açık düzenleyicilerde :config-reload çalıştırın",
-          "fastfetch": "Kullanmak için fastfetch -c serpantinum çalıştırın",
+          "fastfetch": "Kullanmak için fastfetch -c pizza-shell çalıştırın",
           "spicetify": "spicetify config current_theme Pizza Shell ve ardından spicetify apply çalıştırın",
           "discord": "İstemcinin tema ayarlarında Pizza Shell'u etkinleştirin",
-          "emacs": "Kullanmak için M-x load-theme serpantinum komutunu çalıştırın",
+          "emacs": "Kullanmak için M-x load-theme pizza-shell komutunu çalıştırın",
           "steam": "Material-Theme'i Millennium ile kurun, ardından renk ayarlarında Matugen'i seçin",
-          "heroic": "Heroic'in özel temalar yolunu tema klasörüne ayarlayın, ardından serpantinum'u seçin",
+          "heroic": "Heroic'in özel temalar yolunu tema klasörüne ayarlayın, ardından pizza-shell'u seçin",
           "telegram": "Tema dosyasını Telegram'ın sohbet ayarlarından yükleyin"
         },
         "list": {
@@ -1636,7 +1636,7 @@
       "app_name": "Güncelleme",
       "update_available_title": "Güncelleme mevcut",
       "failed_title": "Güncelleme başarısız",
-      "available_body": "Pizza Shell {version} mevcut. Yüklemek için serpantinum update komutunu çalıştırın.",
+      "available_body": "Pizza Shell {version} mevcut. Yüklemek için pizza-shell update komutunu çalıştırın.",
       "ready_body": "Pizza Shell {version} hazır. Güncellemek için yeniden başlatın.",
       "needs_system_body": "Pizza Shell {version} kurulumunu tamamlamak için parolanız gerekiyor.",
       "action_restart": "Şimdi yeniden başlat",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Sürüm {version} mevcut",
-      "available_cli": "Yüklemek için bir terminalde serpantinum update komutunu çalıştırın.",
+      "available_cli": "Yüklemek için bir terminalde pizza-shell update komutunu çalıştırın.",
       "downloading": "Güncelleme indiriliyor…",
       "ready": "Sürüm {version} hazır",
       "needs_system_title": "Güncelleme parolanızı gerektiriyor",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Bu pencereyi kapatmak için Enter'a basın.",
-      "not_found": "Terminal uygulaması bulunamadı. Bir terminal açın ve serpantinum update komutunu çalıştırın."
+      "not_found": "Terminal uygulaması bulunamadı. Bir terminal açın ve pizza-shell update komutunu çalıştırın."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Kullanım: serpantinum [komut] [seçenekler...]",
+    "usage": "Kullanım: pizza-shell [komut] [seçenekler...]",
     "description": "Wayland birleştiricileri için masaüstü kabuğu.",
     "commands": "Komutlar:",
     "script_commands": "Betik komutları:",
@@ -2391,21 +2391,21 @@
     "examples": "Örnekler:",
     "daemon_stopped": "Pizza Shell arka plan programı durduruldu.",
     "daemon_restarted": "Pizza Shell arka plan programı yeniden başlatıldı.",
-    "starting_daemon": "Arka plan programı çalışmıyor. serpantinumd arka planda başlatılıyor...",
+    "starting_daemon": "Arka plan programı çalışmıyor. pizza-shelld arka planda başlatılıyor...",
     "error_missing_qml": "Hata: başlatılacak hedef eksik.",
-    "launch_usage": "Kullanım: serpantinum launch <start> [argümanlar...]",
+    "launch_usage": "Kullanım: pizza-shell launch <start> [argümanlar...]",
     "error_qml_not_found": "Hata: {DIR} içinde {NAME}.qml çözümlenemedi",
     "error_shell_qml_not_found": "Hata: {DIR} içinde shell.qml yolu çözümlenemedi",
     "error_unknown_command": "Hata: bilinmeyen komut '{CMD}'.",
     "error_unknown_target": "Hata: bilinmeyen hedef '{TARGET}'.",
     "launch_help": {
-      "usage": "Kullanım: serpantinum launch <start> [argümanlar...]",
+      "usage": "Kullanım: pizza-shell launch <start> [argümanlar...]",
       "description": "Bağımsız bileşenleri doğrudan çalıştırıcı modunda başlatın.",
       "available_targets": "Kullanılabilir hedefler:",
       "target_start": "Başlangıç kurulum arayüzünü başlat"
     },
     "msg_help": {
-      "usage": "Kullanım: serpantinum msg <komut|çalışma_alanı> [argümanlar...]",
+      "usage": "Kullanım: pizza-shell msg <komut|çalışma_alanı> [argümanlar...]",
       "description": "Yerleşim, çalışma alanı ve pencere yönetimi mesajlarını doğrudan gönderin.",
       "available_commands": "Kullanılabilir mesajlar:",
       "cmd_workspace": "<num> numaralı çalışma alanına geç (etkin pencereyi göndermek için 'move' ekleyin)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Etkin herhangi bir kabuk katmanını kapat"
     },
     "ipc_help": {
-      "usage": "Kullanım: serpantinum ipc call <hedef> <yöntem> [argümanlar...]",
+      "usage": "Kullanım: pizza-shell ipc call <hedef> <yöntem> [argümanlar...]",
       "description": "Çalışan quickshell örneğine doğrudan bir IPC çağrısı gönderin."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Hata: bilinmeyen uygulama '{ID}'.",
     "update_desc": "Pizza Shell güncellemelerini denetle, indir, uygula veya geri al",
     "update": {
-      "help_usage": "Kullanım: serpantinum update [check|status|rollback] [seçenekler]",
+      "help_usage": "Kullanım: pizza-shell update [check|status|rollback] [seçenekler]",
       "help_desc": "Pizza Shell güncellemelerini denetle, indir, uygula veya geri al.",
       "help_cmd_update": "Denetle, indir, gerekirse sistem adımlarını uygula ve yeniden başlat",
       "help_cmd_check": "İndirmeden kullanılabilir güncellemeleri denetle",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Pizza Shell komut bağlantıları onarılıyor. Yönetici izni gerekebilir.",
       "links_repaired": "Komut bağlantıları onarıldı.",
       "repair_failed": "Komut bağlantıları onarılamadı.",
-      "requirements_missing": "Pizza Shell {version} hâlâ yüklenemeyen sistem bileşenlerine ihtiyaç duyuyor. Yukarıdaki uyarıları kontrol edin ve serpantinum update komutunu yeniden çalıştırın."
+      "requirements_missing": "Pizza Shell {version} hâlâ yüklenemeyen sistem bileşenlerine ihtiyaç duyuyor. Yukarıdaki uyarıları kontrol edin ve pizza-shell update komutunu yeniden çalıştırın."
     }
   },
   "daemon": {
@@ -2499,7 +2499,7 @@
     "shutting_down": "Pizza Shell arka plan programı kapatılıyor...",
     "launching": "Pizza Shell arka plan programı başlatılıyor...",
     "cli": {
-      "usage": "Kullanım: serpantinumd <komut> [seçenekler...]",
+      "usage": "Kullanım: pizza-shelld <komut> [seçenekler...]",
       "description": "Pizza Shell masaüstü kabuğu için arka plan hizmet programı.",
       "commands": "Komutlar:",
       "cmd_start": "Arka plan hizmetini başlat ve arka plan çalışanlarını çalıştır",
@@ -2579,7 +2579,7 @@
       "menu_exit": "Çıkış",
       "menu_uninstall": "Kaldır",
       "uninstall_title": "Pizza Shell'u kaldırmak istediğinizden emin misiniz?",
-      "uninstall_removes": "Bu işlem kabuğu, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM temasını ve Pizza Shell ayarlarını, durumunu ve önbelleğini kaldırır; temalı uygulamalar, Qt ve SDDM sistem varsayılanlarına döndürülür.",
+      "uninstall_removes": "Bu işlem kabuğu, pizza-shell-core, pizza-shell-audio, pizza-shell-gamma, SDDM temasını ve Pizza Shell ayarlarını, durumunu ve önbelleğini kaldırır; temalı uygulamalar, Qt ve SDDM sistem varsayılanlarına döndürülür.",
       "uninstall_keeps": "Ski, bileşikleyiciler, yapılandırmaları, duvar kâğıtları ve sistem paketlerine dokunulmaz.",
       "uninstall_cancel": "Hayır, geri dön",
       "uninstall_confirm": "Evet, Pizza Shell'u kaldır",
@@ -2589,7 +2589,7 @@
       "buy_coffee": "Bu projeyi beğendiyseniz, bana bir kahve ısmarlamayı düşünebilirsiniz!",
       "installed_success": "✔ Pizza Shell {ver} ({commit}) başarıyla kuruldu.",
       "failed_packages": "Aşağıdaki paketler kurulum sırasında hatalarla karşılaştı:",
-      "restart_prompt": "Başlamak için birleştiricinizi yeniden başlatın veya 'serpantinumd start' komutunu çalıştırın.",
+      "restart_prompt": "Başlamak için birleştiricinizi yeniden başlatın veya 'pizza-shelld start' komutunu çalıştırın.",
       "ask_reboot": "Yeniden başlatmak istiyor musunuz? [y/n] ",
       "section_system": "Sistem",
       "section_links": "Bağlantılar",
@@ -2670,7 +2670,7 @@
       "pkg_count_short": "{count} paket",
       "hint_fast_forward": "Hızlı ileri sar",
       "preview_mode_switched": "Önizleme modu: {mode}",
-      "self_update_hint": "Bir dahaki sefere serpantinum update komutunu çalıştırın veya kabuk bir güncellemenin hazır olduğunu söylediğinde yeniden başlatın."
+      "self_update_hint": "Bir dahaki sefere pizza-shell update komutunu çalıştırın veya kabuk bir güncellemenin hazır olduğunu söylediğinde yeniden başlatın."
     },
     "deps": {
       "syncing": "Sistem paketleri senkronize ediliyor ve güncelleniyor (pacman -syyu)...",
@@ -2697,7 +2697,7 @@
       "sddm_no_backend": "/usr/local/bin, /usr/bin veya /bin içinde ne Xorg ne de giriş ekranı için desteklenen bir Wayland kompozitörü (kwin_wayland/weston) bulundu.",
       "sddm_skipped": "SDDM kurulumu atlandı: kullanılabilir bir ekran sunucusu veya giriş kompozitörü bulunamadı. Mevcut ekran yöneticisi değiştirilmedi.",
       "waiting_lock": "Arka plandaki güncellemenin bitmesi bekleniyor...",
-      "links_failed": "{dir} içinde komut bağlantıları oluşturulamadı. Onarmak için serpantinum update komutunu çalıştırın."
+      "links_failed": "{dir} içinde komut bağlantıları oluşturulamadı. Onarmak için pizza-shell update komutunu çalıştırın."
     },
     "audio": {
       "building": "Bu sistem için hazır ses motoru yok, kaynaktan derleniyor...",

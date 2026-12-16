@@ -54,7 +54,7 @@ QtObject {
     }
 
     function _ensureSubdir(base, envName, sub) {
-        if (!sub || sub === "serpantinum" || base.endsWith("/" + sub)) {
+        if (!sub || sub === "pizza-shell" || base.endsWith("/" + sub)) {
             _ensureDir(base);
             return base;
         }

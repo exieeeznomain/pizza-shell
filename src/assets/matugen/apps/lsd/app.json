@@ -9,8 +9,8 @@
   },
   "templates": [
     {
-      "input": "serpantinum.yaml",
-      "output": "$XDG_CONFIG_HOME/lsd/serpantinum.yaml"
+      "input": "pizza-shell.yaml",
+      "output": "$XDG_CONFIG_HOME/lsd/pizza-shell.yaml"
     }
   ],
   "integrate": [
@@ -22,7 +22,7 @@
       ],
       "line": [
         "color:",
-        "  theme: $XDG_CONFIG_HOME/lsd/serpantinum.yaml"
+        "  theme: $XDG_CONFIG_HOME/lsd/pizza-shell.yaml"
       ],
       "skip_if": "^color\\s*:",
       "create": true

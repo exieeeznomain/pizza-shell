@@ -10,7 +10,7 @@ import "."
 ShellOverlayWindow {
     id: popup
 
-    WlrLayershell.namespace: "serpantinum-whatsnew"
+    WlrLayershell.namespace: "pizza-shell-whatsnew"
     overlayOpen: true
     escapeEnabled: false
     dismissOnOutsideClick: false

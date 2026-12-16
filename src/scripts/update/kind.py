@@ -5,22 +5,22 @@ from paths import UpdatePaths, home_dir, xdg_data_home
 
 
 REQUIRED_SYSTEM_LINKS = (
-    ("serpantinum", "bin/serpantinum"),
-    ("serpantinumd", "bin/serpantinumd"),
-    ("serpantinum-core", "libexec/serpantinum-core"),
-    ("serpantinum-audio", "libexec/serpantinum-audio"),
-    ("serpantinum-gamma", "libexec/serpantinum-gamma"),
+    ("pizza-shell", "bin/pizza-shell"),
+    ("pizza-shelld", "bin/pizza-shelld"),
+    ("pizza-shell-core", "libexec/pizza-shell-core"),
+    ("pizza-shell-audio", "libexec/pizza-shell-audio"),
+    ("pizza-shell-gamma", "libexec/pizza-shell-gamma"),
 )
 
 REQUIRED_USER_LINKS = (
-    ("serpantinum", "bin/serpantinum"),
-    ("serpantinumd", "bin/serpantinumd"),
+    ("pizza-shell", "bin/pizza-shell"),
+    ("pizza-shelld", "bin/pizza-shelld"),
 )
 
 
 def is_nixos(os_release_path: Path | None = None) -> bool:
     target = os_release_path if os_release_path is not None else Path(
-        os.environ.get("SERPANTINUM_OS_RELEASE", "").strip() or "/etc/os-release"
+        os.environ.get("PIZZA_OS_RELEASE", "").strip() or "/etc/os-release"
     )
     try:
         for line in target.read_text(encoding="utf-8").splitlines():
@@ -85,7 +85,7 @@ def detect_kind(
             except OSError:
                 pass
 
-    legacy_candidates = [xdg_data_home() / "serpantinum", home_dir() / ".local" / "share" / "serpantinum"]
+    legacy_candidates = [xdg_data_home() / "pizza-shell", home_dir() / ".local" / "share" / "pizza-shell"]
     if base is not None:
         legacy_candidates.append(base)
     for cand in legacy_candidates:

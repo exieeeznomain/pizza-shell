@@ -9,15 +9,15 @@
   },
   "templates": [
     {
-      "input": "serpantinum.kdl",
-      "output": "$XDG_CONFIG_HOME/zellij/themes/serpantinum.kdl"
+      "input": "pizza-shell.kdl",
+      "output": "$XDG_CONFIG_HOME/zellij/themes/pizza-shell.kdl"
     }
   ],
   "integrate": [
     {
       "type": "line",
       "file": "$XDG_CONFIG_HOME/zellij/config.kdl",
-      "line": "theme \"serpantinum\"",
+      "line": "theme \"pizza-shell\"",
       "comment": "//",
       "disable": "^theme\\s+\"",
       "create": true

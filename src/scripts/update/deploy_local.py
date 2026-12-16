@@ -51,7 +51,7 @@ def _resolve_commit_40(repo_root: Path, raw_commit: str | None, files_map: dict)
 def _bundled_ski_version(repo_root: Path) -> str:
     """The Ski release the AUR package bundles, or no minimum at all when it cannot be read."""
     try:
-        m = SKIVER_RE.search((repo_root / "packaging" / "aur" / "serpantinum" / "PKGBUILD").read_text(encoding="utf-8"))
+        m = SKIVER_RE.search((repo_root / "packaging" / "aur" / "pizza-shell" / "PKGBUILD").read_text(encoding="utf-8"))
     except OSError:
         m = None
     return m.group(1) if m and is_valid_version(m.group(1)) else "0.0.0"
@@ -86,9 +86,9 @@ def _read_local_requires(repo_root: Path) -> dict:
 
 def _read_local_daemon_pins(repo_root: Path) -> dict[str, str]:
     mapping = (
-        ("serpantinum-core", "nix/core.nix", "0.9.0"),
-        ("serpantinum-audio", "nix/audio.nix", "0.4.1"),
-        ("serpantinum-gamma", "nix/gamma.nix", "0.7.1"),
+        ("pizza-shell-core", "nix/core.nix", "0.9.0"),
+        ("pizza-shell-audio", "nix/audio.nix", "0.4.1"),
+        ("pizza-shell-gamma", "nix/gamma.nix", "0.7.1"),
     )
     pins: dict[str, str] = {}
     for name, nix_rel, default_ver in mapping:
@@ -156,12 +156,12 @@ def deploy_local(
         binaries = {name: {"version": ver, "assets": {}} for name, ver in pins.items()}
         manifest_data = {
             "format": SUPPORTED_FORMAT,
-            "name": "serpantinum",
+            "name": "pizza-shell",
             "version": version,
             "tag": f"v{version}",
             "commit": commit_40,
             "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "files_base": f"https://raw.githubusercontent.com/ilyamiro/serpantinum/v{version}/",
+            "files_base": f"https://raw.githubusercontent.com/ilyamiro/pizza-shell/v{version}/",
             "engine": engine_spec,
             "requires": requires,
             "binaries": binaries,

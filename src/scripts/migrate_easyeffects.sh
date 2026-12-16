@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-MARKER="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum}/easyeffects-migrated"
+MARKER="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell}/easyeffects-migrated"
 [ -f "$MARKER" ] && exit 0
 
 SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
@@ -8,7 +8,7 @@ QS_CACHE_FAST=1 source "$SCRIPT_DIR/caching.sh"
 
 MARKER="$QS_STATE_DIR/easyeffects-migrated"
 [ -f "$MARKER" ] && exit 0
-command -v serpantinum-audio >/dev/null 2>&1 || exit 0
+command -v pizza-shell-audio >/dev/null 2>&1 || exit 0
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -99,13 +99,13 @@ announce() {
     title="$(t "daemon.easyeffects.title")"
     body="$(t "daemon.easyeffects.body")"
 
-    if [ -n "${SERPANTINUM_INSTALLER:-}" ]; then
+    if [ -n "${PIZZA_INSTALLER:-}" ]; then
         echo -e "\n\e[33m[ WARN ]\e[0m $title"
         echo "  $body"
         return
     fi
 
-    command -v serpantinum-core >/dev/null 2>&1 || return
+    command -v pizza-shell-core >/dev/null 2>&1 || return
     app="$(t "daemon.app_name")"
     (
         waited=0
@@ -113,7 +113,7 @@ announce() {
             sleep 1
             waited=$((waited + 1))
         done
-        serpantinum-core notify --app "$app" -- "$title" "$body"
+        pizza-shell-core notify --app "$app" -- "$title" "$body"
     ) >/dev/null 2>&1 &
 }
 

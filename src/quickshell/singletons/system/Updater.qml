@@ -42,19 +42,19 @@ Singleton {
         ? (Caching.srcDir + "/scripts/update/open_terminal.sh")
         : ""
     readonly property string cliPath: (typeof Caching !== "undefined" && Caching.srcDir)
-        ? (Caching.srcDir + "/../bin/serpantinum")
-        : "serpantinum"
+        ? (Caching.srcDir + "/../bin/pizza-shell")
+        : "pizza-shell"
     readonly property string updateStateDir: (typeof Caching !== "undefined")
         ? (Caching.stateDir + "/update")
         : ""
     readonly property int checkIntervalMs: {
-        let raw = Quickshell.env("SERPANTINUM_UPDATE_CHECK_INTERVAL");
+        let raw = Quickshell.env("PIZZA_UPDATE_CHECK_INTERVAL");
         let secs = raw ? parseFloat(raw) : 3600;
         if (isNaN(secs) || secs < 5) secs = 3600;
         return Math.round(secs * 1000);
     }
     readonly property int confirmDelayMs: {
-        let raw = Quickshell.env("SERPANTINUM_UPDATE_CONFIRM_DELAY");
+        let raw = Quickshell.env("PIZZA_UPDATE_CONFIRM_DELAY");
         let secs = raw ? parseFloat(raw) : 20;
         if (isNaN(secs) || secs < 1) secs = 20;
         return Math.round(secs * 1000);
@@ -131,7 +131,7 @@ Singleton {
             SysNotif.send({
                 app: appName,
                 title: I18n.t("updater.notification.update_available_title") || "Update available",
-                body: I18n.t("updater.notification.available_body", { version: ver }) || ("Pizza Shell " + ver + " is available. Run serpantinum update to install it."),
+                body: I18n.t("updater.notification.available_body", { version: ver }) || ("Pizza Shell " + ver + " is available. Run pizza-shell update to install it."),
                 icon: "software-update-available",
                 onAction: function() {
                     root._openAboutTab();
@@ -381,8 +381,8 @@ Singleton {
             let lines = content.split("\n");
             for (let i = 0; i < lines.length; i++) {
                 let line = lines[i].trim();
-                if (line.indexOf("SERPANTINUM_VERSION=") === 0) {
-                    let v = line.substring("SERPANTINUM_VERSION=".length).replace(/["']/g, "").trim();
+                if (line.indexOf("PIZZA_VERSION=") === 0) {
+                    let v = line.substring("PIZZA_VERSION=".length).replace(/["']/g, "").trim();
                     if (v) {
                         root.stateVersion = v;
                         root.syncLocalVersion();
@@ -532,7 +532,7 @@ Singleton {
             SysNotif.send({
                 app: I18n.t("updater.notification.app_name") || "Update",
                 title: I18n.t("updater.notification.failed_title") || "Update failed",
-                body: I18n.t("updater.terminal.not_found") || "No terminal app was found. Open a terminal and run serpantinum update.",
+                body: I18n.t("updater.terminal.not_found") || "No terminal app was found. Open a terminal and run pizza-shell update.",
                 icon: "dialog-error"
             });
         }

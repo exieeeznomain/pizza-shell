@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Waarschuwingsopdracht",
         "desc": "Verschuiving en opdracht die vóór de actie wordt uitgevoerd",
-        "placeholder": "bijv. serpantinum-core notify 'waarschuwing'"
+        "placeholder": "bijv. pizza-shell-core notify 'waarschuwing'"
       },
       "before_command": {
         "title": "Voorafgaande opdracht",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Hervattingsopdracht",
         "desc": "Wordt uitgevoerd wanneer gebruikersactiviteit wordt hervat",
-        "placeholder": "bijv. serpantinum-core notify 'hervat'"
+        "placeholder": "bijv. pizza-shell-core notify 'hervat'"
       },
       "dim": {
         "title": "Scherm dimmen",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "Lettertype",
-        "desc": "Kies het standaard lettertype voor serpantinum",
+        "desc": "Kies het standaard lettertype voor pizza-shell",
         "select": "Selecteren..."
       },
       "radius": {
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "Kies het thema Pizza Shell in de instellingen van de app",
           "restart": "Start open vensters opnieuw om de nieuwe kleuren te zien",
-          "neovim": "Voer :colorscheme serpantinum uit om het te gebruiken",
+          "neovim": "Voer :colorscheme pizza-shell uit om het te gebruiken",
           "helix": "Voer :config-reload uit in open editors om de nieuwe kleuren te zien",
-          "fastfetch": "Voer fastfetch -c serpantinum uit om het te gebruiken",
+          "fastfetch": "Voer fastfetch -c pizza-shell uit om het te gebruiken",
           "spicetify": "Voer spicetify config current_theme Pizza Shell uit en daarna spicetify apply",
           "discord": "Schakel Pizza Shell in bij de thema-instellingen van de client",
-          "emacs": "Voer M-x load-theme serpantinum uit om het te gebruiken",
+          "emacs": "Voer M-x load-theme pizza-shell uit om het te gebruiken",
           "steam": "Installeer Material-Theme met Millennium en kies daarna Matugen in de kleurinstellingen",
-          "heroic": "Stel het pad voor eigen thema's in Heroic in op de themamap en kies daarna serpantinum",
+          "heroic": "Stel het pad voor eigen thema's in Heroic in op de themamap en kies daarna pizza-shell",
           "telegram": "Laad het themabestand via de chatinstellingen van Telegram"
         },
         "list": {
@@ -1636,7 +1636,7 @@
       "app_name": "Bijwerken",
       "update_available_title": "Update beschikbaar",
       "failed_title": "Update mislukt",
-      "available_body": "Pizza Shell {version} is beschikbaar. Voer serpantinum update uit om het te installeren.",
+      "available_body": "Pizza Shell {version} is beschikbaar. Voer pizza-shell update uit om het te installeren.",
       "ready_body": "Pizza Shell {version} is klaar. Herstart om bij te werken.",
       "needs_system_body": "Pizza Shell {version} heeft uw wachtwoord nodig om de installatie af te ronden.",
       "action_restart": "Nu herstarten",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Versie {version} is beschikbaar",
-      "available_cli": "Voer serpantinum update uit in een terminal om het te installeren.",
+      "available_cli": "Voer pizza-shell update uit in een terminal om het te installeren.",
       "downloading": "Update downloaden…",
       "ready": "Versie {version} is klaar",
       "needs_system_title": "Update heeft uw wachtwoord nodig",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Druk op Enter om dit venster te sluiten.",
-      "not_found": "Er is geen terminal-app gevonden. Open een terminal en voer serpantinum update uit."
+      "not_found": "Er is geen terminal-app gevonden. Open een terminal en voer pizza-shell update uit."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Gebruik: serpantinum [opdracht] [opties...]",
+    "usage": "Gebruik: pizza-shell [opdracht] [opties...]",
     "description": "Een desktopshell voor wayland-compositors.",
     "commands": "Opdrachten:",
     "script_commands": "Scriptopdrachten:",
@@ -2391,21 +2391,21 @@
     "examples": "Voorbeelden:",
     "daemon_stopped": "Pizza Shell-daemon gestopt.",
     "daemon_restarted": "Pizza Shell-daemon opnieuw gestart.",
-    "starting_daemon": "Daemon niet actief. serpantinumd wordt op de achtergrond gestart...",
+    "starting_daemon": "Daemon niet actief. pizza-shelld wordt op de achtergrond gestart...",
     "error_missing_qml": "Fout: ontbrekend doel om te starten.",
-    "launch_usage": "Gebruik: serpantinum launch <start> [argumenten...]",
+    "launch_usage": "Gebruik: pizza-shell launch <start> [argumenten...]",
     "error_qml_not_found": "Fout: kan {NAME}.qml niet vinden in {DIR}",
     "error_shell_qml_not_found": "Fout: kan pad naar shell.qml niet vinden in {DIR}",
     "error_unknown_command": "Fout: onbekende opdracht '{CMD}'.",
     "error_unknown_target": "Fout: onbekend doel '{TARGET}'.",
     "launch_help": {
-      "usage": "Gebruik: serpantinum launch <start> [argumenten...]",
+      "usage": "Gebruik: pizza-shell launch <start> [argumenten...]",
       "description": "Zelfstandige componenten rechtstreeks starten in runner-modus.",
       "available_targets": "Beschikbare doelen:",
       "target_start": "Start de installatie-interface van de startwizard"
     },
     "msg_help": {
-      "usage": "Gebruik: serpantinum msg <opdracht|werkblad> [argumenten...]",
+      "usage": "Gebruik: pizza-shell msg <opdracht|werkblad> [argumenten...]",
       "description": "Direct layout-, werkblad- en vensterbeheerberichten verzenden.",
       "available_commands": "Beschikbare berichten:",
       "cmd_workspace": "Wissel naar werkblad <num> (voeg 'move' toe om actief venster te verplaatsen)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Sluit elke actieve shell-overlay"
     },
     "ipc_help": {
-      "usage": "Gebruik: serpantinum ipc call <doel> <methode> [argumenten...]",
+      "usage": "Gebruik: pizza-shell ipc call <doel> <methode> [argumenten...]",
       "description": "Stuur een IPC-aanroep direct naar het actieve quickshell-exemplaar."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Fout: onbekende app '{ID}'.",
     "update_desc": "Pizza Shell-updates controleren, downloaden, toepassen of terugdraaien",
     "update": {
-      "help_usage": "Gebruik: serpantinum update [check|status|rollback] [opties]",
+      "help_usage": "Gebruik: pizza-shell update [check|status|rollback] [opties]",
       "help_desc": "Pizza Shell-updates controleren, downloaden, toepassen of terugdraaien.",
       "help_cmd_update": "Controleren, downloaden, systeemstappen uitvoeren indien nodig en herstarten",
       "help_cmd_check": "Controleren op beschikbare updates zonder te downloaden",
@@ -2491,7 +2491,7 @@
       "repairing_links": "Opdrachtkoppelingen van Pizza Shell worden hersteld. Mogelijk zijn beheerdersrechten nodig.",
       "links_repaired": "Opdrachtkoppelingen hersteld.",
       "repair_failed": "Kan de opdrachtkoppelingen niet herstellen.",
-      "requirements_missing": "Pizza Shell {version} heeft nog systeemonderdelen nodig die niet zijn geïnstalleerd. Bekijk de waarschuwingen hierboven en voer serpantinum update opnieuw uit."
+      "requirements_missing": "Pizza Shell {version} heeft nog systeemonderdelen nodig die niet zijn geïnstalleerd. Bekijk de waarschuwingen hierboven en voer pizza-shell update opnieuw uit."
     }
   },
   "daemon": {
@@ -2499,7 +2499,7 @@
     "shutting_down": "Pizza Shell-daemon afsluiten...",
     "launching": "Pizza Shell-daemon starten...",
     "cli": {
-      "usage": "Gebruik: serpantinumd <opdracht> [opties...]",
+      "usage": "Gebruik: pizza-shelld <opdracht> [opties...]",
       "description": "Achtergrondservice-daemon voor Pizza Shell-desktopshell.",
       "commands": "Opdrachten:",
       "cmd_start": "De daemonservice starten en achtergrondwerkers lanceren",
@@ -2579,7 +2579,7 @@
       "menu_exit": "Afsluiten",
       "menu_uninstall": "Verwijderen",
       "uninstall_title": "Weet je zeker dat je Pizza Shell wilt verwijderen?",
-      "uninstall_removes": "Dit verwijdert de shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, het SDDM-thema en je Pizza Shell-instellingen, -status en -cache, en zet thema-apps, Qt en SDDM terug naar de systeemstandaard.",
+      "uninstall_removes": "Dit verwijdert de shell, pizza-shell-core, pizza-shell-audio, pizza-shell-gamma, het SDDM-thema en je Pizza Shell-instellingen, -status en -cache, en zet thema-apps, Qt en SDDM terug naar de systeemstandaard.",
       "uninstall_keeps": "Ski, compositors, compositorconfiguraties, achtergronden en systeempakketten blijven onaangetast.",
       "uninstall_cancel": "Nee, terug",
       "uninstall_confirm": "Ja, Pizza Shell verwijderen",
@@ -2589,7 +2589,7 @@
       "buy_coffee": "Als u van dit project geniet, overweeg dan een kopje koffie voor mij te kopen!",
       "installed_success": "✔ Pizza Shell {ver} ({commit}) succesvol geïnstalleerd.",
       "failed_packages": "De volgende pakketten hebben fouten ondervonden tijdens de installatie:",
-      "restart_prompt": "Herstart uw compositor of voer 'serpantinumd start' uit om te beginnen.",
+      "restart_prompt": "Herstart uw compositor of voer 'pizza-shelld start' uit om te beginnen.",
       "ask_reboot": "Wilt u opnieuw opstarten? [j/n] ",
       "section_system": "Systeem",
       "section_links": "Koppelingen",
@@ -2670,7 +2670,7 @@
       "pkg_count_short": "{count} pakk.",
       "hint_fast_forward": "Doorspoelen",
       "preview_mode_switched": "Voorbeeldmodus: {mode}",
-      "self_update_hint": "Voer de volgende keer serpantinum update uit of herstart wanneer de shell aangeeft dat een update klaarstaat."
+      "self_update_hint": "Voer de volgende keer pizza-shell update uit of herstart wanneer de shell aangeeft dat een update klaarstaat."
     },
     "steps": {
       "prepare": "Telemetrie en omgeving voorbereiden",
@@ -2715,7 +2715,7 @@
       "sddm_no_backend": "Noch Xorg noch een ondersteunde Wayland-compositor voor het inlogscherm (kwin_wayland/weston) is gevonden in /usr/local/bin, /usr/bin of /bin.",
       "sddm_skipped": "SDDM-configuratie overgeslagen: geen bruikbare displayserver of inlogcompositor gevonden. De huidige displaymanager blijft ongewijzigd.",
       "waiting_lock": "Wachten tot een achtergrond-update is voltooid...",
-      "links_failed": "Kan de opdrachtkoppelingen in {dir} niet aanmaken. Voer serpantinum update uit om ze te herstellen."
+      "links_failed": "Kan de opdrachtkoppelingen in {dir} niet aanmaken. Voer pizza-shell update uit om ze te herstellen."
     },
     "audio": {
       "building": "Geen vooraf gebouwde audio-engine voor dit systeem, wordt gebouwd vanuit de broncode...",

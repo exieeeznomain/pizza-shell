@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "دستور هشدار",
         "desc": "فاصله زمانی و دستوری که قبل از کنش اجرا می‌شود",
-        "placeholder": "مانند: serpantinum-core notify 'warning'"
+        "placeholder": "مانند: pizza-shell-core notify 'warning'"
       },
       "before_command": {
         "title": "دستور پیش از کنش",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "دستور ازسرگیری",
         "desc": "هنگام ازسرگیری فعالیت کاربر اجرا می‌شود",
-        "placeholder": "مانند: serpantinum-core notify 'resumed'"
+        "placeholder": "مانند: pizza-shell-core notify 'resumed'"
       },
       "dim": {
         "title": "تاریک کردن صفحه",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "قلم",
-        "desc": "انتخاب قلم پیش‌فرض مورد استفاده در serpantinum",
+        "desc": "انتخاب قلم پیش‌فرض مورد استفاده در pizza-shell",
         "select": "انتخاب..."
       },
       "radius": {
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "پوسته Pizza Shell را در تنظیمات برنامه انتخاب کنید",
           "restart": "برای دیدن رنگ‌های جدید، پنجره‌های باز را دوباره اجرا کنید",
-          "neovim": "برای استفاده، ‎:colorscheme serpantinum را اجرا کنید",
+          "neovim": "برای استفاده، ‎:colorscheme pizza-shell را اجرا کنید",
           "helix": "برای دیدن رنگ‌های جدید، ‎:config-reload را در ویرایشگرهای باز اجرا کنید",
-          "fastfetch": "برای استفاده، fastfetch -c serpantinum را اجرا کنید",
+          "fastfetch": "برای استفاده، fastfetch -c pizza-shell را اجرا کنید",
           "spicetify": "spicetify config current_theme Pizza Shell و سپس spicetify apply را اجرا کنید",
           "discord": "Pizza Shell را در تنظیمات پوسته کلاینت فعال کنید",
-          "emacs": "برای استفاده، M-x load-theme serpantinum را اجرا کنید",
+          "emacs": "برای استفاده، M-x load-theme pizza-shell را اجرا کنید",
           "steam": "Material-Theme را با Millennium نصب کنید، سپس Matugen را در تنظیمات رنگ آن انتخاب کنید",
-          "heroic": "مسیر پوسته‌های سفارشی Heroic را روی پوشهٔ پوسته‌های آن تنظیم کنید، سپس serpantinum را انتخاب کنید",
+          "heroic": "مسیر پوسته‌های سفارشی Heroic را روی پوشهٔ پوسته‌های آن تنظیم کنید، سپس pizza-shell را انتخاب کنید",
           "telegram": "فایل پوسته را از تنظیمات گفتگوی Telegram بارگذاری کنید"
         },
         "list": {
@@ -1636,7 +1636,7 @@
       "app_name": "به‌روزرسانی",
       "update_available_title": "به‌روزرسانی موجود است",
       "failed_title": "به‌روزرسانی ناموفق بود",
-      "available_body": "Pizza Shell {version} در دسترس است. برای نصب، serpantinum update را اجرا کنید.",
+      "available_body": "Pizza Shell {version} در دسترس است. برای نصب، pizza-shell update را اجرا کنید.",
       "ready_body": "Pizza Shell {version} آماده است. برای به‌روزرسانی راه‌اندازی مجدد کنید.",
       "needs_system_body": "Pizza Shell {version} برای تکمیل نصب به رمز عبور شما نیاز دارد.",
       "action_restart": "راه‌اندازی مجدد",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "نسخه {version} در دسترس است",
-      "available_cli": "برای نصب، serpantinum update را در ترمینال اجرا کنید.",
+      "available_cli": "برای نصب، pizza-shell update را در ترمینال اجرا کنید.",
       "downloading": "در حال بارگیری به‌روزرسانی…",
       "ready": "نسخه {version} آماده است",
       "needs_system_title": "به‌روزرسانی به رمز عبور نیاز دارد",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "برای بستن این پنجره Enter را فشار دهید.",
-      "not_found": "هیچ برنامهٔ ترمینالی پیدا نشد. یک ترمینال باز کنید و serpantinum update را اجرا کنید."
+      "not_found": "هیچ برنامهٔ ترمینالی پیدا نشد. یک ترمینال باز کنید و pizza-shell update را اجرا کنید."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "کاربرد: serpantinum [دستور] [گزینه‌ها...]",
+    "usage": "کاربرد: pizza-shell [دستور] [گزینه‌ها...]",
     "description": "یک پوسته میزکار برای کامپوزیتورهای وی‌لند.",
     "commands": "دستورات:",
     "script_commands": "دستورات اسکریپت:",
@@ -2389,23 +2389,23 @@
     "version_desc": "نمایش اطلاعات نسخه و خروج",
     "help_desc": "نمایش این پیام راهنما و خروج",
     "examples": "مثال‌ها:",
-    "daemon_stopped": "دیمن serpantinum متوقف شد.",
-    "daemon_restarted": "دیمن serpantinum دوباره راه‌اندازی شد.",
-    "starting_daemon": "دیمن در حال اجرا نیست. در حال راه‌اندازی serpantinumd در پس‌زمینه...",
+    "daemon_stopped": "دیمن pizza-shell متوقف شد.",
+    "daemon_restarted": "دیمن pizza-shell دوباره راه‌اندازی شد.",
+    "starting_daemon": "دیمن در حال اجرا نیست. در حال راه‌اندازی pizza-shelld در پس‌زمینه...",
     "error_missing_qml": "خطا: هدف مورد نظر برای راه‌اندازی مشخص نشده است.",
-    "launch_usage": "کاربرد: serpantinum launch <start> [آرگومان‌ها...]",
+    "launch_usage": "کاربرد: pizza-shell launch <start> [آرگومان‌ها...]",
     "error_qml_not_found": "خطا: پرونده {NAME}.qml در {DIR} یافت نشد",
     "error_shell_qml_not_found": "خطا: مسیر پرونده shell.qml در {DIR} پیدا نشد",
     "error_unknown_command": "خطا: دستور ناشناخته '{CMD}'.",
     "error_unknown_target": "خطا: هدف ناشناخته '{TARGET}'.",
     "launch_help": {
-      "usage": "کاربرد: serpantinum launch <start> [آرگومان‌ها...]",
+      "usage": "کاربرد: pizza-shell launch <start> [آرگومان‌ها...]",
       "description": "راه‌اندازی مستقیم اجزای مستقل در حالت اجراکننده.",
       "available_targets": "هدف‌های موجود:",
       "target_start": "راه‌اندازی واسط پیکربندی آغازین"
     },
     "msg_help": {
-      "usage": "کاربرد: serpantinum msg <command|workspace> [آرگومان‌ها...]",
+      "usage": "کاربرد: pizza-shell msg <command|workspace> [آرگومان‌ها...]",
       "description": "ارسال مستقیم پیام‌های چیدمان، فضای کاری و مدیریت پنجره‌ها.",
       "available_commands": "پیام‌های موجود:",
       "cmd_workspace": "تغییر به فضای کاری <num> (برای انتقال پنجره فعال، 'move' را اضافه کنید)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "بستن تمام لایه‌های فعال پوسته"
     },
     "ipc_help": {
-      "usage": "کاربرد: serpantinum ipc call <target> <method> [آرگومان‌ها...]",
+      "usage": "کاربرد: pizza-shell ipc call <target> <method> [آرگومان‌ها...]",
       "description": "ارسال فراخوانی IPC به‌طور مستقیم به نمونه در حال اجرای quickshell."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "خطا: برنامه ناشناخته '{ID}'.",
     "update_desc": "بررسی، بارگیری، اعمال یا بازگردانی به‌روزرسانی‌های Pizza Shell",
     "update": {
-      "help_usage": "استفاده: serpantinum update [check|status|rollback] [گزینه‌ها]",
+      "help_usage": "استفاده: pizza-shell update [check|status|rollback] [گزینه‌ها]",
       "help_desc": "بررسی، بارگیری، اعمال یا بازگردانی به‌روزرسانی‌های Pizza Shell.",
       "help_cmd_update": "بررسی، بارگیری، اجرای مراحل سیستمی در صورت نیاز و راه‌اندازی مجدد",
       "help_cmd_check": "بررسی به‌روزرسانی‌های موجود بدون بارگیری",
@@ -2491,16 +2491,16 @@
       "repairing_links": "در حال ترمیم پیوندهای فرمان Pizza Shell. ممکن است مجوز مدیر لازم باشد.",
       "links_repaired": "پیوندهای فرمان ترمیم شدند.",
       "repair_failed": "ترمیم پیوندهای فرمان ممکن نشد.",
-      "requirements_missing": "Pizza Shell {version} هنوز به اجزای سیستمی نیاز دارد که نصب نشدند. هشدارهای بالا را بررسی کنید و دوباره serpantinum update را اجرا کنید."
+      "requirements_missing": "Pizza Shell {version} هنوز به اجزای سیستمی نیاز دارد که نصب نشدند. هشدارهای بالا را بررسی کنید و دوباره pizza-shell update را اجرا کنید."
     }
   },
   "daemon": {
     "already_running": "دیمن در حال حاضر در حال اجرا است. در حال خروج...",
-    "shutting_down": "در حال خاموش کردن دیمن serpantinum...",
-    "launching": "در حال راه‌اندازی دیمن serpantinum...",
+    "shutting_down": "در حال خاموش کردن دیمن pizza-shell...",
+    "launching": "در حال راه‌اندازی دیمن pizza-shell...",
     "cli": {
-      "usage": "کاربرد: serpantinumd <دستور> [گزینه‌ها...]",
-      "description": "دیمن سرویس پس‌زمینه برای پوسته میزکار serpantinum.",
+      "usage": "کاربرد: pizza-shelld <دستور> [گزینه‌ها...]",
+      "description": "دیمن سرویس پس‌زمینه برای پوسته میزکار pizza-shell.",
       "commands": "دستورات:",
       "cmd_start": "شروع سرویس دیمن و راه‌اندازی پردازش‌های پس‌زمینه",
       "cmd_stop": "توقف سرویس دیمن در حال اجرا",
@@ -2510,9 +2510,9 @@
       "opt_vulkan": "رندر پوسته با Vulkan به جای OpenGL",
       "opt_version": "نمایش اطلاعات نسخه و خروج",
       "opt_help": "نمایش این پیام راهنما و خروج",
-      "stopped": "دیمن serpantinum متوقف شد.",
-      "status_running": "دیمن serpantinum در حال اجرا است (PID: {PID}).",
-      "status_stopped": "دیمن serpantinum در حال اجرا نیست.",
+      "stopped": "دیمن pizza-shell متوقف شد.",
+      "status_running": "دیمن pizza-shell در حال اجرا است (PID: {PID}).",
+      "status_stopped": "دیمن pizza-shell در حال اجرا نیست.",
       "unknown_arg": "آرگومان ناشناخته: {ARG}"
     },
     "app_name": "Pizza Shell",
@@ -2579,7 +2579,7 @@
       "menu_exit": "خروج",
       "menu_uninstall": "حذف نصب",
       "uninstall_title": "آیا مطمئن هستید که می‌خواهید Pizza Shell را حذف کنید؟",
-      "uninstall_removes": "این کار پوسته، serpantinum-core, serpantinum-audio, serpantinum-gamma، پوستهٔ SDDM و تنظیمات، وضعیت و حافظهٔ نهان Pizza Shell را حذف می‌کند و ظاهر برنامه‌ها، Qt و SDDM را به پیش‌فرض سیستم بازمی‌گرداند.",
+      "uninstall_removes": "این کار پوسته، pizza-shell-core, pizza-shell-audio, pizza-shell-gamma، پوستهٔ SDDM و تنظیمات، وضعیت و حافظهٔ نهان Pizza Shell را حذف می‌کند و ظاهر برنامه‌ها، Qt و SDDM را به پیش‌فرض سیستم بازمی‌گرداند.",
       "uninstall_keeps": "Ski، کامپوزیتورها، پیکربندی‌های آن‌ها، تصاویر پس‌زمینه و بسته‌های سیستمی دست‌نخورده باقی می‌مانند.",
       "uninstall_cancel": "نه، بازگشت",
       "uninstall_confirm": "بله، Pizza Shell را حذف کن",
@@ -2589,7 +2589,7 @@
       "buy_coffee": "اگر از این پروژه لذت می‌برید، برای من یک قهوه بخرید!",
       "installed_success": "✔ سرپانتینوم {ver} ({commit}) با موفقیت نصب شد.",
       "failed_packages": "بسته‌های زیر در حین نصب با خطا مواجه شدند:",
-      "restart_prompt": "برای شروع، کامپوزیتور خود را مجدداً راه‌اندازی کنید یا دستور 'serpantinumd start' را اجرا کنید.",
+      "restart_prompt": "برای شروع، کامپوزیتور خود را مجدداً راه‌اندازی کنید یا دستور 'pizza-shelld start' را اجرا کنید.",
       "ask_reboot": "آیا مایلید سیستم را بازراه‌اندازی کنید؟ [y/n] ",
       "section_system": "سیستم",
       "section_links": "پیوندها",
@@ -2670,7 +2670,7 @@
       "pkg_count_short": "{count} بسته",
       "hint_fast_forward": "رد کردن سریع",
       "preview_mode_switched": "حالت پیش‌نمایش: {mode}",
-      "self_update_hint": "دفعه بعد دستور serpantinum update را اجرا کنید یا زمانی که پوسته آماده بودن به‌روزرسانی را اعلام کرد راه‌اندازی مجدد کنید."
+      "self_update_hint": "دفعه بعد دستور pizza-shell update را اجرا کنید یا زمانی که پوسته آماده بودن به‌روزرسانی را اعلام کرد راه‌اندازی مجدد کنید."
     },
     "steps": {
       "prepare": "آماده‌سازی داده‌سنجی و محیط",
@@ -2715,7 +2715,7 @@
       "sddm_no_backend": "نه Xorg و نه کامپوزیتور Wayland پشتیبانی‌شده برای صفحه ورود (kwin_wayland/weston) در /usr/local/bin، /usr/bin یا /bin پیدا شد.",
       "sddm_skipped": "راه‌اندازی SDDM رد شد: هیچ سرور نمایش یا کامپوزیتور ورود قابل استفاده‌ای پیدا نشد. مدیر نمایش فعلی بدون تغییر باقی می‌ماند.",
       "waiting_lock": "در انتظار پایان به‌روزرسانی پس‌زمینه...",
-      "links_failed": "ایجاد پیوندهای فرمان در {dir} ممکن نشد. برای ترمیم آن‌ها serpantinum update را اجرا کنید."
+      "links_failed": "ایجاد پیوندهای فرمان در {dir} ممکن نشد. برای ترمیم آن‌ها pizza-shell update را اجرا کنید."
     },
     "audio": {
       "building": "موتور صوتی از پیش ساخته‌شده‌ای برای این سیستم وجود ندارد، در حال ساخت از سورس...",

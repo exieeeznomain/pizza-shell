@@ -1,5 +1,5 @@
 {
-  "name": "Serpantinum",
+  "name": "Pizza Shell",
   "base": "{{mode}}",
   "overrides": {
     "claude": "{{colors.primary.default.hex}}",

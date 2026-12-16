@@ -31,13 +31,13 @@ def update_version_state_file(
 ) -> None:
     updates: dict[str, str] = {}
     if new_version is not None:
-        updates["SERPANTINUM_VERSION"] = new_version
+        updates["PIZZA_VERSION"] = new_version
     if previous_version is not None:
         updates["PREVIOUS_VERSION"] = previous_version
     if new_commit is not None:
-        updates["SERPANTINUM_COMMIT"] = new_commit
+        updates["PIZZA_COMMIT"] = new_commit
     if system_rev is not None:
-        updates["SERPANTINUM_SYSTEM_REV"] = str(system_rev)
+        updates["PIZZA_SYSTEM_REV"] = str(system_rev)
 
     if not updates:
         return
@@ -344,11 +344,11 @@ def rollback(paths: UpdatePaths, reason: str = "manual", logger: UpdateLogger | 
 def apply_update(paths: UpdatePaths, logger: UpdateLogger | None = None) -> int:
     logger = logger or UpdateLogger(paths.log_file, paths.log_rotated_file)
     with UpdateLock(paths.lock_file, blocking=True, timeout=LOCK_TIMEOUT_SEC):
-        cur_bin = paths.current_link / "bin" / "serpantinum"
+        cur_bin = paths.current_link / "bin" / "pizza-shell"
         if not cur_bin.is_file():
-            cur_bin = paths.tree_root / "bin" / "serpantinum"
+            cur_bin = paths.tree_root / "bin" / "pizza-shell"
         if not cur_bin.is_file():
-            logger.error("apply failed: serpantinum binary not found")
+            logger.error("apply failed: pizza-shell binary not found")
             return 1
 
     versions_prefix = str(paths.versions_dir) + os.sep

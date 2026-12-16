@@ -273,8 +273,8 @@ def is_in_use(path: Path, cmdlines: list[str]) -> bool:
 def remove_flat_layout(paths: UpdatePaths, cmdlines: list[str]) -> int:
     base = paths.base.resolve()
     bases = [base]
-    legacy = (home_dir() / ".local" / "share" / "serpantinum").resolve()
-    if legacy != base and base == (xdg_data_home() / "serpantinum").resolve():
+    legacy = (home_dir() / ".local" / "share" / "pizza-shell").resolve()
+    if legacy != base and base == (xdg_data_home() / "pizza-shell").resolve():
         bases.append(legacy)
 
     removed = 0

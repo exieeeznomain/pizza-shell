@@ -403,11 +403,11 @@ PopupWindow {
                         active: false
                         onIconClicked: {
                             ccPopup.closeRequested();
-                            Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]);
+                            Quickshell.execDetached(["pizza-shell", "ipc", "call", "screenshot", "toggle"]);
                         }
                         onClicked: {
                             ccPopup.closeRequested();
-                            Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]);
+                            Quickshell.execDetached(["pizza-shell", "ipc", "call", "screenshot", "toggle"]);
                         }
                     }
 

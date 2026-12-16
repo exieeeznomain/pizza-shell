@@ -48,10 +48,10 @@ ShellOverlayWindow {
             const acts = [
                 { name: isRu ? "Системные настройки" : "System Settings", sub: "Pizza Shell", icon: "󰒓", fn: () => ShellRouter.toggle("settings") },
                 { name: isRu ? "Обои" : "Wallpapers", sub: "Pizza Wallpapers", icon: "󰸉", fn: () => ShellRouter.toggle("wallpaper") },
-                { name: isRu ? "Скриншот" : "Screenshot", sub: isRu ? "Снимок экрана" : "Capture Screen", icon: "󰹑", fn: () => Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "screenshot", "toggle"]) },
+                { name: isRu ? "Скриншот" : "Screenshot", sub: isRu ? "Снимок экрана" : "Capture Screen", icon: "󰹑", fn: () => Quickshell.execDetached(["pizza-shell", "ipc", "call", "screenshot", "toggle"]) },
                 { name: isRu ? "Буфер обмена" : "Clipboard", sub: isRu ? "История" : "History", icon: "󰅌", fn: () => ShellRouter.toggle("clipboard") },
                 { name: isRu ? "Терминал" : "Terminal", sub: "Shell", icon: "󰆍", fn: () => Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null && ghostty || command -v kitty >/dev/null && kitty || alacritty"]) },
-                { name: isRu ? "Заблокировать экран" : "Lock Screen", sub: "Lock", icon: "󰌾", fn: () => Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/serpantinum", "ipc", "call", "lock", "lock"]) }
+                { name: isRu ? "Заблокировать экран" : "Lock Screen", sub: "Lock", icon: "󰌾", fn: () => Quickshell.execDetached(["pizza-shell", "ipc", "call", "lock", "lock"]) }
             ];
             for (let i = 0; i < acts.length; i++) {
                 if (q === "" || acts[i].name.toLowerCase().indexOf(q) >= 0) {

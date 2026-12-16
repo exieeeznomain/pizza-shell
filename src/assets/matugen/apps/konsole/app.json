@@ -10,8 +10,8 @@
   },
   "templates": [
     {
-      "input": "Serpantinum.colorscheme",
-      "output": "$XDG_DATA_HOME/konsole/Serpantinum.colorscheme"
+      "input": "PizzaShell.colorscheme",
+      "output": "$XDG_DATA_HOME/konsole/PizzaShell.colorscheme"
     }
   ]
 }

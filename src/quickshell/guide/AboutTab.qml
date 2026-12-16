@@ -166,7 +166,7 @@ GuideTab {
                                 wrapMode: Text.WordWrap
                                 text: {
                                     if (Updater.state === "available") {
-                                        return I18n.t("updater.about.available_cli") || "Run serpantinum update in a terminal to install it.";
+                                        return I18n.t("updater.about.available_cli") || "Run pizza-shell update in a terminal to install it.";
                                     }
                                     if (Updater.state === "needs_system") {
                                         let reasonText = Updater.reasons.map(Updater.formatReason).join(", ");
@@ -287,7 +287,7 @@ GuideTab {
                                 visible: Updater.terminalMissing && (Updater.state === "needs_system" || Updater.state === "error")
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
-                                text: I18n.t("updater.terminal.not_found") || "No terminal app was found. Open a terminal and run serpantinum update."
+                                text: I18n.t("updater.terminal.not_found") || "No terminal app was found. Open a terminal and run pizza-shell update."
                                 font.family: ThemeBackend.sfProFont
                                 font.pixelSize: rootObj.s(12)
                                 color: ThemeBackend.red

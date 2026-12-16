@@ -228,7 +228,7 @@
       "warning_command": {
         "title": "Perintah peringatan",
         "desc": "Selang waktu dan perintah untuk dieksekusi sebelum tindakan",
-        "placeholder": "misalnya serpantinum-core notify 'peringatan'"
+        "placeholder": "misalnya pizza-shell-core notify 'peringatan'"
       },
       "before_command": {
         "title": "Perintah sebelum tindakan",
@@ -238,7 +238,7 @@
       "resume_command": {
         "title": "Perintah saat kembali aktif",
         "desc": "Dieksekusi saat aktivitas pengguna kembali dilanjutkan",
-        "placeholder": "misalnya serpantinum-core notify 'dilanjutkan'"
+        "placeholder": "misalnya pizza-shell-core notify 'dilanjutkan'"
       },
       "dim": {
         "title": "Redupkan layar",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "Huruf",
-        "desc": "Pilih huruf default yang digunakan oleh serpantinum",
+        "desc": "Pilih huruf default yang digunakan oleh pizza-shell",
         "select": "Pilih..."
       },
       "radius": {
@@ -1160,14 +1160,14 @@
         "hint": {
           "select_in_app": "Pilih tema Pizza Shell di pengaturan aplikasi",
           "restart": "Mulai ulang jendela yang terbuka untuk melihat warna baru",
-          "neovim": "Jalankan :colorscheme serpantinum untuk memakainya",
+          "neovim": "Jalankan :colorscheme pizza-shell untuk memakainya",
           "helix": "Jalankan :config-reload di editor yang terbuka untuk melihat warna baru",
-          "fastfetch": "Jalankan fastfetch -c serpantinum untuk memakainya",
+          "fastfetch": "Jalankan fastfetch -c pizza-shell untuk memakainya",
           "spicetify": "Jalankan spicetify config current_theme Pizza Shell, lalu spicetify apply",
           "discord": "Aktifkan Pizza Shell di pengaturan tema klien",
-          "emacs": "Jalankan M-x load-theme serpantinum untuk menggunakannya",
+          "emacs": "Jalankan M-x load-theme pizza-shell untuk menggunakannya",
           "steam": "Pasang Material-Theme dengan Millennium, lalu pilih Matugen di pengaturan warnanya",
-          "heroic": "Atur jalur tema kustom Heroic ke folder temanya, lalu pilih serpantinum",
+          "heroic": "Atur jalur tema kustom Heroic ke folder temanya, lalu pilih pizza-shell",
           "telegram": "Muat file tema dari pengaturan obrolan Telegram"
         },
         "list": {
@@ -1636,7 +1636,7 @@
       "app_name": "Pembaruan",
       "update_available_title": "Pembaruan tersedia",
       "failed_title": "Pembaruan gagal",
-      "available_body": "Pizza Shell {version} tersedia. Jalankan serpantinum update untuk memasangnya.",
+      "available_body": "Pizza Shell {version} tersedia. Jalankan pizza-shell update untuk memasangnya.",
       "ready_body": "Pizza Shell {version} siap. Mulai ulang untuk memperbarui.",
       "needs_system_body": "Pizza Shell {version} memerlukan kata sandi Anda untuk menyelesaikan pemasangan.",
       "action_restart": "Mulai ulang sekarang",
@@ -1651,7 +1651,7 @@
     },
     "about": {
       "available": "Versi {version} tersedia",
-      "available_cli": "Jalankan serpantinum update di terminal untuk memasangnya.",
+      "available_cli": "Jalankan pizza-shell update di terminal untuk memasangnya.",
       "downloading": "Mengunduh pembaruan…",
       "ready": "Versi {version} siap",
       "needs_system_title": "Pembaruan memerlukan kata sandi Anda",
@@ -1680,7 +1680,7 @@
     },
     "terminal": {
       "close_prompt": "Tekan Enter untuk menutup jendela ini.",
-      "not_found": "Tidak ada aplikasi terminal yang ditemukan. Buka terminal dan jalankan serpantinum update."
+      "not_found": "Tidak ada aplikasi terminal yang ditemukan. Buka terminal dan jalankan pizza-shell update."
     }
   },
   "polkit": {
@@ -2375,7 +2375,7 @@
     }
   },
   "cli": {
-    "usage": "Penggunaan: serpantinum [perintah] [opsi...]",
+    "usage": "Penggunaan: pizza-shell [perintah] [opsi...]",
     "description": "Shell desktop untuk kompositor Wayland.",
     "commands": "Perintah:",
     "script_commands": "Perintah skrip:",
@@ -2391,21 +2391,21 @@
     "examples": "Contoh:",
     "daemon_stopped": "Daemon Pizza Shell dihentikan.",
     "daemon_restarted": "Daemon Pizza Shell dimulai ulang.",
-    "starting_daemon": "Daemon tidak berjalan. Memulai serpantinumd di latar belakang...",
+    "starting_daemon": "Daemon tidak berjalan. Memulai pizza-shelld di latar belakang...",
     "error_missing_qml": "Kesalahan: target untuk diluncurkan tidak ada.",
-    "launch_usage": "Penggunaan: serpantinum launch <start> [arg...]",
+    "launch_usage": "Penggunaan: pizza-shell launch <start> [arg...]",
     "error_qml_not_found": "Kesalahan: tidak dapat menemukan {NAME}.qml di {DIR}",
     "error_shell_qml_not_found": "Kesalahan: tidak dapat menemukan jalur ke shell.qml di {DIR}",
     "error_unknown_command": "Kesalahan: perintah tidak dikenal '{CMD}'.",
     "error_unknown_target": "Kesalahan: target tidak dikenal '{TARGET}'.",
     "launch_help": {
-      "usage": "Penggunaan: serpantinum launch <start> [argumen...]",
+      "usage": "Penggunaan: pizza-shell launch <start> [argumen...]",
       "description": "Luncurkan komponen mandiri langsung dalam mode eksekusi.",
       "available_targets": "Target yang tersedia:",
       "target_start": "Luncurkan antarmuka pengaturan awal"
     },
     "msg_help": {
-      "usage": "Penggunaan: serpantinum msg <command|workspace> [argumen...]",
+      "usage": "Penggunaan: pizza-shell msg <command|workspace> [argumen...]",
       "description": "Kirim pesan tata letak, ruang kerja, dan pengelolaan jendela secara langsung.",
       "available_commands": "Pesan yang tersedia:",
       "cmd_workspace": "Beralih ke ruang kerja <num> (tambahkan 'move' untuk mengirim jendela aktif)",
@@ -2414,7 +2414,7 @@
       "cmd_close": "Tutup semua hamparan shell yang aktif"
     },
     "ipc_help": {
-      "usage": "Penggunaan: serpantinum ipc call <target> <method> [argumen...]",
+      "usage": "Penggunaan: pizza-shell ipc call <target> <method> [argumen...]",
       "description": "Kirim panggilan IPC langsung ke instans quickshell yang sedang berjalan."
     },
     "scripts": {
@@ -2454,7 +2454,7 @@
     "error_unknown_app": "Kesalahan: aplikasi tidak dikenal '{ID}'.",
     "update_desc": "Periksa, unduh, terapkan, atau kembalikan pembaruan Pizza Shell",
     "update": {
-      "help_usage": "Penggunaan: serpantinum update [check|status|rollback] [opsi]",
+      "help_usage": "Penggunaan: pizza-shell update [check|status|rollback] [opsi]",
       "help_desc": "Periksa, unduh, terapkan, atau kembalikan pembaruan Pizza Shell.",
       "help_cmd_update": "Periksa, unduh, jalankan langkah sistem jika perlu, dan mulai ulang",
       "help_cmd_check": "Periksa pembaruan yang tersedia tanpa mengunduh",
@@ -2491,16 +2491,16 @@
       "repairing_links": "Memperbaiki tautan perintah Pizza Shell. Izin administrator mungkin diperlukan.",
       "links_repaired": "Tautan perintah diperbaiki.",
       "repair_failed": "Tidak dapat memperbaiki tautan perintah.",
-      "requirements_missing": "Pizza Shell {version} masih memerlukan komponen sistem yang gagal dipasang. Periksa peringatan di atas, lalu jalankan serpantinum update lagi."
+      "requirements_missing": "Pizza Shell {version} masih memerlukan komponen sistem yang gagal dipasang. Periksa peringatan di atas, lalu jalankan pizza-shell update lagi."
     }
   },
   "daemon": {
     "already_running": "Daemon sudah berjalan. Keluar...",
-    "shutting_down": "Mematikan daemon serpantinum...",
-    "launching": "Meluncurkan daemon serpantinum...",
+    "shutting_down": "Mematikan daemon pizza-shell...",
+    "launching": "Meluncurkan daemon pizza-shell...",
     "cli": {
-      "usage": "Penggunaan: serpantinumd <perintah> [opsi...]",
-      "description": "Daemon layanan latar belakang untuk shell desktop serpantinum.",
+      "usage": "Penggunaan: pizza-shelld <perintah> [opsi...]",
+      "description": "Daemon layanan latar belakang untuk shell desktop pizza-shell.",
       "commands": "Perintah:",
       "cmd_start": "Mulai layanan daemon dan jalankan pekerja latar belakang",
       "cmd_stop": "Hentikan layanan daemon yang sedang berjalan",
@@ -2579,7 +2579,7 @@
       "menu_exit": "Keluar",
       "menu_uninstall": "Copot",
       "uninstall_title": "Yakin ingin mencopot Pizza Shell?",
-      "uninstall_removes": "Ini akan menghapus shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, tema SDDM, serta pengaturan, status, dan cache Pizza Shell, lalu mengembalikan aplikasi bertema, Qt, dan SDDM ke bawaan sistem.",
+      "uninstall_removes": "Ini akan menghapus shell, pizza-shell-core, pizza-shell-audio, pizza-shell-gamma, tema SDDM, serta pengaturan, status, dan cache Pizza Shell, lalu mengembalikan aplikasi bertema, Qt, dan SDDM ke bawaan sistem.",
       "uninstall_keeps": "Ski, compositor, konfigurasinya, wallpaper, dan paket sistem tidak akan diubah.",
       "uninstall_cancel": "Tidak, kembali",
       "uninstall_confirm": "Ya, copot Pizza Shell",
@@ -2589,7 +2589,7 @@
       "buy_coffee": "Jika Anda menikmati proyek ini, pertimbangkan untuk mentraktir saya kopi!",
       "installed_success": "✔ Pizza Shell {ver} ({commit}) berhasil diinstal.",
       "failed_packages": "Paket-paket berikut mengalami kesalahan saat instalasi:",
-      "restart_prompt": "Mulai ulang kompositor Anda atau jalankan 'serpantinumd start' untuk memulai.",
+      "restart_prompt": "Mulai ulang kompositor Anda atau jalankan 'pizza-shelld start' untuk memulai.",
       "ask_reboot": "Apakah Anda ingin memulai ulang sistem? [y/n] ",
       "section_system": "Sistem",
       "section_links": "Tautan",
@@ -2670,7 +2670,7 @@
       "pkg_count_short": "{count} paket",
       "hint_fast_forward": "Percepat",
       "preview_mode_switched": "Mode pratinjau: {mode}",
-      "self_update_hint": "Lain kali, jalankan serpantinum update atau cukup mulai ulang saat shell memberi tahu pembaruan sudah siap."
+      "self_update_hint": "Lain kali, jalankan pizza-shell update atau cukup mulai ulang saat shell memberi tahu pembaruan sudah siap."
     },
     "deps": {
       "syncing": "Menyinkronkan dan memperbarui paket sistem (pacman -Syyu)...",
@@ -2697,7 +2697,7 @@
       "sddm_no_backend": "Xorg maupun compositor Wayland yang didukung untuk layar login (kwin_wayland/weston) tidak ditemukan di /usr/local/bin, /usr/bin atau /bin.",
       "sddm_skipped": "Pengaturan SDDM dilewati: tidak ada server tampilan atau compositor login yang dapat digunakan. Display manager saat ini tidak diubah.",
       "waiting_lock": "Menunggu pembaruan latar belakang selesai...",
-      "links_failed": "Tidak dapat membuat tautan perintah di {dir}. Jalankan serpantinum update untuk memperbaikinya."
+      "links_failed": "Tidak dapat membuat tautan perintah di {dir}. Jalankan pizza-shell update untuk memperbaikinya."
     },
     "audio": {
       "building": "Tidak ada mesin audio prakompilasi untuk sistem ini, membangun dari sumber...",

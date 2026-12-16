@@ -9,7 +9,7 @@ Scope {
     property real opacity: 0.5
     property bool blockInput: false
     property int duration: 250
-    property string namespace: "serpantinum-dim"
+    property string namespace: "pizza-shell-dim"
 
     signal clicked()
 

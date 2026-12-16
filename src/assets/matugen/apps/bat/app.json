@@ -10,15 +10,15 @@
   },
   "templates": [
     {
-      "input": "serpantinum.tmTheme",
-      "output": "$XDG_CONFIG_HOME/bat/themes/serpantinum.tmTheme"
+      "input": "pizza-shell.tmTheme",
+      "output": "$XDG_CONFIG_HOME/bat/themes/pizza-shell.tmTheme"
     }
   ],
   "integrate": [
     {
       "type": "line",
       "file": "$XDG_CONFIG_HOME/bat/config",
-      "line": "--theme=\"serpantinum\"",
+      "line": "--theme=\"pizza-shell\"",
       "disable": "^\\s*--theme(=|\\s)",
       "create": true
     }

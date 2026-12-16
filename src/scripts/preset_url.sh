@@ -9,7 +9,7 @@ fi
 source "$SCRIPT_DIR/caching.sh" 2>/dev/null || true
 
 arg="$1"
-qs="${SERPANTINUM_QUICKSHELL:-quickshell}"
+qs="${PIZZA_QUICKSHELL:-quickshell}"
 command -v "$qs" >/dev/null 2>&1 || exit 1
 
 percent_decode() {
@@ -24,8 +24,8 @@ ipc() {
     exec "$qs" ipc call presets "$@" >/dev/null 2>&1
 }
 
-if [[ "$arg" == serpantinum://preset/* ]]; then
-    id="${arg#serpantinum://preset/}"
+if [[ "$arg" == pizza-shell://preset/* ]]; then
+    id="${arg#pizza-shell://preset/}"
     id="${id%%[/?#]*}"
     [[ "$id" =~ ^[a-z0-9]{6,32}$ ]] || exit 1
     ipc install "$id"

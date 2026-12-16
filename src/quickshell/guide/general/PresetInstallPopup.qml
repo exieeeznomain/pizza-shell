@@ -9,7 +9,7 @@ import "../../reusables"
 ShellOverlayWindow {
     id: popup
 
-    WlrLayershell.namespace: "serpantinum-preset-install"
+    WlrLayershell.namespace: "pizza-shell-preset-install"
     overlayOpen: true
     dismissOnOutsideClick: true
     focusTarget: card

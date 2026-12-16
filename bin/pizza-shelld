@@ -110,10 +110,10 @@ get_installed_version() {
     local version_file="${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell/version"
     local ver=""
     if [ -f "$version_file" ]; then
-        ver=$(awk -F= '/^SERPANTINUM_VERSION=/{gsub(/["'\'' ]/, "", $2); print $2}' "$version_file")
+        ver=$(awk -F= '/^PIZZA_VERSION=/{gsub(/["'\'' ]/, "", $2); print $2}' "$version_file")
     fi
-    if [ -z "$ver" ] && [ -n "$SERPANTINUM_VERSION" ]; then
-        ver="$SERPANTINUM_VERSION"
+    if [ -z "$ver" ] && [ -n "$PIZZA_VERSION" ]; then
+        ver="$PIZZA_VERSION"
     fi
     if [ -z "$ver" ]; then
         if [ -n "$PIZZA_SRC_DIR" ] && [ -f "$PIZZA_SRC_DIR/version.txt" ]; then
@@ -153,7 +153,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         -v|--verbose)
             VERBOSE=true
-            export SERPANTINUM_VERBOSE=true
+            export PIZZA_VERBOSE=true
             shift
             ;;
         --vulkan)
@@ -252,13 +252,13 @@ wallpaper_decoder() {
 
 configure_vulkan() {
     export QSG_RHI_BACKEND="vulkan"
-    export SERPANTINUM_SET_RHI_BACKEND="1"
+    export PIZZA_SET_RHI_BACKEND="1"
     [ -z "${VK_LOADER_DRIVERS_DISABLE+x}" ] || return 0
     local vendors
     vendors="$(cat /sys/class/drm/renderD*/device/vendor 2>/dev/null)"
     if grep -qx "0x10de" <<< "$vendors" && grep -qvx "0x10de" <<< "$vendors"; then
         export VK_LOADER_DRIVERS_DISABLE="*nvidia*,*nouveau*"
-        export SERPANTINUM_SET_VK_DISABLE="1"
+        export PIZZA_SET_VK_DISABLE="1"
     fi
 }
 
@@ -459,10 +459,10 @@ if [ "$COMMAND" == "start" ]; then
     done
 
     if [ "$STOP_REQUESTED" = false ] && [ -n "$BASE_DIR" ] && [ -f "$UPDATE_STATE_DIR/activation.json" ] && [ -f "$ENGINE_PY" ]; then
-        crash_window="${SERPANTINUM_UPDATE_CRASH_WINDOW:-30}"
+        crash_window="${PIZZA_UPDATE_CRASH_WINDOW:-30}"
         elapsed=$(( $(date +%s) - QS_START_TIME ))
         if [ "$elapsed" -lt "$crash_window" ]; then
-            sleep "${SERPANTINUM_UPDATE_SESSION_GRACE:-2}" &
+            sleep "${PIZZA_UPDATE_SESSION_GRACE:-2}" &
             wait $!
         fi
         if [ "$elapsed" -lt "$crash_window" ] && [ "$STOP_REQUESTED" = false ] && session_is_alive; then

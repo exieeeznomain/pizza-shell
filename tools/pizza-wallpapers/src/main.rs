@@ -41,7 +41,7 @@ fn thumb_cache_dir() -> PathBuf {
 }
 
 fn serp_wall_cache() -> PathBuf {
-    let dir = home_dir().join(".cache/serpantinum/wallpaper");
+    let dir = home_dir().join(".cache/pizza-shell/wallpaper");
     let _ = fs::create_dir_all(&dir);
     dir
 }
@@ -130,7 +130,7 @@ fn push_history(name: &str) {
 }
 
 fn read_matugen_accent() -> (String, bool) {
-    let colors_path = home_dir().join(".local/state/serpantinum/qs_colors.json");
+    let colors_path = home_dir().join(".local/state/pizza-shell/qs_colors.json");
     let mut accent = String::from("#89b4fa");
     let mut is_light = false;
     if let Ok(raw) = fs::read_to_string(&colors_path) {
@@ -186,7 +186,7 @@ fn apply_wallpaper(path: &Path) {
     if let Some(name) = path.file_name().and_then(|n| n.to_str()) {
         push_history(name);
     }
-    let bin = home_dir().join("Project/pizza-shell/bin/serpantinum");
+    let bin = home_dir().join("pizza-shell");
     let _ = Command::new(bin)
         .args(["ipc", "call", "wallpaper", "setWallpaper", "all", &path_str, "fade"])
         .spawn();
