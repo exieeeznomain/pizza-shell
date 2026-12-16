@@ -232,7 +232,7 @@ Item {
         { text: isRu ? "Перезагрузить..." : "Restart...", icon: "󰑓", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/reboot.sh"]) },
         { text: isRu ? "Выключить..." : "Shut Down...", icon: "", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/poweroff.sh"]) },
         { sep: true },
-        { text: isRu ? "Заблокировать экран" : "Lock Screen", icon: "󰌾", shortcut: "^⌘Q", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/lock.sh"]) },
+        { text: isRu ? "Заблокировать экран" : "Lock Screen", icon: "󰌾", shortcut: "^⌘Q", action: () => { root.appleMenuOpen = false; Quickshell.execDetached(["/home/exieeez/Project/pizza-shell/bin/pizza-shell", "lock"]); } },
         { text: (isRu ? "Завершить сеанс " : "Log Out ") + (Quickshell.env("USER") || "user") + "...", icon: "󰍃", shortcut: "⇧⌘Q", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/exit.sh"]) }
     ]
 

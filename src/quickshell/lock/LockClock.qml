@@ -24,76 +24,43 @@ Item {
         anchors.right: parent.right
         anchors.topMargin: screenRoot.s(12)
         anchors.rightMargin: screenRoot.s(18)
-        spacing: screenRoot.s(10)
+        spacing: screenRoot.s(12)
 
         Text {
             text: I18n.currentLang === "ru" ? "RU" : "U.S."
             font.family: ThemeBackend.sfProFont
             font.pixelSize: screenRoot.s(12)
-            font.weight: Font.Medium
-            color: Qt.rgba(1, 1, 1, 0.90)
+            font.weight: Font.DemiBold
+            color: Qt.rgba(1, 1, 1, 0.88)
         }
 
-        // Battery % + clean macOS battery icon
         RowLayout {
             visible: typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)
-            spacing: screenRoot.s(5)
+            spacing: screenRoot.s(4)
 
             Text {
                 text: ((typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? Math.round(SysData.batteryCapacity) : 100) + "%"
                 font.family: ThemeBackend.sfProFont
                 font.pixelSize: screenRoot.s(12)
-                font.weight: Font.Medium
-                color: Qt.rgba(1, 1, 1, 0.90)
+                font.weight: Font.DemiBold
+                color: Qt.rgba(1, 1, 1, 0.88)
             }
 
-            Row {
-                spacing: 1
-                Rectangle {
-                    width: screenRoot.s(20)
-                    height: screenRoot.s(10)
-                    radius: screenRoot.s(2.5)
-                    color: "transparent"
-                    border.width: 1
-                    border.color: Qt.rgba(1, 1, 1, 0.72)
-
-                    readonly property bool charging: typeof SysData !== "undefined" && SysData.isCharging
-                    readonly property int cap: (typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? SysData.batteryCapacity : 100
-
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        anchors.margins: 2
-                        width: Math.max(2, (parent.width - 4) * (parent.cap / 100))
-                        radius: 1
-                        color: parent.charging ? "#30d158" : (parent.cap <= 20 ? "#ff453a" : Qt.rgba(1, 1, 1, 0.92))
-                    }
-
-                    Text {
-                        visible: parent.charging
-                        anchors.centerIn: parent
-                        text: "󱐋"
-                        font.family: ThemeBackend.iconFont
-                        font.pixelSize: screenRoot.s(8)
-                        color: "#111318"
-                    }
-                }
-                Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 1.5
-                    height: screenRoot.s(4)
-                    radius: 0.75
-                    color: Qt.rgba(1, 1, 1, 0.72)
-                }
+            Text {
+                readonly property bool charging: typeof SysData !== "undefined" && SysData.isCharging
+                readonly property int cap: (typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? SysData.batteryCapacity : 100
+                text: charging ? "󰂄" : (cap >= 90 ? "󰁹" : (cap >= 70 ? "󰂀" : (cap >= 50 ? "󰁾" : (cap >= 25 ? "󰁼" : "󰁺"))))
+                font.family: ThemeBackend.iconFont
+                font.pixelSize: screenRoot.s(15)
+                color: charging ? "#30d158" : Qt.rgba(1, 1, 1, 0.88)
             }
         }
 
         Text {
-            text: (typeof Connectivity !== "undefined" && Connectivity.wifiConnected === false) ? "󰤭" : "󰖩"
+            text: (typeof Connectivity !== "undefined" && Connectivity.wifiConnected === false) ? "󰤭" : "󰤨"
             font.family: ThemeBackend.iconFont
-            font.pixelSize: screenRoot.s(13)
-            color: Qt.rgba(1, 1, 1, 0.90)
+            font.pixelSize: screenRoot.s(14)
+            color: Qt.rgba(1, 1, 1, 0.88)
         }
     }
 
@@ -113,10 +80,10 @@ Item {
                 return str.charAt(0).toUpperCase() + str.slice(1);
             }
             font.family: ThemeBackend.sfProFont
-            font.pixelSize: screenRoot.s(21)
-            font.weight: Font.Medium
-            font.letterSpacing: 0.2
-            color: Qt.rgba(1, 1, 1, 0.92)
+            font.pixelSize: screenRoot.s(20)
+            font.weight: Font.DemiBold
+            font.letterSpacing: 0.3
+            color: Qt.rgba(1, 1, 1, 0.90)
         }
 
         Item {
