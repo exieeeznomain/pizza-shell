@@ -52,6 +52,26 @@ def read_key():
         termios.tcsetattr(fd, termios.TCSADRAIN, old)
 
 
+def hide_cursor():
+    sys.stdout.write("\x1b[?25l")
+    sys.stdout.flush()
+
+
+def show_cursor():
+    sys.stdout.write("\x1b[?25h")
+    sys.stdout.flush()
+
+
+def enter_alt_screen():
+    sys.stdout.write("\x1b[?1049h\x1b[?25l\x1b[H")
+    sys.stdout.flush()
+
+
+def leave_alt_screen():
+    sys.stdout.write("\x1b[?25h\x1b[?1049l")
+    sys.stdout.flush()
+
+
 def clear():
     sys.stdout.write("\x1b[2J\x1b[H")
     sys.stdout.flush()
@@ -68,7 +88,8 @@ def center_line(text, visible_len=None):
     return " " * pad + text
 
 
-def render_logo():
+def render_logo_lines():
+    out = []
     if logo_pixel is not None:
         png = logo_pixel.load_logo_png()
         if png:
@@ -93,11 +114,17 @@ def render_logo():
                                 row_str.append(f"\x1b[38;2;{br};{bg_};{bb}m▄\x1b[0m")
                             else:
                                 row_str.append(" ")
-                        print(center_line("".join(row_str), cols))
-                    return
+                        out.append(center_line("".join(row_str), cols))
+                    return out
             except Exception:
                 pass
-    print(center_line(f"{AMBER}{BOLD}🍕  P I Z Z A   S H E L L{RESET}", 25))
+    out.append(center_line(f"{AMBER}{BOLD}🍕  P I Z Z A   S H E L L{RESET}", 25))
+    return out
+
+
+def render_logo():
+    for ln in render_logo_lines():
+        print(ln)
 
 
 def draw_progress(pct, label):
@@ -108,15 +135,14 @@ def draw_progress(pct, label):
     sys.stdout.flush()
 
 
-def draw_menu(mode_idx, cursor_idx, opts, compositors, comp_idx):
-    clear()
-    print()
-    render_logo()
-    print()
+def draw_menu(mode_idx, cursor_idx, opts, compositors, comp_idx, cached_logo=None):
+    lines = [""]
+    lines.extend(cached_logo if cached_logo is not None else render_logo_lines())
+    lines.append("")
     title = f"{WHITE}{BOLD}Pizza Shell{RESET}  {AMBER}v0.1 beta{RESET}"
-    print(center_line(title, 21))
-    print(center_line(f"{GRAY}{REPO_URL}{RESET}", len(REPO_URL)))
-    print()
+    lines.append(center_line(title, 21))
+    lines.append(center_line(f"{GRAY}{REPO_URL}{RESET}", len(REPO_URL)))
+    lines.append("")
 
     modes = ["Установить", "Обновить", "Удалить"]
     pills = []
@@ -128,17 +154,17 @@ def draw_menu(mode_idx, cursor_idx, opts, compositors, comp_idx):
         else:
             pills.append(f"{GRAY}  {m}  {RESET}")
             vis_len += len(m) + 4
-    print(center_line("  ".join(pills), vis_len + 4))
-    print()
+    lines.append(center_line("  ".join(pills), vis_len + 4))
+    lines.append("")
 
     box_w = 56
     top = f"{GRAY}╭{'─' * box_w}╮{RESET}"
     bot = f"{GRAY}╰{'─' * box_w}╯{RESET}"
-    print(center_line(top, box_w + 2))
+    lines.append(center_line(top, box_w + 2))
 
     if mode_idx == 2:
         msg = "Будут удалены бинарники, шрифты и конфиги Pizza Shell"
-        print(center_line(f"{GRAY}│{RESET} {RED}{msg:<{box_w - 2}}{RESET} {GRAY}│{RESET}", box_w + 2))
+        lines.append(center_line(f"{GRAY}│{RESET} {RED}{msg:<{box_w - 2}}{RESET} {GRAY}│{RESET}", box_w + 2))
     else:
         for idx, opt in enumerate(opts):
             mark = f"{GREEN}✓{RESET}" if opt["checked"] else " "
@@ -146,19 +172,22 @@ def draw_menu(mode_idx, cursor_idx, opts, compositors, comp_idx):
             txt = opt["label"]
             pad = box_w - 7 - len(txt)
             line = f"{GRAY}│{RESET} {arrow} [{mark}] {WHITE if idx == cursor_idx else GRAY}{txt}{RESET}{' ' * max(0, pad)}{GRAY}│{RESET}"
-            print(center_line(line, box_w + 2))
+            lines.append(center_line(line, box_w + 2))
 
         comp_row_idx = len(opts)
         arrow = f"{BLUE}▸{RESET}" if cursor_idx == comp_row_idx else " "
-        comp_lbl = f"Композитор: {CYAN}{compositors[comp_idx]}{RESET}"
         vis = len("Композитор: ") + len(compositors[comp_idx])
         pad = box_w - 4 - vis
-        print(center_line(f"{GRAY}│{RESET} {arrow}  {WHITE}Композитор: {CYAN}{compositors[comp_idx]}{RESET}{' ' * max(0, pad)}{GRAY}│{RESET}", box_w + 2))
+        lines.append(center_line(f"{GRAY}│{RESET} {arrow}  {WHITE}Композитор: {CYAN}{compositors[comp_idx]}{RESET}{' ' * max(0, pad)}{GRAY}│{RESET}", box_w + 2))
 
-    print(center_line(bot, box_w + 2))
-    print()
+    lines.append(center_line(bot, box_w + 2))
+    lines.append("")
     hint = "←/→ режим · ↑/↓ выбор · Пробел галочка · Enter старт · Q выход"
-    print(center_line(f"{DIM}{hint}{RESET}", len(hint)))
+    lines.append(center_line(f"{DIM}{hint}{RESET}", len(hint)))
+
+    frame = "\x1b[H" + "\n".join(ln + "\x1b[K" for ln in lines) + "\x1b[J"
+    sys.stdout.write(frame)
+    sys.stdout.flush()
 
 
 def run_steps(mode_idx, opts, compositor, preview=False):
@@ -208,6 +237,7 @@ def run_steps(mode_idx, opts, compositor, preview=False):
     print(center_line(f"{GREEN}{BOLD}✓  {done_txt}{RESET}", len(done_txt) + 3))
     print()
     reb = "Перезагрузить компьютер сейчас? [y/N]: "
+    show_cursor()
     sys.stdout.write(center_line(f"{WHITE}{reb}{RESET}", len(reb)))
     sys.stdout.flush()
     if not preview:
@@ -232,28 +262,32 @@ def main():
     cursor_idx = 0
     comp_idx = 0
 
-    while True:
-        draw_menu(mode_idx, cursor_idx, opts, compositors, comp_idx)
-        k = read_key()
-        if k in ("q", "Q", "ESC", "CTRL_C"):
-            clear()
-            return 0
-        elif k == "LEFT":
-            mode_idx = (mode_idx - 1) % 3
-        elif k == "RIGHT":
-            mode_idx = (mode_idx + 1) % 3
-        elif k == "UP" and mode_idx != 2:
-            cursor_idx = (cursor_idx - 1) % (len(opts) + 1)
-        elif k == "DOWN" and mode_idx != 2:
-            cursor_idx = (cursor_idx + 1) % (len(opts) + 1)
-        elif k == "SPACE" and mode_idx != 2:
-            if cursor_idx < len(opts):
-                opts[cursor_idx]["checked"] = not opts[cursor_idx]["checked"]
-            else:
-                comp_idx = (comp_idx + 1) % len(compositors)
-        elif k == "ENTER":
-            run_steps(mode_idx, opts, compositors[comp_idx], preview=args.preview)
-            return 0
+    cached_logo = render_logo_lines()
+    enter_alt_screen()
+    try:
+        while True:
+            draw_menu(mode_idx, cursor_idx, opts, compositors, comp_idx, cached_logo)
+            k = read_key()
+            if k in ("q", "Q", "ESC", "CTRL_C"):
+                return 0
+            elif k == "LEFT":
+                mode_idx = (mode_idx - 1) % 3
+            elif k == "RIGHT":
+                mode_idx = (mode_idx + 1) % 3
+            elif k == "UP" and mode_idx != 2:
+                cursor_idx = (cursor_idx - 1) % (len(opts) + 1)
+            elif k == "DOWN" and mode_idx != 2:
+                cursor_idx = (cursor_idx + 1) % (len(opts) + 1)
+            elif k == "SPACE" and mode_idx != 2:
+                if cursor_idx < len(opts):
+                    opts[cursor_idx]["checked"] = not opts[cursor_idx]["checked"]
+                else:
+                    comp_idx = (comp_idx + 1) % len(compositors)
+            elif k == "ENTER":
+                run_steps(mode_idx, opts, compositors[comp_idx], preview=args.preview)
+                return 0
+    finally:
+        leave_alt_screen()
 
 
 if __name__ == "__main__":
