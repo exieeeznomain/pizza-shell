@@ -77,7 +77,7 @@ Rectangle {
             Text {
                 visible: !popup.compact
                 text: I18n.t("guide.tabs." + (subRow.entry.key || subRow.entry.id).toLowerCase(), subRow.entry.name || subRow.entry.id)
-                font.family: ThemeBackend.fontFamily
+                font.family: ThemeBackend.sfProFont
                 font.weight: Font.Medium
                 font.pixelSize: popup.s(13)
                 color: subRow.fg
@@ -224,7 +224,7 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     text: I18n.currentLang === "ru" ? "Поиск" : "Search"
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.pixelSize: popup.s(12)
                     color: ThemeBackend.subtext0
                 }
@@ -257,7 +257,7 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
                     text: (Quickshell.env("USER") || "U").charAt(0).toUpperCase()
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.bold: true
                     font.pixelSize: popup.s(16)
                     color: "#ffffff"
@@ -269,7 +269,7 @@ Rectangle {
                 spacing: 0
                 Text {
                     text: Quickshell.env("USER") || "User"
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.weight: Font.DemiBold
                     font.pixelSize: popup.s(13)
                     color: ThemeBackend.text
@@ -278,7 +278,7 @@ Rectangle {
                 }
                 Text {
                     text: "Pizza Shell · macOS"
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.pixelSize: popup.s(10)
                     color: ThemeBackend.subtext0
                     elide: Text.ElideRight
@@ -438,7 +438,7 @@ Rectangle {
                                 Text {
                                     visible: !popup.compact
                                     text: I18n.t("guide.tabs." + (tabDelegate.modelData.key || tabDelegate.modelData.id).toLowerCase(), tabDelegate.modelData.name || tabDelegate.modelData.id)
-                                    font.family: ThemeBackend.fontFamily
+                                    font.family: ThemeBackend.sfProFont
                                     font.weight: Font.Medium
                                     font.pixelSize: popup.s(13)
                                     color: header.fg

@@ -98,7 +98,7 @@ GuideTab {
 
                             Text {
                                 text: "Pizza Shell"
-                                font.family: ThemeBackend.fontFamily
+                                font.family: ThemeBackend.sfProFont
                                 font.weight: Font.Bold
                                 font.pixelSize: rootObj.s(22)
                                 color: ThemeBackend.text
@@ -110,7 +110,7 @@ GuideTab {
                                     version: "0.1 beta",
                                     author: "@exieeeznomain"
                                 })
-                                font.family: ThemeBackend.fontFamily
+                                font.family: ThemeBackend.sfProFont
                                 font.pixelSize: rootObj.s(13)
                                 color: ThemeBackend.subtext0
                                 Layout.alignment: Qt.AlignHCenter
@@ -151,7 +151,7 @@ GuideTab {
                                     if (Updater.state === "error") return I18n.t("updater.about.failed_title") || "Update failed";
                                     return I18n.t("updater.about.available", { version: Updater.remoteVersion }) || ("Version " + Updater.remoteVersion + " is available");
                                 }
-                                font.family: ThemeBackend.fontFamily
+                                font.family: ThemeBackend.sfProFont
                                 font.weight: Font.Bold
                                 font.pixelSize: rootObj.s(16)
                                 color: Updater.state === "error" ? ThemeBackend.red : (Updater.state === "needs_system" ? ThemeBackend.peach : ThemeBackend.mauve)
@@ -181,7 +181,7 @@ GuideTab {
                                     }
                                     return I18n.t("updater.about.external_package", { version: Updater.remoteVersion }) || ("Version " + Updater.remoteVersion + " is available. Update it through your package manager.");
                                 }
-                                font.family: ThemeBackend.fontFamily
+                                font.family: ThemeBackend.sfProFont
                                 font.pixelSize: rootObj.s(12)
                                 color: ThemeBackend.subtext0
                             }
@@ -212,7 +212,7 @@ GuideTab {
                                 Text {
                                     Layout.alignment: Qt.AlignRight
                                     text: Math.round(Updater.progress * 100) + "%"
-                                    font.family: ThemeBackend.fontFamily
+                                    font.family: ThemeBackend.sfProFont
                                     font.pixelSize: rootObj.s(12)
                                     color: ThemeBackend.subtext0
                                 }
@@ -288,7 +288,7 @@ GuideTab {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
                                 text: I18n.t("updater.terminal.not_found") || "No terminal app was found. Open a terminal and run serpantinum update."
-                                font.family: ThemeBackend.fontFamily
+                                font.family: ThemeBackend.sfProFont
                                 font.pixelSize: rootObj.s(12)
                                 color: ThemeBackend.red
                             }
@@ -389,7 +389,7 @@ GuideTab {
                             Layout.fillWidth: true
                             wrapMode: Text.WordWrap
                             text: I18n.t("updater.about.rolled_back", { version: Updater.rolledBackFrom, old: Updater.rolledBackTo }) || ("Version " + Updater.rolledBackFrom + " didn't start, so Serpantinum went back to " + Updater.rolledBackTo + ".")
-                            font.family: ThemeBackend.fontFamily
+                            font.family: ThemeBackend.sfProFont
                             font.pixelSize: rootObj.s(12)
                             color: ThemeBackend.text
                         }

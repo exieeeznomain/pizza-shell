@@ -55,7 +55,7 @@ Item {
                 spacing: popup.s(10)
                 Text {
                     text: "‹"
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.pixelSize: popup.s(18)
                     color: ThemeBackend.text
                     opacity: 0.75
@@ -74,7 +74,7 @@ Item {
                 }
                 Text {
                     text: "›"
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.pixelSize: popup.s(18)
                     color: ThemeBackend.text
                     opacity: 0.75
@@ -93,7 +93,7 @@ Item {
             text: popup.currentTabModel
                 ? I18n.t("guide.tabs." + (popup.currentTabModel.key || popup.currentTabModel.id).toLowerCase(), popup.currentTabModel.name || popup.currentTabModel.id)
                 : ""
-            font.family: ThemeBackend.fontFamily
+            font.family: ThemeBackend.sfProFont
             font.weight: Font.Bold
             font.pixelSize: popup.s(15)
             color: ThemeBackend.text

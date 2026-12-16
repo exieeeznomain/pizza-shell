@@ -100,7 +100,7 @@ GuideTab {
                         required property int index
 
                         text: modelData === " " ? "\u00A0" : modelData
-                        font.family: ThemeBackend.fontFamily
+                        font.family: ThemeBackend.sfProFont
                         font.weight: index < 11 ? Font.Black : Font.Bold
                         font.pixelSize: index < 11 ? rootObj.s(32) : rootObj.s(14)
                         color: index < 11 ? ThemeBackend.text : ThemeBackend.subtext0
@@ -117,7 +117,7 @@ GuideTab {
 
             Text {
                 text: I18n.t("guide.welcome.by_author", { author: "exieeeznomain" })
-                font.family: ThemeBackend.fontFamily
+                font.family: ThemeBackend.sfProFont
                 font.pixelSize: rootObj.s(14)
                 color: ThemeBackend.subtext0
                 Layout.alignment: Qt.AlignHCenter

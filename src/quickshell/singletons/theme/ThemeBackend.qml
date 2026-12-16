@@ -90,6 +90,24 @@ Item {
             : ""
     }
 
+    FontLoader {
+        id: sfProRegularLoader
+        source: (typeof Caching !== "undefined" && Caching.serpantinumDir && Caching.serpantinumDir !== "")
+            ? ("file://" + Caching.serpantinumDir + "/assets/fonts/SF-Pro-Display-Regular.otf")
+            : ""
+    }
+
+    FontLoader {
+        id: sfProSemiboldLoader
+        source: (typeof Caching !== "undefined" && Caching.serpantinumDir && Caching.serpantinumDir !== "")
+            ? ("file://" + Caching.serpantinumDir + "/assets/fonts/SF-Pro-Display-Semibold.otf")
+            : ""
+    }
+
+    readonly property string sfProFont: (sfProRegularLoader.status === FontLoader.Ready && sfProRegularLoader.name !== "")
+        ? sfProRegularLoader.name
+        : (root.fontFamily !== "" ? root.fontFamily : "sans-serif")
+
     readonly property string iconFont: (iconFontLoader.status === FontLoader.Ready && iconFontLoader.name !== "")
         ? iconFontLoader.name
         : (root.fontFamily !== "" ? root.fontFamily : "sans-serif")

@@ -315,7 +315,7 @@ Rectangle {
 
     property string title: ""
     property string description: ""
-    property string fontFamily: ThemeBackend.fontFamily
+    property string fontFamily: ThemeBackend.sfProFont
     property int titlePixelSize: 13
     property int descriptionPixelSize: 11
     property bool titleBold: false

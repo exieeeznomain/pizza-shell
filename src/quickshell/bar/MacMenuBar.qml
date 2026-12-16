@@ -342,7 +342,7 @@ Item {
                                 Text {
                                     Layout.fillWidth: true
                                     text: modelData.text || ""
-                                    font.family: ThemeBackend.fontFamily
+                                    font.family: ThemeBackend.sfProFont
                                     font.weight: Font.Medium
                                     font.pixelSize: 13
                                     color: aMa.containsMouse ? "#ffffff" : ThemeBackend.text
@@ -352,7 +352,7 @@ Item {
                                 Text {
                                     visible: !!(modelData.shortcut)
                                     text: modelData.shortcut || ""
-                                    font.family: ThemeBackend.fontFamily
+                                    font.family: ThemeBackend.sfProFont
                                     font.pixelSize: 11
                                     color: aMa.containsMouse ? Qt.rgba(1, 1, 1, 0.85) : ThemeBackend.subtext0
                                 }
@@ -469,7 +469,7 @@ Item {
                                 Text {
                                     Layout.fillWidth: true
                                     text: modelData.text || ""
-                                    font.family: ThemeBackend.fontFamily
+                                    font.family: ThemeBackend.sfProFont
                                     font.weight: Font.Medium
                                     font.pixelSize: 13
                                     color: itemMa.containsMouse ? "#ffffff" : ThemeBackend.text
@@ -479,7 +479,7 @@ Item {
                                 Text {
                                     visible: !!(modelData.shortcut)
                                     text: modelData.shortcut || ""
-                                    font.family: ThemeBackend.fontFamily
+                                    font.family: ThemeBackend.sfProFont
                                     font.pixelSize: 11
                                     color: itemMa.containsMouse ? Qt.rgba(1, 1, 1, 0.85) : ThemeBackend.subtext0
                                 }
@@ -551,7 +551,7 @@ Item {
                     Layout.fillWidth: true
                     Text {
                         text: root.isRu ? "Аккумулятор" : "Battery"
-                        font.family: ThemeBackend.fontFamily
+                        font.family: ThemeBackend.sfProFont
                         font.weight: Font.Bold
                         font.pixelSize: 13
                         color: ThemeBackend.text
@@ -559,7 +559,7 @@ Item {
                     Item { Layout.fillWidth: true }
                     Text {
                         text: ((typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? SysData.batteryCapacity : 100) + "%"
-                        font.family: ThemeBackend.fontFamily
+                        font.family: ThemeBackend.sfProFont
                         font.weight: Font.DemiBold
                         font.pixelSize: 13
                         color: ThemeBackend.subtext0
@@ -572,7 +572,7 @@ Item {
                     text: root.isRu
                         ? ("Источник питания: " + (chg ? "Адаптер питания" : "Аккумулятор"))
                         : ("Power Source: " + (chg ? "Power Adapter" : "Battery"))
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.pixelSize: 12
                     color: ThemeBackend.subtext0
                 }
@@ -585,7 +585,7 @@ Item {
 
                 Text {
                     text: root.isRu ? "Режим питания" : "Power Mode"
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.weight: Font.DemiBold
                     font.pixelSize: 12
                     color: ThemeBackend.subtext0
@@ -623,7 +623,7 @@ Item {
                             Text {
                                 Layout.fillWidth: true
                                 text: modelData.label
-                                font.family: ThemeBackend.fontFamily
+                                font.family: ThemeBackend.sfProFont
                                 font.weight: Font.Medium
                                 font.pixelSize: 12
                                 color: isCur ? "#ffffff" : ThemeBackend.text
@@ -656,7 +656,7 @@ Item {
                         anchors.left: parent.left
                         anchors.leftMargin: 8
                         text: root.isRu ? "Настройки аккумулятора..." : "Battery Settings..."
-                        font.family: ThemeBackend.fontFamily
+                        font.family: ThemeBackend.sfProFont
                         font.weight: Font.Medium
                         font.pixelSize: 12
                         color: batSetMa.containsMouse ? "#ffffff" : ThemeBackend.text
@@ -725,7 +725,7 @@ Item {
                     text: (typeof Audio !== "undefined" && Audio.effectiveSink)
                         ? (Audio.effectiveSink.description || Audio.effectiveSink.nickname || Audio.effectiveSink.name || "Speakers")
                         : "Speakers"
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.weight: Font.DemiBold
                     font.pixelSize: 14
                     color: ThemeBackend.text
@@ -867,7 +867,7 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.activeAppName
-                font.family: ThemeBackend.fontFamily
+                font.family: ThemeBackend.sfProFont
                 font.weight: Font.Bold
                 font.pixelSize: 13
                 color: ThemeBackend.text
@@ -894,7 +894,7 @@ Item {
                         id: lbl
                         anchors.centerIn: parent
                         text: modelData.label
-                        font.family: ThemeBackend.fontFamily
+                        font.family: ThemeBackend.sfProFont
                         font.weight: Font.Medium
                         font.pixelSize: 13
                         color: ThemeBackend.text
@@ -1012,7 +1012,7 @@ Item {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: ((typeof SysData !== "undefined" && !isNaN(SysData.batteryCapacity)) ? SysData.batteryCapacity : 100) + "%"
-                        font.family: ThemeBackend.fontFamily
+                        font.family: ThemeBackend.sfProFont
                         font.weight: Font.Medium
                         font.pixelSize: 12
                         color: ThemeBackend.text
@@ -1249,7 +1249,7 @@ Item {
                     id: dtLbl
                     anchors.centerIn: parent
                     text: Qt.formatDateTime(root.now, "ddd d MMM  HH:mm")
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.weight: Font.Medium
                     font.pixelSize: 13
                     color: ThemeBackend.text
