@@ -1,7 +1,7 @@
 {
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "Загрузка...",
       "unknown": "Неизвестно",
       "version_by": "v{version} • от {author}",
@@ -20,7 +20,7 @@
         "uptime": "Время работы",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "Добро пожаловать",
@@ -181,14 +181,14 @@
         },
         "update": {
           "title": "Уведомления об обновлениях",
-          "desc": "Выберите вид уведомлений об обновлениях Serpantinum"
+          "desc": "Выберите вид уведомлений об обновлениях Pizza Shell"
         },
         "preview_weather_summary": "Скоро сильный дождь",
         "preview_weather_body": "Дождь начнётся примерно через 20 минут",
         "preview_battery_summary": "Низкий заряд",
         "preview_battery_body": "Осталось 15%",
         "preview_update_summary": "Доступно обновление",
-        "preview_update_body": "Новая версия Serpantinum готова",
+        "preview_update_body": "Новая версия Pizza Shell готова",
         "tab": {
           "default": "Обычные",
           "screenshot": "Скриншот",
@@ -257,7 +257,7 @@
         "desc": "Перевод системы в спящий режим"
       },
       "hooks": {
-        "title": "Хуки (команды оболочки)"
+        "title": "Хуки (команды системы)"
       },
       "custom_action_desc": "Пользовательское действие и команда по таймауту",
       "lock_on_sleep": {
@@ -392,7 +392,7 @@
       },
       "auto_update": {
         "title": "Автоматические обновления",
-        "desc": "Загружать обновления в фоне и устанавливать при перезапуске оболочки"
+        "desc": "Загружать обновления в фоне и устанавливать при перезапуске системы"
       },
       "bluetooth_pairing_agent": {
         "title": "Агент сопряжения Bluetooth",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "Шрифт",
-        "desc": "Выберите шрифт по умолчанию для serpantinum",
+        "desc": "Выберите шрифт по умолчанию для Pizza Shell",
         "select": "Выбрать..."
       },
       "radius": {
@@ -1128,7 +1128,7 @@
       },
       "element_opacity": {
         "title": "Непрозрачность элементов",
-        "desc": "Непрозрачность панели, дока, виджетов и всех остальных элементов оболочки"
+        "desc": "Непрозрачность панели, дока, виджетов и всех остальных элементов системы"
       },
       "blur_background": {
         "title": "Добавить размытый фон из обоев",
@@ -1140,7 +1140,7 @@
       },
       "christmas_decorations": {
         "title": "Включить новогодние украшения",
-        "desc": "Украшает всплывающее окно сети, панель управления, системную панель и другие окна оболочки к праздникам"
+        "desc": "Украшает всплывающее окно сети, панель управления, системную панель и другие окна системы к праздникам"
       },
       "apps": {
         "loading": "Поиск установленных приложений...",
@@ -1158,13 +1158,13 @@
           "failed": "Не удалось обновить конфигурацию: {line}"
         },
         "hint": {
-          "select_in_app": "Выберите тему Serpantinum в настройках приложения",
+          "select_in_app": "Выберите тему Pizza Shell в настройках приложения",
           "restart": "Перезапустите открытые окна, чтобы увидеть новые цвета",
           "neovim": "Выполните :colorscheme serpantinum, чтобы использовать её",
           "helix": "Выполните :config-reload в открытых редакторах, чтобы увидеть новые цвета",
           "fastfetch": "Выполните fastfetch -c serpantinum, чтобы использовать его",
-          "spicetify": "Выполните spicetify config current_theme Serpantinum, затем spicetify apply",
-          "discord": "Включите Serpantinum в настройках тем клиента",
+          "spicetify": "Выполните spicetify config current_theme Pizza Shell, затем spicetify apply",
+          "discord": "Включите Pizza Shell в настройках тем клиента",
           "emacs": "Выполните M-x load-theme serpantinum, чтобы использовать её",
           "steam": "Установите Material-Theme через Millennium, затем выберите Matugen в его настройках цветов",
           "heroic": "Укажите в Heroic путь к пользовательским темам в его папке тем, затем выберите serpantinum",
@@ -1172,7 +1172,7 @@
         },
         "list": {
           "title": "Приложения с темой",
-          "desc": "Приложения, которые следуют цветам оболочки. Добавьте ещё из списка"
+          "desc": "Приложения, которые следуют цветам системы. Добавьте ещё из списка"
         },
         "add": {
           "title": "Добавить приложение"
@@ -1181,7 +1181,7 @@
       },
       "mode": {
         "title": "Режим цвета",
-        "desc": "Переключение оболочки, GTK, Qt и других тематизируемых приложений между светлой и тёмной темой",
+        "desc": "Переключение системы, GTK, Qt и других тематизируемых приложений между светлой и тёмной темой",
         "light": "Светлая",
         "dark": "Тёмная",
         "fixed": "Задаётся выбранной цветовой темой. Выберите Matugen, чтобы переключать режим"
@@ -1637,9 +1637,9 @@
       "app_name": "Обновление",
       "update_available_title": "Доступно обновление",
       "failed_title": "Ошибка обновления",
-      "available_body": "Доступна версия Serpantinum {version}. Выполните serpantinum update, чтобы установить её.",
-      "ready_body": "Serpantinum {version} готов. Перезапустите для обновления.",
-      "needs_system_body": "Для завершения установки Serpantinum {version} требуется ваш пароль.",
+      "available_body": "Доступна версия Pizza Shell {version}. Выполните serpantinum update, чтобы установить её.",
+      "ready_body": "Pizza Shell {version} готов. Перезапустите для обновления.",
+      "needs_system_body": "Для завершения установки Pizza Shell {version} требуется ваш пароль.",
       "action_restart": "Перезапустить сейчас",
       "action_update": "Обновить",
       "action_details": "Подробнее"
@@ -1660,7 +1660,7 @@
       "failed_title": "Ошибка обновления",
       "failed_generic": "Не удалось завершить обновление.",
       "needs_installer": "Запустите установщик один раз, чтобы включить автообновления.",
-      "rolled_back": "Версия {version} не запустилась, поэтому Serpantinum вернулся к {old}.",
+      "rolled_back": "Версия {version} не запустилась, поэтому Pizza Shell вернулся к {old}.",
       "external_nix": "Доступна версия {version}. Обновите flake input для установки.",
       "external_package": "Доступна версия {version}. Обновите её через ваш пакетный менеджер.",
       "changelog": "Список изменений",
@@ -1669,7 +1669,7 @@
       "retry": "Повторить",
       "show_log": "Показать журнал",
       "dismiss": "Скрыть",
-      "broken_links": "Некоторые команды Serpantinum всё ещё указывают на старую версию. Нажмите «Исправить», чтобы это исправить.",
+      "broken_links": "Некоторые команды Pizza Shell всё ещё указывают на старую версию. Нажмите «Исправить», чтобы это исправить.",
       "repair": "Исправить"
     },
     "reasons": {
@@ -2072,7 +2072,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "Создано @{author}",
     "welcome": "Добро пожаловать",
     "tagline": "Оболочка рабочего стола, созданная для",
@@ -2382,7 +2382,7 @@
     "script_commands": "Команды скриптов:",
     "launch_desc": "Запуск автономных компонентов (start)",
     "msg_desc": "Отправка команд или переключение рабочих пространств менеджеру интерфейса",
-    "ipc_desc": "Передача вызовов IPC напрямую оболочке",
+    "ipc_desc": "Передача вызовов IPC напрямую системе",
     "kill_desc": "Корректная остановка работающей службы",
     "restart_desc": "Перезапуск службы",
     "options": "Опции:",
@@ -2412,7 +2412,7 @@
       "cmd_workspace": "Переключиться на рабочее пространство <номер> (добавьте 'move', чтобы переместить активное окно)",
       "cmd_open": "Открыть управляемую панель интерфейса (network, guide, wallpaper, applauncher)",
       "cmd_toggle": "Переключить управляемую панель интерфейса",
-      "cmd_close": "Закрыть любой активный оверлей оболочки"
+      "cmd_close": "Закрыть любой активный оверлей системы"
     },
     "ipc_help": {
       "usage": "Использование: serpantinum ipc call <цель> <метод> [аргументы...]",
@@ -2442,7 +2442,7 @@
     "config_desc": "Чтение и изменение настроек (get, set, dump, path, edit)",
     "error_unknown_language": "Ошибка: неизвестный язык '{CODE}'.",
     "update_available": "Доступно обновление: {LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum актуален ({VERSION}).",
+    "up_to_date": "Pizza Shell актуален ({VERSION}).",
     "state_on": "вкл.",
     "state_off": "выкл.",
     "error_unknown_theme": "Ошибка: неизвестная тема '{NAME}'.",
@@ -2453,32 +2453,32 @@
     "trigger_desc": "Выполнить разовое действие (idle, notifications, theme, firstlaunch)",
     "settings_desc": "Открыть окно настроек (при желании на нужной вкладке)",
     "error_unknown_app": "Ошибка: неизвестное приложение '{ID}'.",
-    "update_desc": "Проверка, загрузка, установка или откат обновлений Serpantinum",
+    "update_desc": "Проверка, загрузка, установка или откат обновлений Pizza Shell",
     "update": {
       "help_usage": "Использование: serpantinum update [check|status|rollback] [параметры]",
-      "help_desc": "Проверка, загрузка, установка или откат обновлений Serpantinum.",
+      "help_desc": "Проверка, загрузка, установка или откат обновлений Pizza Shell.",
       "help_cmd_update": "Проверить, загрузить, выполнить системные шаги при необходимости и перезапустить",
       "help_cmd_check": "Проверить доступные обновления без загрузки",
       "help_cmd_status": "Показать текущее состояние обновления",
       "help_cmd_rollback": "Откатиться на предыдущую установленную версию",
-      "external_nix": "Serpantinum управляется через Nix. Обновите flake input, чтобы установить новую версию.",
-      "external_package": "Serpantinum управляется пакетным менеджером. Обновите его через ваш пакетный менеджер.",
-      "external_dev": "Serpantinum запущен из рабочей копии разработчика. Получите изменения через git.",
+      "external_nix": "Pizza Shell управляется через Nix. Обновите flake input, чтобы установить новую версию.",
+      "external_package": "Pizza Shell управляется пакетным менеджером. Обновите его через ваш пакетный менеджер.",
+      "external_dev": "Pizza Shell запущен из рабочей копии разработчика. Получите изменения через git.",
       "needs_installer": "Этой установке требуется установщик для перехода на самообновляемую структуру. Выполните: {cmd}",
       "checking": "Проверка обновлений...",
       "check_failed": "Не удалось проверить обновления: {error}",
-      "up_to_date": "Serpantinum {version} уже обновлён до последней версии.",
+      "up_to_date": "Pizza Shell {version} уже обновлён до последней версии.",
       "available_simple": "Доступно обновление: {current} -> {version}",
       "available_system": "Доступно обновление: {current} -> {version} (требуются системные шаги: {reasons})",
-      "downloading": "Загрузка Serpantinum {version}...",
+      "downloading": "Загрузка Pizza Shell {version}...",
       "busy": "Другое обновление уже выполняется.",
       "stage_failed": "Не удалось загрузить обновление: {error}",
-      "running_system_steps": "Выполнение системных шагов обновления для Serpantinum {version}...",
+      "running_system_steps": "Выполнение системных шагов обновления для Pizza Shell {version}...",
       "system_failed": "Системные шаги обновления завершились с ошибкой: {error}",
       "cancelled": "Обновление отменено.",
-      "ready": "Serpantinum {version} готов к запуску.",
+      "ready": "Pizza Shell {version} готов к запуску.",
       "restart_prompt": "Перезапустить оболочку сейчас для завершения обновления? [Y/n]",
-      "restarting": "Перезапуск Serpantinum...",
+      "restarting": "Перезапуск Pizza Shell...",
       "next_login": "Обновление готово. Оно применится при следующем входе.",
       "no_previous": "Нет предыдущей версии для отката.",
       "rolled_back": "Выполнен откат с {old} на {new}.",
@@ -2489,10 +2489,10 @@
       "status_tier": "Уровень: {tier}",
       "status_error": "Ошибка: {code} ({message})",
       "status_log": "Журнал: {path}",
-      "repairing_links": "Восстановление ссылок на команды Serpantinum. Может потребоваться пароль администратора.",
+      "repairing_links": "Восстановление ссылок на команды Pizza Shell. Может потребоваться пароль администратора.",
       "links_repaired": "Ссылки на команды восстановлены.",
       "repair_failed": "Не удалось восстановить ссылки на команды.",
-      "requirements_missing": "Для Serpantinum {version} всё ещё не хватает системных компонентов, которые не удалось установить. Проверьте предупреждения выше и снова запустите serpantinum update."
+      "requirements_missing": "Для Pizza Shell {version} всё ещё не хватает системных компонентов, которые не удалось установить. Проверьте предупреждения выше и снова запустите serpantinum update."
     }
   },
   "daemon": {
@@ -2501,7 +2501,7 @@
     "launching": "Запуск службы serpantinum...",
     "cli": {
       "usage": "Использование: serpantinumd <команда> [опции...]",
-      "description": "Фоновая служба для оболочки рабочего стола serpantinum.",
+      "description": "Фоновая служба для системы рабочего стола serpantinum.",
       "commands": "Команды:",
       "cmd_start": "Запустить службу и фоновые процессы",
       "cmd_stop": "Остановить работающую службу",
@@ -2516,10 +2516,10 @@
       "status_stopped": "Служба serpantinum не запущена.",
       "unknown_arg": "Неизвестный аргумент: {ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects всё ещё включён",
-      "body": "Теперь у Serpantinum есть собственный аудиодвижок, и EasyEffects может ему мешать. Если вы использовали EasyEffects только для Serpantinum, отключите его запуск при входе в систему."
+      "body": "Теперь у Pizza Shell есть собственный аудиодвижок, и EasyEffects может ему мешать. Если вы использовали EasyEffects только для Pizza Shell, отключите его запуск при входе в систему."
     }
   },
   "installer": {
@@ -2532,7 +2532,7 @@
     },
     "os": {
       "error_root": "Ошибка: не запускайте этот скрипт от root/sudo. Запустите от обычного пользователя.",
-      "error_unsupported": "Неподдерживаемая ОС ({os}). Serpantinum поддерживает Arch Linux, Fedora, Void Linux, Gentoo и их производные.",
+      "error_unsupported": "Неподдерживаемая ОС ({os}). Pizza Shell поддерживает Arch Linux, Fedora, Void Linux, Gentoo и их производные.",
       "error_not_found": "Не удалось определить ОС. /etc/os-release не найден.",
       "unknown_cpu": "Неизвестный процессор",
       "unknown_gpu": "Неизвестно / виртуальная машина",
@@ -2579,16 +2579,16 @@
       "menu_install": "Установить",
       "menu_exit": "Выход",
       "menu_uninstall": "Удалить",
-      "uninstall_title": "Вы уверены, что хотите удалить Serpantinum?",
-      "uninstall_removes": "Будут удалены оболочка, serpantinum-core, serpantinum-audio, serpantinum-gamma, тема SDDM, а также настройки, состояние и кэш Serpantinum; оформление приложений, Qt и SDDM вернётся к системному по умолчанию.",
+      "uninstall_title": "Вы уверены, что хотите удалить Pizza Shell?",
+      "uninstall_removes": "Будут удалены оболочка, serpantinum-core, serpantinum-audio, serpantinum-gamma, тема SDDM, а также настройки, состояние и кэш Pizza Shell; оформление приложений, Qt и SDDM вернётся к системному по умолчанию.",
       "uninstall_keeps": "Ski, композиторы, их конфигурации, обои и системные пакеты останутся нетронутыми.",
       "uninstall_cancel": "Нет, назад",
-      "uninstall_confirm": "Да, удалить Serpantinum",
+      "uninstall_confirm": "Да, удалить Pizza Shell",
       "error_no_compositor": "Перед продолжением необходимо выбрать хотя бы один поддерживаемый композитор.",
       "tagline": "Оболочка рабочего стола, созданная для вас",
       "support_creator": "Поддержать автора:",
       "buy_coffee": "Если вам нравится этот проект, угостите автора кофе!",
-      "installed_success": "✔ Serpantinum {ver} ({commit}) успешно установлен.",
+      "installed_success": "✔ Pizza Shell {ver} ({commit}) успешно установлен.",
       "failed_packages": "При установке следующих пакетов возникли ошибки:",
       "restart_prompt": "Перезапустите композитор или выполните 'serpantinumd start' для начала работы.",
       "ask_reboot": "Перезагрузить систему сейчас? [y/n] ",
@@ -2637,10 +2637,10 @@
       "hint_filter": "Фильтр",
       "hint_toggle_log": "Показать/скрыть журнал",
       "hint_scroll": "Прокрутка",
-      "progress_installing": "Установка Serpantinum",
-      "progress_updating": "Обновление Serpantinum",
-      "progress_reinstalling": "Переустановка Serpantinum",
-      "progress_uninstalling": "Удаление Serpantinum",
+      "progress_installing": "Установка Pizza Shell",
+      "progress_updating": "Обновление Pizza Shell",
+      "progress_reinstalling": "Переустановка Pizza Shell",
+      "progress_uninstalling": "Удаление Pizza Shell",
       "progress_step_of": "Шаг {current} из {total}",
       "progress_steps_title": "Этапы установки",
       "progress_output_title": "Журнал вывода",
@@ -2679,17 +2679,17 @@
       "backup": "Создать резервную копию конфигураций композиторов",
       "deps": "Установить системные пакеты и шрифты",
       "ski": "Установить файловый менеджер Ski",
-      "audio": "Установить аудиодвижок Serpantinum",
-      "gamma": "Установить фильтр синего света Serpantinum",
-      "core": "Установить основные службы Serpantinum",
-      "deploy": "Развернуть конфигурации оболочки и композиторов",
+      "audio": "Установить аудиодвижок Pizza Shell",
+      "gamma": "Установить фильтр синего света Pizza Shell",
+      "core": "Установить основные службы Pizza Shell",
+      "deploy": "Развернуть конфигурации системы и композиторов",
       "sddm": "Настроить дисплейный менеджер SDDM",
       "wallpapers": "Установить набор обоев",
       "config": "Инициализировать настройки и службы",
       "finalize": "Сохранить состояние версии и завершить",
-      "uninstall_stop": "Остановить Serpantinum и фоновые службы",
+      "uninstall_stop": "Остановить Pizza Shell и фоновые службы",
       "uninstall_reset": "Сбросить темы приложений и настройки Qt по умолчанию",
-      "uninstall_remove": "Удалить файлы и конфигурации Serpantinum"
+      "uninstall_remove": "Удалить файлы и конфигурации Pizza Shell"
     },
     "deps": {
       "syncing": "Синхронизация и обновление системных пакетов (pacman -syyu)...",
@@ -2721,20 +2721,20 @@
     "audio": {
       "building": "Для этой системы нет готового аудиодвижка, сборка из исходников...",
       "checksum_failed": "Загруженный аудиодвижок не прошёл проверку контрольной суммы, пропуск.",
-      "download_failed": "Не удалось загрузить аудиодвижок Serpantinum, пропуск. Вы можете установить его позже с github.com/ilyamiro/serpantinum-audio.",
-      "installed": "Аудиодвижок Serpantinum {version} установлен",
-      "install_failed": "Не удалось установить аудиодвижок Serpantinum. Эквалайзер не будет работать, пока его не установят с github.com/ilyamiro/serpantinum-audio.",
-      "installing": "Установка аудиодвижка Serpantinum...",
-      "up_to_date": "-> Аудиодвижок Serpantinum {version} уже установлен."
+      "download_failed": "Не удалось загрузить аудиодвижок Pizza Shell, пропуск. Вы можете установить его позже с github.com/exieeeznomain/pizza-shell-audio.",
+      "installed": "Аудиодвижок Pizza Shell {version} установлен",
+      "install_failed": "Не удалось установить аудиодвижок Pizza Shell. Эквалайзер не будет работать, пока его не установят с github.com/exieeeznomain/pizza-shell-audio.",
+      "installing": "Установка аудиодвижка Pizza Shell...",
+      "up_to_date": "-> Аудиодвижок Pizza Shell {version} уже установлен."
     },
     "core": {
       "checksum_failed": "Загруженные основные службы не прошли проверку контрольной суммы, пропуск.",
-      "download_failed": "Не удалось загрузить основные службы Serpantinum, пропуск. Вы можете установить их позже с github.com/ilyamiro/serpantinum-core.",
-      "installed": "Основные службы Serpantinum {version} установлены",
-      "install_failed": "Не удалось установить основные службы Serpantinum. Использование системы, индикаторы блокировки клавиатуры и буфер обмена не будут работать, пока их не установят с github.com/ilyamiro/serpantinum-core.",
-      "installing": "Установка основных служб Serpantinum...",
+      "download_failed": "Не удалось загрузить основные службы Pizza Shell, пропуск. Вы можете установить их позже с github.com/exieeeznomain/pizza-shell-core.",
+      "installed": "Основные службы Pizza Shell {version} установлены",
+      "install_failed": "Не удалось установить основные службы Pizza Shell. Использование системы, индикаторы блокировки клавиатуры и буфер обмена не будут работать, пока их не установят с github.com/exieeeznomain/pizza-shell-core.",
+      "installing": "Установка основных служб Pizza Shell...",
       "unsupported_arch": "Готовые пакеты основных служб существуют только для x86_64, пропуск.",
-      "up_to_date": "-> Основные службы Serpantinum {version} уже установлены."
+      "up_to_date": "-> Основные службы Pizza Shell {version} уже установлены."
     },
     "wallpapers": {
       "downloading": "Загрузка набора обоев...",
@@ -2746,12 +2746,12 @@
     },
     "gamma": {
       "checksum_failed": "Загруженный фильтр синего света не прошёл проверку контрольной суммы, пропуск.",
-      "download_failed": "Не удалось загрузить фильтр синего света Serpantinum, пропуск. Вы можете установить его позже с github.com/ilyamiro/serpantinum-gamma.",
-      "installed": "Фильтр синего света Serpantinum {version} установлен",
-      "install_failed": "Не удалось установить фильтр синего света Serpantinum. Он не будет работать, пока его не установят с github.com/ilyamiro/serpantinum-gamma.",
-      "installing": "Установка фильтра синего света Serpantinum...",
+      "download_failed": "Не удалось загрузить фильтр синего света Pizza Shell, пропуск. Вы можете установить его позже с github.com/exieeeznomain/pizza-shell-gamma.",
+      "installed": "Фильтр синего света Pizza Shell {version} установлен",
+      "install_failed": "Не удалось установить фильтр синего света Pizza Shell. Он не будет работать, пока его не установят с github.com/exieeeznomain/pizza-shell-gamma.",
+      "installing": "Установка фильтра синего света Pizza Shell...",
       "unsupported_arch": "Готовые пакеты фильтра синего света существуют только для x86_64, пропуск.",
-      "up_to_date": "-> Фильтр синего света Serpantinum {version} уже установлен."
+      "up_to_date": "-> Фильтр синего света Pizza Shell {version} уже установлен."
     },
     "ski": {
       "checksum_failed": "Загруженный Ski не прошёл проверку контрольной суммы, пропуск.",
@@ -2763,10 +2763,10 @@
       "up_to_date": "-> Ski {version} уже установлен."
     },
     "uninstall": {
-      "stopping": "Остановка Serpantinum и его служб...",
+      "stopping": "Остановка Pizza Shell и его служб...",
       "resetting": "Сброс оформления приложений к системному по умолчанию...",
-      "removing": "Удаление файлов Serpantinum...",
-      "done": "Serpantinum удалён. Если он больше не нужен, уберите строку автозапуска из конфигурации композитора."
+      "removing": "Удаление файлов Pizza Shell...",
+      "done": "Pizza Shell удалён. Если он больше не нужен, уберите строку автозапуска из конфигурации композитора."
     },
     "self_update": {
       "sudo_prompt": "Для завершения системных шагов обновления требуются права администратора.",
@@ -2941,7 +2941,7 @@
       "preset_leaderboard": "Рейтинг авторов пресетов с сортировкой по загрузкам, лайкам и популярности",
       "dock_reorder": "Перетаскивание для изменения порядка приложений в доке панели",
       "gallery_drag": "Прокрутка перетаскиванием в галерее обоев",
-      "performance": "Улучшения производительности: меньше нагрузка на CPU и памяти во всей оболочке"
+      "performance": "Улучшения производительности: меньше нагрузка на CPU и памяти во всей системе"
     }
   }
 }

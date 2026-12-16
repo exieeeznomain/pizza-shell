@@ -202,9 +202,12 @@ Item {
 
     Rectangle {
         id: bgTrack
-        anchors.fill: parent
-        radius: root.cornerRadius
-        color: trackGlass.active ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.15) : Qt.rgba(0, 0, 0, 0.28)) : root.backgroundColor
+        width: root.vertical ? 4 : parent.width
+        height: root.vertical ? parent.height : 4
+        anchors.horizontalCenter: root.vertical ? parent.horizontalCenter : undefined
+        anchors.verticalCenter: root.vertical ? undefined : parent.verticalCenter
+        radius: 2
+        color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.14) : Qt.rgba(1, 1, 1, 0.16)
         border.width: 0
         opacity: root.enabled ? 1.0 : 0.5
         clip: true
@@ -212,9 +215,8 @@ Item {
         GlassFill {
             id: trackGlass
             anchors.fill: parent
-            radius: root.cornerRadius
-            tintColor: root.backgroundColor
-            tintAmount: 0.1
+            active: false
+            allowed: false
         }
 
         Behavior on color { ColorAnimation { duration: 150 } }
@@ -236,38 +238,15 @@ Item {
 
             Rectangle {
                 anchors.fill: parent
-                radius: root.cornerRadius
-                visible: !fillGlass.active
-
-                gradient: Gradient {
-                    orientation: root.vertical ? Gradient.Vertical : Gradient.Horizontal
-                    GradientStop { position: 0.0; color: root.vertical ? root.gradColor3 : root.gradColor1; Behavior on color { ColorAnimation { duration: 150 } } }
-                    GradientStop { position: 0.5; color: root.gradColor2; Behavior on color { ColorAnimation { duration: 150 } } }
-                    GradientStop { position: 1.0; color: root.vertical ? root.gradColor1 : root.gradColor3; Behavior on color { ColorAnimation { duration: 150 } } }
-                }
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                radius: root.cornerRadius
-                color: Qt.alpha(root.accentColor, 0.86)
-                visible: fillGlass.active
+                radius: 2
+                color: ThemeBackend.isLight ? "#007aff" : "#0a84ff"
             }
 
             GlassFill {
                 id: fillGlass
                 anchors.fill: parent
-                radius: root.cornerRadius
-                forceClear: true
-                tintColor: root.accentColor
-                tintAmount: root.glassTint
-                tintStrength: 1.0
-                frost: root.glassFrost
-                rim: root.glassRim
-                saturation: root.glassSaturation
-                thickness: Math.max(3, Math.min(14, Math.min(width, height) * 0.28)) * root.glassThickness
-                press: root.isDragging ? 0.5 : (root.isHoveredOrHighlighted ? 0.2 : 0)
-                Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                active: false
+                allowed: false
             }
 
             Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
@@ -281,27 +260,20 @@ Item {
         readonly property real fontScale: textLength <= 2 ? 1.0 : Math.max(0.65, 1.0 - (textLength - 2) * 0.09)
         readonly property real textPadding: Math.min(10, Math.max(4, Math.round(root.handleSize * 0.25)))
 
-        width: root.showValueBubble ? Math.max(root.handleSize, Math.round(handleText.contentWidth + textPadding)) : root.handleSize
-        height: root.handleSize
-        radius: Math.min(width, height) / 2
+        width: root.showValueBubble ? Math.max(16, Math.round(handleText.contentWidth + textPadding)) : 16
+        height: 16
+        radius: height / 2
         x: root.vertical ? (root.width - width) / 2 : root.animPosition * (root.width - width)
         y: root.vertical ? (1.0 - root.animPosition) * (root.height - height) : (root.height - height) / 2
-        color: handleGlass.active ? Qt.rgba(1, 1, 1, 0.92) : (root.isDragging ? root.handleDragColor : (root.isHoveredOrHighlighted ? root.handleHoverColor : root.handleColor))
+        color: "#ffffff"
+        border.width: 1
+        border.color: Qt.rgba(0, 0, 0, 0.14)
 
         GlassFill {
             id: handleGlass
             anchors.fill: parent
-            radius: parent.radius
-            tintColor: root.handleColor
-            tintAmount: root.glassTint * 0.8
-            frost: root.glassFrost
-            rim: root.glassRim
-            saturation: root.glassSaturation
-            thickness: Math.max(3, Math.min(14, Math.min(width, height) * 0.28)) * root.glassThickness
-            shadow: 1
-            press: root.isDragging ? 1 : (root.isHoveredOrHighlighted ? 0.3 : 0)
-            pulse: Math.min(1, handle.flashOpacity * 2.5)
-            Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+            active: false
+            allowed: false
         }
 
         property real popScale: 1.0

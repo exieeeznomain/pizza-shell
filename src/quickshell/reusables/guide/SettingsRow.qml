@@ -290,24 +290,24 @@ Rectangle {
         return false;
     }
 
-    property real cornerRadius: ThemeBackend.borderRadius
+    property real cornerRadius: root.s(12)
     property color baseColor: root.inBlob ? (root.blobPlacement.nested ? Qt.alpha(ThemeBackend.surface1, 0.25) : "transparent") : Qt.alpha(ThemeBackend.surface0, 0.4)
     property color hoverColor: Qt.alpha(ThemeBackend.surface1, 0.4)
     property color borderColor: "transparent"
     property int borderWidth: 0
 
     property real horizontalPadding: root.s(14)
-    property real verticalPadding: root.s(12)
-    property real spacing: root.s(12)
-    property real innerSpacing: root.s(12)
+    property real verticalPadding: root.s(10)
+    property real spacing: root.s(10)
+    property real innerSpacing: root.s(10)
     property real textSpacing: root.s(2)
     property real controlSpacing: root.s(8)
-    property real bottomSpacing: root.s(12)
+    property real bottomSpacing: root.s(10)
 
     property string icon: ""
     property bool showIcon: icon !== ""
-    property int iconSize: 32
-    property int iconFontSize: 16
+    property int iconSize: 22
+    property int iconFontSize: 14
     property real iconCornerRadius: ThemeBackend.borderRadius
     property color iconAccentColor: "transparent"
     property color iconTextColor: ThemeBackend.subtext0

@@ -7,8 +7,8 @@ import "../"
 Item {
     id: root
 
-    property int horizontalPadding: 12
-    property int cornerRadius: 10
+    property int horizontalPadding: 11
+    property int cornerRadius: 8
 
     property string buttonText: ""
     property string subText: ""
@@ -29,7 +29,7 @@ Item {
 
     property real desiredWidth: calculatedContentWidth + horizontalPadding * 2
     implicitWidth: root.maxWidth > 0 ? Math.min(desiredWidth, root.maxWidth) : desiredWidth
-    implicitHeight: 30
+    implicitHeight: 28
 
     property real availableTextWidth: contentLoader.item ? contentLoader.item.availableTextWidth : Math.max(0, root.width - (root.horizontalPadding * 2))
 
@@ -61,29 +61,29 @@ Item {
     property real bgOpacity: 1.0
     property real glassTintScale: 1.0
     property bool flatRest: false
-    readonly property color displayTextColor: ((glass.active || ThemeBackend.liquidGlass) && (0.2126 * textColor.r + 0.7152 * textColor.g + 0.0722 * textColor.b) < 0.5) ? ThemeBackend.text : textColor
+    readonly property color displayTextColor: btnShape.isPrimaryAccent ? "#ffffff" : (ThemeBackend.isLight ? "#1d1d1f" : "#f5f5f7")
     function withBgOpacity(c) { return Qt.rgba(c.r, c.g, c.b, c.a * root.bgOpacity); }
 
     Rectangle {
         id: btnShape
         anchors.fill: parent
         radius: root.cornerRadius
-        clip: !glass.active
-        color: (glass.active || (ThemeBackend.liquidGlass && root.flatRest)) ? "transparent" : root.withBgOpacity((btnMa.pressed && root.enabled) ? Qt.darker(root.accentColor, 1.28) : (root.isHoveredOrHighlighted ? Qt.darker(root.accentColor, 1.14) : root.accentColor))
+        clip: true
+        readonly property bool isPrimaryAccent: Qt.colorEqual(root.accentColor, ThemeBackend.mauve)
+        color: isPrimaryAccent
+            ? ((btnMa.pressed && root.enabled) ? "#0062cc" : (root.isHoveredOrHighlighted ? "#1a84ff" : (ThemeBackend.isLight ? "#007aff" : "#0a84ff")))
+            : root.withBgOpacity((btnMa.pressed && root.enabled)
+                ? (ThemeBackend.isLight ? "#e5e5ea" : "#48484a")
+                : (root.isHoveredOrHighlighted ? (ThemeBackend.isLight ? "#f2f2f7" : "#3a3a3c") : (ThemeBackend.isLight ? "#ffffff" : "#323235")))
+        border.width: isPrimaryAccent ? 0 : 1
+        border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.10) : Qt.rgba(1, 1, 1, 0.10)
         opacity: 1.0
 
         GlassFill {
             id: glass
             anchors.fill: parent
-            allowed: !root.flatRest || root.isHoveredOrHighlighted || (btnMa.pressed && root.enabled)
-            shadow: 0
-            press: (btnMa.pressed && root.enabled) ? 1 : (root.isHoveredOrHighlighted ? 0.25 : 0)
-            pulse: Math.min(1, root.flashOpacity * 2.5)
-            Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-            radius: root.cornerRadius
-            tintColor: root.accentColor
-            tintAmount: ((btnMa.pressed && root.enabled) ? 0.35 : (root.isHoveredOrHighlighted ? 0.22 : 0.10)) * root.bgOpacity * root.glassTintScale
-            Behavior on tintAmount { NumberAnimation { duration: 150 } }
+            active: false
+            allowed: false
         }
 
         Behavior on color { ColorAnimation { duration: 150 } }

@@ -10,9 +10,9 @@ Item {
     implicitHeight: 32
 
     property int horizontalPadding: 10
-    property int cornerRadius: 16
-    property real trackWidth: 44
-    property real trackHeight: 24
+    property int cornerRadius: 10
+    property real trackWidth: 36
+    property real trackHeight: 20
 
     property string buttonText: ""
     property string buttonIcon: ""
@@ -88,52 +88,47 @@ Item {
             id: track
             implicitWidth: root.trackWidth
             implicitHeight: root.trackHeight
-            radius: Math.min(height / 2, root.cornerRadius)
-            color: trackGlass.active ? (root.checked ? Qt.alpha(root.accentColor, 0.78) : Qt.rgba(1, 1, 1, root.isHoveredOrHighlighted ? 0.18 : 0.12)) : (root.checked ? root.accentColor : (root.isHoveredOrHighlighted ? Qt.lighter(root.baseColor, 1.2) : root.baseColor))
+            radius: height / 2
+            color: root.checked
+                ? (ThemeBackend.isLight ? "#007aff" : "#0a84ff")
+                : (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, root.isHoveredOrHighlighted ? 0.22 : 0.16) : Qt.rgba(1, 1, 1, root.isHoveredOrHighlighted ? 0.24 : 0.18))
             border.width: 0
             opacity: root.enabled ? 1.0 : 0.5
             Layout.alignment: Qt.AlignVCenter
 
-            Behavior on color { ColorAnimation { duration: 250 } }
+            Behavior on color { ColorAnimation { duration: 180 } }
             Behavior on opacity { NumberAnimation { duration: 150 } }
 
             GlassFill {
                 id: trackGlass
                 anchors.fill: parent
-                radius: parent.radius
-                tintColor: root.checked ? root.accentColor : root.baseColor
-                tintAmount: root.checked ? 0.7 : (root.isHoveredOrHighlighted ? 0.4 : 0.3)
-                Behavior on tintAmount { NumberAnimation { duration: 250 } }
+                active: false
+                allowed: false
             }
 
-            scale: (!root.enabled ? 1.0 : (btnMa.pressed ? 0.95 : (root.isHoveredOrHighlighted ? 1.04 : 1.0))) * root.popScale
-            Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
+            scale: (!root.enabled ? 1.0 : (btnMa.pressed ? 0.96 : 1.0)) * root.popScale
+            Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutQuint } }
 
             Rectangle {
                 id: handle
-                readonly property real inset: Math.max(2, Math.round(parent.height / 8))
-                width: parent.height - inset * 2 + (handleGlass.active && btnMa.pressed ? 8 : 0) + (handleGlass.active ? 10 * root.stretch : 0)
+                readonly property real inset: 2
+                width: parent.height - inset * 2
                 height: parent.height - inset * 2
-                radius: Math.min(height / 2, Math.max(0, root.cornerRadius - inset))
+                radius: height / 2
                 anchors.verticalCenter: parent.verticalCenter
                 x: root.checked ? parent.width - width - inset : inset
-                color: handleGlass.active ? (root.checked ? "#ffffff" : Qt.rgba(1, 1, 1, 0.90)) : (root.checked ? root.handleColor : root.handleOffColor)
+                color: "#ffffff"
+                border.width: 1
+                border.color: Qt.rgba(0, 0, 0, 0.10)
 
                 GlassFill {
                     id: handleGlass
                     anchors.fill: parent
-                    radius: parent.radius
-                    tintColor: root.checked ? root.handleColor : root.handleOffColor
-                    tintAmount: 0.45
-                    shadow: 1
-                    press: btnMa.pressed ? 1 : 0
-                    pulse: Math.min(1, root.flashOpacity * 2.5)
-                    Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                    active: false
+                    allowed: false
                 }
 
-                Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutBack; easing.overshoot: 1.3 } }
-                Behavior on x { NumberAnimation { duration: 250; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
-                Behavior on color { ColorAnimation { duration: 150 } }
+                Behavior on x { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
             }
 
 
