@@ -123,14 +123,38 @@ GuideTab {
     GuideScrollView {
         rootObj: generalTabRoot.rootObj
 
+        Text {
+            text: I18n.currentLang === "ru" ? "Профиль" : "Profile"
+            font.family: ThemeBackend.sfProFont
+            font.weight: Font.DemiBold
+            font.pixelSize: generalTabRoot.rootObj.s(13)
+            color: ThemeBackend.text
+            Layout.leftMargin: generalTabRoot.rootObj.s(4)
+            Layout.topMargin: generalTabRoot.rootObj.s(2)
+            Layout.bottomMargin: generalTabRoot.rootObj.s(-4)
+        }
+
         GeneralProfileSection { id: profileSection; tab: generalTabRoot }
 
-        GeneralBehaviorSection { tab: generalTabRoot }
+        Text {
+            text: I18n.currentLang === "ru" ? "Система" : "System"
+            font.family: ThemeBackend.sfProFont
+            font.weight: Font.DemiBold
+            font.pixelSize: generalTabRoot.rootObj.s(13)
+            color: ThemeBackend.text
+            Layout.leftMargin: generalTabRoot.rootObj.s(4)
+            Layout.topMargin: generalTabRoot.rootObj.s(6)
+            Layout.bottomMargin: generalTabRoot.rootObj.s(-4)
+        }
 
-        GeneralTimeSection { tab: generalTabRoot }
+        SettingsBlob {
+            GeneralBehaviorSection { tab: generalTabRoot }
 
-        GeneralLocationSection { id: locationSection; tab: generalTabRoot }
+            GeneralTimeSection { tab: generalTabRoot }
 
-        GeneralTelemetrySection { tab: generalTabRoot }
+            GeneralLocationSection { id: locationSection; tab: generalTabRoot }
+
+            GeneralTelemetrySection { tab: generalTabRoot }
+        }
     }
 }

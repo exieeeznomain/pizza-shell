@@ -3,8 +3,10 @@ import "../../"
 import "../../reusables"
 import "../../reusables/guide"
 
-SettingsBlob {
+ColumnLayout {
     id: section
+    Layout.fillWidth: true
+    spacing: 0
     required property var tab
     readonly property var rootObj: tab.rootObj
 

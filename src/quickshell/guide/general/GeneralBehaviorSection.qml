@@ -1,10 +1,13 @@
 import QtQuick
+import QtQuick.Layouts
 import "../../"
 import "../../reusables"
 import "../../reusables/guide"
 
-SettingsBlob {
+ColumnLayout {
     id: section
+    Layout.fillWidth: true
+    spacing: 0
     required property var tab
     readonly property var rootObj: tab.rootObj
 
@@ -27,6 +30,15 @@ SettingsBlob {
                 section.tab.setGeneralSetting("autoUpdate", c);
             }
         }
+    }
+
+    Rectangle {
+        Layout.fillWidth: true
+        Layout.leftMargin: rootObj.s(14)
+        Layout.rightMargin: rootObj.s(14)
+        Layout.preferredHeight: 1
+        visible: Updater.kind === "script"
+        color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.07)
     }
 
     SettingsRow {
