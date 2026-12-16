@@ -43,6 +43,7 @@
       "bar_modules": "Модули",
       "display_lockscreen": "Экран блокировки",
       "screenshot": "Скриншот",
+      "keybinds": "Горячие клавиши",
       "theme_appearance": "Оформление",
       "theme_apps": "Темы приложений",
       "theme_wallpapers": "Обои",
@@ -192,6 +193,7 @@
         "tab": {
           "default": "Обычные",
           "screenshot": "Скриншот",
+      "keybinds": "Горячие клавиши",
           "weather": "Погода",
           "battery": "Батарея",
           "update": "Обновление"
