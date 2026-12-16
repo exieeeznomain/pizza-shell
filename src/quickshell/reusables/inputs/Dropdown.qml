@@ -16,7 +16,7 @@ Item {
         }
     }
     implicitWidth: 160
-    implicitHeight: 32
+    implicitHeight: 28
 
     property var options: []
     property int currentIndex: 0
@@ -29,17 +29,17 @@ Item {
     property bool isPathSelector: false
     property bool allowCustomValue: isPathSelector
 
-    property color accentColor: ThemeBackend.blue
-    property color baseColor: ThemeBackend.surface0
-    property color hoverColor: Qt.lighter(baseColor, 1.2)
-    property color dropdownColor: ThemeBackend.base
-    property color borderColor: ThemeBackend.surface1
+    property color accentColor: ThemeBackend.isLight ? "#007aff" : "#0a84ff"
+    property color baseColor: ThemeBackend.isLight ? "#ffffff" : "#323235"
+    property color hoverColor: ThemeBackend.isLight ? "#f2f2f7" : "#3a3a3c"
+    property color dropdownColor: ThemeBackend.isLight ? "#ffffff" : "#2c2c2e"
+    property color borderColor: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.12) : Qt.rgba(1, 1, 1, 0.12)
     property color textColor: ThemeBackend.text
     property color iconColor: textColor
-    property color activeTextColor: ThemeBackend.crust
+    property color activeTextColor: "#ffffff"
     property color subTextColor: ThemeBackend.subtext0
 
-    property real cornerRadius: ThemeBackend.clampedBorderRadius
+    property real cornerRadius: 8
     property int fontPixelSize: 11
     property int iconSize: 16
     property int charSpacing: 1

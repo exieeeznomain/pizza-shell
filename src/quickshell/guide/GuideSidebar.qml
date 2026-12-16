@@ -17,12 +17,12 @@ Rectangle {
     readonly property int expTab: popup ? popup.expandedTab : -1
     readonly property int curSub: popup ? popup.currentSubTab : -1
     readonly property int expSub: popup ? popup.expandedSub : -1
-    readonly property real headerH: popup.s(40)
-    readonly property real subH: popup.s(36)
+    readonly property real headerH: popup.s(34)
+    readonly property real subH: popup.s(30)
     readonly property real gap: popup.s(2)
-    readonly property real subIndent: popup.compact ? 0 : popup.s(20)
-    readonly property real iconBox: popup.s(24)
-    readonly property color activeColor: ThemeBackend.mauve
+    readonly property real subIndent: popup.compact ? 0 : popup.s(16)
+    readonly property real iconBox: popup.s(22)
+    readonly property color activeColor: ThemeBackend.isLight ? "#007aff" : "#0a84ff"
     readonly property color idleColor: ThemeBackend.subtext1
     readonly property color hoverFill: Qt.alpha(ThemeBackend.text, 0.06)
 
@@ -205,10 +205,10 @@ Rectangle {
             visible: !popup.compact
             Layout.fillWidth: true
             Layout.preferredHeight: popup.s(30)
-            radius: popup.s(8)
-            color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.07) : Qt.rgba(1, 1, 1, 0.10)
+            radius: height / 2
+            color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.09)
             border.width: 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)
+            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.08)
 
             RowLayout {
                 anchors.fill: parent
@@ -299,8 +299,8 @@ Rectangle {
             Rectangle {
                 id: activeHighlight
                 z: -1
-                radius: popup.s(8)
-                color: ThemeBackend.mauve
+                radius: popup.s(9)
+                color: ThemeBackend.isLight ? "#007aff" : "#0a84ff"
                 property bool ready: false
                 Timer { interval: 500; running: true; onTriggered: activeHighlight.ready = true }
 

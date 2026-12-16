@@ -8,18 +8,18 @@ Item {
     implicitWidth: mainRow.implicitWidth
     implicitHeight: Math.max(root.size, mainLabel.visible ? mainLabel.implicitHeight : 0)
 
-    property int size: 22
-    property real cornerRadius: Math.min(ThemeBackend.borderRadius, root.size * 0.35)
+    property int size: 20
+    property real cornerRadius: 6
     property int spacing: 10
 
     property string text: ""
     property int textFontSize: 12
 
     property bool checked: false
-    property color accentColor: ThemeBackend.mauve
-    property color baseColor: ThemeBackend.surface0
-    property color hoverColor: ThemeBackend.surface2
-    property color checkColor: ThemeBackend.crust
+    property color accentColor: ThemeBackend.isLight ? "#007aff" : "#0a84ff"
+    property color baseColor: ThemeBackend.isLight ? "#ffffff" : "#323235"
+    property color hoverColor: ThemeBackend.isLight ? "#f2f2f7" : "#3a3a3c"
+    property color checkColor: "#ffffff"
     property color textColor: ThemeBackend.text
 
     property bool action_highlight: false

@@ -305,7 +305,7 @@ Rectangle {
     property real bottomSpacing: root.s(10)
 
     property string icon: ""
-    property bool showIcon: icon !== ""
+    property bool showIcon: false
     property int iconSize: 22
     property int iconFontSize: 14
     property real iconCornerRadius: ThemeBackend.borderRadius
