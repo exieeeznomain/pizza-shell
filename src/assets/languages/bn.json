@@ -1,7 +1,7 @@
 {
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "লোড হচ্ছে...",
       "unknown": "অজানা",
       "version_by": "v{version} • নির্মাতা {author}",
@@ -20,7 +20,7 @@
         "uptime": "আপটাইম",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "স্বাগতম",
@@ -181,14 +181,14 @@
         },
         "update": {
           "title": "আপডেট নোটিফিকেশন",
-          "desc": "Serpantinum আপডেট নোটিশের স্টাইল বেছে নিন"
+          "desc": "Pizza Shell আপডেট নোটিশের স্টাইল বেছে নিন"
         },
         "preview_weather_summary": "শিগগিরই ভারী বৃষ্টি",
         "preview_weather_body": "প্রায় ২০ মিনিটের মধ্যে বৃষ্টি শুরু হবে",
         "preview_battery_summary": "ব্যাটারি কম",
         "preview_battery_body": "১৫% বাকি আছে",
         "preview_update_summary": "আপডেট পাওয়া গেছে",
-        "preview_update_body": "Serpantinum-এর নতুন ভার্সন প্রস্তুত",
+        "preview_update_body": "Pizza Shell-এর নতুন ভার্সন প্রস্তুত",
         "tab": {
           "default": "সাধারণ",
           "screenshot": "স্ক্রিনশট",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "ফন্ট",
-        "desc": "Serpantinum-এ ব্যবহৃত ডিফল্ট ফন্ট বেছে নিন",
+        "desc": "Pizza Shell-এ ব্যবহৃত ডিফল্ট ফন্ট বেছে নিন",
         "select": "সিলেক্ট করুন..."
       },
       "radius": {
@@ -1158,13 +1158,13 @@
           "failed": "কনফিগ আপডেট করা যায়নি: {line}"
         },
         "hint": {
-          "select_in_app": "অ্যাপের সেটিংস থেকে Serpantinum থিম বেছে নিন",
+          "select_in_app": "অ্যাপের সেটিংস থেকে Pizza Shell থিম বেছে নিন",
           "restart": "নতুন রঙ দেখতে খোলা উইন্ডোগুলো রিস্টার্ট করুন",
           "neovim": "এটি ব্যবহার করতে :colorscheme serpantinum চালান",
           "helix": "নতুন রঙ দেখতে খোলা এডিটরগুলোতে :config-reload চালান",
           "fastfetch": "এটি ব্যবহার করতে fastfetch -c serpantinum চালান",
-          "spicetify": "spicetify config current_theme Serpantinum চালান, এরপর spicetify apply চালান",
-          "discord": "ক্লায়েন্টের থিম সেটিংসে Serpantinum চালু করুন",
+          "spicetify": "spicetify config current_theme Pizza Shell চালান, এরপর spicetify apply চালান",
+          "discord": "ক্লায়েন্টের থিম সেটিংসে Pizza Shell চালু করুন",
           "emacs": "এটি ব্যবহার করতে M-x load-theme serpantinum চালান",
           "steam": "Millennium-এর সাথে Material-Theme ইনস্টল করুন, তারপর এর কালার সেটিংস থেকে Matugen বেছে নিন",
           "heroic": "Heroic-এর কাস্টম থিম পাথ হিসেবে এর themes ফোল্ডার দিন, এরপর serpantinum বেছে নিন",
@@ -1636,9 +1636,9 @@
       "app_name": "আপডেট",
       "update_available_title": "আপডেট পাওয়া গেছে",
       "failed_title": "আপডেট ব্যর্থ হয়েছে",
-      "available_body": "Serpantinum {version} পাওয়া গেছে। ইনস্টল করতে serpantinum update চালান।",
-      "ready_body": "Serpantinum {version} প্রস্তুত। আপডেট করতে রিস্টার্ট করুন।",
-      "needs_system_body": "ইনস্টল শেষ করতে Serpantinum {version}-এর জন্য আপনার পাসওয়ার্ড প্রয়োজন।",
+      "available_body": "Pizza Shell {version} পাওয়া গেছে। ইনস্টল করতে serpantinum update চালান।",
+      "ready_body": "Pizza Shell {version} প্রস্তুত। আপডেট করতে রিস্টার্ট করুন।",
+      "needs_system_body": "ইনস্টল শেষ করতে Pizza Shell {version}-এর জন্য আপনার পাসওয়ার্ড প্রয়োজন।",
       "action_restart": "এখনই রিস্টার্ট করুন",
       "action_update": "আপডেট করুন",
       "action_details": "বিস্তারিত দেখুন"
@@ -1659,7 +1659,7 @@
       "failed_title": "আপডেট ব্যর্থ হয়েছে",
       "failed_generic": "আপডেট শেষ করা যায়নি।",
       "needs_installer": "অটোমেটিক আপডেট চালু করতে একবার ইনস্টলারটি চালান।",
-      "rolled_back": "ভার্সন {version} চালু না হওয়ায় Serpantinum আগের {old}-এ ফিরে গেছে।",
+      "rolled_back": "ভার্সন {version} চালু না হওয়ায় Pizza Shell আগের {old}-এ ফিরে গেছে।",
       "external_nix": "ভার্সন {version} পাওয়া গেছে। ইনস্টল করতে আপনার flake ইনপুট আপডেট করুন।",
       "external_package": "ভার্সন {version} পাওয়া গেছে। আপনার প্যাকেজ ম্যানেজার দিয়ে আপডেট করুন।",
       "changelog": "চেঞ্জলগ",
@@ -1668,7 +1668,7 @@
       "retry": "আবার চেষ্টা করুন",
       "show_log": "লগ দেখুন",
       "dismiss": "বাদ দিন",
-      "broken_links": "Serpantinum-এর কিছু কমান্ড এখনো পুরনো ভার্সনে পয়েন্ট করে আছে। ঠিক করতে রিপেয়ার-এ ক্লিক করুন।",
+      "broken_links": "Pizza Shell-এর কিছু কমান্ড এখনো পুরনো ভার্সনে পয়েন্ট করে আছে। ঠিক করতে রিপেয়ার-এ ক্লিক করুন।",
       "repair": "রিপেয়ার করুন"
     },
     "reasons": {
@@ -2071,7 +2071,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "নির্মাতা @{author}",
     "welcome": "স্বাগতম",
     "tagline": "একটি ডেস্কটপ শেল যা তৈরি",
@@ -2210,7 +2210,7 @@
     },
     "guide": {
       "name": "সেটিংস",
-      "desc": "Serpantinum সেটিংস"
+      "desc": "Pizza Shell সেটিংস"
     },
     "calendar": {
       "name": "ক্যালেন্ডার ও ঘড়ি",
@@ -2389,8 +2389,8 @@
     "version_desc": "ভার্সন তথ্য দেখিয়ে বের হন",
     "help_desc": "এই হেল্প মেসেজ দেখিয়ে বের হন",
     "examples": "উদাহরণ:",
-    "daemon_stopped": "Serpantinum ডেমন বন্ধ হয়েছে।",
-    "daemon_restarted": "Serpantinum ডেমন রিস্টার্ট হয়েছে।",
+    "daemon_stopped": "Pizza Shell ডেমন বন্ধ হয়েছে।",
+    "daemon_restarted": "Pizza Shell ডেমন রিস্টার্ট হয়েছে।",
     "starting_daemon": "ডেমন চলছে না। ব্যাকগ্রাউন্ডে serpantinumd চালু হচ্ছে...",
     "error_missing_qml": "এরর: চালু করার টার্গেট নেই।",
     "launch_usage": "ব্যবহার: serpantinum launch <start> [args...]",
@@ -2441,7 +2441,7 @@
     "config_desc": "সেটিংস পড়ুন ও বদলান (get, set, dump, path, edit)",
     "error_unknown_language": "এরর: অজানা ভাষা '{CODE}'।",
     "update_available": "আপডেট পাওয়া গেছে: {LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum আপ-টু-ডেট আছে ({VERSION})।",
+    "up_to_date": "Pizza Shell আপ-টু-ডেট আছে ({VERSION})।",
     "state_on": "চালু",
     "state_off": "বন্ধ",
     "error_unknown_theme": "এরর: অজানা থিম '{NAME}'।",
@@ -2452,32 +2452,32 @@
     "trigger_desc": "এককালীন একটি অ্যাকশন চালান (idle, notifications, theme, firstlaunch)",
     "settings_desc": "সেটিংস উইন্ডো খুলুন, চাইলে নির্দিষ্ট কোনো ট্যাবে",
     "error_unknown_app": "এরর: অজানা অ্যাপ '{ID}'।",
-    "update_desc": "Serpantinum আপডেট চেক, ডাউনলোড, অ্যাপ্লাই বা রোল ব্যাক করুন",
+    "update_desc": "Pizza Shell আপডেট চেক, ডাউনলোড, অ্যাপ্লাই বা রোল ব্যাক করুন",
     "update": {
       "help_usage": "ব্যবহার: serpantinum update [check|status|rollback] [options]",
-      "help_desc": "Serpantinum আপডেট চেক, ডাউনলোড, অ্যাপ্লাই বা রোল ব্যাক করুন।",
+      "help_desc": "Pizza Shell আপডেট চেক, ডাউনলোড, অ্যাপ্লাই বা রোল ব্যাক করুন।",
       "help_cmd_update": "চেক করুন, ডাউনলোড করুন, প্রয়োজনে সিস্টেম ধাপ চালিয়ে রিস্টার্ট করুন",
       "help_cmd_check": "ডাউনলোড না করেই আপডেট চেক করুন",
       "help_cmd_status": "আপডেটারের বর্তমান স্ট্যাটাস দেখান",
       "help_cmd_rollback": "আগের ইনস্টল করা ভার্সনে ফিরে যান",
-      "external_nix": "Serpantinum Nix দিয়ে ম্যানেজ করা হচ্ছে। নতুন ভার্সন ইনস্টল করতে আপনার flake ইনপুট আপডেট করুন।",
-      "external_package": "Serpantinum আপনার প্যাকেজ ম্যানেজার দিয়ে ম্যানেজ করা হচ্ছে। প্যাকেজ ম্যানেজার দিয়ে আপডেট করুন।",
-      "external_dev": "Serpantinum একটি ডেভেলপমেন্ট চেকআউট থেকে চলছে। git দিয়ে পরিবর্তনগুলো pull করুন।",
+      "external_nix": "Pizza Shell Nix দিয়ে ম্যানেজ করা হচ্ছে। নতুন ভার্সন ইনস্টল করতে আপনার flake ইনপুট আপডেট করুন।",
+      "external_package": "Pizza Shell আপনার প্যাকেজ ম্যানেজার দিয়ে ম্যানেজ করা হচ্ছে। প্যাকেজ ম্যানেজার দিয়ে আপডেট করুন।",
+      "external_dev": "Pizza Shell একটি ডেভেলপমেন্ট চেকআউট থেকে চলছে। git দিয়ে পরিবর্তনগুলো pull করুন।",
       "needs_installer": "সেলফ-আপডেট লেআউটে যেতে এই ইনস্টলেশনে ইনস্টলার চালানো দরকার। চালান: {cmd}",
       "checking": "আপডেট চেক করা হচ্ছে...",
       "check_failed": "আপডেট চেক ব্যর্থ হয়েছে: {error}",
-      "up_to_date": "Serpantinum {version} ইতোমধ্যেই আপ-টু-ডেট আছে।",
+      "up_to_date": "Pizza Shell {version} ইতোমধ্যেই আপ-টু-ডেট আছে।",
       "available_simple": "আপডেট পাওয়া গেছে: {current} -> {version}",
       "available_system": "আপডেট পাওয়া গেছে: {current} -> {version} (অ্যাডমিনিস্ট্রেটর ধাপ দরকার: {reasons})",
-      "downloading": "Serpantinum {version} ডাউনলোড হচ্ছে...",
+      "downloading": "Pizza Shell {version} ডাউনলোড হচ্ছে...",
       "busy": "আরেকটি আপডেট ইতোমধ্যেই চলছে।",
       "stage_failed": "আপডেট ডাউনলোড ব্যর্থ হয়েছে: {error}",
-      "running_system_steps": "Serpantinum {version}-এর জন্য সিস্টেম আপডেট ধাপ চালানো হচ্ছে...",
+      "running_system_steps": "Pizza Shell {version}-এর জন্য সিস্টেম আপডেট ধাপ চালানো হচ্ছে...",
       "system_failed": "সিস্টেম আপডেট ধাপ ব্যর্থ হয়েছে: {error}",
       "cancelled": "আপডেট বাতিল করা হয়েছে।",
-      "ready": "Serpantinum {version} প্রস্তুত।",
+      "ready": "Pizza Shell {version} প্রস্তুত।",
       "restart_prompt": "আপডেট শেষ করতে এখনই শেল রিস্টার্ট করবেন? [Y/n]",
-      "restarting": "Serpantinum রিস্টার্ট হচ্ছে...",
+      "restarting": "Pizza Shell রিস্টার্ট হচ্ছে...",
       "next_login": "আপডেট প্রস্তুত। পরের বার লগইন করলে এটি অ্যাপ্লাই হবে।",
       "no_previous": "রোল ব্যাক করার জন্য আগের কোনো ভার্সন নেই।",
       "rolled_back": "{old} থেকে {new}-এ রোল ব্যাক করা হয়েছে।",
@@ -2488,19 +2488,19 @@
       "status_tier": "টিয়ার: {tier}",
       "status_error": "এরর: {code} ({message})",
       "status_log": "লগ: {path}",
-      "repairing_links": "Serpantinum কমান্ড লিংকগুলো রিপেয়ার করা হচ্ছে। অ্যাডমিনিস্ট্রেটর পারমিশন লাগতে পারে।",
+      "repairing_links": "Pizza Shell কমান্ড লিংকগুলো রিপেয়ার করা হচ্ছে। অ্যাডমিনিস্ট্রেটর পারমিশন লাগতে পারে।",
       "links_repaired": "কমান্ড লিংকগুলো রিপেয়ার হয়েছে।",
       "repair_failed": "কমান্ড লিংকগুলো রিপেয়ার করা যায়নি।",
-      "requirements_missing": "Serpantinum {version}-এর এখনও কিছু সিস্টেম কম্পোনেন্ট দরকার যেগুলো ইনস্টল হয়নি। উপরের সতর্কবার্তাগুলো দেখুন, তারপর আবার serpantinum update চালান।"
+      "requirements_missing": "Pizza Shell {version}-এর এখনও কিছু সিস্টেম কম্পোনেন্ট দরকার যেগুলো ইনস্টল হয়নি। উপরের সতর্কবার্তাগুলো দেখুন, তারপর আবার serpantinum update চালান।"
     }
   },
   "daemon": {
     "already_running": "ডেমন আগেই চলছে। বের হয়ে যাচ্ছে...",
-    "shutting_down": "Serpantinum ডেমন বন্ধ করা হচ্ছে...",
-    "launching": "Serpantinum ডেমন চালু হচ্ছে...",
+    "shutting_down": "Pizza Shell ডেমন বন্ধ করা হচ্ছে...",
+    "launching": "Pizza Shell ডেমন চালু হচ্ছে...",
     "cli": {
       "usage": "ব্যবহার: serpantinumd <command> [options...]",
-      "description": "Serpantinum ডেস্কটপ শেলের জন্য ব্যাকগ্রাউন্ড সার্ভিস ডেমন।",
+      "description": "Pizza Shell ডেস্কটপ শেলের জন্য ব্যাকগ্রাউন্ড সার্ভিস ডেমন।",
       "commands": "কমান্ড:",
       "cmd_start": "ডেমন সার্ভিস শুরু করুন এবং ব্যাকগ্রাউন্ড ওয়ার্কার চালু করুন",
       "cmd_stop": "চলমান ডেমন সার্ভিস বন্ধ করুন",
@@ -2510,15 +2510,15 @@
       "opt_vulkan": "OpenGL-এর বদলে Vulkan দিয়ে শেল রেন্ডার করুন",
       "opt_version": "ভার্সন তথ্য দেখিয়ে বের হন",
       "opt_help": "এই হেল্প মেসেজ দেখিয়ে বের হন",
-      "stopped": "Serpantinum ডেমন বন্ধ হয়েছে।",
-      "status_running": "Serpantinum ডেমন চলছে (PID: {PID})।",
-      "status_stopped": "Serpantinum ডেমন চলছে না।",
+      "stopped": "Pizza Shell ডেমন বন্ধ হয়েছে।",
+      "status_running": "Pizza Shell ডেমন চলছে (PID: {PID})।",
+      "status_stopped": "Pizza Shell ডেমন চলছে না।",
       "unknown_arg": "অজানা আর্গুমেন্ট: {ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects এখনো চালু আছে",
-      "body": "Serpantinum-এর এখন নিজস্ব অডিও ইঞ্জিন আছে, এবং EasyEffects এতে সমস্যা করতে পারে। আপনি যদি শুধু Serpantinum-এর জন্য EasyEffects ব্যবহার করে থাকেন, তবে লগইনে এটি অটো-স্টার্ট বন্ধ করে দিন।"
+      "body": "Pizza Shell-এর এখন নিজস্ব অডিও ইঞ্জিন আছে, এবং EasyEffects এতে সমস্যা করতে পারে। আপনি যদি শুধু Pizza Shell-এর জন্য EasyEffects ব্যবহার করে থাকেন, তবে লগইনে এটি অটো-স্টার্ট বন্ধ করে দিন।"
     }
   },
   "installer": {
@@ -2531,7 +2531,7 @@
     },
     "os": {
       "error_root": "এরর: এই স্ক্রিপ্টটি সরাসরি root/sudo হিসেবে চালাবেন না। সাধারণ ইউজার হিসেবে চালান।",
-      "error_unsupported": "অসমর্থিত OS ({os})। Serpantinum শুধু Arch Linux, Fedora, Void Linux, Gentoo এবং তাদের ডেরিভেটিভগুলো সমর্থন করে।",
+      "error_unsupported": "অসমর্থিত OS ({os})। Pizza Shell শুধু Arch Linux, Fedora, Void Linux, Gentoo এবং তাদের ডেরিভেটিভগুলো সমর্থন করে।",
       "error_not_found": "OS চেনা যাচ্ছে না। /etc/os-release পাওয়া যায়নি।",
       "unknown_cpu": "অজানা CPU",
       "unknown_gpu": "অজানা / ভার্চুয়াল মেশিন",
@@ -2578,16 +2578,16 @@
       "menu_install": "ইনস্টল করুন",
       "menu_exit": "বের হন",
       "menu_uninstall": "আনইনস্টল করুন",
-      "uninstall_title": "আপনি কি নিশ্চিত যে Serpantinum আনইনস্টল করতে চান?",
-      "uninstall_removes": "এটি শেল, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM থিম এবং আপনার Serpantinum সেটিংস, স্টেট ও ক্যাশ মুছে ফেলবে এবং থিম করা অ্যাপ, Qt ও SDDM-কে সিস্টেম ডিফল্টে রিসেট করবে।",
+      "uninstall_title": "আপনি কি নিশ্চিত যে Pizza Shell আনইনস্টল করতে চান?",
+      "uninstall_removes": "এটি শেল, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM থিম এবং আপনার Pizza Shell সেটিংস, স্টেট ও ক্যাশ মুছে ফেলবে এবং থিম করা অ্যাপ, Qt ও SDDM-কে সিস্টেম ডিফল্টে রিসেট করবে।",
       "uninstall_keeps": "Ski, কম্পোজিটর, কম্পোজিটর কনফিগ, ওয়ালপেপার ও সিস্টেম প্যাকেজগুলো অপরিবর্তিত থাকবে।",
       "uninstall_cancel": "না, ফিরে যান",
-      "uninstall_confirm": "হ্যাঁ, Serpantinum আনইনস্টল করুন",
+      "uninstall_confirm": "হ্যাঁ, Pizza Shell আনইনস্টল করুন",
       "error_no_compositor": "এগিয়ে যাওয়ার আগে আপনাকে অন্তত একটি সমর্থিত কম্পোজিটর বেছে নিতে হবে।",
       "tagline": "আপনার জন্য তৈরি একটি ডেস্কটপ শেল",
       "support_creator": "ক্রিয়েটরকে সাপোর্ট করুন:",
       "buy_coffee": "প্রজেক্টটি ভালো লাগলে আমাকে এক কাপ কফি খাওয়াতে পারেন!",
-      "installed_success": "✔ Serpantinum {ver} ({commit}) সফলভাবে ইনস্টল হয়েছে।",
+      "installed_success": "✔ Pizza Shell {ver} ({commit}) সফলভাবে ইনস্টল হয়েছে।",
       "failed_packages": "ইনস্টল করার সময় নিচের প্যাকেজগুলোতে এরর হয়েছে:",
       "restart_prompt": "শুরু করতে আপনার কম্পোজিটর রিস্টার্ট করুন অথবা 'serpantinumd start' চালান।",
       "ask_reboot": "আপনি কি রিস্টার্ট করতে চান? [y/n] ",
@@ -2636,10 +2636,10 @@
       "hint_filter": "ফিল্টার",
       "hint_toggle_log": "লগ দেখান/লুকান",
       "hint_scroll": "স্ক্রল",
-      "progress_installing": "Serpantinum ইনস্টল হচ্ছে",
-      "progress_updating": "Serpantinum আপডেট হচ্ছে",
-      "progress_reinstalling": "Serpantinum রি-ইনস্টল হচ্ছে",
-      "progress_uninstalling": "Serpantinum আনইনস্টল হচ্ছে",
+      "progress_installing": "Pizza Shell ইনস্টল হচ্ছে",
+      "progress_updating": "Pizza Shell আপডেট হচ্ছে",
+      "progress_reinstalling": "Pizza Shell রি-ইনস্টল হচ্ছে",
+      "progress_uninstalling": "Pizza Shell আনইনস্টল হচ্ছে",
       "progress_step_of": "ধাপ {current} / {total}",
       "progress_steps_title": "ইনস্টল ধাপসমূহ",
       "progress_output_title": "লাইভ আউটপুট",
@@ -2678,17 +2678,17 @@
       "backup": "আগের কম্পোজিটর কনফিগ ব্যাকআপ নিন",
       "deps": "সিস্টেম প্যাকেজ ও ফন্ট ইনস্টল করুন",
       "ski": "Ski ফাইল ম্যানেজার ইনস্টল করুন",
-      "audio": "Serpantinum অডিও ইঞ্জিন ইনস্টল করুন",
-      "gamma": "Serpantinum ব্লু লাইট ফিল্টার ইনস্টল করুন",
-      "core": "Serpantinum কোর সার্ভিস ইনস্টল করুন",
+      "audio": "Pizza Shell অডিও ইঞ্জিন ইনস্টল করুন",
+      "gamma": "Pizza Shell ব্লু লাইট ফিল্টার ইনস্টল করুন",
+      "core": "Pizza Shell কোর সার্ভিস ইনস্টল করুন",
       "deploy": "শেল ও কম্পোজিটর কনফিগ ডিপ্লয় করুন",
       "sddm": "SDDM ডিসপ্লে ম্যানেজার কনফিগার করুন",
       "wallpapers": "ওয়ালপেপার প্যাক ইনস্টল করুন",
       "config": "সেটিংস ও সার্ভিস চালু করুন",
       "finalize": "ভার্সন স্ট্যাটাস সেভ করে শেষ করুন",
-      "uninstall_stop": "Serpantinum ও ডেমন বন্ধ করুন",
+      "uninstall_stop": "Pizza Shell ও ডেমন বন্ধ করুন",
       "uninstall_reset": "অ্যাপ থিম ও Qt ডিফল্টে রিসেট করুন",
-      "uninstall_remove": "Serpantinum ফাইল ও কনফিগ মুছে ফেলুন"
+      "uninstall_remove": "Pizza Shell ফাইল ও কনফিগ মুছে ফেলুন"
     },
     "deps": {
       "syncing": "সিস্টেম প্যাকেজ সিঙ্ক ও আপডেট হচ্ছে (pacman -syyu)...",
@@ -2716,12 +2716,12 @@
       "unsupported_arch": "প্রিবিল্ট Ski প্যাকেজ শুধু x86_64-এর জন্য আছে, স্কিপ করা হচ্ছে।"
     },
     "audio": {
-      "installing": "Serpantinum অডিও ইঞ্জিন ইনস্টল হচ্ছে...",
-      "up_to_date": "-> Serpantinum অডিও ইঞ্জিন {version} আগেই ইনস্টল করা আছে।",
-      "installed": "Serpantinum অডিও ইঞ্জিন {version} ইনস্টল হয়েছে",
+      "installing": "Pizza Shell অডিও ইঞ্জিন ইনস্টল হচ্ছে...",
+      "up_to_date": "-> Pizza Shell অডিও ইঞ্জিন {version} আগেই ইনস্টল করা আছে।",
+      "installed": "Pizza Shell অডিও ইঞ্জিন {version} ইনস্টল হয়েছে",
       "building": "এই সিস্টেমের জন্য প্রিবিল্ট অডিও ইঞ্জিন নেই, সোর্স থেকে বিল্ড করা হচ্ছে...",
-      "install_failed": "Serpantinum অডিও ইঞ্জিন ইনস্টল করা যায়নি। github.com/ilyamiro/serpantinum-audio থেকে ইনস্টল না করা পর্যন্ত ইকুয়ালাইজার কাজ করবে না।",
-      "download_failed": "Serpantinum অডিও ইঞ্জিন ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/ilyamiro/serpantinum-audio থেকে ইনস্টল করতে পারবেন।",
+      "install_failed": "Pizza Shell অডিও ইঞ্জিন ইনস্টল করা যায়নি। github.com/exieeeznomain/pizza-shell-audio থেকে ইনস্টল না করা পর্যন্ত ইকুয়ালাইজার কাজ করবে না।",
+      "download_failed": "Pizza Shell অডিও ইঞ্জিন ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/exieeeznomain/pizza-shell-audio থেকে ইনস্টল করতে পারবেন।",
       "checksum_failed": "অডিও ইঞ্জিন ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।"
     },
     "deploy": {
@@ -2736,20 +2736,20 @@
       "links_failed": "{dir}-এ কমান্ড লিংক তৈরি করা যায়নি। রিপেয়ার করতে serpantinum update চালান।"
     },
     "gamma": {
-      "installing": "Serpantinum ব্লু লাইট ফিল্টার ইনস্টল হচ্ছে...",
-      "up_to_date": "-> Serpantinum ব্লু লাইট ফিল্টার {version} আগেই ইনস্টল করা আছে।",
-      "installed": "Serpantinum ব্লু লাইট ফিল্টার {version} ইনস্টল হয়েছে",
-      "install_failed": "Serpantinum ব্লু লাইট ফিল্টার ইনস্টল করা যায়নি। github.com/ilyamiro/serpantinum-gamma থেকে ইনস্টল না করা পর্যন্ত এটি কাজ করবে না।",
-      "download_failed": "Serpantinum ব্লু লাইট ফিল্টার ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/ilyamiro/serpantinum-gamma থেকে ইনস্টল করতে পারবেন।",
+      "installing": "Pizza Shell ব্লু লাইট ফিল্টার ইনস্টল হচ্ছে...",
+      "up_to_date": "-> Pizza Shell ব্লু লাইট ফিল্টার {version} আগেই ইনস্টল করা আছে।",
+      "installed": "Pizza Shell ব্লু লাইট ফিল্টার {version} ইনস্টল হয়েছে",
+      "install_failed": "Pizza Shell ব্লু লাইট ফিল্টার ইনস্টল করা যায়নি। github.com/exieeeznomain/pizza-shell-gamma থেকে ইনস্টল না করা পর্যন্ত এটি কাজ করবে না।",
+      "download_failed": "Pizza Shell ব্লু লাইট ফিল্টার ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/exieeeznomain/pizza-shell-gamma থেকে ইনস্টল করতে পারবেন।",
       "checksum_failed": "ব্লু লাইট ফিল্টার ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।",
       "unsupported_arch": "প্রিবিল্ট ব্লু লাইট ফিল্টার প্যাকেজ শুধু x86_64-এর জন্য আছে, স্কিপ করা হচ্ছে।"
     },
     "core": {
-      "installing": "Serpantinum কোর সার্ভিস ইনস্টল হচ্ছে...",
-      "up_to_date": "-> Serpantinum কোর সার্ভিস {version} আগেই ইনস্টল করা আছে।",
-      "installed": "Serpantinum কোর সার্ভিস {version} ইনস্টল হয়েছে",
-      "install_failed": "Serpantinum কোর সার্ভিস ইনস্টল করা যায়নি। github.com/ilyamiro/serpantinum-core থেকে ইনস্টল না করা পর্যন্ত সিস্টেম ব্যবহার, কীবোর্ড লক ইন্ডিকেটর ও ক্লিপবোর্ড কাজ করবে না।",
-      "download_failed": "Serpantinum কোর সার্ভিস ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/ilyamiro/serpantinum-core থেকে ইনস্টল করতে পারবেন।",
+      "installing": "Pizza Shell কোর সার্ভিস ইনস্টল হচ্ছে...",
+      "up_to_date": "-> Pizza Shell কোর সার্ভিস {version} আগেই ইনস্টল করা আছে।",
+      "installed": "Pizza Shell কোর সার্ভিস {version} ইনস্টল হয়েছে",
+      "install_failed": "Pizza Shell কোর সার্ভিস ইনস্টল করা যায়নি। github.com/exieeeznomain/pizza-shell-core থেকে ইনস্টল না করা পর্যন্ত সিস্টেম ব্যবহার, কীবোর্ড লক ইন্ডিকেটর ও ক্লিপবোর্ড কাজ করবে না।",
+      "download_failed": "Pizza Shell কোর সার্ভিস ডাউনলোড করা যায়নি, স্কিপ করা হচ্ছে। পরে github.com/exieeeznomain/pizza-shell-core থেকে ইনস্টল করতে পারবেন।",
       "checksum_failed": "কোর সার্ভিস ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।",
       "unsupported_arch": "প্রিবিল্ট কোর সার্ভিস প্যাকেজ শুধু x86_64-এর জন্য আছে, স্কিপ করা হচ্ছে।"
     },
@@ -2762,10 +2762,10 @@
       "checksum_failed": "ওয়ালপেপার প্যাক ডাউনলোডের চেকসাম ভেরিফিকেশন ব্যর্থ হয়েছে, স্কিপ করা হচ্ছে।"
     },
     "uninstall": {
-      "stopping": "Serpantinum ও এর ডেমনগুলো বন্ধ করা হচ্ছে...",
+      "stopping": "Pizza Shell ও এর ডেমনগুলো বন্ধ করা হচ্ছে...",
       "resetting": "অ্যাপ থিমগুলো সিস্টেম ডিফল্টে রিসেট করা হচ্ছে...",
-      "removing": "Serpantinum ফাইলগুলো মুছে ফেলা হচ্ছে...",
-      "done": "Serpantinum আনইনস্টল করা হয়েছে। আর দরকার না হলে আপনার কম্পোজিটর কনফিগ থেকে এর অটোস্টার্ট লাইনটি মুছে ফেলুন।"
+      "removing": "Pizza Shell ফাইলগুলো মুছে ফেলা হচ্ছে...",
+      "done": "Pizza Shell আনইনস্টল করা হয়েছে। আর দরকার না হলে আপনার কম্পোজিটর কনফিগ থেকে এর অটোস্টার্ট লাইনটি মুছে ফেলুন।"
     },
     "self_update": {
       "sudo_prompt": "সিস্টেম আপডেটের ধাপগুলো শেষ করতে অ্যাডমিনিস্ট্রেটর পারমিশন প্রয়োজন।",

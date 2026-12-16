@@ -1,7 +1,7 @@
 {
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "Բեռնվում է...",
       "unknown": "Անհայտ",
       "version_by": "v{version} • հեղինակ՝ {author}",
@@ -20,7 +20,7 @@
         "uptime": "Աշխատաժամանակ",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "Բարի գալուստ",
@@ -181,14 +181,14 @@
         },
         "update": {
           "title": "Թարմացումների ծանուցումներ",
-          "desc": "Ընտրեք Serpantinum-ի թարմացումների ծանուցումների տեսքը"
+          "desc": "Ընտրեք Pizza Shell-ի թարմացումների ծանուցումների տեսքը"
         },
         "preview_weather_summary": "Շուտով ուժեղ անձրև",
         "preview_weather_body": "Անձրևը կսկսվի մոտ 20 րոպեից",
         "preview_battery_summary": "Մարտկոցը լիցքաթափվում է",
         "preview_battery_body": "Մնացել է 15%",
         "preview_update_summary": "Թարմացում հասանելի է",
-        "preview_update_body": "Serpantinum-ի նոր տարբերակը պատրաստ է",
+        "preview_update_body": "Pizza Shell-ի նոր տարբերակը պատրաստ է",
         "tab": {
           "default": "Սովորական",
           "screenshot": "Էկրանի նկար",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "Տառատեսակ",
-        "desc": "Ընտրեք Serpantinum-ի լռելյայն տառատեսակը",
+        "desc": "Ընտրեք Pizza Shell-ի լռելյայն տառատեսակը",
         "select": "Ընտրել..."
       },
       "radius": {
@@ -1158,13 +1158,13 @@
           "failed": "Չհաջողվեց թարմացնել կարգավորումը՝ {line}"
         },
         "hint": {
-          "select_in_app": "Ընտրեք Serpantinum թեման հավելվածի կարգավորումներում",
+          "select_in_app": "Ընտրեք Pizza Shell թեման հավելվածի կարգավորումներում",
           "restart": "Նոր գույները տեսնելու համար վերագործարկեք բաց պատուհանները",
           "neovim": "Օգտագործելու համար գործարկեք :colorscheme serpantinum",
           "helix": "Նոր գույները տեսնելու համար բաց խմբագրիչներում գործարկեք :config-reload",
           "fastfetch": "Օգտագործելու համար գործարկեք fastfetch -c serpantinum",
-          "spicetify": "Գործարկեք spicetify config current_theme Serpantinum, ապա spicetify apply",
-          "discord": "Միացրեք Serpantinum-ը հաճախորդի թեմաների կարգավորումներում",
+          "spicetify": "Գործարկեք spicetify config current_theme Pizza Shell, ապա spicetify apply",
+          "discord": "Միացրեք Pizza Shell-ը հաճախորդի թեմաների կարգավորումներում",
           "emacs": "Գործարկեք M-x load-theme serpantinum՝ այն օգտագործելու համար",
           "steam": "Տեղադրեք Material-Theme-ը Millennium-ով, ապա ընտրեք Matugen-ը դրա գույների կարգավորումներում",
           "heroic": "Heroic-ում սահմանեք անհատական թեմաների ուղին դրա թեմաների թղթապանակին, ապա ընտրեք serpantinum",
@@ -1636,9 +1636,9 @@
       "app_name": "Թարմացում",
       "update_available_title": "Թարմացում է հասանելի",
       "failed_title": "Թարմացումը ձախողվեց",
-      "available_body": "Serpantinum {version}-ը հասանելի է։ Տեղադրելու համար գործարկեք serpantinum update։",
-      "ready_body": "Serpantinum {version}-ը պատրաստ է։ Վերագործարկեք թարմացնելու համար։",
-      "needs_system_body": "Serpantinum {version}-ի տեղադրումն ավարտելու համար անհրաժեշտ է ձեր գաղտնաբառը։",
+      "available_body": "Pizza Shell {version}-ը հասանելի է։ Տեղադրելու համար գործարկեք serpantinum update։",
+      "ready_body": "Pizza Shell {version}-ը պատրաստ է։ Վերագործարկեք թարմացնելու համար։",
+      "needs_system_body": "Pizza Shell {version}-ի տեղադրումն ավարտելու համար անհրաժեշտ է ձեր գաղտնաբառը։",
       "action_restart": "Վերագործարկել հիմա",
       "action_update": "Թարմացնել",
       "action_details": "Մանրամասներ"
@@ -1659,7 +1659,7 @@
       "failed_title": "Թարմացումը ձախողվեց",
       "failed_generic": "Չհաջողվեց ավարտել թարմացումը։",
       "needs_installer": "Ավտոմատ թարմացումները միացնելու համար մեկ անգամ գործարկեք տեղադրիչը։",
-      "rolled_back": "Տարբերակ {version}-ը չգործարկվեց, ուստի Serpantinum-ը վերադարձավ {old}-ին։",
+      "rolled_back": "Տարբերակ {version}-ը չգործարկվեց, ուստի Pizza Shell-ը վերադարձավ {old}-ին։",
       "external_nix": "Տարբերակ {version}-ը հասանելի է։ Թարմացրեք ձեր flake մուտքը։",
       "external_package": "Տարբերակ {version}-ը հասանելի է։ Թարմացրեք փաթեթների կառավարիչով։",
       "changelog": "Փոփոխությունների ցանկ",
@@ -1668,7 +1668,7 @@
       "retry": "Կրկնել",
       "show_log": "Ցուցադրել մատյանը",
       "dismiss": "Փակել",
-      "broken_links": "Serpantinum-ի որոշ հրամաններ դեռ ցույց են տալիս հին տարբերակը։ Սեղմեք «Ուղղել»՝ դա շտկելու համար։",
+      "broken_links": "Pizza Shell-ի որոշ հրամաններ դեռ ցույց են տալիս հին տարբերակը։ Սեղմեք «Ուղղել»՝ դա շտկելու համար։",
       "repair": "Ուղղել"
     },
     "reasons": {
@@ -2071,7 +2071,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "Ստեղծել է @{author}",
     "welcome": "Բարի գալուստ",
     "tagline": "Աշխատասեղանի թաղանթ՝ ստեղծված",
@@ -2210,7 +2210,7 @@
     },
     "guide": {
       "name": "Կարգավորումներ",
-      "desc": "Serpantinum-ի կարգավորումներ"
+      "desc": "Pizza Shell-ի կարգավորումներ"
     },
     "calendar": {
       "name": "Օրացույց և ժամացույց",
@@ -2389,8 +2389,8 @@
     "version_desc": "Ցուցադրել տարբերակի տվյալները և դուրս գալ",
     "help_desc": "Ցուցադրել այս օգնության հաղորդագրությունը և դուրս գալ",
     "examples": "Օրինակներ՝",
-    "daemon_stopped": "Serpantinum-ի սպասարկիչը կանգնեցված է։",
-    "daemon_restarted": "Serpantinum-ի սպասարկիչը վերագործարկված է։",
+    "daemon_stopped": "Pizza Shell-ի սպասարկիչը կանգնեցված է։",
+    "daemon_restarted": "Pizza Shell-ի սպասարկիչը վերագործարկված է։",
     "starting_daemon": "Սպասարկիչը չի աշխատում։ serpantinumd-ը գործարկվում է հետնամասում...",
     "error_missing_qml": "Սխալ՝ գործարկման թիրախը նշված չէ։",
     "launch_usage": "Օգտագործում՝ serpantinum launch <start> [args...]",
@@ -2441,7 +2441,7 @@
     "config_desc": "Կարդալ և փոխել կարգավորումները (get, set, dump, path, edit)",
     "error_unknown_language": "Սխալ՝ անհայտ լեզու '{CODE}'։",
     "update_available": "Հասանելի է թարմացում՝ {LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum-ը թարմ է ({VERSION})։",
+    "up_to_date": "Pizza Shell-ը թարմ է ({VERSION})։",
     "state_on": "միացված",
     "state_off": "անջատված",
     "error_unknown_theme": "Սխալ․ անհայտ թեմա '{NAME}'։",
@@ -2452,32 +2452,32 @@
     "trigger_desc": "Կատարել միանգամյա գործողություն (idle, notifications, theme, firstlaunch)",
     "settings_desc": "Բացել կարգավորումների պատուհանը (ըստ ցանկության՝ որոշակի ներդիրում)",
     "error_unknown_app": "Սխալ՝ անհայտ հավելված '{ID}'։",
-    "update_desc": "Ստուգել, ներբեռնել, կիրառել կամ հետ գլորել Serpantinum-ի թարմացումները",
+    "update_desc": "Ստուգել, ներբեռնել, կիրառել կամ հետ գլորել Pizza Shell-ի թարմացումները",
     "update": {
       "help_usage": "Օգտագործում․ serpantinum update [check|status|rollback] [ընտրանքներ]",
-      "help_desc": "Ստուգել, ներբեռնել, կիրառել կամ հետ գլորել Serpantinum-ի թարմացումները։",
+      "help_desc": "Ստուգել, ներբեռնել, կիրառել կամ հետ գլորել Pizza Shell-ի թարմացումները։",
       "help_cmd_update": "Ստուգել, ներբեռնել, անհրաժեշտության դեպքում կատարել համակարգային քայլեր և վերագործարկել",
       "help_cmd_check": "Ստուգել հասանելի թարմացումները առանց ներբեռնելու",
       "help_cmd_status": "Ցուցադրել թարմացման ընթացիկ վիճակը",
       "help_cmd_rollback": "Վերադառնալ նախորդ տեղադրված տարբերակին",
-      "external_nix": "Serpantinum-ը կառավարվում է Nix-ով։ Թարմացրեք ձեր flake մուտքը։",
-      "external_package": "Serpantinum-ը կառավարվում է փաթեթների կառավարիչով։ Թարմացրեք դրա միջոցով։",
-      "external_dev": "Serpantinum-ը աշխատում է մշակման կրկնօրինակից։ Թարմացրեք git-ով։",
+      "external_nix": "Pizza Shell-ը կառավարվում է Nix-ով։ Թարմացրեք ձեր flake մուտքը։",
+      "external_package": "Pizza Shell-ը կառավարվում է փաթեթների կառավարիչով։ Թարմացրեք դրա միջոցով։",
+      "external_dev": "Pizza Shell-ը աշխատում է մշակման կրկնօրինակից։ Թարմացրեք git-ով։",
       "needs_installer": "Այս տեղադրմանը անհրաժեշտ է տեղադրիչը ինքնաթարմացման կառուցվածքին անցնելու համար։ Գործարկեք․ {cmd}",
       "checking": "Թարմացումների ստուգում...",
       "check_failed": "Թարմացումների ստուգումը ձախողվեց․ {error}",
-      "up_to_date": "Serpantinum {version}-ը արդեն թարմ է։",
+      "up_to_date": "Pizza Shell {version}-ը արդեն թարմ է։",
       "available_simple": "Հասանելի է թարմացում․ {current} -> {version}",
       "available_system": "Հասանելի է թարմացում․ {current} -> {version} (անհրաժեշտ են համակարգային քայլեր․ {reasons})",
-      "downloading": "Ներբեռնվում է Serpantinum {version}...",
+      "downloading": "Ներբեռնվում է Pizza Shell {version}...",
       "busy": "Մեկ այլ թարմացում արդեն ընթացքի մեջ է։",
       "stage_failed": "Թարմացման ներբեռնումը ձախողվեց․ {error}",
-      "running_system_steps": "Կատարվում են համակարգային քայլերը Serpantinum {version}-ի համար...",
+      "running_system_steps": "Կատարվում են համակարգային քայլերը Pizza Shell {version}-ի համար...",
       "system_failed": "Համակարգային քայլերը ձախողվեցին․ {error}",
       "cancelled": "Թարմացումը չեղարկվեց։",
-      "ready": "Serpantinum {version}-ը պատրաստ է։",
+      "ready": "Pizza Shell {version}-ը պատրաստ է։",
       "restart_prompt": "Վերագործարկե՞լ շելը հիմա՝ թարմացումն ավարտելու համար։ [Y/n]",
-      "restarting": "Վերագործարկվում է Serpantinum-ը...",
+      "restarting": "Վերագործարկվում է Pizza Shell-ը...",
       "next_login": "Թարմացումը պատրաստ է։ Այն կկիրառվի հաջորդ մուտքի ժամանակ։",
       "no_previous": "Հետ վերադառնալու նախորդ տարբերակ չկա։",
       "rolled_back": "Վերադարձվեց {old}-ից {new}։",
@@ -2488,19 +2488,19 @@
       "status_tier": "Մակարդակ․ {tier}",
       "status_error": "Սխալ․ {code} ({message})",
       "status_log": "Մատյան․ {path}",
-      "repairing_links": "Serpantinum-ի հրամանների հղումները վերականգնվում են։ Կարող է պահանջվել ադմինիստրատորի թույլտվություն։",
+      "repairing_links": "Pizza Shell-ի հրամանների հղումները վերականգնվում են։ Կարող է պահանջվել ադմինիստրատորի թույլտվություն։",
       "links_repaired": "Հրամանների հղումները վերականգնվեցին։",
       "repair_failed": "Չհաջողվեց վերականգնել հրամանների հղումները։",
-      "requirements_missing": "Serpantinum {version}-ին դեռ անհրաժեշտ են համակարգային բաղադրիչներ, որոնք չտեղադրվեցին։ Ստուգեք վերևի զգուշացումները, ապա կրկին գործարկեք serpantinum update։"
+      "requirements_missing": "Pizza Shell {version}-ին դեռ անհրաժեշտ են համակարգային բաղադրիչներ, որոնք չտեղադրվեցին։ Ստուգեք վերևի զգուշացումները, ապա կրկին գործարկեք serpantinum update։"
     }
   },
   "daemon": {
     "already_running": "Սպասարկիչն արդեն աշխատում է։ Դուրս է գալիս...",
-    "shutting_down": "Serpantinum-ի սպասարկիչն անջատվում է...",
-    "launching": "Serpantinum-ի սպասարկիչը գործարկվում է...",
+    "shutting_down": "Pizza Shell-ի սպասարկիչն անջատվում է...",
+    "launching": "Pizza Shell-ի սպասարկիչը գործարկվում է...",
     "cli": {
       "usage": "Օգտագործում՝ serpantinumd <command> [options...]",
-      "description": "Serpantinum աշխատասեղանի թաղանթի հետնամասային սպասարկիչ։",
+      "description": "Pizza Shell աշխատասեղանի թաղանթի հետնամասային սպասարկիչ։",
       "commands": "Հրամաններ՝",
       "cmd_start": "Գործարկել սպասարկիչն ու հետնամասային աշխատիչները",
       "cmd_stop": "Կանգնեցնել աշխատող սպասարկիչը",
@@ -2510,15 +2510,15 @@
       "opt_vulkan": "Ցուցադրել շելլը Vulkan-ով OpenGL-ի փոխարեն",
       "opt_version": "Ցուցադրել տարբերակի տվյալները և դուրս գալ",
       "opt_help": "Ցուցադրել այս օգնության հաղորդագրությունը և դուրս գալ",
-      "stopped": "Serpantinum-ի սպասարկիչը կանգնեցված է։",
-      "status_running": "Serpantinum-ի սպասարկիչն աշխատում է (PID՝ {PID})։",
-      "status_stopped": "Serpantinum-ի սպասարկիչը չի աշխատում։",
+      "stopped": "Pizza Shell-ի սպասարկիչը կանգնեցված է։",
+      "status_running": "Pizza Shell-ի սպասարկիչն աշխատում է (PID՝ {PID})։",
+      "status_stopped": "Pizza Shell-ի սպասարկիչը չի աշխատում։",
       "unknown_arg": "Անհայտ փաստարկ՝ {ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects-ը դեռ միացված է",
-      "body": "Serpantinum-ն այժմ ունի իր սեփական ձայնային շարժիչը, և EasyEffects-ը կարող է խանգարել դրան։ Եթե EasyEffects-ն օգտագործում էիք միայն Serpantinum-ի համար, անջատեք դրա գործարկումը մուտք գործելիս։"
+      "body": "Pizza Shell-ն այժմ ունի իր սեփական ձայնային շարժիչը, և EasyEffects-ը կարող է խանգարել դրան։ Եթե EasyEffects-ն օգտագործում էիք միայն Pizza Shell-ի համար, անջատեք դրա գործարկումը մուտք գործելիս։"
     }
   },
   "installer": {
@@ -2531,7 +2531,7 @@
     },
     "os": {
       "error_root": "Սխալ՝ այս սկրիպտը մի գործարկեք անմիջապես root/sudo-ով։ Գործարկեք սովորական օգտատիրոջ անունից։",
-      "error_unsupported": "Չաջակցվող ՕՀ ({os})։ Serpantinum-ը աջակցում է Arch Linux-ին, Fedora-ին, Void Linux-ին, Gentoo-ին և դրանց ածանցյալներին։",
+      "error_unsupported": "Չաջակցվող ՕՀ ({os})։ Pizza Shell-ը աջակցում է Arch Linux-ին, Fedora-ին, Void Linux-ին, Gentoo-ին և դրանց ածանցյալներին։",
       "error_not_found": "Չհաջողվեց որոշել ՕՀ-ն։ /etc/os-release-ը չի գտնվել։",
       "unknown_cpu": "Անհայտ CPU",
       "unknown_gpu": "Անհայտ / վիրտուալ մեքենա",
@@ -2578,16 +2578,16 @@
       "menu_install": "Տեղադրել",
       "menu_exit": "Դուրս գալ",
       "menu_uninstall": "Ապատեղադրել",
-      "uninstall_title": "Վստա՞հ եք, որ ցանկանում եք ապատեղադրել Serpantinum-ը",
-      "uninstall_removes": "Կհեռացվեն շելը, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM թեման, ինչպես նաև Serpantinum-ի կարգավորումները, վիճակը և քեշը, իսկ հավելվածների, Qt-ի և SDDM-ի տեսքը կվերադառնա համակարգային լռելյայնին։",
+      "uninstall_title": "Վստա՞հ եք, որ ցանկանում եք ապատեղադրել Pizza Shell-ը",
+      "uninstall_removes": "Կհեռացվեն շելը, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM թեման, ինչպես նաև Pizza Shell-ի կարգավորումները, վիճակը և քեշը, իսկ հավելվածների, Qt-ի և SDDM-ի տեսքը կվերադառնա համակարգային լռելյայնին։",
       "uninstall_keeps": "Ski-ը, կոմպոզիտորները, դրանց կարգավորումները, պաստառները և համակարգային փաթեթները մնում են անփոփոխ։",
       "uninstall_cancel": "Ոչ, հետ",
-      "uninstall_confirm": "Այո, ապատեղադրել Serpantinum-ը",
+      "uninstall_confirm": "Այո, ապատեղադրել Pizza Shell-ը",
       "error_no_compositor": "Շարունակելուց առաջ պետք է ընտրեք առնվազն մեկ աջակցվող կոմպոզիտոր։",
       "tagline": "Աշխատասեղանի թաղանթ՝ ստեղծված ձեզ համար",
       "support_creator": "Աջակցեք ստեղծողին՝",
       "buy_coffee": "Եթե ձեզ դուր է գալիս այս նախագիծը, կարող եք ինձ սուրճ հյուրասիրել։",
-      "installed_success": "✔ Serpantinum {ver} ({commit})-ը հաջողությամբ տեղադրվեց։",
+      "installed_success": "✔ Pizza Shell {ver} ({commit})-ը հաջողությամբ տեղադրվեց։",
       "failed_packages": "Հետևյալ փաթեթների տեղադրման ժամանակ սխալներ առաջացան՝",
       "restart_prompt": "Սկսելու համար վերագործարկեք կոմպոզիտորը կամ կատարեք 'serpantinumd start' հրամանը։",
       "ask_reboot": "Ցանկանո՞ւմ եք վերագործարկել։ [y/n] ",
@@ -2636,10 +2636,10 @@
       "hint_filter": "Զտել",
       "hint_toggle_log": "Ցույց տալ/թաքցնել մատյանը",
       "hint_scroll": "Ոլորել",
-      "progress_installing": "Serpantinum-ի տեղադրում",
-      "progress_updating": "Serpantinum-ի թարմացում",
-      "progress_reinstalling": "Serpantinum-ի վերատեղադրում",
-      "progress_uninstalling": "Serpantinum-ի ապատեղադրում",
+      "progress_installing": "Pizza Shell-ի տեղադրում",
+      "progress_updating": "Pizza Shell-ի թարմացում",
+      "progress_reinstalling": "Pizza Shell-ի վերատեղադրում",
+      "progress_uninstalling": "Pizza Shell-ի ապատեղադրում",
       "progress_step_of": "Քայլ {current} / {total}",
       "progress_steps_title": "Տեղադրման քայլեր",
       "progress_output_title": "Ուղիղ ելք",
@@ -2702,20 +2702,20 @@
     "audio": {
       "building": "Այս համակարգի համար պատրաստի աուդիո շարժիչ չկա, կառուցվում է սկզբնական կոդից...",
       "checksum_failed": "Աուդիո շարժիչի ներբեռնումը չանցավ վերահսկիչ գումարի ստուգումը, բաց է թողնվում։",
-      "download_failed": "Չհաջողվեց ներբեռնել Serpantinum աուդիո շարժիչը, բաց է թողնվում։ Կարող եք տեղադրել այն ավելի ուշ github.com/ilyamiro/serpantinum-audio-ից։",
-      "installed": "Serpantinum աուդիո շարժիչ {version} տեղադրվեց",
-      "install_failed": "Չհաջողվեց տեղադրել Serpantinum աուդիո շարժիչը։ Էկվալայզերը չի աշխատի, մինչև այն չտեղադրվի github.com/ilyamiro/serpantinum-audio-ից։",
-      "installing": "Serpantinum աուդիո շարժիչը տեղադրվում է...",
-      "up_to_date": "-> Serpantinum աուդիո շարժիչ {version}-ը արդեն տեղադրված է։"
+      "download_failed": "Չհաջողվեց ներբեռնել Pizza Shell աուդիո շարժիչը, բաց է թողնվում։ Կարող եք տեղադրել այն ավելի ուշ github.com/exieeeznomain/pizza-shell-audio-ից։",
+      "installed": "Pizza Shell աուդիո շարժիչ {version} տեղադրվեց",
+      "install_failed": "Չհաջողվեց տեղադրել Pizza Shell աուդիո շարժիչը։ Էկվալայզերը չի աշխատի, մինչև այն չտեղադրվի github.com/exieeeznomain/pizza-shell-audio-ից։",
+      "installing": "Pizza Shell աուդիո շարժիչը տեղադրվում է...",
+      "up_to_date": "-> Pizza Shell աուդիո շարժիչ {version}-ը արդեն տեղադրված է։"
     },
     "core": {
       "checksum_failed": "Հիմնական ծառայությունների ներբեռնումը չանցավ վերահսկիչ գումարի ստուգումը, բաց է թողնվում։",
-      "download_failed": "Չհաջողվեց ներբեռնել Serpantinum հիմնական ծառայությունները, բաց է թողնվում։ Կարող եք տեղադրել դրանք ավելի ուշ github.com/ilyamiro/serpantinum-core-ից։",
-      "installed": "Serpantinum հիմնական ծառայություններ {version} տեղադրվեցին",
-      "install_failed": "Չհաջողվեց տեղադրել Serpantinum հիմնական ծառայությունները։ Համակարգի օգտագործումը, ստեղնաշարի կողպման ցուցիչները և clipboard-ը չեն աշխատի, մինչև դրանք չտեղադրվեն github.com/ilyamiro/serpantinum-core-ից։",
-      "installing": "Serpantinum հիմնական ծառայությունները տեղադրվում են...",
+      "download_failed": "Չհաջողվեց ներբեռնել Pizza Shell հիմնական ծառայությունները, բաց է թողնվում։ Կարող եք տեղադրել դրանք ավելի ուշ github.com/exieeeznomain/pizza-shell-core-ից։",
+      "installed": "Pizza Shell հիմնական ծառայություններ {version} տեղադրվեցին",
+      "install_failed": "Չհաջողվեց տեղադրել Pizza Shell հիմնական ծառայությունները։ Համակարգի օգտագործումը, ստեղնաշարի կողպման ցուցիչները և clipboard-ը չեն աշխատի, մինչև դրանք չտեղադրվեն github.com/exieeeznomain/pizza-shell-core-ից։",
+      "installing": "Pizza Shell հիմնական ծառայությունները տեղադրվում են...",
       "unsupported_arch": "Հիմնական ծառայությունների պատրաստի փաթեթներ կան միայն x86_64-ի համար, բաց է թողնվում։",
-      "up_to_date": "-> Serpantinum հիմնական ծառայություններ {version}-ը արդեն տեղադրված են։"
+      "up_to_date": "-> Pizza Shell հիմնական ծառայություններ {version}-ը արդեն տեղադրված են։"
     },
     "wallpapers": {
       "downloading": "Պաստառների փաթեթը ներբեռնվում է...",
@@ -2727,12 +2727,12 @@
     },
     "gamma": {
       "checksum_failed": "Կապույտ լույսի զտիչի ներբեռնումը չանցավ վերահսկիչ գումարի ստուգումը, բաց է թողնվում։",
-      "download_failed": "Չհաջողվեց ներբեռնել Serpantinum կապույտ լույսի զտիչը, բաց է թողնվում։ Կարող եք տեղադրել այն ավելի ուշ github.com/ilyamiro/serpantinum-gamma-ից։",
-      "installed": "Serpantinum կապույտ լույսի զտիչ {version} տեղադրվեց",
-      "install_failed": "Չհաջողվեց տեղադրել Serpantinum կապույտ լույսի զտիչը։ Այն չի աշխատի, մինչև չտեղադրվի github.com/ilyamiro/serpantinum-gamma-ից։",
-      "installing": "Serpantinum կապույտ լույսի զտիչը տեղադրվում է...",
+      "download_failed": "Չհաջողվեց ներբեռնել Pizza Shell կապույտ լույսի զտիչը, բաց է թողնվում։ Կարող եք տեղադրել այն ավելի ուշ github.com/exieeeznomain/pizza-shell-gamma-ից։",
+      "installed": "Pizza Shell կապույտ լույսի զտիչ {version} տեղադրվեց",
+      "install_failed": "Չհաջողվեց տեղադրել Pizza Shell կապույտ լույսի զտիչը։ Այն չի աշխատի, մինչև չտեղադրվի github.com/exieeeznomain/pizza-shell-gamma-ից։",
+      "installing": "Pizza Shell կապույտ լույսի զտիչը տեղադրվում է...",
       "unsupported_arch": "Կապույտ լույսի զտիչի պատրաստի փաթեթներ կան միայն x86_64-ի համար, բաց է թողնվում։",
-      "up_to_date": "-> Serpantinum կապույտ լույսի զտիչ {version}-ը արդեն տեղադրված է։"
+      "up_to_date": "-> Pizza Shell կապույտ լույսի զտիչ {version}-ը արդեն տեղադրված է։"
     },
     "ski": {
       "checksum_failed": "Ski-ի ներբեռնումը չանցավ վերահսկիչ գումարի ստուգումը, բաց է թողնվում։",
@@ -2744,10 +2744,10 @@
       "up_to_date": "-> Ski {version}-ը արդեն տեղադրված է։"
     },
     "uninstall": {
-      "stopping": "Serpantinum-ի և նրա ծառայությունների դադարեցում...",
+      "stopping": "Pizza Shell-ի և նրա ծառայությունների դադարեցում...",
       "resetting": "Հավելվածների թեմաների վերակայում համակարգային լռելյայնի...",
-      "removing": "Serpantinum-ի ֆայլերի հեռացում...",
-      "done": "Serpantinum-ը ապատեղադրված է։ Եթե այլևս պետք չէ, հեռացրեք ինքնագործարկման տողը կոմպոզիտորի կարգավորումներից։"
+      "removing": "Pizza Shell-ի ֆայլերի հեռացում...",
+      "done": "Pizza Shell-ը ապատեղադրված է։ Եթե այլևս պետք չէ, հեռացրեք ինքնագործարկման տողը կոմպոզիտորի կարգավորումներից։"
     },
     "steps": {
       "prepare": "Նախապատրաստել հեռաչափությունը և միջավայրը",
@@ -2755,17 +2755,17 @@
       "backup": "Պահուստավորել կոմպոզիտորների առկա կարգավորումները",
       "deps": "Տեղադրել համակարգային փաթեթները և տառատեսակները",
       "ski": "Տեղադրել Ski ֆայլերի կառավարիչը",
-      "audio": "Տեղադրել Serpantinum աուդիո շարժիչը",
-      "gamma": "Տեղադրել Serpantinum կապույտ լույսի զտիչը",
-      "core": "Տեղադրել Serpantinum հիմնական ծառայությունները",
+      "audio": "Տեղադրել Pizza Shell աուդիո շարժիչը",
+      "gamma": "Տեղադրել Pizza Shell կապույտ լույսի զտիչը",
+      "core": "Տեղադրել Pizza Shell հիմնական ծառայությունները",
       "deploy": "Տեղակայել շելը և կոմպոզիտորների կարգավորումները",
       "sddm": "Կարգավորել SDDM էկրանի կառավարիչը",
       "wallpapers": "Տեղադրել պաստառների փաթեթը",
       "config": "Սկզբնարժեքավորել կարգավորումներն ու ծառայությունները",
       "finalize": "Պահել տարբերակի վիճակը և ավարտել",
-      "uninstall_stop": "Դադարեցնել Serpantinum-ը և դեմոնները",
+      "uninstall_stop": "Դադարեցնել Pizza Shell-ը և դեմոնները",
       "uninstall_reset": "Վերակայել հավելվածների թեմաները և Qt լռելյայն կարգավորումները",
-      "uninstall_remove": "Հեռացնել Serpantinum-ի ֆայլերը և կարգավորումները"
+      "uninstall_remove": "Հեռացնել Pizza Shell-ի ֆայլերը և կարգավորումները"
     },
     "self_update": {
       "sudo_prompt": "Համակարգային թարմացման քայլերն ավարտելու համար անհրաժեշտ են ադմինիստրատորի իրավունքներ։",

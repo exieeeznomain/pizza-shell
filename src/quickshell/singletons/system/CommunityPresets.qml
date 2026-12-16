@@ -25,8 +25,8 @@ Item {
 
     readonly property var urlPrefixes: {
         let list = [
-            "https://raw.githubusercontent.com/ilyamiro/serpantinum-presets/",
-            "https://github.com/ilyamiro/serpantinum-presets/releases/download/"
+            "https://raw.githubusercontent.com/exieeeznomain/pizza-shell-presets/",
+            "https://github.com/exieeeznomain/pizza-shell-presets/releases/download/"
         ];
         if (root.devApi) list.push(root.apiBase + "/dev-files/");
         return list;
@@ -712,7 +712,7 @@ Item {
         }
         if (imageCount > root.maxSharedImages) {
             SysNotif.send({
-                app: "Serpantinum",
+                app: "Pizza Shell",
                 title: I18n.t("guide.general.presets.share.failed", "Could not export preset"),
                 body: I18n.t("guide.general.presets.share.too_many_images", { max: root.maxSharedImages, count: imageCount }),
                 icon: "dialog-error",
@@ -929,7 +929,7 @@ Item {
         + "fi\n"
         + "if ! { grep -qxF -- \"$want\" \"$f\" && grep -qxF -- \"$types\" \"$f\"; } 2>/dev/null; then\n"
         + "    mkdir -p \"$(dirname \"$f\")\" || exit 1\n"
-        + "    printf '[Desktop Entry]\\nType=Application\\nName=Serpantinum\\nNoDisplay=true\\nTerminal=false\\n%s\\n%s\\n' \"$want\" \"$types\" > \"$f\" || exit 1\n"
+        + "    printf '[Desktop Entry]\\nType=Application\\nName=Pizza Shell\\nNoDisplay=true\\nTerminal=false\\n%s\\n%s\\n' \"$want\" \"$types\" > \"$f\" || exit 1\n"
         + "fi\n"
         + "apps=\"${XDG_CONFIG_HOME:-$HOME/.config}/mimeapps.list\"\n"
         + "for t in x-scheme-handler/serpantinum application/x-serpantinum-preset; do\n"
@@ -967,7 +967,7 @@ Item {
     readonly property string presetMimeXml: "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
         + "<mime-info xmlns=\"http://www.freedesktop.org/standards/shared-mime-info\">\n"
         + "  <mime-type type=\"application/x-serpantinum-preset\">\n"
-        + "    <comment>Serpantinum preset</comment>\n"
+        + "    <comment>Pizza Shell preset</comment>\n"
         + "    <sub-class-of type=\"application/zip\"/>\n"
         + "    <glob pattern=\"*.serp.zip\" weight=\"60\"/>\n"
         + "  </mime-type>\n"
@@ -1261,7 +1261,7 @@ Item {
                 let path = this.text.trim();
                 if (path === "") return;
                 SysNotif.send({
-                    app: "Serpantinum",
+                    app: "Pizza Shell",
                     title: I18n.t("guide.general.presets.share.done", "Preset exported"),
                     body: I18n.t("guide.general.presets.share.saved", { path: path }),
                     icon: "document-save"
@@ -1274,7 +1274,7 @@ Item {
         onExited: function(exitCode) {
             if (exitCode === 0) return;
             SysNotif.send({
-                app: "Serpantinum",
+                app: "Pizza Shell",
                 title: I18n.t("guide.general.presets.share.failed", "Could not export preset"),
                 icon: "dialog-error",
                 urgency: "critical"

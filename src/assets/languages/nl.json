@@ -1,7 +1,7 @@
 {
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "Laden...",
       "unknown": "Onbekend",
       "version_by": "v{version} • door {author}",
@@ -20,7 +20,7 @@
         "uptime": "Uptime",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "Welkom",
@@ -181,14 +181,14 @@
         },
         "update": {
           "title": "Updatemeldingen",
-          "desc": "Kies het uiterlijk van Serpantinum-updatemeldingen"
+          "desc": "Kies het uiterlijk van Pizza Shell-updatemeldingen"
         },
         "preview_weather_summary": "Binnenkort zware regen",
         "preview_weather_body": "Regen begint over ongeveer 20 minuten",
         "preview_battery_summary": "Batterij bijna leeg",
         "preview_battery_body": "15% resterend",
         "preview_update_summary": "Update beschikbaar",
-        "preview_update_body": "Een nieuwe versie van Serpantinum staat klaar",
+        "preview_update_body": "Een nieuwe versie van Pizza Shell staat klaar",
         "tab": {
           "default": "Gewoon",
           "screenshot": "Schermafbeelding",
@@ -1158,13 +1158,13 @@
           "failed": "Kon de configuratie niet bijwerken: {line}"
         },
         "hint": {
-          "select_in_app": "Kies het thema Serpantinum in de instellingen van de app",
+          "select_in_app": "Kies het thema Pizza Shell in de instellingen van de app",
           "restart": "Start open vensters opnieuw om de nieuwe kleuren te zien",
           "neovim": "Voer :colorscheme serpantinum uit om het te gebruiken",
           "helix": "Voer :config-reload uit in open editors om de nieuwe kleuren te zien",
           "fastfetch": "Voer fastfetch -c serpantinum uit om het te gebruiken",
-          "spicetify": "Voer spicetify config current_theme Serpantinum uit en daarna spicetify apply",
-          "discord": "Schakel Serpantinum in bij de thema-instellingen van de client",
+          "spicetify": "Voer spicetify config current_theme Pizza Shell uit en daarna spicetify apply",
+          "discord": "Schakel Pizza Shell in bij de thema-instellingen van de client",
           "emacs": "Voer M-x load-theme serpantinum uit om het te gebruiken",
           "steam": "Installeer Material-Theme met Millennium en kies daarna Matugen in de kleurinstellingen",
           "heroic": "Stel het pad voor eigen thema's in Heroic in op de themamap en kies daarna serpantinum",
@@ -1636,9 +1636,9 @@
       "app_name": "Bijwerken",
       "update_available_title": "Update beschikbaar",
       "failed_title": "Update mislukt",
-      "available_body": "Serpantinum {version} is beschikbaar. Voer serpantinum update uit om het te installeren.",
-      "ready_body": "Serpantinum {version} is klaar. Herstart om bij te werken.",
-      "needs_system_body": "Serpantinum {version} heeft uw wachtwoord nodig om de installatie af te ronden.",
+      "available_body": "Pizza Shell {version} is beschikbaar. Voer serpantinum update uit om het te installeren.",
+      "ready_body": "Pizza Shell {version} is klaar. Herstart om bij te werken.",
+      "needs_system_body": "Pizza Shell {version} heeft uw wachtwoord nodig om de installatie af te ronden.",
       "action_restart": "Nu herstarten",
       "action_update": "Bijwerken",
       "action_details": "Details tonen"
@@ -1659,7 +1659,7 @@
       "failed_title": "Update mislukt",
       "failed_generic": "Kan de update niet voltooien.",
       "needs_installer": "Voer de installer eenmalig uit om automatische updates in te schakelen.",
-      "rolled_back": "Versie {version} startte niet, dus Serpantinum is teruggekeerd naar {old}.",
+      "rolled_back": "Versie {version} startte niet, dus Pizza Shell is teruggekeerd naar {old}.",
       "external_nix": "Versie {version} is beschikbaar. Werk uw flake-input bij.",
       "external_package": "Versie {version} is beschikbaar. Werk bij via uw pakketbeheerder.",
       "changelog": "Wijzigingen",
@@ -1668,7 +1668,7 @@
       "retry": "Opnieuw proberen",
       "show_log": "Logboek tonen",
       "dismiss": "Sluiten",
-      "broken_links": "Sommige Serpantinum-opdrachten verwijzen nog naar een oude versie. Klik op Herstellen om dit op te lossen.",
+      "broken_links": "Sommige Pizza Shell-opdrachten verwijzen nog naar een oude versie. Klik op Herstellen om dit op te lossen.",
       "repair": "Herstellen"
     },
     "reasons": {
@@ -2071,7 +2071,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "Gemaakt door @{author}",
     "welcome": "Welkom",
     "tagline": "Een desktopshell gebouwd voor",
@@ -2210,7 +2210,7 @@
     },
     "guide": {
       "name": "Instellingen",
-      "desc": "Serpantinum-instellingen"
+      "desc": "Pizza Shell-instellingen"
     },
     "calendar": {
       "name": "Kalender & klok",
@@ -2389,8 +2389,8 @@
     "version_desc": "Versie-informatie weergeven en afsluiten",
     "help_desc": "Dit helpbericht weergeven en afsluiten",
     "examples": "Voorbeelden:",
-    "daemon_stopped": "Serpantinum-daemon gestopt.",
-    "daemon_restarted": "Serpantinum-daemon opnieuw gestart.",
+    "daemon_stopped": "Pizza Shell-daemon gestopt.",
+    "daemon_restarted": "Pizza Shell-daemon opnieuw gestart.",
     "starting_daemon": "Daemon niet actief. serpantinumd wordt op de achtergrond gestart...",
     "error_missing_qml": "Fout: ontbrekend doel om te starten.",
     "launch_usage": "Gebruik: serpantinum launch <start> [argumenten...]",
@@ -2441,7 +2441,7 @@
     "config_desc": "Instellingen lezen en wijzigen (get, set, dump, path, edit)",
     "error_unknown_language": "Fout: onbekende taal '{CODE}'.",
     "update_available": "Update beschikbaar: {LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum is up-to-date ({VERSION}).",
+    "up_to_date": "Pizza Shell is up-to-date ({VERSION}).",
     "state_on": "aan",
     "state_off": "uit",
     "error_unknown_theme": "Fout: onbekend thema '{NAME}'.",
@@ -2452,32 +2452,32 @@
     "trigger_desc": "Een eenmalige actie uitvoeren (idle, notifications, theme, firstlaunch)",
     "settings_desc": "Instellingenvenster openen (optioneel op een bepaald tabblad)",
     "error_unknown_app": "Fout: onbekende app '{ID}'.",
-    "update_desc": "Serpantinum-updates controleren, downloaden, toepassen of terugdraaien",
+    "update_desc": "Pizza Shell-updates controleren, downloaden, toepassen of terugdraaien",
     "update": {
       "help_usage": "Gebruik: serpantinum update [check|status|rollback] [opties]",
-      "help_desc": "Serpantinum-updates controleren, downloaden, toepassen of terugdraaien.",
+      "help_desc": "Pizza Shell-updates controleren, downloaden, toepassen of terugdraaien.",
       "help_cmd_update": "Controleren, downloaden, systeemstappen uitvoeren indien nodig en herstarten",
       "help_cmd_check": "Controleren op beschikbare updates zonder te downloaden",
       "help_cmd_status": "Huidige updatestatus tonen",
       "help_cmd_rollback": "Terugkeren naar de vorige geïnstalleerde versie",
-      "external_nix": "Serpantinum wordt beheerd door Nix. Werk uw flake-input bij.",
-      "external_package": "Serpantinum wordt beheerd door uw pakketbeheerder. Werk het daar bij.",
-      "external_dev": "Serpantinum draait vanuit een ontwikkelmap. Gebruik git pull.",
+      "external_nix": "Pizza Shell wordt beheerd door Nix. Werk uw flake-input bij.",
+      "external_package": "Pizza Shell wordt beheerd door uw pakketbeheerder. Werk het daar bij.",
+      "external_dev": "Pizza Shell draait vanuit een ontwikkelmap. Gebruik git pull.",
       "needs_installer": "Deze installatie heeft de installer nodig om over te stappen op zelfupdates. Voer uit: {cmd}",
       "checking": "Controleren op updates...",
       "check_failed": "Updatecontrole mislukt: {error}",
-      "up_to_date": "Serpantinum {version} is al up-to-date.",
+      "up_to_date": "Pizza Shell {version} is al up-to-date.",
       "available_simple": "Update beschikbaar: {current} -> {version}",
       "available_system": "Update beschikbaar: {current} -> {version} (vereist systeemstappen: {reasons})",
-      "downloading": "Serpantinum {version} downloaden...",
+      "downloading": "Pizza Shell {version} downloaden...",
       "busy": "Er is al een andere update bezig.",
       "stage_failed": "Downloaden van update mislukt: {error}",
-      "running_system_steps": "Systeemstappen uitvoeren voor Serpantinum {version}...",
+      "running_system_steps": "Systeemstappen uitvoeren voor Pizza Shell {version}...",
       "system_failed": "Systeemstappen mislukt: {error}",
       "cancelled": "Update geannuleerd.",
-      "ready": "Serpantinum {version} is klaar.",
+      "ready": "Pizza Shell {version} is klaar.",
       "restart_prompt": "Shell nu herstarten om de update te voltooien? [Y/n]",
-      "restarting": "Serpantinum herstarten...",
+      "restarting": "Pizza Shell herstarten...",
       "next_login": "Update klaar. Deze wordt toegepast bij de volgende aanmelding.",
       "no_previous": "Geen vorige versie beschikbaar om terug te draaien.",
       "rolled_back": "Teruggedraaid van {old} naar {new}.",
@@ -2488,19 +2488,19 @@
       "status_tier": "Niveau: {tier}",
       "status_error": "Fout: {code} ({message})",
       "status_log": "Logboek: {path}",
-      "repairing_links": "Opdrachtkoppelingen van Serpantinum worden hersteld. Mogelijk zijn beheerdersrechten nodig.",
+      "repairing_links": "Opdrachtkoppelingen van Pizza Shell worden hersteld. Mogelijk zijn beheerdersrechten nodig.",
       "links_repaired": "Opdrachtkoppelingen hersteld.",
       "repair_failed": "Kan de opdrachtkoppelingen niet herstellen.",
-      "requirements_missing": "Serpantinum {version} heeft nog systeemonderdelen nodig die niet zijn geïnstalleerd. Bekijk de waarschuwingen hierboven en voer serpantinum update opnieuw uit."
+      "requirements_missing": "Pizza Shell {version} heeft nog systeemonderdelen nodig die niet zijn geïnstalleerd. Bekijk de waarschuwingen hierboven en voer serpantinum update opnieuw uit."
     }
   },
   "daemon": {
     "already_running": "Daemon draait al. Afsluiten...",
-    "shutting_down": "Serpantinum-daemon afsluiten...",
-    "launching": "Serpantinum-daemon starten...",
+    "shutting_down": "Pizza Shell-daemon afsluiten...",
+    "launching": "Pizza Shell-daemon starten...",
     "cli": {
       "usage": "Gebruik: serpantinumd <opdracht> [opties...]",
-      "description": "Achtergrondservice-daemon voor Serpantinum-desktopshell.",
+      "description": "Achtergrondservice-daemon voor Pizza Shell-desktopshell.",
       "commands": "Opdrachten:",
       "cmd_start": "De daemonservice starten en achtergrondwerkers lanceren",
       "cmd_stop": "De actieve daemonservice stoppen",
@@ -2510,15 +2510,15 @@
       "opt_vulkan": "Shell renderen met Vulkan in plaats van OpenGL",
       "opt_version": "Versie-informatie weergeven en afsluiten",
       "opt_help": "Dit helpbericht weergeven en afsluiten",
-      "stopped": "Serpantinum-daemon gestopt.",
-      "status_running": "Serpantinum-daemon is actief (PID: {PID}).",
-      "status_stopped": "Serpantinum-daemon is niet actief.",
+      "stopped": "Pizza Shell-daemon gestopt.",
+      "status_running": "Pizza Shell-daemon is actief (PID: {PID}).",
+      "status_stopped": "Pizza Shell-daemon is niet actief.",
       "unknown_arg": "Onbekend argument: {ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects is nog ingeschakeld",
-      "body": "Serpantinum heeft nu een eigen audio-engine en EasyEffects kan daarmee storen. Gebruikte u EasyEffects alleen voor Serpantinum, zorg dan dat het niet meer bij het aanmelden start."
+      "body": "Pizza Shell heeft nu een eigen audio-engine en EasyEffects kan daarmee storen. Gebruikte u EasyEffects alleen voor Pizza Shell, zorg dan dat het niet meer bij het aanmelden start."
     }
   },
   "installer": {
@@ -2531,7 +2531,7 @@
     },
     "os": {
       "error_root": "Fout: Voer dit script niet rechtstreeks uit met root/sudo. Voer uit als normale gebruiker.",
-      "error_unsupported": "Niet-ondersteund besturingssysteem ({os}). Serpantinum ondersteunt Arch Linux, Fedora, Void Linux, Gentoo en hun derivaten.",
+      "error_unsupported": "Niet-ondersteund besturingssysteem ({os}). Pizza Shell ondersteunt Arch Linux, Fedora, Void Linux, Gentoo en hun derivaten.",
       "error_not_found": "Kan besturingssysteem niet detecteren. /etc/os-release niet gevonden.",
       "unknown_cpu": "Onbekende CPU",
       "unknown_gpu": "Onbekend / virtuele machine",
@@ -2578,16 +2578,16 @@
       "menu_install": "Installeren",
       "menu_exit": "Afsluiten",
       "menu_uninstall": "Verwijderen",
-      "uninstall_title": "Weet je zeker dat je Serpantinum wilt verwijderen?",
-      "uninstall_removes": "Dit verwijdert de shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, het SDDM-thema en je Serpantinum-instellingen, -status en -cache, en zet thema-apps, Qt en SDDM terug naar de systeemstandaard.",
+      "uninstall_title": "Weet je zeker dat je Pizza Shell wilt verwijderen?",
+      "uninstall_removes": "Dit verwijdert de shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, het SDDM-thema en je Pizza Shell-instellingen, -status en -cache, en zet thema-apps, Qt en SDDM terug naar de systeemstandaard.",
       "uninstall_keeps": "Ski, compositors, compositorconfiguraties, achtergronden en systeempakketten blijven onaangetast.",
       "uninstall_cancel": "Nee, terug",
-      "uninstall_confirm": "Ja, Serpantinum verwijderen",
+      "uninstall_confirm": "Ja, Pizza Shell verwijderen",
       "error_no_compositor": "U moet ten minste één ondersteunde compositor kiezen voordat u doorgaat.",
       "tagline": "Een desktopshell gebouwd voor jou",
       "support_creator": "Steun de maker:",
       "buy_coffee": "Als u van dit project geniet, overweeg dan een kopje koffie voor mij te kopen!",
-      "installed_success": "✔ Serpantinum {ver} ({commit}) succesvol geïnstalleerd.",
+      "installed_success": "✔ Pizza Shell {ver} ({commit}) succesvol geïnstalleerd.",
       "failed_packages": "De volgende pakketten hebben fouten ondervonden tijdens de installatie:",
       "restart_prompt": "Herstart uw compositor of voer 'serpantinumd start' uit om te beginnen.",
       "ask_reboot": "Wilt u opnieuw opstarten? [j/n] ",
@@ -2636,10 +2636,10 @@
       "hint_filter": "Filteren",
       "hint_toggle_log": "Logboek tonen/verbergen",
       "hint_scroll": "Scrollen",
-      "progress_installing": "Serpantinum installeren",
-      "progress_updating": "Serpantinum bijwerken",
-      "progress_reinstalling": "Serpantinum opnieuw installeren",
-      "progress_uninstalling": "Serpantinum verwijderen",
+      "progress_installing": "Pizza Shell installeren",
+      "progress_updating": "Pizza Shell bijwerken",
+      "progress_reinstalling": "Pizza Shell opnieuw installeren",
+      "progress_uninstalling": "Pizza Shell verwijderen",
       "progress_step_of": "Stap {current} van {total}",
       "progress_steps_title": "Installatiestappen",
       "progress_output_title": "Live-uitvoer",
@@ -2678,17 +2678,17 @@
       "backup": "Back-up maken van bestaande compositorconfiguraties",
       "deps": "Systeempakketten en lettertypen installeren",
       "ski": "Bestandsbeheerder Ski installeren",
-      "audio": "Serpantinum-audio-engine installeren",
-      "gamma": "Serpantinum-blauwlichtfilter installeren",
-      "core": "Serpantinum-kernservices installeren",
+      "audio": "Pizza Shell-audio-engine installeren",
+      "gamma": "Pizza Shell-blauwlichtfilter installeren",
+      "core": "Pizza Shell-kernservices installeren",
       "deploy": "Shell- en compositorconfiguraties uitrollen",
       "sddm": "SDDM-inlogbeheerder configureren",
       "wallpapers": "Achtergrondpakket installeren",
       "config": "Instellingen en services initialiseren",
       "finalize": "Versiestatus opslaan en afronden",
-      "uninstall_stop": "Serpantinum en daemons stoppen",
+      "uninstall_stop": "Pizza Shell en daemons stoppen",
       "uninstall_reset": "App-thema's en Qt-standaardinstellingen herstellen",
-      "uninstall_remove": "Serpantinum-bestanden en -configuraties verwijderen"
+      "uninstall_remove": "Pizza Shell-bestanden en -configuraties verwijderen"
     },
     "deps": {
       "syncing": "Systeempakketten synchroniseren en bijwerken (pacman -syyu)...",
@@ -2720,20 +2720,20 @@
     "audio": {
       "building": "Geen vooraf gebouwde audio-engine voor dit systeem, wordt gebouwd vanuit de broncode...",
       "checksum_failed": "De download van de audio-engine is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon de Serpantinum-audio-engine niet downloaden, wordt overgeslagen. Je kunt hem later installeren via github.com/ilyamiro/serpantinum-audio.",
-      "installed": "Serpantinum-audio-engine {version} geïnstalleerd",
-      "install_failed": "Installeren van de Serpantinum-audio-engine mislukt. De equalizer werkt pas als hij is geïnstalleerd via github.com/ilyamiro/serpantinum-audio.",
-      "installing": "Serpantinum-audio-engine wordt geïnstalleerd...",
-      "up_to_date": "-> Serpantinum-audio-engine {version} is al geïnstalleerd."
+      "download_failed": "Kon de Pizza Shell-audio-engine niet downloaden, wordt overgeslagen. Je kunt hem later installeren via github.com/exieeeznomain/pizza-shell-audio.",
+      "installed": "Pizza Shell-audio-engine {version} geïnstalleerd",
+      "install_failed": "Installeren van de Pizza Shell-audio-engine mislukt. De equalizer werkt pas als hij is geïnstalleerd via github.com/exieeeznomain/pizza-shell-audio.",
+      "installing": "Pizza Shell-audio-engine wordt geïnstalleerd...",
+      "up_to_date": "-> Pizza Shell-audio-engine {version} is al geïnstalleerd."
     },
     "core": {
       "checksum_failed": "De download van de kernservices is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon de Serpantinum-kernservices niet downloaden, wordt overgeslagen. Je kunt ze later installeren via github.com/ilyamiro/serpantinum-core.",
-      "installed": "Serpantinum-kernservices {version} geïnstalleerd",
-      "install_failed": "Installeren van de Serpantinum-kernservices mislukt. Systeemgebruik, toetsenbordvergrendelingsindicatoren en het klembord werken pas als ze zijn geïnstalleerd via github.com/ilyamiro/serpantinum-core.",
-      "installing": "Serpantinum-kernservices worden geïnstalleerd...",
+      "download_failed": "Kon de Pizza Shell-kernservices niet downloaden, wordt overgeslagen. Je kunt ze later installeren via github.com/exieeeznomain/pizza-shell-core.",
+      "installed": "Pizza Shell-kernservices {version} geïnstalleerd",
+      "install_failed": "Installeren van de Pizza Shell-kernservices mislukt. Systeemgebruik, toetsenbordvergrendelingsindicatoren en het klembord werken pas als ze zijn geïnstalleerd via github.com/exieeeznomain/pizza-shell-core.",
+      "installing": "Pizza Shell-kernservices worden geïnstalleerd...",
       "unsupported_arch": "Vooraf gebouwde pakketten van de kernservices bestaan alleen voor x86_64, wordt overgeslagen.",
-      "up_to_date": "-> Serpantinum-kernservices {version} zijn al geïnstalleerd."
+      "up_to_date": "-> Pizza Shell-kernservices {version} zijn al geïnstalleerd."
     },
     "wallpapers": {
       "downloading": "Achtergrondpakket downloaden...",
@@ -2745,12 +2745,12 @@
     },
     "gamma": {
       "checksum_failed": "De download van het blauwlichtfilter is niet door de checksumcontrole gekomen, wordt overgeslagen.",
-      "download_failed": "Kon het Serpantinum-blauwlichtfilter niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/ilyamiro/serpantinum-gamma.",
-      "installed": "Serpantinum-blauwlichtfilter {version} geïnstalleerd",
-      "install_failed": "Installeren van het Serpantinum-blauwlichtfilter mislukt. Het werkt pas als het is geïnstalleerd via github.com/ilyamiro/serpantinum-gamma.",
-      "installing": "Serpantinum-blauwlichtfilter wordt geïnstalleerd...",
+      "download_failed": "Kon het Pizza Shell-blauwlichtfilter niet downloaden, wordt overgeslagen. Je kunt het later installeren via github.com/exieeeznomain/pizza-shell-gamma.",
+      "installed": "Pizza Shell-blauwlichtfilter {version} geïnstalleerd",
+      "install_failed": "Installeren van het Pizza Shell-blauwlichtfilter mislukt. Het werkt pas als het is geïnstalleerd via github.com/exieeeznomain/pizza-shell-gamma.",
+      "installing": "Pizza Shell-blauwlichtfilter wordt geïnstalleerd...",
       "unsupported_arch": "Vooraf gebouwde pakketten van het blauwlichtfilter bestaan alleen voor x86_64, wordt overgeslagen.",
-      "up_to_date": "-> Serpantinum-blauwlichtfilter {version} is al geïnstalleerd."
+      "up_to_date": "-> Pizza Shell-blauwlichtfilter {version} is al geïnstalleerd."
     },
     "ski": {
       "checksum_failed": "De download van Ski is niet door de checksumcontrole gekomen, wordt overgeslagen.",
@@ -2762,10 +2762,10 @@
       "up_to_date": "-> Ski {version} is al geïnstalleerd."
     },
     "uninstall": {
-      "stopping": "Serpantinum en de bijbehorende diensten stoppen...",
+      "stopping": "Pizza Shell en de bijbehorende diensten stoppen...",
       "resetting": "App-thema's terugzetten naar de systeemstandaard...",
-      "removing": "Serpantinum-bestanden verwijderen...",
-      "done": "Serpantinum is verwijderd. Haal de autostartregel uit je compositorconfiguratie als je die niet meer nodig hebt."
+      "removing": "Pizza Shell-bestanden verwijderen...",
+      "done": "Pizza Shell is verwijderd. Haal de autostartregel uit je compositorconfiguratie als je die niet meer nodig hebt."
     },
     "self_update": {
       "sudo_prompt": "Beheerdersrechten zijn vereist om de systeemstappen van de update te voltooien.",

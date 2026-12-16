@@ -388,7 +388,7 @@ GuideTab {
                         Text {
                             Layout.fillWidth: true
                             wrapMode: Text.WordWrap
-                            text: I18n.t("updater.about.rolled_back", { version: Updater.rolledBackFrom, old: Updater.rolledBackTo }) || ("Version " + Updater.rolledBackFrom + " didn't start, so Serpantinum went back to " + Updater.rolledBackTo + ".")
+                            text: I18n.t("updater.about.rolled_back", { version: Updater.rolledBackFrom, old: Updater.rolledBackTo }) || ("Version " + Updater.rolledBackFrom + " didn't start, so Pizza Shell went back to " + Updater.rolledBackTo + ".")
                             font.family: ThemeBackend.sfProFont
                             font.pixelSize: rootObj.s(12)
                             color: ThemeBackend.text

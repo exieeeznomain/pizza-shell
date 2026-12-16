@@ -1,7 +1,7 @@
 {
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "Cargando...",
       "unknown": "Desconocido",
       "version_by": "v{version} • por {author}",
@@ -20,7 +20,7 @@
         "uptime": "Tiempo de actividad",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "Bienvenida",
@@ -181,14 +181,14 @@
         },
         "update": {
           "title": "Notificaciones de actualización",
-          "desc": "Elige el aspecto de los avisos de actualización de Serpantinum"
+          "desc": "Elige el aspecto de los avisos de actualización de Pizza Shell"
         },
         "preview_weather_summary": "Lluvia intensa pronto",
         "preview_weather_body": "La lluvia empieza en unos 20 minutos",
         "preview_battery_summary": "Batería baja",
         "preview_battery_body": "Queda un 15%",
         "preview_update_summary": "Actualización disponible",
-        "preview_update_body": "Una nueva versión de Serpantinum está lista",
+        "preview_update_body": "Una nueva versión de Pizza Shell está lista",
         "tab": {
           "default": "Normales",
           "screenshot": "Captura",
@@ -1158,13 +1158,13 @@
           "failed": "No se pudo actualizar la configuración: {line}"
         },
         "hint": {
-          "select_in_app": "Elige el tema Serpantinum en los ajustes de la aplicación",
+          "select_in_app": "Elige el tema Pizza Shell en los ajustes de la aplicación",
           "restart": "Reinicia las ventanas abiertas para ver los nuevos colores",
           "neovim": "Ejecuta :colorscheme serpantinum para usarlo",
           "helix": "Ejecuta :config-reload en los editores abiertos para ver los nuevos colores",
           "fastfetch": "Ejecuta fastfetch -c serpantinum para usarlo",
-          "spicetify": "Ejecuta spicetify config current_theme Serpantinum y luego spicetify apply",
-          "discord": "Activa Serpantinum en los ajustes de temas del cliente",
+          "spicetify": "Ejecuta spicetify config current_theme Pizza Shell y luego spicetify apply",
+          "discord": "Activa Pizza Shell en los ajustes de temas del cliente",
           "emacs": "Ejecuta M-x load-theme serpantinum para usarlo",
           "steam": "Instala Material-Theme con Millennium y luego elige Matugen en sus ajustes de color",
           "heroic": "Configura la ruta de temas personalizados de Heroic en su carpeta de temas y luego elige serpantinum",
@@ -1637,9 +1637,9 @@
       "app_name": "Actualización",
       "update_available_title": "Actualización disponible",
       "failed_title": "Error al actualizar",
-      "available_body": "Serpantinum {version} está disponible. Ejecuta serpantinum update para instalarlo.",
-      "ready_body": "Serpantinum {version} está listo. Reinicia para actualizar.",
-      "needs_system_body": "Serpantinum {version} necesita tu contraseña para finalizar la instalación.",
+      "available_body": "Pizza Shell {version} está disponible. Ejecuta serpantinum update para instalarlo.",
+      "ready_body": "Pizza Shell {version} está listo. Reinicia para actualizar.",
+      "needs_system_body": "Pizza Shell {version} necesita tu contraseña para finalizar la instalación.",
       "action_restart": "Reiniciar ahora",
       "action_update": "Actualizar",
       "action_details": "Ver detalles"
@@ -1660,7 +1660,7 @@
       "failed_title": "Error al actualizar",
       "failed_generic": "No se pudo completar la actualización.",
       "needs_installer": "Ejecuta el instalador una vez para activar las actualizaciones automáticas.",
-      "rolled_back": "La versión {version} no inició, así que Serpantinum volvió a {old}.",
+      "rolled_back": "La versión {version} no inició, así que Pizza Shell volvió a {old}.",
       "external_nix": "La versión {version} está disponible. Actualiza tu entrada flake para instalarla.",
       "external_package": "La versión {version} está disponible. Actualízala desde tu gestor de paquetes.",
       "changelog": "Registro de cambios",
@@ -1669,7 +1669,7 @@
       "retry": "Reintentar",
       "show_log": "Ver registro",
       "dismiss": "Descartar",
-      "broken_links": "Algunos comandos de Serpantinum aún apuntan a una versión antigua. Haz clic en Reparar para corregirlo.",
+      "broken_links": "Algunos comandos de Pizza Shell aún apuntan a una versión antigua. Haz clic en Reparar para corregirlo.",
       "repair": "Reparar"
     },
     "reasons": {
@@ -2072,7 +2072,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "Hecho por @{author}",
     "welcome": "Bienvenido",
     "tagline": "Un entorno de escritorio creado para",
@@ -2442,7 +2442,7 @@
     "config_desc": "Leer y cambiar la configuración (get, set, dump, path, edit)",
     "error_unknown_language": "Error: idioma desconocido '{CODE}'.",
     "update_available": "Actualización disponible: {LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum está actualizado ({VERSION}).",
+    "up_to_date": "Pizza Shell está actualizado ({VERSION}).",
     "state_on": "activado",
     "state_off": "desactivado",
     "error_unknown_theme": "Error: tema desconocido '{NAME}'.",
@@ -2453,32 +2453,32 @@
     "trigger_desc": "Ejecutar una acción puntual (idle, notifications, theme, firstlaunch)",
     "settings_desc": "Abrir la ventana de ajustes (opcionalmente en una pestaña)",
     "error_unknown_app": "Error: aplicación desconocida '{ID}'.",
-    "update_desc": "Comprobar, descargar, aplicar o revertir actualizaciones de Serpantinum",
+    "update_desc": "Comprobar, descargar, aplicar o revertir actualizaciones de Pizza Shell",
     "update": {
       "help_usage": "Uso: serpantinum update [check|status|rollback] [opciones]",
-      "help_desc": "Comprobar, descargar, aplicar o revertir actualizaciones de Serpantinum.",
+      "help_desc": "Comprobar, descargar, aplicar o revertir actualizaciones de Pizza Shell.",
       "help_cmd_update": "Comprobar, descargar, aplicar pasos del sistema si es necesario y reiniciar",
       "help_cmd_check": "Comprobar actualizaciones disponibles sin descargar",
       "help_cmd_status": "Mostrar el estado actual del actualizador",
       "help_cmd_rollback": "Volver a la versión instalada anterior",
-      "external_nix": "Serpantinum está gestionado por Nix. Actualice su entrada flake.",
-      "external_package": "Serpantinum está gestionado por su gestor de paquetes. Actualícelo desde allí.",
-      "external_dev": "Serpantinum se ejecuta desde un repositorio de desarrollo. Use git pull.",
+      "external_nix": "Pizza Shell está gestionado por Nix. Actualice su entrada flake.",
+      "external_package": "Pizza Shell está gestionado por su gestor de paquetes. Actualícelo desde allí.",
+      "external_dev": "Pizza Shell se ejecuta desde un repositorio de desarrollo. Use git pull.",
       "needs_installer": "Esta instalación necesita el instalador para cambiar al diseño autoactualizable. Ejecute: {cmd}",
       "checking": "Buscando actualizaciones...",
       "check_failed": "Error al buscar actualizaciones: {error}",
-      "up_to_date": "Serpantinum {version} ya está actualizado.",
+      "up_to_date": "Pizza Shell {version} ya está actualizado.",
       "available_simple": "Actualización disponible: {current} -> {version}",
       "available_system": "Actualización disponible: {current} -> {version} (requiere pasos de administrador: {reasons})",
-      "downloading": "Descargando Serpantinum {version}...",
+      "downloading": "Descargando Pizza Shell {version}...",
       "busy": "Ya hay otra actualización en curso.",
       "stage_failed": "Error al descargar la actualización: {error}",
-      "running_system_steps": "Ejecutando pasos del sistema para Serpantinum {version}...",
+      "running_system_steps": "Ejecutando pasos del sistema para Pizza Shell {version}...",
       "system_failed": "Error en los pasos del sistema: {error}",
       "cancelled": "Actualización cancelada.",
-      "ready": "Serpantinum {version} está listo.",
+      "ready": "Pizza Shell {version} está listo.",
       "restart_prompt": "¿Reiniciar el entorno ahora para terminar la actualización? [Y/n]",
-      "restarting": "Reiniciando Serpantinum...",
+      "restarting": "Reiniciando Pizza Shell...",
       "next_login": "Actualización lista. Se aplicará en el próximo inicio de sesión.",
       "no_previous": "No hay una versión anterior disponible para revertir.",
       "rolled_back": "Revertido de {old} a {new}.",
@@ -2489,10 +2489,10 @@
       "status_tier": "Nivel: {tier}",
       "status_error": "Error: {code} ({message})",
       "status_log": "Registro: {path}",
-      "repairing_links": "Reparando los enlaces de comandos de Serpantinum. Puede que se necesite permiso de administrador.",
+      "repairing_links": "Reparando los enlaces de comandos de Pizza Shell. Puede que se necesite permiso de administrador.",
       "links_repaired": "Enlaces de comandos reparados.",
       "repair_failed": "No se pudieron reparar los enlaces de comandos.",
-      "requirements_missing": "Serpantinum {version} aún necesita componentes del sistema que no se instalaron. Revisa las advertencias de arriba y vuelve a ejecutar serpantinum update."
+      "requirements_missing": "Pizza Shell {version} aún necesita componentes del sistema que no se instalaron. Revisa las advertencias de arriba y vuelve a ejecutar serpantinum update."
     }
   },
   "daemon": {
@@ -2516,10 +2516,10 @@
       "status_stopped": "El demonio de serpantinum no está en ejecución.",
       "unknown_arg": "Argumento desconocido: {ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects sigue activado",
-      "body": "Serpantinum ahora tiene su propio motor de audio y EasyEffects puede interferir con él. Si solo usabas EasyEffects para Serpantinum, evita que se inicie al iniciar sesión."
+      "body": "Pizza Shell ahora tiene su propio motor de audio y EasyEffects puede interferir con él. Si solo usabas EasyEffects para Pizza Shell, evita que se inicie al iniciar sesión."
     }
   },
   "installer": {
@@ -2532,7 +2532,7 @@
     },
     "os": {
       "error_root": "Error: No ejecutes este script directamente con root/sudo. Ejecútalo como usuario normal.",
-      "error_unsupported": "SO no compatible ({os}). Serpantinum es compatible con Arch Linux, Fedora, Void Linux, Gentoo y sus derivados.",
+      "error_unsupported": "SO no compatible ({os}). Pizza Shell es compatible con Arch Linux, Fedora, Void Linux, Gentoo y sus derivados.",
       "error_not_found": "No se puede detectar el SO. /etc/os-release no encontrado.",
       "unknown_cpu": "CPU desconocida",
       "unknown_gpu": "Desconocida / máquina virtual",
@@ -2579,16 +2579,16 @@
       "menu_install": "Instalar",
       "menu_exit": "Salir",
       "menu_uninstall": "Desinstalar",
-      "uninstall_title": "¿Seguro que quieres desinstalar Serpantinum?",
-      "uninstall_removes": "Se eliminarán el shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, el tema de SDDM y la configuración, el estado y la caché de Serpantinum, y las apps tematizadas, Qt y SDDM volverán a los valores predeterminados del sistema.",
+      "uninstall_title": "¿Seguro que quieres desinstalar Pizza Shell?",
+      "uninstall_removes": "Se eliminarán el shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, el tema de SDDM y la configuración, el estado y la caché de Pizza Shell, y las apps tematizadas, Qt y SDDM volverán a los valores predeterminados del sistema.",
       "uninstall_keeps": "Ski, los compositores, sus configuraciones, los fondos de pantalla y los paquetes del sistema no se tocarán.",
       "uninstall_cancel": "No, volver",
-      "uninstall_confirm": "Sí, desinstalar Serpantinum",
+      "uninstall_confirm": "Sí, desinstalar Pizza Shell",
       "error_no_compositor": "Debes elegir al menos un compositor compatible antes de continuar.",
       "tagline": "Un entorno de escritorio creado para ti",
       "support_creator": "Apoya al creador:",
       "buy_coffee": "Si disfrutas este proyecto, ¡invítame a un café!",
-      "installed_success": "✔ Serpantinum {ver} ({commit}) instalado con éxito.",
+      "installed_success": "✔ Pizza Shell {ver} ({commit}) instalado con éxito.",
       "failed_packages": "Los siguientes paquetes encontraron errores durante la instalación:",
       "restart_prompt": "Reinicia tu compositor o ejecuta 'serpantinumd start' para comenzar.",
       "ask_reboot": "¿Deseas reiniciar? [y/n] ",
@@ -2637,10 +2637,10 @@
       "hint_filter": "Filtrar",
       "hint_toggle_log": "Mostrar/ocultar registro",
       "hint_scroll": "Desplazar",
-      "progress_installing": "Instalando Serpantinum",
-      "progress_updating": "Actualizando Serpantinum",
-      "progress_reinstalling": "Reinstalando Serpantinum",
-      "progress_uninstalling": "Desinstalando Serpantinum",
+      "progress_installing": "Instalando Pizza Shell",
+      "progress_updating": "Actualizando Pizza Shell",
+      "progress_reinstalling": "Reinstalando Pizza Shell",
+      "progress_uninstalling": "Desinstalando Pizza Shell",
       "progress_step_of": "Paso {current} de {total}",
       "progress_steps_title": "Pasos de instalación",
       "progress_output_title": "Salida en vivo",
@@ -2679,17 +2679,17 @@
       "backup": "Respaldar configuraciones actuales de compositores",
       "deps": "Instalar paquetes del sistema y fuentes",
       "ski": "Instalar gestor de archivos Ski",
-      "audio": "Instalar motor de audio de Serpantinum",
-      "gamma": "Instalar filtro de luz azul de Serpantinum",
-      "core": "Instalar servicios principales de Serpantinum",
+      "audio": "Instalar motor de audio de Pizza Shell",
+      "gamma": "Instalar filtro de luz azul de Pizza Shell",
+      "core": "Instalar servicios principales de Pizza Shell",
       "deploy": "Desplegar configuraciones del shell y compositores",
       "sddm": "Configurar gestor de pantalla SDDM",
       "wallpapers": "Instalar paquete de fondos de pantalla",
       "config": "Inicializar ajustes y servicios",
       "finalize": "Guardar estado de la versión y finalizar",
-      "uninstall_stop": "Detener Serpantinum y demonios",
+      "uninstall_stop": "Detener Pizza Shell y demonios",
       "uninstall_reset": "Restablecer temas de apps y valores predeterminados de Qt",
-      "uninstall_remove": "Eliminar archivos y configuraciones de Serpantinum"
+      "uninstall_remove": "Eliminar archivos y configuraciones de Pizza Shell"
     },
     "deps": {
       "syncing": "Sincronizando y actualizando paquetes del sistema (pacman -syyu)...",
@@ -2721,20 +2721,20 @@
     "audio": {
       "building": "No hay un motor de audio precompilado para este sistema, compilándolo desde el código fuente...",
       "checksum_failed": "La descarga del motor de audio no superó la comprobación de suma de verificación, se omite.",
-      "download_failed": "No se pudo descargar el motor de audio de Serpantinum, se omite. Puedes instalarlo más tarde desde github.com/ilyamiro/serpantinum-audio.",
-      "installed": "Motor de audio de Serpantinum {version} instalado",
-      "install_failed": "No se pudo instalar el motor de audio de Serpantinum. El ecualizador no funcionará hasta que se instale desde github.com/ilyamiro/serpantinum-audio.",
-      "installing": "Instalando el motor de audio de Serpantinum...",
-      "up_to_date": "-> El motor de audio de Serpantinum {version} ya está instalado."
+      "download_failed": "No se pudo descargar el motor de audio de Pizza Shell, se omite. Puedes instalarlo más tarde desde github.com/exieeeznomain/pizza-shell-audio.",
+      "installed": "Motor de audio de Pizza Shell {version} instalado",
+      "install_failed": "No se pudo instalar el motor de audio de Pizza Shell. El ecualizador no funcionará hasta que se instale desde github.com/exieeeznomain/pizza-shell-audio.",
+      "installing": "Instalando el motor de audio de Pizza Shell...",
+      "up_to_date": "-> El motor de audio de Pizza Shell {version} ya está instalado."
     },
     "core": {
       "checksum_failed": "La descarga de los servicios principales no superó la comprobación de suma de verificación, se omite.",
-      "download_failed": "No se pudieron descargar los servicios principales de Serpantinum, se omite. Puedes instalarlos más tarde desde github.com/ilyamiro/serpantinum-core.",
-      "installed": "Servicios principales de Serpantinum {version} instalados",
-      "install_failed": "No se pudieron instalar los servicios principales de Serpantinum. El uso del sistema, los indicadores de bloqueo del teclado y el portapapeles no funcionarán hasta que se instalen desde github.com/ilyamiro/serpantinum-core.",
-      "installing": "Instalando los servicios principales de Serpantinum...",
+      "download_failed": "No se pudieron descargar los servicios principales de Pizza Shell, se omite. Puedes instalarlos más tarde desde github.com/exieeeznomain/pizza-shell-core.",
+      "installed": "Servicios principales de Pizza Shell {version} instalados",
+      "install_failed": "No se pudieron instalar los servicios principales de Pizza Shell. El uso del sistema, los indicadores de bloqueo del teclado y el portapapeles no funcionarán hasta que se instalen desde github.com/exieeeznomain/pizza-shell-core.",
+      "installing": "Instalando los servicios principales de Pizza Shell...",
       "unsupported_arch": "Los paquetes precompilados de los servicios principales solo existen para x86_64, se omite.",
-      "up_to_date": "-> Los servicios principales de Serpantinum {version} ya están instalados."
+      "up_to_date": "-> Los servicios principales de Pizza Shell {version} ya están instalados."
     },
     "wallpapers": {
       "downloading": "Descargando el paquete de fondos de pantalla...",
@@ -2746,12 +2746,12 @@
     },
     "gamma": {
       "checksum_failed": "La descarga del filtro de luz azul no superó la comprobación de suma de verificación, se omite.",
-      "download_failed": "No se pudo descargar el filtro de luz azul de Serpantinum, se omite. Puedes instalarlo más tarde desde github.com/ilyamiro/serpantinum-gamma.",
-      "installed": "Filtro de luz azul de Serpantinum {version} instalado",
-      "install_failed": "No se pudo instalar el filtro de luz azul de Serpantinum. No funcionará hasta que se instale desde github.com/ilyamiro/serpantinum-gamma.",
-      "installing": "Instalando el filtro de luz azul de Serpantinum...",
+      "download_failed": "No se pudo descargar el filtro de luz azul de Pizza Shell, se omite. Puedes instalarlo más tarde desde github.com/exieeeznomain/pizza-shell-gamma.",
+      "installed": "Filtro de luz azul de Pizza Shell {version} instalado",
+      "install_failed": "No se pudo instalar el filtro de luz azul de Pizza Shell. No funcionará hasta que se instale desde github.com/exieeeznomain/pizza-shell-gamma.",
+      "installing": "Instalando el filtro de luz azul de Pizza Shell...",
       "unsupported_arch": "Los paquetes precompilados del filtro de luz azul solo existen para x86_64, se omite.",
-      "up_to_date": "-> El filtro de luz azul de Serpantinum {version} ya está instalado."
+      "up_to_date": "-> El filtro de luz azul de Pizza Shell {version} ya está instalado."
     },
     "ski": {
       "checksum_failed": "La descarga de Ski no superó la comprobación de suma de verificación, se omite.",
@@ -2763,10 +2763,10 @@
       "up_to_date": "-> Ski {version} ya está instalado."
     },
     "uninstall": {
-      "stopping": "Deteniendo Serpantinum y sus servicios...",
+      "stopping": "Deteniendo Pizza Shell y sus servicios...",
       "resetting": "Restableciendo los temas de las apps a los valores predeterminados del sistema...",
-      "removing": "Eliminando archivos de Serpantinum...",
-      "done": "Serpantinum se ha desinstalado. Quita su línea de inicio automático de la configuración del compositor si ya no la necesitas."
+      "removing": "Eliminando archivos de Pizza Shell...",
+      "done": "Pizza Shell se ha desinstalado. Quita su línea de inicio automático de la configuración del compositor si ya no la necesitas."
     },
     "self_update": {
       "sudo_prompt": "Se requieren permisos de administrador para finalizar los pasos del sistema.",

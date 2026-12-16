@@ -1,7 +1,7 @@
 {
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "載入中...",
       "unknown": "未知",
       "version_by": "v{version} • 由 {author} 製作",
@@ -20,7 +20,7 @@
         "uptime": "開機時間",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "歡迎",
@@ -181,14 +181,14 @@
         },
         "update": {
           "title": "更新通知",
-          "desc": "選擇 Serpantinum 更新通知的外觀"
+          "desc": "選擇 Pizza Shell 更新通知的外觀"
         },
         "preview_weather_summary": "即將有大雨",
         "preview_weather_body": "大約 20 分鐘後開始下雨",
         "preview_battery_summary": "電量不足",
         "preview_battery_body": "剩餘 15%",
         "preview_update_summary": "有可用更新",
-        "preview_update_body": "Serpantinum 新版本已就緒",
+        "preview_update_body": "Pizza Shell 新版本已就緒",
         "tab": {
           "default": "一般",
           "screenshot": "截圖",
@@ -1005,7 +1005,7 @@
     "theme": {
       "font": {
         "title": "字型",
-        "desc": "選擇 Serpantinum 使用的預設字型",
+        "desc": "選擇 Pizza Shell 使用的預設字型",
         "select": "選取..."
       },
       "radius": {
@@ -1158,13 +1158,13 @@
           "failed": "無法更新設定：{line}"
         },
         "hint": {
-          "select_in_app": "在應用程式設定中選擇 Serpantinum 主題",
+          "select_in_app": "在應用程式設定中選擇 Pizza Shell 主題",
           "restart": "重新啟動已開啟的視窗以查看新顏色",
           "neovim": "執行 :colorscheme serpantinum 以使用",
           "helix": "在已開啟的編輯器中執行 :config-reload 以查看新顏色",
           "fastfetch": "執行 fastfetch -c serpantinum 以使用",
-          "spicetify": "執行 spicetify config current_theme Serpantinum，然後執行 spicetify apply",
-          "discord": "在用戶端的主題設定中啟用 Serpantinum",
+          "spicetify": "執行 spicetify config current_theme Pizza Shell，然後執行 spicetify apply",
+          "discord": "在用戶端的主題設定中啟用 Pizza Shell",
           "emacs": "執行 M-x load-theme serpantinum 即可使用",
           "steam": "使用 Millennium 安裝 Material-Theme，然後在其色彩設定中選擇 Matugen",
           "heroic": "將 Heroic 的自訂主題路徑設為其主題資料夾，然後選擇 serpantinum",
@@ -1636,9 +1636,9 @@
       "app_name": "更新",
       "update_available_title": "有可用更新",
       "failed_title": "更新失敗",
-      "available_body": "Serpantinum {version} 已發布。執行 serpantinum update 進行安裝。",
-      "ready_body": "Serpantinum {version} 已就緒，重新啟動以完成更新。",
-      "needs_system_body": "Serpantinum {version} 需要您的密碼以完成安裝。",
+      "available_body": "Pizza Shell {version} 已發布。執行 serpantinum update 進行安裝。",
+      "ready_body": "Pizza Shell {version} 已就緒，重新啟動以完成更新。",
+      "needs_system_body": "Pizza Shell {version} 需要您的密碼以完成安裝。",
       "action_restart": "立即重啟",
       "action_update": "更新",
       "action_details": "顯示詳情"
@@ -1659,7 +1659,7 @@
       "failed_title": "更新失敗",
       "failed_generic": "無法完成更新。",
       "needs_installer": "請執行一次安裝腳本以啟用自動更新。",
-      "rolled_back": "版本 {version} 未能啟動，Serpantinum 已還原至 {old}。",
+      "rolled_back": "版本 {version} 未能啟動，Pizza Shell 已還原至 {old}。",
       "external_nix": "版本 {version} 可用，請更新您的 flake 輸入以安裝。",
       "external_package": "版本 {version} 可用，請透過套件管理器更新。",
       "changelog": "更新日誌",
@@ -1668,7 +1668,7 @@
       "retry": "重試",
       "show_log": "顯示日誌",
       "dismiss": "關閉",
-      "broken_links": "部分 Serpantinum 指令仍指向舊版本。點選「修復」即可解決。",
+      "broken_links": "部分 Pizza Shell 指令仍指向舊版本。點選「修復」即可解決。",
       "repair": "修復"
     },
     "reasons": {
@@ -2071,7 +2071,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "由 @{author} 製作",
     "welcome": "歡迎",
     "tagline": "專為您量身打造的桌面 Shell",
@@ -2210,7 +2210,7 @@
     },
     "guide": {
       "name": "設定",
-      "desc": "Serpantinum 設定"
+      "desc": "Pizza Shell 設定"
     },
     "calendar": {
       "name": "行事曆與時鐘",
@@ -2389,8 +2389,8 @@
     "version_desc": "顯示版本資訊並結束",
     "help_desc": "顯示此說明訊息並結束",
     "examples": "範例：",
-    "daemon_stopped": "Serpantinum 常駐程式已停止。",
-    "daemon_restarted": "Serpantinum 常駐程式已重新啟動。",
+    "daemon_stopped": "Pizza Shell 常駐程式已停止。",
+    "daemon_restarted": "Pizza Shell 常駐程式已重新啟動。",
     "starting_daemon": "常駐程式未執行。正在背景啟動 serpantinumd...",
     "error_missing_qml": "錯誤：缺少啟動目標。",
     "launch_usage": "用法：serpantinum launch <start> [引數...]",
@@ -2441,7 +2441,7 @@
     "config_desc": "讀取和變更設定 (get, set, dump, path, edit)",
     "error_unknown_language": "錯誤：未知語言 '{CODE}'。",
     "update_available": "有可用更新：{LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum 已是最新版本 ({VERSION})。",
+    "up_to_date": "Pizza Shell 已是最新版本 ({VERSION})。",
     "state_on": "開",
     "state_off": "關",
     "error_unknown_theme": "錯誤：未知主題「{NAME}」。",
@@ -2452,32 +2452,32 @@
     "trigger_desc": "執行一次性操作 (idle, notifications, theme, firstlaunch)",
     "settings_desc": "開啟設定視窗（可指定分頁）",
     "error_unknown_app": "錯誤：未知的應用程式 '{ID}'。",
-    "update_desc": "檢查、下載、套用或回滾 Serpantinum 更新",
+    "update_desc": "檢查、下載、套用或回滾 Pizza Shell 更新",
     "update": {
       "help_usage": "用法: serpantinum update [check|status|rollback] [選項]",
-      "help_desc": "檢查、下載、套用或回滾 Serpantinum 更新。",
+      "help_desc": "檢查、下載、套用或回滾 Pizza Shell 更新。",
       "help_cmd_update": "檢查、下載、視需要執行系統步驟並重新啟動",
       "help_cmd_check": "僅檢查可用更新而不下載",
       "help_cmd_status": "顯示目前的更新器狀態",
       "help_cmd_rollback": "回滾至上一個已安裝的版本",
-      "external_nix": "Serpantinum 由 Nix 管理。請更新您的 flake 輸入以安裝最新版本。",
-      "external_package": "Serpantinum 由套件管理器管理。請透過套件管理器更新。",
-      "external_dev": "Serpantinum 正在從開發目錄執行。請使用 git 拉取更新。",
+      "external_nix": "Pizza Shell 由 Nix 管理。請更新您的 flake 輸入以安裝最新版本。",
+      "external_package": "Pizza Shell 由套件管理器管理。請透過套件管理器更新。",
+      "external_dev": "Pizza Shell 正在從開發目錄執行。請使用 git 拉取更新。",
       "needs_installer": "目前安裝需要執行安裝腳本以切換至自動更新結構。請執行: {cmd}",
       "checking": "正在檢查更新...",
       "check_failed": "檢查更新失敗: {error}",
-      "up_to_date": "Serpantinum {version} 已是最新版本。",
+      "up_to_date": "Pizza Shell {version} 已是最新版本。",
       "available_simple": "發現可用更新: {current} -> {version}",
       "available_system": "發現可用更新: {current} -> {version} (需要管理員步驟: {reasons})",
-      "downloading": "正在下載 Serpantinum {version}...",
+      "downloading": "正在下載 Pizza Shell {version}...",
       "busy": "已有另一個更新正在進行中。",
       "stage_failed": "下載更新失敗: {error}",
-      "running_system_steps": "正在為 Serpantinum {version} 執行系統更新步驟...",
+      "running_system_steps": "正在為 Pizza Shell {version} 執行系統更新步驟...",
       "system_failed": "系統更新步驟失敗: {error}",
       "cancelled": "更新已取消。",
-      "ready": "Serpantinum {version} 已就緒。",
+      "ready": "Pizza Shell {version} 已就緒。",
       "restart_prompt": "是否立即重新啟動桌面環境以完成更新？[Y/n]",
-      "restarting": "正在重新啟動 Serpantinum...",
+      "restarting": "正在重新啟動 Pizza Shell...",
       "next_login": "更新已就緒，將於下次登入時套用。",
       "no_previous": "沒有可回滾的舊版本。",
       "rolled_back": "已從 {old} 回滾至 {new}。",
@@ -2488,10 +2488,10 @@
       "status_tier": "層級: {tier}",
       "status_error": "錯誤: {code} ({message})",
       "status_log": "日誌: {path}",
-      "repairing_links": "正在修復 Serpantinum 指令連結，可能需要管理員權限。",
+      "repairing_links": "正在修復 Pizza Shell 指令連結，可能需要管理員權限。",
       "links_repaired": "指令連結已修復。",
       "repair_failed": "無法修復指令連結。",
-      "requirements_missing": "Serpantinum {version} 仍需要未能安裝的系統元件。請查看上方的警告，然後重新執行 serpantinum update。"
+      "requirements_missing": "Pizza Shell {version} 仍需要未能安裝的系統元件。請查看上方的警告，然後重新執行 serpantinum update。"
     }
   },
   "daemon": {
@@ -2510,15 +2510,15 @@
       "opt_vulkan": "使用 Vulkan 而非 OpenGL 繪製外殼",
       "opt_version": "顯示版本資訊並結束",
       "opt_help": "顯示此說明訊息並結束",
-      "stopped": "Serpantinum 常駐程式已停止。",
-      "status_running": "Serpantinum 常駐程式正在執行（PID: {PID}）。",
-      "status_stopped": "Serpantinum 常駐程式未執行。",
+      "stopped": "Pizza Shell 常駐程式已停止。",
+      "status_running": "Pizza Shell 常駐程式正在執行（PID: {PID}）。",
+      "status_stopped": "Pizza Shell 常駐程式未執行。",
       "unknown_arg": "未知引數：{ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects 仍處於啟用狀態",
-      "body": "Serpantinum 現在擁有自己的音訊引擎，EasyEffects 可能會與其衝突。如果你只是為 Serpantinum 使用 EasyEffects，請關閉它的登入自動啟動。"
+      "body": "Pizza Shell 現在擁有自己的音訊引擎，EasyEffects 可能會與其衝突。如果你只是為 Pizza Shell 使用 EasyEffects，請關閉它的登入自動啟動。"
     }
   },
   "installer": {
@@ -2531,7 +2531,7 @@
     },
     "os": {
       "error_root": "錯誤：請勿直接使用 root/sudo 執行此指令稿。請以一般使用者身分執行。",
-      "error_unsupported": "不支援的作業系統（{os}）。Serpantinum 支援 Arch Linux、Fedora、Void Linux、Gentoo 及其衍生發行版。",
+      "error_unsupported": "不支援的作業系統（{os}）。Pizza Shell 支援 Arch Linux、Fedora、Void Linux、Gentoo 及其衍生發行版。",
       "error_not_found": "無法偵測作業系統。找不到 /etc/os-release。",
       "unknown_cpu": "未知的 CPU",
       "unknown_gpu": "未知 / 虛擬機器",
@@ -2578,16 +2578,16 @@
       "menu_install": "安裝",
       "menu_exit": "結束",
       "menu_uninstall": "解除安裝",
-      "uninstall_title": "確定要解除安裝 Serpantinum 嗎？",
-      "uninstall_removes": "這將移除 Shell、serpantinum-core, serpantinum-audio, serpantinum-gamma、SDDM 主題以及 Serpantinum 的設定、狀態和快取，並將已套用主題的應用程式、Qt 和 SDDM 還原為系統預設外觀。",
+      "uninstall_title": "確定要解除安裝 Pizza Shell 嗎？",
+      "uninstall_removes": "這將移除 Shell、serpantinum-core, serpantinum-audio, serpantinum-gamma、SDDM 主題以及 Pizza Shell 的設定、狀態和快取，並將已套用主題的應用程式、Qt 和 SDDM 還原為系統預設外觀。",
       "uninstall_keeps": "Ski、合成器及其設定、桌布和系統套件將保持不變。",
       "uninstall_cancel": "不，返回",
-      "uninstall_confirm": "是，解除安裝 Serpantinum",
+      "uninstall_confirm": "是，解除安裝 Pizza Shell",
       "error_no_compositor": "在繼續之前，您必須至少選擇一個支援的合成器。",
       "tagline": "為您量身打造的桌面 Shell",
       "support_creator": "贊助創作者：",
       "buy_coffee": "如果您喜歡這個專案，歡迎請我喝杯咖啡！",
-      "installed_success": "✔ Serpantinum {ver} ({commit}) 已成功安裝。",
+      "installed_success": "✔ Pizza Shell {ver} ({commit}) 已成功安裝。",
       "failed_packages": "下列套件在安裝過程中發生錯誤：",
       "restart_prompt": "重新啟動您的合成器或執行「serpantinumd start」以開始使用。",
       "ask_reboot": "您要重新開機嗎？[y/n] ",
@@ -2636,10 +2636,10 @@
       "hint_filter": "篩選",
       "hint_toggle_log": "切換記錄",
       "hint_scroll": "捲動",
-      "progress_installing": "正在安裝 Serpantinum",
-      "progress_updating": "正在更新 Serpantinum",
-      "progress_reinstalling": "正在重新安裝 Serpantinum",
-      "progress_uninstalling": "正在解除安裝 Serpantinum",
+      "progress_installing": "正在安裝 Pizza Shell",
+      "progress_updating": "正在更新 Pizza Shell",
+      "progress_reinstalling": "正在重新安裝 Pizza Shell",
+      "progress_uninstalling": "正在解除安裝 Pizza Shell",
       "progress_step_of": "第 {current} / {total} 步",
       "progress_steps_title": "安裝步驟",
       "progress_output_title": "即時輸出",
@@ -2702,20 +2702,20 @@
     "audio": {
       "building": "此系統沒有預先編譯的音訊引擎，正在從原始碼建置...",
       "checksum_failed": "音訊引擎下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Serpantinum 音訊引擎，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-audio 安裝。",
-      "installed": "已安裝 Serpantinum 音訊引擎 {version}",
-      "install_failed": "安裝 Serpantinum 音訊引擎失敗。在從 github.com/ilyamiro/serpantinum-audio 安裝之前，等化器將無法運作。",
-      "installing": "正在安裝 Serpantinum 音訊引擎...",
-      "up_to_date": "-> Serpantinum 音訊引擎 {version} 已安裝。"
+      "download_failed": "無法下載 Pizza Shell 音訊引擎，已略過。您可以稍後從 github.com/exieeeznomain/pizza-shell-audio 安裝。",
+      "installed": "已安裝 Pizza Shell 音訊引擎 {version}",
+      "install_failed": "安裝 Pizza Shell 音訊引擎失敗。在從 github.com/exieeeznomain/pizza-shell-audio 安裝之前，等化器將無法運作。",
+      "installing": "正在安裝 Pizza Shell 音訊引擎...",
+      "up_to_date": "-> Pizza Shell 音訊引擎 {version} 已安裝。"
     },
     "core": {
       "checksum_failed": "核心服務下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Serpantinum 核心服務，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-core 安裝。",
-      "installed": "已安裝 Serpantinum 核心服務 {version}",
-      "install_failed": "安裝 Serpantinum 核心服務失敗。在從 github.com/ilyamiro/serpantinum-core 安裝之前，系統使用情況、鍵盤鎖定指示器和剪貼簿將無法運作。",
-      "installing": "正在安裝 Serpantinum 核心服務...",
+      "download_failed": "無法下載 Pizza Shell 核心服務，已略過。您可以稍後從 github.com/exieeeznomain/pizza-shell-core 安裝。",
+      "installed": "已安裝 Pizza Shell 核心服務 {version}",
+      "install_failed": "安裝 Pizza Shell 核心服務失敗。在從 github.com/exieeeznomain/pizza-shell-core 安裝之前，系統使用情況、鍵盤鎖定指示器和剪貼簿將無法運作。",
+      "installing": "正在安裝 Pizza Shell 核心服務...",
       "unsupported_arch": "預先編譯的核心服務套件僅提供 x86_64 版本，已略過。",
-      "up_to_date": "-> Serpantinum 核心服務 {version} 已安裝。"
+      "up_to_date": "-> Pizza Shell 核心服務 {version} 已安裝。"
     },
     "wallpapers": {
       "downloading": "正在下載桌布套件...",
@@ -2727,12 +2727,12 @@
     },
     "gamma": {
       "checksum_failed": "藍光濾鏡下載未通過檢查碼驗證，已略過。",
-      "download_failed": "無法下載 Serpantinum 藍光濾鏡，已略過。您可以稍後從 github.com/ilyamiro/serpantinum-gamma 安裝。",
-      "installed": "已安裝 Serpantinum 藍光濾鏡 {version}",
-      "install_failed": "安裝 Serpantinum 藍光濾鏡失敗。在從 github.com/ilyamiro/serpantinum-gamma 安裝之前，它將無法運作。",
-      "installing": "正在安裝 Serpantinum 藍光濾鏡...",
+      "download_failed": "無法下載 Pizza Shell 藍光濾鏡，已略過。您可以稍後從 github.com/exieeeznomain/pizza-shell-gamma 安裝。",
+      "installed": "已安裝 Pizza Shell 藍光濾鏡 {version}",
+      "install_failed": "安裝 Pizza Shell 藍光濾鏡失敗。在從 github.com/exieeeznomain/pizza-shell-gamma 安裝之前，它將無法運作。",
+      "installing": "正在安裝 Pizza Shell 藍光濾鏡...",
       "unsupported_arch": "預先編譯的藍光濾鏡套件僅提供 x86_64 版本，已略過。",
-      "up_to_date": "-> Serpantinum 藍光濾鏡 {version} 已安裝。"
+      "up_to_date": "-> Pizza Shell 藍光濾鏡 {version} 已安裝。"
     },
     "ski": {
       "checksum_failed": "Ski 下載未通過檢查碼驗證，已略過。",
@@ -2744,10 +2744,10 @@
       "up_to_date": "-> Ski {version} 已安裝。"
     },
     "uninstall": {
-      "stopping": "正在停止 Serpantinum 及其服務...",
+      "stopping": "正在停止 Pizza Shell 及其服務...",
       "resetting": "正在將應用程式主題還原為系統預設...",
-      "removing": "正在移除 Serpantinum 檔案...",
-      "done": "Serpantinum 已解除安裝。如果不再需要，請從合成器設定中移除其自動啟動行。"
+      "removing": "正在移除 Pizza Shell 檔案...",
+      "done": "Pizza Shell 已解除安裝。如果不再需要，請從合成器設定中移除其自動啟動行。"
     },
     "steps": {
       "prepare": "準備遙測與環境",
@@ -2755,17 +2755,17 @@
       "backup": "備份現有合成器設定",
       "deps": "安裝系統套件與字型",
       "ski": "安裝 Ski 檔案管理員",
-      "audio": "安裝 Serpantinum 音訊引擎",
-      "gamma": "安裝 Serpantinum 藍光濾鏡",
-      "core": "安裝 Serpantinum 核心服務",
+      "audio": "安裝 Pizza Shell 音訊引擎",
+      "gamma": "安裝 Pizza Shell 藍光濾鏡",
+      "core": "安裝 Pizza Shell 核心服務",
       "deploy": "部署 Shell 與合成器設定",
       "sddm": "設定 SDDM 顯示管理器",
       "wallpapers": "安裝桌布包",
       "config": "初始化設定與服務",
       "finalize": "儲存版本狀態並完成",
-      "uninstall_stop": "停止 Serpantinum 及其常駐程式",
+      "uninstall_stop": "停止 Pizza Shell 及其常駐程式",
       "uninstall_reset": "重設應用程式主題與 Qt 預設值",
-      "uninstall_remove": "移除 Serpantinum 檔案與設定"
+      "uninstall_remove": "移除 Pizza Shell 檔案與設定"
     },
     "self_update": {
       "sudo_prompt": "需要管理員權限以完成系統更新步驟。",

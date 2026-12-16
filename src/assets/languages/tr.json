@@ -1,7 +1,7 @@
 {
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "Yükleniyor...",
       "unknown": "Bilinmiyor",
       "version_by": "v{version} • {author} tarafından",
@@ -20,7 +20,7 @@
         "uptime": "Çalışma süresi",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "Hoş Geldiniz",
@@ -181,14 +181,14 @@
         },
         "update": {
           "title": "Güncelleme bildirimleri",
-          "desc": "Serpantinum güncelleme bildirimlerinin görünümünü seçin"
+          "desc": "Pizza Shell güncelleme bildirimlerinin görünümünü seçin"
         },
         "preview_weather_summary": "Yakında şiddetli yağmur",
         "preview_weather_body": "Yağmur yaklaşık 20 dakika içinde başlıyor",
         "preview_battery_summary": "Pil zayıf",
         "preview_battery_body": "%15 kaldı",
         "preview_update_summary": "Güncelleme mevcut",
-        "preview_update_body": "Serpantinum'un yeni sürümü hazır",
+        "preview_update_body": "Pizza Shell'un yeni sürümü hazır",
         "tab": {
           "default": "Normal",
           "screenshot": "Ekran görüntüsü",
@@ -1158,13 +1158,13 @@
           "failed": "Yapılandırma güncellenemedi: {line}"
         },
         "hint": {
-          "select_in_app": "Uygulama ayarlarında Serpantinum temasını seçin",
+          "select_in_app": "Uygulama ayarlarında Pizza Shell temasını seçin",
           "restart": "Yeni renkleri görmek için açık pencereleri yeniden başlatın",
           "neovim": "Kullanmak için :colorscheme serpantinum çalıştırın",
           "helix": "Yeni renkleri görmek için açık düzenleyicilerde :config-reload çalıştırın",
           "fastfetch": "Kullanmak için fastfetch -c serpantinum çalıştırın",
-          "spicetify": "spicetify config current_theme Serpantinum ve ardından spicetify apply çalıştırın",
-          "discord": "İstemcinin tema ayarlarında Serpantinum'u etkinleştirin",
+          "spicetify": "spicetify config current_theme Pizza Shell ve ardından spicetify apply çalıştırın",
+          "discord": "İstemcinin tema ayarlarında Pizza Shell'u etkinleştirin",
           "emacs": "Kullanmak için M-x load-theme serpantinum komutunu çalıştırın",
           "steam": "Material-Theme'i Millennium ile kurun, ardından renk ayarlarında Matugen'i seçin",
           "heroic": "Heroic'in özel temalar yolunu tema klasörüne ayarlayın, ardından serpantinum'u seçin",
@@ -1636,9 +1636,9 @@
       "app_name": "Güncelleme",
       "update_available_title": "Güncelleme mevcut",
       "failed_title": "Güncelleme başarısız",
-      "available_body": "Serpantinum {version} mevcut. Yüklemek için serpantinum update komutunu çalıştırın.",
-      "ready_body": "Serpantinum {version} hazır. Güncellemek için yeniden başlatın.",
-      "needs_system_body": "Serpantinum {version} kurulumunu tamamlamak için parolanız gerekiyor.",
+      "available_body": "Pizza Shell {version} mevcut. Yüklemek için serpantinum update komutunu çalıştırın.",
+      "ready_body": "Pizza Shell {version} hazır. Güncellemek için yeniden başlatın.",
+      "needs_system_body": "Pizza Shell {version} kurulumunu tamamlamak için parolanız gerekiyor.",
       "action_restart": "Şimdi yeniden başlat",
       "action_update": "Güncelle",
       "action_details": "Ayrıntıları göster"
@@ -1659,7 +1659,7 @@
       "failed_title": "Güncelleme başarısız",
       "failed_generic": "Güncelleme tamamlanamadı.",
       "needs_installer": "Otomatik güncellemeleri etkinleştirmek için yükleyiciyi bir kez çalıştırın.",
-      "rolled_back": "Sürüm {version} başlatılamadı, bu yüzden Serpantinum {old} sürümüne döndü.",
+      "rolled_back": "Sürüm {version} başlatılamadı, bu yüzden Pizza Shell {old} sürümüne döndü.",
       "external_nix": "Sürüm {version} mevcut. Kurmak için flake girdinizi güncelleyin.",
       "external_package": "Sürüm {version} mevcut. Paket yöneticinizden güncelleyin.",
       "changelog": "Değişiklik günlüğü",
@@ -1668,7 +1668,7 @@
       "retry": "Yeniden dene",
       "show_log": "Günlüğü göster",
       "dismiss": "Kapat",
-      "broken_links": "Bazı Serpantinum komutları hâlâ eski bir sürümü gösteriyor. Düzeltmek için Onar'a tıklayın.",
+      "broken_links": "Bazı Pizza Shell komutları hâlâ eski bir sürümü gösteriyor. Düzeltmek için Onar'a tıklayın.",
       "repair": "Onar"
     },
     "reasons": {
@@ -2071,7 +2071,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "@{author} tarafından yapıldı",
     "welcome": "Hoş Geldiniz",
     "tagline": "Şunun için oluşturulmuş bir masaüstü kabuğu:",
@@ -2210,7 +2210,7 @@
     },
     "guide": {
       "name": "Ayarlar",
-      "desc": "Serpantinum ayarları"
+      "desc": "Pizza Shell ayarları"
     },
     "calendar": {
       "name": "Takvim ve saat",
@@ -2389,8 +2389,8 @@
     "version_desc": "Sürüm bilgilerini göster ve çık",
     "help_desc": "Bu yardım mesajını göster ve çık",
     "examples": "Örnekler:",
-    "daemon_stopped": "Serpantinum arka plan programı durduruldu.",
-    "daemon_restarted": "Serpantinum arka plan programı yeniden başlatıldı.",
+    "daemon_stopped": "Pizza Shell arka plan programı durduruldu.",
+    "daemon_restarted": "Pizza Shell arka plan programı yeniden başlatıldı.",
     "starting_daemon": "Arka plan programı çalışmıyor. serpantinumd arka planda başlatılıyor...",
     "error_missing_qml": "Hata: başlatılacak hedef eksik.",
     "launch_usage": "Kullanım: serpantinum launch <start> [argümanlar...]",
@@ -2441,7 +2441,7 @@
     "config_desc": "Ayarları oku ve değiştir (get, set, dump, path, edit)",
     "error_unknown_language": "Hata: bilinmeyen dil '{CODE}'.",
     "update_available": "Güncelleme mevcut: {LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum güncel ({VERSION}).",
+    "up_to_date": "Pizza Shell güncel ({VERSION}).",
     "state_on": "açık",
     "state_off": "kapalı",
     "error_unknown_theme": "Hata: bilinmeyen tema '{NAME}'.",
@@ -2452,32 +2452,32 @@
     "trigger_desc": "Tek seferlik bir eylem çalıştır (idle, notifications, theme, firstlaunch)",
     "settings_desc": "Ayarlar penceresini aç (isteğe bağlı olarak belirli bir sekmede)",
     "error_unknown_app": "Hata: bilinmeyen uygulama '{ID}'.",
-    "update_desc": "Serpantinum güncellemelerini denetle, indir, uygula veya geri al",
+    "update_desc": "Pizza Shell güncellemelerini denetle, indir, uygula veya geri al",
     "update": {
       "help_usage": "Kullanım: serpantinum update [check|status|rollback] [seçenekler]",
-      "help_desc": "Serpantinum güncellemelerini denetle, indir, uygula veya geri al.",
+      "help_desc": "Pizza Shell güncellemelerini denetle, indir, uygula veya geri al.",
       "help_cmd_update": "Denetle, indir, gerekirse sistem adımlarını uygula ve yeniden başlat",
       "help_cmd_check": "İndirmeden kullanılabilir güncellemeleri denetle",
       "help_cmd_status": "Geçerli güncelleyici durumunu göster",
       "help_cmd_rollback": "Önceki kurulu sürüme geri dön",
-      "external_nix": "Serpantinum Nix ile yönetiliyor. Yeni sürüm için flake girdisini güncelleyin.",
-      "external_package": "Serpantinum paket yöneticinizle yönetiliyor. Paket yöneticinizden güncelleyin.",
-      "external_dev": "Serpantinum geliştirme dizininden çalışıyor. Değişiklikleri git ile çekin.",
+      "external_nix": "Pizza Shell Nix ile yönetiliyor. Yeni sürüm için flake girdisini güncelleyin.",
+      "external_package": "Pizza Shell paket yöneticinizle yönetiliyor. Paket yöneticinizden güncelleyin.",
+      "external_dev": "Pizza Shell geliştirme dizininden çalışıyor. Değişiklikleri git ile çekin.",
       "needs_installer": "Bu kurulumun otomatik güncelleme düzenine geçmek için yükleyiciye ihtiyacı var. Çalıştırın: {cmd}",
       "checking": "Güncellemeler denetleniyor...",
       "check_failed": "Güncelleme denetimi başarısız oldu: {error}",
-      "up_to_date": "Serpantinum {version} zaten güncel.",
+      "up_to_date": "Pizza Shell {version} zaten güncel.",
       "available_simple": "Güncelleme mevcut: {current} -> {version}",
       "available_system": "Güncelleme mevcut: {current} -> {version} (yönetici adımları gerekli: {reasons})",
-      "downloading": "Serpantinum {version} indiriliyor...",
+      "downloading": "Pizza Shell {version} indiriliyor...",
       "busy": "Başka bir güncelleme zaten devam ediyor.",
       "stage_failed": "Güncelleme indirme başarısız oldu: {error}",
-      "running_system_steps": "Serpantinum {version} için sistem güncelleme adımları çalıştırılıyor...",
+      "running_system_steps": "Pizza Shell {version} için sistem güncelleme adımları çalıştırılıyor...",
       "system_failed": "Sistem güncelleme adımları başarısız oldu: {error}",
       "cancelled": "Güncelleme iptal edildi.",
-      "ready": "Serpantinum {version} hazır.",
+      "ready": "Pizza Shell {version} hazır.",
       "restart_prompt": "Güncellemeyi tamamlamak için kabuk şimdi yeniden başlatılsın mı? [Y/n]",
-      "restarting": "Serpantinum yeniden başlatılıyor...",
+      "restarting": "Pizza Shell yeniden başlatılıyor...",
       "next_login": "Güncelleme hazır. Bir sonraki oturum açılışında uygulanacak.",
       "no_previous": "Geri dönülecek önceki bir sürüm yok.",
       "rolled_back": "{old} sürümünden {new} sürümüne geri dönüldü.",
@@ -2488,19 +2488,19 @@
       "status_tier": "Seviye: {tier}",
       "status_error": "Hata: {code} ({message})",
       "status_log": "Günlük: {path}",
-      "repairing_links": "Serpantinum komut bağlantıları onarılıyor. Yönetici izni gerekebilir.",
+      "repairing_links": "Pizza Shell komut bağlantıları onarılıyor. Yönetici izni gerekebilir.",
       "links_repaired": "Komut bağlantıları onarıldı.",
       "repair_failed": "Komut bağlantıları onarılamadı.",
-      "requirements_missing": "Serpantinum {version} hâlâ yüklenemeyen sistem bileşenlerine ihtiyaç duyuyor. Yukarıdaki uyarıları kontrol edin ve serpantinum update komutunu yeniden çalıştırın."
+      "requirements_missing": "Pizza Shell {version} hâlâ yüklenemeyen sistem bileşenlerine ihtiyaç duyuyor. Yukarıdaki uyarıları kontrol edin ve serpantinum update komutunu yeniden çalıştırın."
     }
   },
   "daemon": {
     "already_running": "Arka plan programı zaten çalışıyor. Çıkılıyor...",
-    "shutting_down": "Serpantinum arka plan programı kapatılıyor...",
-    "launching": "Serpantinum arka plan programı başlatılıyor...",
+    "shutting_down": "Pizza Shell arka plan programı kapatılıyor...",
+    "launching": "Pizza Shell arka plan programı başlatılıyor...",
     "cli": {
       "usage": "Kullanım: serpantinumd <komut> [seçenekler...]",
-      "description": "Serpantinum masaüstü kabuğu için arka plan hizmet programı.",
+      "description": "Pizza Shell masaüstü kabuğu için arka plan hizmet programı.",
       "commands": "Komutlar:",
       "cmd_start": "Arka plan hizmetini başlat ve arka plan çalışanlarını çalıştır",
       "cmd_stop": "Çalışan arka plan hizmetini durdur",
@@ -2510,15 +2510,15 @@
       "opt_vulkan": "Kabuğu OpenGL yerine Vulkan ile işle",
       "opt_version": "Sürüm bilgilerini göster ve çık",
       "opt_help": "Bu yardım mesajını göster ve çık",
-      "stopped": "Serpantinum arka plan programı durduruldu.",
-      "status_running": "Serpantinum arka plan programı çalışıyor (PID: {PID}).",
-      "status_stopped": "Serpantinum arka plan programı çalışmıyor.",
+      "stopped": "Pizza Shell arka plan programı durduruldu.",
+      "status_running": "Pizza Shell arka plan programı çalışıyor (PID: {PID}).",
+      "status_stopped": "Pizza Shell arka plan programı çalışmıyor.",
       "unknown_arg": "Bilinmeyen argüman: {ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects hâlâ etkin",
-      "body": "Serpantinum artık kendi ses motoruna sahip ve EasyEffects onunla çakışabilir. EasyEffects'i yalnızca Serpantinum için kullandıysanız, oturum açılışında başlamasını kapatın."
+      "body": "Pizza Shell artık kendi ses motoruna sahip ve EasyEffects onunla çakışabilir. EasyEffects'i yalnızca Pizza Shell için kullandıysanız, oturum açılışında başlamasını kapatın."
     }
   },
   "installer": {
@@ -2531,7 +2531,7 @@
     },
     "os": {
       "error_root": "Hata: Bu betiği doğrudan root/sudo ile çalıştırmayın. Normal kullanıcı olarak çalıştırın.",
-      "error_unsupported": "Desteklenmeyen işletim sistemi ({os}). Serpantinum; Arch Linux, Fedora, Void Linux, Gentoo ve türevlerini destekler.",
+      "error_unsupported": "Desteklenmeyen işletim sistemi ({os}). Pizza Shell; Arch Linux, Fedora, Void Linux, Gentoo ve türevlerini destekler.",
       "error_not_found": "İşletim sistemi algılanamadı. /etc/os-release bulunamadı.",
       "unknown_cpu": "Bilinmeyen CPU",
       "unknown_gpu": "Bilinmeyen / sanal makine",
@@ -2578,16 +2578,16 @@
       "menu_install": "Yükle",
       "menu_exit": "Çıkış",
       "menu_uninstall": "Kaldır",
-      "uninstall_title": "Serpantinum'u kaldırmak istediğinizden emin misiniz?",
-      "uninstall_removes": "Bu işlem kabuğu, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM temasını ve Serpantinum ayarlarını, durumunu ve önbelleğini kaldırır; temalı uygulamalar, Qt ve SDDM sistem varsayılanlarına döndürülür.",
+      "uninstall_title": "Pizza Shell'u kaldırmak istediğinizden emin misiniz?",
+      "uninstall_removes": "Bu işlem kabuğu, serpantinum-core, serpantinum-audio, serpantinum-gamma, SDDM temasını ve Pizza Shell ayarlarını, durumunu ve önbelleğini kaldırır; temalı uygulamalar, Qt ve SDDM sistem varsayılanlarına döndürülür.",
       "uninstall_keeps": "Ski, bileşikleyiciler, yapılandırmaları, duvar kâğıtları ve sistem paketlerine dokunulmaz.",
       "uninstall_cancel": "Hayır, geri dön",
-      "uninstall_confirm": "Evet, Serpantinum'u kaldır",
+      "uninstall_confirm": "Evet, Pizza Shell'u kaldır",
       "error_no_compositor": "Devam etmeden önce desteklenen en az bir birleştirici seçmelisiniz.",
       "tagline": "Sizin için oluşturulmuş bir masaüstü kabuğu",
       "support_creator": "Geliştiriciyi destekleyin:",
       "buy_coffee": "Bu projeyi beğendiyseniz, bana bir kahve ısmarlamayı düşünebilirsiniz!",
-      "installed_success": "✔ Serpantinum {ver} ({commit}) başarıyla kuruldu.",
+      "installed_success": "✔ Pizza Shell {ver} ({commit}) başarıyla kuruldu.",
       "failed_packages": "Aşağıdaki paketler kurulum sırasında hatalarla karşılaştı:",
       "restart_prompt": "Başlamak için birleştiricinizi yeniden başlatın veya 'serpantinumd start' komutunu çalıştırın.",
       "ask_reboot": "Yeniden başlatmak istiyor musunuz? [y/n] ",
@@ -2636,10 +2636,10 @@
       "hint_filter": "Filtrele",
       "hint_toggle_log": "Günlüğü aç/kapat",
       "hint_scroll": "Kaydır",
-      "progress_installing": "Serpantinum kuruluyor",
-      "progress_updating": "Serpantinum güncelleniyor",
-      "progress_reinstalling": "Serpantinum yeniden kuruluyor",
-      "progress_uninstalling": "Serpantinum kaldırılıyor",
+      "progress_installing": "Pizza Shell kuruluyor",
+      "progress_updating": "Pizza Shell güncelleniyor",
+      "progress_reinstalling": "Pizza Shell yeniden kuruluyor",
+      "progress_uninstalling": "Pizza Shell kaldırılıyor",
       "progress_step_of": "Adım {current} / {total}",
       "progress_steps_title": "Kurulum adımları",
       "progress_output_title": "Canlı çıktı",
@@ -2702,20 +2702,20 @@
     "audio": {
       "building": "Bu sistem için hazır ses motoru yok, kaynaktan derleniyor...",
       "checksum_failed": "Ses motoru indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Serpantinum ses motoru indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-audio adresinden kurabilirsiniz.",
-      "installed": "Serpantinum ses motoru {version} kuruldu",
-      "install_failed": "Serpantinum ses motoru kurulamadı. Ekolayzer, github.com/ilyamiro/serpantinum-audio adresinden kurulana kadar çalışmayacak.",
-      "installing": "Serpantinum ses motoru kuruluyor...",
-      "up_to_date": "-> Serpantinum ses motoru {version} zaten kurulu."
+      "download_failed": "Pizza Shell ses motoru indirilemedi, atlanıyor. Daha sonra github.com/exieeeznomain/pizza-shell-audio adresinden kurabilirsiniz.",
+      "installed": "Pizza Shell ses motoru {version} kuruldu",
+      "install_failed": "Pizza Shell ses motoru kurulamadı. Ekolayzer, github.com/exieeeznomain/pizza-shell-audio adresinden kurulana kadar çalışmayacak.",
+      "installing": "Pizza Shell ses motoru kuruluyor...",
+      "up_to_date": "-> Pizza Shell ses motoru {version} zaten kurulu."
     },
     "core": {
       "checksum_failed": "Çekirdek hizmetler indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Serpantinum çekirdek hizmetleri indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-core adresinden kurabilirsiniz.",
-      "installed": "Serpantinum çekirdek hizmetleri {version} kuruldu",
-      "install_failed": "Serpantinum çekirdek hizmetleri kurulamadı. Sistem kullanımı, klavye kilidi göstergeleri ve pano, github.com/ilyamiro/serpantinum-core adresinden kurulana kadar çalışmayacak.",
-      "installing": "Serpantinum çekirdek hizmetleri kuruluyor...",
+      "download_failed": "Pizza Shell çekirdek hizmetleri indirilemedi, atlanıyor. Daha sonra github.com/exieeeznomain/pizza-shell-core adresinden kurabilirsiniz.",
+      "installed": "Pizza Shell çekirdek hizmetleri {version} kuruldu",
+      "install_failed": "Pizza Shell çekirdek hizmetleri kurulamadı. Sistem kullanımı, klavye kilidi göstergeleri ve pano, github.com/exieeeznomain/pizza-shell-core adresinden kurulana kadar çalışmayacak.",
+      "installing": "Pizza Shell çekirdek hizmetleri kuruluyor...",
       "unsupported_arch": "Hazır çekirdek hizmet paketleri yalnızca x86_64 için mevcut, atlanıyor.",
-      "up_to_date": "-> Serpantinum çekirdek hizmetleri {version} zaten kurulu."
+      "up_to_date": "-> Pizza Shell çekirdek hizmetleri {version} zaten kurulu."
     },
     "wallpapers": {
       "downloading": "Duvar kâğıdı paketi indiriliyor...",
@@ -2727,12 +2727,12 @@
     },
     "gamma": {
       "checksum_failed": "Mavi ışık filtresi indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
-      "download_failed": "Serpantinum mavi ışık filtresi indirilemedi, atlanıyor. Daha sonra github.com/ilyamiro/serpantinum-gamma adresinden kurabilirsiniz.",
-      "installed": "Serpantinum mavi ışık filtresi {version} kuruldu",
-      "install_failed": "Serpantinum mavi ışık filtresi kurulamadı. github.com/ilyamiro/serpantinum-gamma adresinden kurulana kadar çalışmayacak.",
-      "installing": "Serpantinum mavi ışık filtresi kuruluyor...",
+      "download_failed": "Pizza Shell mavi ışık filtresi indirilemedi, atlanıyor. Daha sonra github.com/exieeeznomain/pizza-shell-gamma adresinden kurabilirsiniz.",
+      "installed": "Pizza Shell mavi ışık filtresi {version} kuruldu",
+      "install_failed": "Pizza Shell mavi ışık filtresi kurulamadı. github.com/exieeeznomain/pizza-shell-gamma adresinden kurulana kadar çalışmayacak.",
+      "installing": "Pizza Shell mavi ışık filtresi kuruluyor...",
       "unsupported_arch": "Hazır mavi ışık filtresi paketleri yalnızca x86_64 için mevcut, atlanıyor.",
-      "up_to_date": "-> Serpantinum mavi ışık filtresi {version} zaten kurulu."
+      "up_to_date": "-> Pizza Shell mavi ışık filtresi {version} zaten kurulu."
     },
     "ski": {
       "checksum_failed": "Ski indirmesi sağlama toplamı denetimini geçemedi, atlanıyor.",
@@ -2744,10 +2744,10 @@
       "up_to_date": "-> Ski {version} zaten kurulu."
     },
     "uninstall": {
-      "stopping": "Serpantinum ve hizmetleri durduruluyor...",
+      "stopping": "Pizza Shell ve hizmetleri durduruluyor...",
       "resetting": "Uygulama temaları sistem varsayılanlarına sıfırlanıyor...",
-      "removing": "Serpantinum dosyaları kaldırılıyor...",
-      "done": "Serpantinum kaldırıldı. Artık gerekmiyorsa otomatik başlatma satırını bileşikleyici yapılandırmanızdan silin."
+      "removing": "Pizza Shell dosyaları kaldırılıyor...",
+      "done": "Pizza Shell kaldırıldı. Artık gerekmiyorsa otomatik başlatma satırını bileşikleyici yapılandırmanızdan silin."
     },
     "steps": {
       "prepare": "Telemetri ve ortamı hazırla",
@@ -2755,17 +2755,17 @@
       "backup": "Mevcut birleştirici yapılandırmalarını yedekle",
       "deps": "Sistem paketlerini ve yazı tiplerini yükle",
       "ski": "Ski dosya yöneticisini kur",
-      "audio": "Serpantinum ses motorunu kur",
-      "gamma": "Serpantinum mavi ışık filtresini kur",
-      "core": "Serpantinum çekirdek hizmetlerini kur",
+      "audio": "Pizza Shell ses motorunu kur",
+      "gamma": "Pizza Shell mavi ışık filtresini kur",
+      "core": "Pizza Shell çekirdek hizmetlerini kur",
       "deploy": "Kabuk ve birleştirici yapılandırmalarını dağıt",
       "sddm": "SDDM giriş yöneticisini yapılandır",
       "wallpapers": "Duvar kâğıdı paketini kur",
       "config": "Ayarları ve hizmetleri başlat",
       "finalize": "Sürüm durumunu kaydet ve bitir",
-      "uninstall_stop": "Serpantinum ve arka plan hizmetlerini durdur",
+      "uninstall_stop": "Pizza Shell ve arka plan hizmetlerini durdur",
       "uninstall_reset": "Uygulama temalarını ve Qt varsayılanlarını sıfırla",
-      "uninstall_remove": "Serpantinum dosyalarını ve yapılandırmalarını kaldır"
+      "uninstall_remove": "Pizza Shell dosyalarını ve yapılandırmalarını kaldır"
     },
     "self_update": {
       "sudo_prompt": "Sistem güncelleme adımlarını tamamlamak için yönetici izni gerekiyor.",

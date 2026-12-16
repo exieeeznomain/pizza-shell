@@ -1,7 +1,7 @@
 {
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "Memuat...",
       "unknown": "Tidak diketahui",
       "version_by": "v{version} • oleh {author}",
@@ -20,7 +20,7 @@
         "uptime": "Waktu aktif",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "Selamat Datang",
@@ -181,14 +181,14 @@
         },
         "update": {
           "title": "Notifikasi pembaruan",
-          "desc": "Pilih tampilan pemberitahuan pembaruan Serpantinum"
+          "desc": "Pilih tampilan pemberitahuan pembaruan Pizza Shell"
         },
         "preview_weather_summary": "Segera hujan lebat",
         "preview_weather_body": "Hujan dimulai sekitar 20 menit lagi",
         "preview_battery_summary": "Baterai lemah",
         "preview_battery_body": "Tersisa 15%",
         "preview_update_summary": "Pembaruan tersedia",
-        "preview_update_body": "Versi baru Serpantinum sudah siap",
+        "preview_update_body": "Versi baru Pizza Shell sudah siap",
         "tab": {
           "default": "Biasa",
           "screenshot": "Tangkapan layar",
@@ -1158,13 +1158,13 @@
           "failed": "Gagal memperbarui konfigurasi: {line}"
         },
         "hint": {
-          "select_in_app": "Pilih tema Serpantinum di pengaturan aplikasi",
+          "select_in_app": "Pilih tema Pizza Shell di pengaturan aplikasi",
           "restart": "Mulai ulang jendela yang terbuka untuk melihat warna baru",
           "neovim": "Jalankan :colorscheme serpantinum untuk memakainya",
           "helix": "Jalankan :config-reload di editor yang terbuka untuk melihat warna baru",
           "fastfetch": "Jalankan fastfetch -c serpantinum untuk memakainya",
-          "spicetify": "Jalankan spicetify config current_theme Serpantinum, lalu spicetify apply",
-          "discord": "Aktifkan Serpantinum di pengaturan tema klien",
+          "spicetify": "Jalankan spicetify config current_theme Pizza Shell, lalu spicetify apply",
+          "discord": "Aktifkan Pizza Shell di pengaturan tema klien",
           "emacs": "Jalankan M-x load-theme serpantinum untuk menggunakannya",
           "steam": "Pasang Material-Theme dengan Millennium, lalu pilih Matugen di pengaturan warnanya",
           "heroic": "Atur jalur tema kustom Heroic ke folder temanya, lalu pilih serpantinum",
@@ -1636,9 +1636,9 @@
       "app_name": "Pembaruan",
       "update_available_title": "Pembaruan tersedia",
       "failed_title": "Pembaruan gagal",
-      "available_body": "Serpantinum {version} tersedia. Jalankan serpantinum update untuk memasangnya.",
-      "ready_body": "Serpantinum {version} siap. Mulai ulang untuk memperbarui.",
-      "needs_system_body": "Serpantinum {version} memerlukan kata sandi Anda untuk menyelesaikan pemasangan.",
+      "available_body": "Pizza Shell {version} tersedia. Jalankan serpantinum update untuk memasangnya.",
+      "ready_body": "Pizza Shell {version} siap. Mulai ulang untuk memperbarui.",
+      "needs_system_body": "Pizza Shell {version} memerlukan kata sandi Anda untuk menyelesaikan pemasangan.",
       "action_restart": "Mulai ulang sekarang",
       "action_update": "Perbarui",
       "action_details": "Lihat detail"
@@ -1659,7 +1659,7 @@
       "failed_title": "Pembaruan gagal",
       "failed_generic": "Tidak dapat menyelesaikan pembaruan.",
       "needs_installer": "Jalankan pemasang sekali untuk mengaktifkan pembaruan otomatis.",
-      "rolled_back": "Versi {version} gagal dimulai, jadi Serpantinum kembali ke {old}.",
+      "rolled_back": "Versi {version} gagal dimulai, jadi Pizza Shell kembali ke {old}.",
       "external_nix": "Versi {version} tersedia. Perbarui input flake Anda untuk memasangnya.",
       "external_package": "Versi {version} tersedia. Perbarui melalui manajer paket Anda.",
       "changelog": "Catatan perubahan",
@@ -1668,7 +1668,7 @@
       "retry": "Coba lagi",
       "show_log": "Lihat log",
       "dismiss": "Tutup",
-      "broken_links": "Beberapa perintah Serpantinum masih mengarah ke versi lama. Klik Perbaiki untuk memperbaikinya.",
+      "broken_links": "Beberapa perintah Pizza Shell masih mengarah ke versi lama. Klik Perbaiki untuk memperbaikinya.",
       "repair": "Perbaiki"
     },
     "reasons": {
@@ -2071,7 +2071,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "Dibuat oleh @{author}",
     "welcome": "Selamat Datang",
     "tagline": "Shell desktop yang dibangun untuk",
@@ -2210,7 +2210,7 @@
     },
     "guide": {
       "name": "Pengaturan",
-      "desc": "Pengaturan Serpantinum"
+      "desc": "Pengaturan Pizza Shell"
     },
     "calendar": {
       "name": "Kalender & jam",
@@ -2389,8 +2389,8 @@
     "version_desc": "Tampilkan informasi versi lalu keluar",
     "help_desc": "Tampilkan pesan bantuan ini lalu keluar",
     "examples": "Contoh:",
-    "daemon_stopped": "Daemon Serpantinum dihentikan.",
-    "daemon_restarted": "Daemon Serpantinum dimulai ulang.",
+    "daemon_stopped": "Daemon Pizza Shell dihentikan.",
+    "daemon_restarted": "Daemon Pizza Shell dimulai ulang.",
     "starting_daemon": "Daemon tidak berjalan. Memulai serpantinumd di latar belakang...",
     "error_missing_qml": "Kesalahan: target untuk diluncurkan tidak ada.",
     "launch_usage": "Penggunaan: serpantinum launch <start> [arg...]",
@@ -2441,7 +2441,7 @@
     "config_desc": "Baca dan ubah pengaturan (get, set, dump, path, edit)",
     "error_unknown_language": "Kesalahan: bahasa '{CODE}' tidak dikenal.",
     "update_available": "Pembaruan tersedia: {LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum sudah yang terbaru ({VERSION}).",
+    "up_to_date": "Pizza Shell sudah yang terbaru ({VERSION}).",
     "state_on": "aktif",
     "state_off": "nonaktif",
     "error_unknown_theme": "Kesalahan: tema tidak dikenal '{NAME}'.",
@@ -2452,32 +2452,32 @@
     "trigger_desc": "Jalankan tindakan sekali jalan (idle, notifications, theme, firstlaunch)",
     "settings_desc": "Buka jendela pengaturan (opsional pada tab tertentu)",
     "error_unknown_app": "Kesalahan: aplikasi tidak dikenal '{ID}'.",
-    "update_desc": "Periksa, unduh, terapkan, atau kembalikan pembaruan Serpantinum",
+    "update_desc": "Periksa, unduh, terapkan, atau kembalikan pembaruan Pizza Shell",
     "update": {
       "help_usage": "Penggunaan: serpantinum update [check|status|rollback] [opsi]",
-      "help_desc": "Periksa, unduh, terapkan, atau kembalikan pembaruan Serpantinum.",
+      "help_desc": "Periksa, unduh, terapkan, atau kembalikan pembaruan Pizza Shell.",
       "help_cmd_update": "Periksa, unduh, jalankan langkah sistem jika perlu, dan mulai ulang",
       "help_cmd_check": "Periksa pembaruan yang tersedia tanpa mengunduh",
       "help_cmd_status": "Tampilkan status pembaru saat ini",
       "help_cmd_rollback": "Kembalikan ke versi terpasang sebelumnya",
-      "external_nix": "Serpantinum dikelola oleh Nix. Perbarui input flake Anda.",
-      "external_package": "Serpantinum dikelola oleh manajer paket Anda. Perbarui melaluinya.",
-      "external_dev": "Serpantinum berjalan dari salinan pengembangan. Tarik perubahan dengan git.",
+      "external_nix": "Pizza Shell dikelola oleh Nix. Perbarui input flake Anda.",
+      "external_package": "Pizza Shell dikelola oleh manajer paket Anda. Perbarui melaluinya.",
+      "external_dev": "Pizza Shell berjalan dari salinan pengembangan. Tarik perubahan dengan git.",
       "needs_installer": "Instalasi ini memerlukan pemasang untuk beralih ke tata letak pembaruan mandiri. Jalankan: {cmd}",
       "checking": "Memeriksa pembaruan...",
       "check_failed": "Pemeriksaan pembaruan gagal: {error}",
-      "up_to_date": "Serpantinum {version} sudah terbaru.",
+      "up_to_date": "Pizza Shell {version} sudah terbaru.",
       "available_simple": "Pembaruan tersedia: {current} -> {version}",
       "available_system": "Pembaruan tersedia: {current} -> {version} (memerlukan langkah administrator: {reasons})",
-      "downloading": "Mengunduh Serpantinum {version}...",
+      "downloading": "Mengunduh Pizza Shell {version}...",
       "busy": "Pembaruan lain sedang berlangsung.",
       "stage_failed": "Unduhan pembaruan gagal: {error}",
-      "running_system_steps": "Menjalankan langkah sistem untuk Serpantinum {version}...",
+      "running_system_steps": "Menjalankan langkah sistem untuk Pizza Shell {version}...",
       "system_failed": "Langkah pembaruan sistem gagal: {error}",
       "cancelled": "Pembaruan dibatalkan.",
-      "ready": "Serpantinum {version} siap.",
+      "ready": "Pizza Shell {version} siap.",
       "restart_prompt": "Mulai ulang shell sekarang untuk menyelesaikan pembaruan? [Y/n]",
-      "restarting": "Memulai ulang Serpantinum...",
+      "restarting": "Memulai ulang Pizza Shell...",
       "next_login": "Pembaruan siap. Akan diterapkan saat masuk berikutnya.",
       "no_previous": "Tidak ada versi sebelumnya untuk dikembalikan.",
       "rolled_back": "Dikembalikan dari {old} ke {new}.",
@@ -2488,10 +2488,10 @@
       "status_tier": "Tingkat: {tier}",
       "status_error": "Kesalahan: {code} ({message})",
       "status_log": "Log: {path}",
-      "repairing_links": "Memperbaiki tautan perintah Serpantinum. Izin administrator mungkin diperlukan.",
+      "repairing_links": "Memperbaiki tautan perintah Pizza Shell. Izin administrator mungkin diperlukan.",
       "links_repaired": "Tautan perintah diperbaiki.",
       "repair_failed": "Tidak dapat memperbaiki tautan perintah.",
-      "requirements_missing": "Serpantinum {version} masih memerlukan komponen sistem yang gagal dipasang. Periksa peringatan di atas, lalu jalankan serpantinum update lagi."
+      "requirements_missing": "Pizza Shell {version} masih memerlukan komponen sistem yang gagal dipasang. Periksa peringatan di atas, lalu jalankan serpantinum update lagi."
     }
   },
   "daemon": {
@@ -2510,15 +2510,15 @@
       "opt_vulkan": "Render shell dengan Vulkan alih-alih OpenGL",
       "opt_version": "Tampilkan informasi versi lalu keluar",
       "opt_help": "Tampilkan pesan bantuan ini lalu keluar",
-      "stopped": "Daemon Serpantinum dihentikan.",
-      "status_running": "Daemon Serpantinum sedang berjalan (PID: {PID}).",
-      "status_stopped": "Daemon Serpantinum tidak berjalan.",
+      "stopped": "Daemon Pizza Shell dihentikan.",
+      "status_running": "Daemon Pizza Shell sedang berjalan (PID: {PID}).",
+      "status_stopped": "Daemon Pizza Shell tidak berjalan.",
       "unknown_arg": "Argumen tidak dikenal: {ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects masih aktif",
-      "body": "Serpantinum kini memiliki mesin audio sendiri, dan EasyEffects dapat mengganggunya. Jika Anda hanya memakai EasyEffects untuk Serpantinum, matikan agar tidak berjalan otomatis saat masuk."
+      "body": "Pizza Shell kini memiliki mesin audio sendiri, dan EasyEffects dapat mengganggunya. Jika Anda hanya memakai EasyEffects untuk Pizza Shell, matikan agar tidak berjalan otomatis saat masuk."
     }
   },
   "installer": {
@@ -2531,7 +2531,7 @@
     },
     "os": {
       "error_root": "Kesalahan: Jangan jalankan skrip ini langsung dengan root/sudo. Jalankan sebagai pengguna biasa.",
-      "error_unsupported": "OS tidak didukung ({os}). Serpantinum mendukung Arch Linux, Fedora, Void Linux, Gentoo, dan turunannya.",
+      "error_unsupported": "OS tidak didukung ({os}). Pizza Shell mendukung Arch Linux, Fedora, Void Linux, Gentoo, dan turunannya.",
       "error_not_found": "Tidak dapat mendeteksi OS. /etc/os-release tidak ditemukan.",
       "unknown_cpu": "CPU tidak dikenal",
       "unknown_gpu": "GPU tidak dikenal / mesin virtual",
@@ -2578,16 +2578,16 @@
       "menu_install": "Instal",
       "menu_exit": "Keluar",
       "menu_uninstall": "Copot",
-      "uninstall_title": "Yakin ingin mencopot Serpantinum?",
-      "uninstall_removes": "Ini akan menghapus shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, tema SDDM, serta pengaturan, status, dan cache Serpantinum, lalu mengembalikan aplikasi bertema, Qt, dan SDDM ke bawaan sistem.",
+      "uninstall_title": "Yakin ingin mencopot Pizza Shell?",
+      "uninstall_removes": "Ini akan menghapus shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, tema SDDM, serta pengaturan, status, dan cache Pizza Shell, lalu mengembalikan aplikasi bertema, Qt, dan SDDM ke bawaan sistem.",
       "uninstall_keeps": "Ski, compositor, konfigurasinya, wallpaper, dan paket sistem tidak akan diubah.",
       "uninstall_cancel": "Tidak, kembali",
-      "uninstall_confirm": "Ya, copot Serpantinum",
+      "uninstall_confirm": "Ya, copot Pizza Shell",
       "error_no_compositor": "Anda harus memilih setidaknya satu kompositor yang didukung sebelum melanjutkan.",
       "tagline": "Shell desktop yang dibangun untuk Anda",
       "support_creator": "Dukung pembuat:",
       "buy_coffee": "Jika Anda menikmati proyek ini, pertimbangkan untuk mentraktir saya kopi!",
-      "installed_success": "✔ Serpantinum {ver} ({commit}) berhasil diinstal.",
+      "installed_success": "✔ Pizza Shell {ver} ({commit}) berhasil diinstal.",
       "failed_packages": "Paket-paket berikut mengalami kesalahan saat instalasi:",
       "restart_prompt": "Mulai ulang kompositor Anda atau jalankan 'serpantinumd start' untuk memulai.",
       "ask_reboot": "Apakah Anda ingin memulai ulang sistem? [y/n] ",
@@ -2636,10 +2636,10 @@
       "hint_filter": "Saring",
       "hint_toggle_log": "Tampilkan/sembunyikan log",
       "hint_scroll": "Gulir",
-      "progress_installing": "Menginstal Serpantinum",
-      "progress_updating": "Memperbarui Serpantinum",
-      "progress_reinstalling": "Menginstal ulang Serpantinum",
-      "progress_uninstalling": "Mencopot Serpantinum",
+      "progress_installing": "Menginstal Pizza Shell",
+      "progress_updating": "Memperbarui Pizza Shell",
+      "progress_reinstalling": "Menginstal ulang Pizza Shell",
+      "progress_uninstalling": "Mencopot Pizza Shell",
       "progress_step_of": "Langkah {current} dari {total}",
       "progress_steps_title": "Langkah instalasi",
       "progress_output_title": "Keluaran langsung",
@@ -2702,20 +2702,20 @@
     "audio": {
       "building": "Tidak ada mesin audio prakompilasi untuk sistem ini, membangun dari sumber...",
       "checksum_failed": "Unduhan mesin audio gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh mesin audio Serpantinum, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-audio.",
-      "installed": "Mesin audio Serpantinum {version} terpasang",
-      "install_failed": "Gagal memasang mesin audio Serpantinum. Equalizer tidak akan berfungsi sampai dipasang dari github.com/ilyamiro/serpantinum-audio.",
-      "installing": "Memasang mesin audio Serpantinum...",
-      "up_to_date": "-> Mesin audio Serpantinum {version} sudah terpasang."
+      "download_failed": "Tidak dapat mengunduh mesin audio Pizza Shell, dilewati. Anda dapat memasangnya nanti dari github.com/exieeeznomain/pizza-shell-audio.",
+      "installed": "Mesin audio Pizza Shell {version} terpasang",
+      "install_failed": "Gagal memasang mesin audio Pizza Shell. Equalizer tidak akan berfungsi sampai dipasang dari github.com/exieeeznomain/pizza-shell-audio.",
+      "installing": "Memasang mesin audio Pizza Shell...",
+      "up_to_date": "-> Mesin audio Pizza Shell {version} sudah terpasang."
     },
     "core": {
       "checksum_failed": "Unduhan layanan inti gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh layanan inti Serpantinum, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-core.",
-      "installed": "Layanan inti Serpantinum {version} terpasang",
-      "install_failed": "Gagal memasang layanan inti Serpantinum. Penggunaan sistem, indikator kunci keyboard, dan papan klip tidak akan berfungsi sampai dipasang dari github.com/ilyamiro/serpantinum-core.",
-      "installing": "Memasang layanan inti Serpantinum...",
+      "download_failed": "Tidak dapat mengunduh layanan inti Pizza Shell, dilewati. Anda dapat memasangnya nanti dari github.com/exieeeznomain/pizza-shell-core.",
+      "installed": "Layanan inti Pizza Shell {version} terpasang",
+      "install_failed": "Gagal memasang layanan inti Pizza Shell. Penggunaan sistem, indikator kunci keyboard, dan papan klip tidak akan berfungsi sampai dipasang dari github.com/exieeeznomain/pizza-shell-core.",
+      "installing": "Memasang layanan inti Pizza Shell...",
       "unsupported_arch": "Paket prakompilasi layanan inti hanya tersedia untuk x86_64, dilewati.",
-      "up_to_date": "-> Layanan inti Serpantinum {version} sudah terpasang."
+      "up_to_date": "-> Layanan inti Pizza Shell {version} sudah terpasang."
     },
     "wallpapers": {
       "downloading": "Mengunduh paket gambar latar...",
@@ -2727,12 +2727,12 @@
     },
     "gamma": {
       "checksum_failed": "Unduhan filter cahaya biru gagal pemeriksaan checksum, dilewati.",
-      "download_failed": "Tidak dapat mengunduh filter cahaya biru Serpantinum, dilewati. Anda dapat memasangnya nanti dari github.com/ilyamiro/serpantinum-gamma.",
-      "installed": "Filter cahaya biru Serpantinum {version} terpasang",
-      "install_failed": "Gagal memasang filter cahaya biru Serpantinum. Filter tidak akan berfungsi sampai dipasang dari github.com/ilyamiro/serpantinum-gamma.",
-      "installing": "Memasang filter cahaya biru Serpantinum...",
+      "download_failed": "Tidak dapat mengunduh filter cahaya biru Pizza Shell, dilewati. Anda dapat memasangnya nanti dari github.com/exieeeznomain/pizza-shell-gamma.",
+      "installed": "Filter cahaya biru Pizza Shell {version} terpasang",
+      "install_failed": "Gagal memasang filter cahaya biru Pizza Shell. Filter tidak akan berfungsi sampai dipasang dari github.com/exieeeznomain/pizza-shell-gamma.",
+      "installing": "Memasang filter cahaya biru Pizza Shell...",
       "unsupported_arch": "Paket prakompilasi filter cahaya biru hanya tersedia untuk x86_64, dilewati.",
-      "up_to_date": "-> Filter cahaya biru Serpantinum {version} sudah terpasang."
+      "up_to_date": "-> Filter cahaya biru Pizza Shell {version} sudah terpasang."
     },
     "ski": {
       "checksum_failed": "Unduhan Ski gagal pemeriksaan checksum, dilewati.",
@@ -2744,10 +2744,10 @@
       "up_to_date": "-> Ski {version} sudah terpasang."
     },
     "uninstall": {
-      "stopping": "Menghentikan Serpantinum dan layanannya...",
+      "stopping": "Menghentikan Pizza Shell dan layanannya...",
       "resetting": "Mengembalikan tema aplikasi ke bawaan sistem...",
-      "removing": "Menghapus berkas Serpantinum...",
-      "done": "Serpantinum telah dicopot. Hapus baris autostart dari konfigurasi compositor jika tidak diperlukan lagi."
+      "removing": "Menghapus berkas Pizza Shell...",
+      "done": "Pizza Shell telah dicopot. Hapus baris autostart dari konfigurasi compositor jika tidak diperlukan lagi."
     },
     "steps": {
       "prepare": "Siapkan telemetri dan lingkungan",
@@ -2755,17 +2755,17 @@
       "backup": "Cadangkan konfigurasi kompositor yang ada",
       "deps": "Instal paket sistem dan font",
       "ski": "Instal pengelola file Ski",
-      "audio": "Instal mesin audio Serpantinum",
-      "gamma": "Instal filter cahaya biru Serpantinum",
-      "core": "Instal layanan inti Serpantinum",
+      "audio": "Instal mesin audio Pizza Shell",
+      "gamma": "Instal filter cahaya biru Pizza Shell",
+      "core": "Instal layanan inti Pizza Shell",
       "deploy": "Terapkan shell dan konfigurasi kompositor",
       "sddm": "Konfigurasikan manajer tampilan SDDM",
       "wallpapers": "Instal paket gambar latar",
       "config": "Inisialisasi pengaturan dan layanan",
       "finalize": "Simpan status versi dan selesaikan",
-      "uninstall_stop": "Hentikan Serpantinum dan daemon",
+      "uninstall_stop": "Hentikan Pizza Shell dan daemon",
       "uninstall_reset": "Kembalikan tema aplikasi dan bawaan Qt",
-      "uninstall_remove": "Hapus berkas dan konfigurasi Serpantinum"
+      "uninstall_remove": "Hapus berkas dan konfigurasi Pizza Shell"
     },
     "self_update": {
       "sudo_prompt": "Izin administrator diperlukan untuk menyelesaikan langkah pembaruan sistem.",

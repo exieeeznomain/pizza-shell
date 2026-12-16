@@ -22,7 +22,7 @@ BarFaceBase {
         wanted: !root.isPreview && root.moduleActive
     }
 
-    readonly property string displayText: isPreview ? "Serpantinum" : CurrentFocus.displayText
+    readonly property string displayText: isPreview ? "Pizza Shell" : CurrentFocus.displayText
     readonly property string appClass: isPreview ? "serpantinum" : CurrentFocus.appClass
     readonly property bool isFocused: isPreview ? true : CurrentFocus.isFocused
     readonly property bool isFaceVisible: isFocused

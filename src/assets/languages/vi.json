@@ -1,7 +1,7 @@
 {
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "Đang tải...",
       "unknown": "Không rõ",
       "version_by": "v{version} • bởi {author}",
@@ -20,7 +20,7 @@
         "uptime": "Thời gian hoạt động",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "Chào mừng",
@@ -181,14 +181,14 @@
         },
         "update": {
           "title": "Thông báo cập nhật",
-          "desc": "Chọn giao diện cho thông báo cập nhật Serpantinum"
+          "desc": "Chọn giao diện cho thông báo cập nhật Pizza Shell"
         },
         "preview_weather_summary": "Sắp có mưa lớn",
         "preview_weather_body": "Mưa bắt đầu sau khoảng 20 phút",
         "preview_battery_summary": "Pin yếu",
         "preview_battery_body": "Còn 15%",
         "preview_update_summary": "Có bản cập nhật",
-        "preview_update_body": "Phiên bản mới của Serpantinum đã sẵn sàng",
+        "preview_update_body": "Phiên bản mới của Pizza Shell đã sẵn sàng",
         "tab": {
           "default": "Thông thường",
           "screenshot": "Ảnh chụp màn hình",
@@ -1158,13 +1158,13 @@
           "failed": "Không thể cập nhật cấu hình: {line}"
         },
         "hint": {
-          "select_in_app": "Chọn giao diện Serpantinum trong cài đặt của ứng dụng",
+          "select_in_app": "Chọn giao diện Pizza Shell trong cài đặt của ứng dụng",
           "restart": "Khởi động lại các cửa sổ đang mở để thấy màu mới",
           "neovim": "Chạy :colorscheme serpantinum để sử dụng",
           "helix": "Chạy :config-reload trong trình soạn thảo đang mở để thấy màu mới",
           "fastfetch": "Chạy fastfetch -c serpantinum để sử dụng",
-          "spicetify": "Chạy spicetify config current_theme Serpantinum, rồi spicetify apply",
-          "discord": "Bật Serpantinum trong cài đặt giao diện của ứng dụng",
+          "spicetify": "Chạy spicetify config current_theme Pizza Shell, rồi spicetify apply",
+          "discord": "Bật Pizza Shell trong cài đặt giao diện của ứng dụng",
           "emacs": "Chạy M-x load-theme serpantinum để dùng",
           "steam": "Cài Material-Theme bằng Millennium, rồi chọn Matugen trong phần cài đặt màu của nó",
           "heroic": "Đặt đường dẫn chủ đề tùy chỉnh của Heroic tới thư mục chủ đề của nó, rồi chọn serpantinum",
@@ -1636,9 +1636,9 @@
       "app_name": "Cập nhật",
       "update_available_title": "Có bản cập nhật",
       "failed_title": "Cập nhật thất bại",
-      "available_body": "Serpantinum {version} đã sẵn sàng. Hãy chạy serpantinum update để cài đặt.",
-      "ready_body": "Serpantinum {version} đã sẵn sàng. Khởi động lại để cập nhật.",
-      "needs_system_body": "Serpantinum {version} cần mật khẩu của bạn để hoàn tất cài đặt.",
+      "available_body": "Pizza Shell {version} đã sẵn sàng. Hãy chạy serpantinum update để cài đặt.",
+      "ready_body": "Pizza Shell {version} đã sẵn sàng. Khởi động lại để cập nhật.",
+      "needs_system_body": "Pizza Shell {version} cần mật khẩu của bạn để hoàn tất cài đặt.",
       "action_restart": "Khởi động lại ngay",
       "action_update": "Cập nhật",
       "action_details": "Xem chi tiết"
@@ -1659,7 +1659,7 @@
       "failed_title": "Cập nhật thất bại",
       "failed_generic": "Không thể hoàn tất cập nhật.",
       "needs_installer": "Chạy trình cài đặt một lần để bật tự động cập nhật.",
-      "rolled_back": "Phiên bản {version} không khởi động được nên Serpantinum đã quay về {old}.",
+      "rolled_back": "Phiên bản {version} không khởi động được nên Pizza Shell đã quay về {old}.",
       "external_nix": "Phiên bản {version} đã có. Hãy cập nhật flake input của bạn.",
       "external_package": "Phiên bản {version} đã có. Hãy cập nhật qua trình quản lý gói.",
       "changelog": "Nhật ký thay đổi",
@@ -1668,7 +1668,7 @@
       "retry": "Thử lại",
       "show_log": "Xem nhật ký",
       "dismiss": "Đóng",
-      "broken_links": "Một số lệnh Serpantinum vẫn trỏ đến phiên bản cũ. Nhấn Sửa để khắc phục.",
+      "broken_links": "Một số lệnh Pizza Shell vẫn trỏ đến phiên bản cũ. Nhấn Sửa để khắc phục.",
       "repair": "Sửa"
     },
     "reasons": {
@@ -2071,7 +2071,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "Thực hiện bởi @{author}",
     "welcome": "Chào mừng",
     "tagline": "Một desktop shell được xây dựng cho",
@@ -2210,7 +2210,7 @@
     },
     "guide": {
       "name": "Cài đặt",
-      "desc": "Cài đặt Serpantinum"
+      "desc": "Cài đặt Pizza Shell"
     },
     "calendar": {
       "name": "Lịch & Đồng hồ",
@@ -2389,8 +2389,8 @@
     "version_desc": "Hiển thị thông tin phiên bản và thoát",
     "help_desc": "Hiển thị thông báo trợ giúp này và thoát",
     "examples": "Ví dụ:",
-    "daemon_stopped": "Đã dừng daemon Serpantinum.",
-    "daemon_restarted": "Đã khởi động lại daemon Serpantinum.",
+    "daemon_stopped": "Đã dừng daemon Pizza Shell.",
+    "daemon_restarted": "Đã khởi động lại daemon Pizza Shell.",
     "starting_daemon": "Daemon không chạy. Đang khởi động serpantinumd ở nền...",
     "error_missing_qml": "Lỗi: thiếu mục tiêu để khởi chạy.",
     "launch_usage": "Cách dùng: serpantinum launch <start> [đối số...]",
@@ -2441,7 +2441,7 @@
     "config_desc": "Đọc và thay đổi cài đặt (get, set, dump, path, edit)",
     "error_unknown_language": "Lỗi: ngôn ngữ '{CODE}' không xác định.",
     "update_available": "Có bản cập nhật: {LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum đã được cập nhật ({VERSION}).",
+    "up_to_date": "Pizza Shell đã được cập nhật ({VERSION}).",
     "state_on": "bật",
     "state_off": "tắt",
     "error_unknown_theme": "Lỗi: không rõ chủ đề '{NAME}'.",
@@ -2452,32 +2452,32 @@
     "trigger_desc": "Chạy một hành động một lần (idle, notifications, theme, firstlaunch)",
     "settings_desc": "Mở cửa sổ cài đặt (có thể chọn tab cụ thể)",
     "error_unknown_app": "Lỗi: ứng dụng không xác định '{ID}'.",
-    "update_desc": "Kiểm tra, tải xuống, áp dụng hoặc hoàn tác cập nhật Serpantinum",
+    "update_desc": "Kiểm tra, tải xuống, áp dụng hoặc hoàn tác cập nhật Pizza Shell",
     "update": {
       "help_usage": "Cách dùng: serpantinum update [check|status|rollback] [tùy chọn]",
-      "help_desc": "Kiểm tra, tải xuống, áp dụng hoặc hoàn tác cập nhật Serpantinum.",
+      "help_desc": "Kiểm tra, tải xuống, áp dụng hoặc hoàn tác cập nhật Pizza Shell.",
       "help_cmd_update": "Kiểm tra, tải xuống, chạy bước hệ thống nếu cần và khởi động lại",
       "help_cmd_check": "Kiểm tra bản cập nhật khả dụng mà không tải xuống",
       "help_cmd_status": "Hiển thị trạng thái cập nhật hiện tại",
       "help_cmd_rollback": "Quay lại phiên bản đã cài trước đó",
-      "external_nix": "Serpantinum được quản lý bởi Nix. Hãy cập nhật flake input của bạn.",
-      "external_package": "Serpantinum được quản lý bởi trình quản lý gói. Hãy cập nhật qua đó.",
-      "external_dev": "Serpantinum đang chạy từ bản mã nguồn phát triển. Hãy dùng git pull.",
+      "external_nix": "Pizza Shell được quản lý bởi Nix. Hãy cập nhật flake input của bạn.",
+      "external_package": "Pizza Shell được quản lý bởi trình quản lý gói. Hãy cập nhật qua đó.",
+      "external_dev": "Pizza Shell đang chạy từ bản mã nguồn phát triển. Hãy dùng git pull.",
       "needs_installer": "Bản cài đặt này cần trình cài đặt để chuyển sang bố cục tự cập nhật. Chạy: {cmd}",
       "checking": "Đang kiểm tra cập nhật...",
       "check_failed": "Kiểm tra cập nhật thất bại: {error}",
-      "up_to_date": "Serpantinum {version} đã là phiên bản mới nhất.",
+      "up_to_date": "Pizza Shell {version} đã là phiên bản mới nhất.",
       "available_simple": "Có bản cập nhật: {current} -> {version}",
       "available_system": "Có bản cập nhật: {current} -> {version} (cần bước quản trị: {reasons})",
-      "downloading": "Đang tải Serpantinum {version}...",
+      "downloading": "Đang tải Pizza Shell {version}...",
       "busy": "Một bản cập nhật khác đang chạy.",
       "stage_failed": "Tải bản cập nhật thất bại: {error}",
-      "running_system_steps": "Đang chạy các bước hệ thống cho Serpantinum {version}...",
+      "running_system_steps": "Đang chạy các bước hệ thống cho Pizza Shell {version}...",
       "system_failed": "Các bước cập nhật hệ thống thất bại: {error}",
       "cancelled": "Đã hủy cập nhật.",
-      "ready": "Serpantinum {version} đã sẵn sàng.",
+      "ready": "Pizza Shell {version} đã sẵn sàng.",
       "restart_prompt": "Khởi động lại shell ngay bây giờ để hoàn tất cập nhật? [Y/n]",
-      "restarting": "Đang khởi động lại Serpantinum...",
+      "restarting": "Đang khởi động lại Pizza Shell...",
       "next_login": "Bản cập nhật đã sẵn sàng và sẽ áp dụng ở lần đăng nhập tới.",
       "no_previous": "Không có phiên bản trước đó để quay lại.",
       "rolled_back": "Đã quay lại từ {old} về {new}.",
@@ -2488,10 +2488,10 @@
       "status_tier": "Mức độ: {tier}",
       "status_error": "Lỗi: {code} ({message})",
       "status_log": "Nhật ký: {path}",
-      "repairing_links": "Đang sửa liên kết lệnh của Serpantinum. Có thể cần quyền quản trị viên.",
+      "repairing_links": "Đang sửa liên kết lệnh của Pizza Shell. Có thể cần quyền quản trị viên.",
       "links_repaired": "Đã sửa liên kết lệnh.",
       "repair_failed": "Không thể sửa liên kết lệnh.",
-      "requirements_missing": "Serpantinum {version} vẫn cần các thành phần hệ thống chưa được cài đặt. Hãy xem các cảnh báo ở trên, sau đó chạy lại serpantinum update."
+      "requirements_missing": "Pizza Shell {version} vẫn cần các thành phần hệ thống chưa được cài đặt. Hãy xem các cảnh báo ở trên, sau đó chạy lại serpantinum update."
     }
   },
   "daemon": {
@@ -2510,15 +2510,15 @@
       "opt_vulkan": "Kết xuất shell bằng Vulkan thay vì OpenGL",
       "opt_version": "Hiển thị thông tin phiên bản và thoát",
       "opt_help": "Hiển thị thông báo trợ giúp này và thoát",
-      "stopped": "Đã dừng daemon Serpantinum.",
-      "status_running": "Daemon Serpantinum đang chạy (PID: {PID}).",
-      "status_stopped": "Daemon Serpantinum không chạy.",
+      "stopped": "Đã dừng daemon Pizza Shell.",
+      "status_running": "Daemon Pizza Shell đang chạy (PID: {PID}).",
+      "status_stopped": "Daemon Pizza Shell không chạy.",
       "unknown_arg": "Đối số không xác định: {ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects vẫn đang bật",
-      "body": "Serpantinum giờ đã có công cụ âm thanh riêng và EasyEffects có thể gây xung đột. Nếu bạn chỉ dùng EasyEffects cho Serpantinum, hãy tắt việc tự khởi động khi đăng nhập."
+      "body": "Pizza Shell giờ đã có công cụ âm thanh riêng và EasyEffects có thể gây xung đột. Nếu bạn chỉ dùng EasyEffects cho Pizza Shell, hãy tắt việc tự khởi động khi đăng nhập."
     }
   },
   "installer": {
@@ -2531,7 +2531,7 @@
     },
     "os": {
       "error_root": "Lỗi: Không chạy trực tiếp tập lệnh này bằng root/sudo. Hãy chạy với tư cách người dùng thường.",
-      "error_unsupported": "Hệ điều hành không được hỗ trợ ({os}). Serpantinum hỗ trợ Arch Linux, Fedora, Void Linux, Gentoo và các bản phân phối phái sinh của chúng.",
+      "error_unsupported": "Hệ điều hành không được hỗ trợ ({os}). Pizza Shell hỗ trợ Arch Linux, Fedora, Void Linux, Gentoo và các bản phân phối phái sinh của chúng.",
       "error_not_found": "Không thể nhận diện hệ điều hành. Không tìm thấy /etc/os-release.",
       "unknown_cpu": "CPU không rõ",
       "unknown_gpu": "Không rõ / Máy ảo",
@@ -2578,16 +2578,16 @@
       "menu_install": "Cài đặt",
       "menu_exit": "Thoát",
       "menu_uninstall": "Gỡ cài đặt",
-      "uninstall_title": "Bạn có chắc chắn muốn gỡ cài đặt Serpantinum không?",
-      "uninstall_removes": "Thao tác này sẽ xóa shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, giao diện SDDM cùng cài đặt, trạng thái và bộ nhớ đệm của Serpantinum, đồng thời đưa các ứng dụng đã áp chủ đề, Qt và SDDM về mặc định hệ thống.",
+      "uninstall_title": "Bạn có chắc chắn muốn gỡ cài đặt Pizza Shell không?",
+      "uninstall_removes": "Thao tác này sẽ xóa shell, serpantinum-core, serpantinum-audio, serpantinum-gamma, giao diện SDDM cùng cài đặt, trạng thái và bộ nhớ đệm của Pizza Shell, đồng thời đưa các ứng dụng đã áp chủ đề, Qt và SDDM về mặc định hệ thống.",
       "uninstall_keeps": "Ski, các compositor, cấu hình của chúng, hình nền và các gói hệ thống sẽ được giữ nguyên.",
       "uninstall_cancel": "Không, quay lại",
-      "uninstall_confirm": "Có, gỡ cài đặt Serpantinum",
+      "uninstall_confirm": "Có, gỡ cài đặt Pizza Shell",
       "error_no_compositor": "Bạn phải chọn ít nhất một compositor được hỗ trợ trước khi tiếp tục.",
       "tagline": "Một desktop shell được xây dựng cho bạn",
       "support_creator": "Ủng hộ tác giả:",
       "buy_coffee": "Nếu bạn thích dự án này, hãy cân nhắc mời tôi một ly cà phê!",
-      "installed_success": "✔ Đã cài đặt thành công Serpantinum {ver} ({commit}).",
+      "installed_success": "✔ Đã cài đặt thành công Pizza Shell {ver} ({commit}).",
       "failed_packages": "Các gói sau đã gặp lỗi trong quá trình cài đặt:",
       "restart_prompt": "Hãy khởi động lại compositor hoặc chạy 'serpantinumd start' để bắt đầu.",
       "ask_reboot": "Bạn có muốn khởi động lại không? [y/n] ",
@@ -2636,10 +2636,10 @@
       "hint_filter": "Lọc",
       "hint_toggle_log": "Ẩn/hiện nhật ký",
       "hint_scroll": "Cuộn",
-      "progress_installing": "Đang cài đặt Serpantinum",
-      "progress_updating": "Đang cập nhật Serpantinum",
-      "progress_reinstalling": "Đang cài đặt lại Serpantinum",
-      "progress_uninstalling": "Đang gỡ cài đặt Serpantinum",
+      "progress_installing": "Đang cài đặt Pizza Shell",
+      "progress_updating": "Đang cập nhật Pizza Shell",
+      "progress_reinstalling": "Đang cài đặt lại Pizza Shell",
+      "progress_uninstalling": "Đang gỡ cài đặt Pizza Shell",
       "progress_step_of": "Bước {current} / {total}",
       "progress_steps_title": "Các bước cài đặt",
       "progress_output_title": "Đầu ra trực tiếp",
@@ -2702,20 +2702,20 @@
     "audio": {
       "building": "Không có công cụ âm thanh dựng sẵn cho hệ thống này, đang biên dịch từ mã nguồn...",
       "checksum_failed": "Bản tải xuống công cụ âm thanh không qua được bước kiểm tra checksum, bỏ qua.",
-      "download_failed": "Không thể tải xuống công cụ âm thanh Serpantinum, bỏ qua. Bạn có thể cài đặt sau từ github.com/ilyamiro/serpantinum-audio.",
-      "installed": "Đã cài đặt công cụ âm thanh Serpantinum {version}",
-      "install_failed": "Cài đặt công cụ âm thanh Serpantinum thất bại. Bộ cân bằng âm sẽ không hoạt động cho đến khi được cài đặt từ github.com/ilyamiro/serpantinum-audio.",
-      "installing": "Đang cài đặt công cụ âm thanh Serpantinum...",
-      "up_to_date": "-> Công cụ âm thanh Serpantinum {version} đã được cài đặt."
+      "download_failed": "Không thể tải xuống công cụ âm thanh Pizza Shell, bỏ qua. Bạn có thể cài đặt sau từ github.com/exieeeznomain/pizza-shell-audio.",
+      "installed": "Đã cài đặt công cụ âm thanh Pizza Shell {version}",
+      "install_failed": "Cài đặt công cụ âm thanh Pizza Shell thất bại. Bộ cân bằng âm sẽ không hoạt động cho đến khi được cài đặt từ github.com/exieeeznomain/pizza-shell-audio.",
+      "installing": "Đang cài đặt công cụ âm thanh Pizza Shell...",
+      "up_to_date": "-> Công cụ âm thanh Pizza Shell {version} đã được cài đặt."
     },
     "core": {
       "checksum_failed": "Bản tải xuống các dịch vụ lõi không qua được bước kiểm tra checksum, bỏ qua.",
-      "download_failed": "Không thể tải xuống các dịch vụ lõi Serpantinum, bỏ qua. Bạn có thể cài đặt sau từ github.com/ilyamiro/serpantinum-core.",
-      "installed": "Đã cài đặt các dịch vụ lõi Serpantinum {version}",
-      "install_failed": "Cài đặt các dịch vụ lõi Serpantinum thất bại. Mức sử dụng hệ thống, chỉ báo khóa bàn phím và bộ nhớ tạm sẽ không hoạt động cho đến khi được cài đặt từ github.com/ilyamiro/serpantinum-core.",
-      "installing": "Đang cài đặt các dịch vụ lõi Serpantinum...",
+      "download_failed": "Không thể tải xuống các dịch vụ lõi Pizza Shell, bỏ qua. Bạn có thể cài đặt sau từ github.com/exieeeznomain/pizza-shell-core.",
+      "installed": "Đã cài đặt các dịch vụ lõi Pizza Shell {version}",
+      "install_failed": "Cài đặt các dịch vụ lõi Pizza Shell thất bại. Mức sử dụng hệ thống, chỉ báo khóa bàn phím và bộ nhớ tạm sẽ không hoạt động cho đến khi được cài đặt từ github.com/exieeeznomain/pizza-shell-core.",
+      "installing": "Đang cài đặt các dịch vụ lõi Pizza Shell...",
       "unsupported_arch": "Gói dựng sẵn của các dịch vụ lõi chỉ có cho x86_64, bỏ qua.",
-      "up_to_date": "-> Các dịch vụ lõi Serpantinum {version} đã được cài đặt."
+      "up_to_date": "-> Các dịch vụ lõi Pizza Shell {version} đã được cài đặt."
     },
     "wallpapers": {
       "downloading": "Đang tải xuống gói hình nền...",
@@ -2727,12 +2727,12 @@
     },
     "gamma": {
       "checksum_failed": "Bản tải xuống bộ lọc ánh sáng xanh không qua được bước kiểm tra checksum, bỏ qua.",
-      "download_failed": "Không thể tải xuống bộ lọc ánh sáng xanh Serpantinum, bỏ qua. Bạn có thể cài đặt sau từ github.com/ilyamiro/serpantinum-gamma.",
-      "installed": "Đã cài đặt bộ lọc ánh sáng xanh Serpantinum {version}",
-      "install_failed": "Cài đặt bộ lọc ánh sáng xanh Serpantinum thất bại. Bộ lọc sẽ không hoạt động cho đến khi được cài đặt từ github.com/ilyamiro/serpantinum-gamma.",
-      "installing": "Đang cài đặt bộ lọc ánh sáng xanh Serpantinum...",
+      "download_failed": "Không thể tải xuống bộ lọc ánh sáng xanh Pizza Shell, bỏ qua. Bạn có thể cài đặt sau từ github.com/exieeeznomain/pizza-shell-gamma.",
+      "installed": "Đã cài đặt bộ lọc ánh sáng xanh Pizza Shell {version}",
+      "install_failed": "Cài đặt bộ lọc ánh sáng xanh Pizza Shell thất bại. Bộ lọc sẽ không hoạt động cho đến khi được cài đặt từ github.com/exieeeznomain/pizza-shell-gamma.",
+      "installing": "Đang cài đặt bộ lọc ánh sáng xanh Pizza Shell...",
       "unsupported_arch": "Gói dựng sẵn của bộ lọc ánh sáng xanh chỉ có cho x86_64, bỏ qua.",
-      "up_to_date": "-> Bộ lọc ánh sáng xanh Serpantinum {version} đã được cài đặt."
+      "up_to_date": "-> Bộ lọc ánh sáng xanh Pizza Shell {version} đã được cài đặt."
     },
     "ski": {
       "checksum_failed": "Bản tải xuống Ski không qua được bước kiểm tra checksum, bỏ qua.",
@@ -2744,10 +2744,10 @@
       "up_to_date": "-> Ski {version} đã được cài đặt."
     },
     "uninstall": {
-      "stopping": "Đang dừng Serpantinum và các dịch vụ của nó...",
+      "stopping": "Đang dừng Pizza Shell và các dịch vụ của nó...",
       "resetting": "Đang đặt lại chủ đề ứng dụng về mặc định hệ thống...",
-      "removing": "Đang xóa các tệp của Serpantinum...",
-      "done": "Đã gỡ cài đặt Serpantinum. Hãy xóa dòng tự khởi động khỏi cấu hình compositor nếu bạn không còn cần đến nữa."
+      "removing": "Đang xóa các tệp của Pizza Shell...",
+      "done": "Đã gỡ cài đặt Pizza Shell. Hãy xóa dòng tự khởi động khỏi cấu hình compositor nếu bạn không còn cần đến nữa."
     },
     "steps": {
       "prepare": "Chuẩn bị dữ liệu chẩn đoán và môi trường",
@@ -2755,17 +2755,17 @@
       "backup": "Sao lưu cấu hình compositor hiện có",
       "deps": "Cài đặt gói hệ thống và phông chữ",
       "ski": "Cài đặt trình quản lý tệp Ski",
-      "audio": "Cài đặt công cụ âm thanh Serpantinum",
-      "gamma": "Cài đặt bộ lọc ánh sáng xanh Serpantinum",
-      "core": "Cài đặt các dịch vụ lõi Serpantinum",
+      "audio": "Cài đặt công cụ âm thanh Pizza Shell",
+      "gamma": "Cài đặt bộ lọc ánh sáng xanh Pizza Shell",
+      "core": "Cài đặt các dịch vụ lõi Pizza Shell",
       "deploy": "Triển khai cấu hình shell và compositor",
       "sddm": "Cấu hình trình quản lý hiển thị SDDM",
       "wallpapers": "Cài đặt gói hình nền",
       "config": "Khởi tạo cài đặt và dịch vụ",
       "finalize": "Lưu trạng thái phiên bản và hoàn tất",
-      "uninstall_stop": "Dừng Serpantinum và các tiến trình nền",
+      "uninstall_stop": "Dừng Pizza Shell và các tiến trình nền",
       "uninstall_reset": "Đặt lại chủ đề ứng dụng và mặc định Qt",
-      "uninstall_remove": "Xóa tệp và cấu hình của Serpantinum"
+      "uninstall_remove": "Xóa tệp và cấu hình của Pizza Shell"
     },
     "self_update": {
       "sudo_prompt": "Cần quyền quản trị để hoàn tất các bước cập nhật hệ thống.",

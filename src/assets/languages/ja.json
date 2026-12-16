@@ -15,9 +15,9 @@
       "app_name": "アップデート",
       "update_available_title": "更新があります",
       "failed_title": "更新に失敗しました",
-      "available_body": "Serpantinum {version} が利用可能です。インストールするには serpantinum update を実行してください。",
-      "ready_body": "Serpantinum {version} の準備ができました。再起動して更新します。",
-      "needs_system_body": "Serpantinum {version} のインストールを完了するにはパスワードが必要です。",
+      "available_body": "Pizza Shell {version} が利用可能です。インストールするには serpantinum update を実行してください。",
+      "ready_body": "Pizza Shell {version} の準備ができました。再起動して更新します。",
+      "needs_system_body": "Pizza Shell {version} のインストールを完了するにはパスワードが必要です。",
       "action_restart": "今すぐ再起動",
       "action_update": "更新",
       "action_details": "詳細を表示"
@@ -47,7 +47,7 @@
       "retry": "再試行",
       "show_log": "ログを表示",
       "dismiss": "閉じる",
-      "broken_links": "一部の Serpantinum コマンドがまだ古いバージョンを指しています。「修復」をクリックして直してください。",
+      "broken_links": "一部の Pizza Shell コマンドがまだ古いバージョンを指しています。「修復」をクリックして直してください。",
       "repair": "修復"
     },
     "reasons": {
@@ -450,7 +450,7 @@
     }
   },
   "start": {
-    "title": "Serpantinum",
+    "title": "Pizza Shell",
     "made_by": "作成者: @{author}",
     "welcome": "ようこそ",
     "tagline": "あなたのために作られたデスクトップシェル",
@@ -589,7 +589,7 @@
     },
     "guide": {
       "name": "設定",
-      "desc": "Serpantinum の設定"
+      "desc": "Pizza Shell の設定"
     },
     "calendar": {
       "name": "カレンダーと時計",
@@ -768,8 +768,8 @@
     "version_desc": "バージョン情報を表示して終了",
     "help_desc": "このヘルプメッセージを表示して終了",
     "examples": "使用例:",
-    "daemon_stopped": "Serpantinum デーモンを停止しました。",
-    "daemon_restarted": "Serpantinum デーモンを再起動しました。",
+    "daemon_stopped": "Pizza Shell デーモンを停止しました。",
+    "daemon_restarted": "Pizza Shell デーモンを再起動しました。",
     "starting_daemon": "デーモンが実行されていません。バックグラウンドで serpantinumd を起動中...",
     "error_missing_qml": "エラー: 起動対象が指定されていません。",
     "launch_usage": "使用法: serpantinum launch <start> [引数...]",
@@ -820,7 +820,7 @@
     "config_desc": "設定の読み取りと変更 (get, set, dump, path, edit)",
     "error_unknown_language": "エラー: 不明な言語 '{CODE}' です。",
     "update_available": "アップデートがあります: {LOCAL} -> {REMOTE}",
-    "up_to_date": "Serpantinum は最新です ({VERSION})。",
+    "up_to_date": "Pizza Shell は最新です ({VERSION})。",
     "state_on": "オン",
     "state_off": "オフ",
     "error_unknown_theme": "エラー: 不明なテーマ '{NAME}' です。",
@@ -831,32 +831,32 @@
     "trigger_desc": "単発のアクションを実行 (idle, notifications, theme, firstlaunch)",
     "settings_desc": "設定ウィンドウを開く（タブの指定も可能）",
     "error_unknown_app": "エラー: 不明なアプリ '{ID}'。",
-    "update_desc": "Serpantinum の更新を確認、ダウンロード、適用、またはロールバックする",
+    "update_desc": "Pizza Shell の更新を確認、ダウンロード、適用、またはロールバックする",
     "update": {
       "help_usage": "使い方: serpantinum update [check|status|rollback] [オプション]",
-      "help_desc": "Serpantinum の更新を確認、ダウンロード、適用、またはロールバックします。",
+      "help_desc": "Pizza Shell の更新を確認、ダウンロード、適用、またはロールバックします。",
       "help_cmd_update": "確認・ダウンロードし、必要ならシステム手順を実行して再起動する",
       "help_cmd_check": "ダウンロードせずに利用可能な更新を確認する",
       "help_cmd_status": "現在のアップデーターの状態を表示する",
       "help_cmd_rollback": "以前のインストール済みバージョンに戻す",
-      "external_nix": "Serpantinum は Nix で管理されています。flake の入力を更新してください。",
-      "external_package": "Serpantinum はパッケージマネージャーで管理されています。そちらから更新してください。",
-      "external_dev": "Serpantinum は開発チェックアウトから実行されています。git で更新を取得してください。",
+      "external_nix": "Pizza Shell は Nix で管理されています。flake の入力を更新してください。",
+      "external_package": "Pizza Shell はパッケージマネージャーで管理されています。そちらから更新してください。",
+      "external_dev": "Pizza Shell は開発チェックアウトから実行されています。git で更新を取得してください。",
       "needs_installer": "自動更新レイアウトに切り替えるにはインストーラーが必要です。次を実行してください: {cmd}",
       "checking": "更新を確認しています...",
       "check_failed": "更新の確認に失敗しました: {error}",
-      "up_to_date": "Serpantinum {version} はすでに最新です。",
+      "up_to_date": "Pizza Shell {version} はすでに最新です。",
       "available_simple": "更新が利用可能です: {current} -> {version}",
       "available_system": "更新が利用可能です: {current} -> {version} (管理者手順が必要: {reasons})",
-      "downloading": "Serpantinum {version} をダウンロードしています...",
+      "downloading": "Pizza Shell {version} をダウンロードしています...",
       "busy": "別の更新がすでに進行中です。",
       "stage_failed": "更新のダウンロードに失敗しました: {error}",
-      "running_system_steps": "Serpantinum {version} のシステム更新手順を実行しています...",
+      "running_system_steps": "Pizza Shell {version} のシステム更新手順を実行しています...",
       "system_failed": "システム更新手順に失敗しました: {error}",
       "cancelled": "更新がキャンセルされました。",
-      "ready": "Serpantinum {version} の準備ができました。",
+      "ready": "Pizza Shell {version} の準備ができました。",
       "restart_prompt": "更新を完了するため今すぐシェルを再起動しますか？ [Y/n]",
-      "restarting": "Serpantinum を再起動しています...",
+      "restarting": "Pizza Shell を再起動しています...",
       "next_login": "更新の準備ができました。次回ログイン時に適用されます。",
       "no_previous": "ロールバックできる以前のバージョンがありません。",
       "rolled_back": "{old} から {new} へロールバックしました。",
@@ -867,10 +867,10 @@
       "status_tier": "ティア: {tier}",
       "status_error": "エラー: {code} ({message})",
       "status_log": "ログ: {path}",
-      "repairing_links": "Serpantinum のコマンドリンクを修復しています。管理者権限が必要な場合があります。",
+      "repairing_links": "Pizza Shell のコマンドリンクを修復しています。管理者権限が必要な場合があります。",
       "links_repaired": "コマンドリンクを修復しました。",
       "repair_failed": "コマンドリンクを修復できませんでした。",
-      "requirements_missing": "Serpantinum {version} には、インストールできなかったシステムコンポーネントがまだ必要です。上の警告を確認してから、serpantinum update をもう一度実行してください。"
+      "requirements_missing": "Pizza Shell {version} には、インストールできなかったシステムコンポーネントがまだ必要です。上の警告を確認してから、serpantinum update をもう一度実行してください。"
     }
   },
   "daemon": {
@@ -889,15 +889,15 @@
       "opt_vulkan": "OpenGL の代わりに Vulkan でシェルを描画",
       "opt_version": "バージョン情報を表示して終了",
       "opt_help": "このヘルプメッセージを表示して終了",
-      "stopped": "Serpantinum デーモンを停止しました。",
-      "status_running": "Serpantinum デーモンが実行中です (PID: {PID})。",
-      "status_stopped": "Serpantinum デーモンは実行されていません。",
+      "stopped": "Pizza Shell デーモンを停止しました。",
+      "status_running": "Pizza Shell デーモンが実行中です (PID: {PID})。",
+      "status_stopped": "Pizza Shell デーモンは実行されていません。",
       "unknown_arg": "不明な引数: {ARG}"
     },
-    "app_name": "Serpantinum",
+    "app_name": "Pizza Shell",
     "easyeffects": {
       "title": "EasyEffects がまだ有効です",
-      "body": "Serpantinum に独自のオーディオエンジンが搭載され、EasyEffects はそれと干渉する可能性があります。EasyEffects を Serpantinum のためだけに使っていた場合は、ログイン時に起動しないようにしてください。"
+      "body": "Pizza Shell に独自のオーディオエンジンが搭載され、EasyEffects はそれと干渉する可能性があります。EasyEffects を Pizza Shell のためだけに使っていた場合は、ログイン時に起動しないようにしてください。"
     }
   },
   "installer": {
@@ -910,7 +910,7 @@
     },
     "os": {
       "error_root": "エラー: このスクリプトを root/sudo で直接実行しないでください。一般ユーザーとして実行してください。",
-      "error_unsupported": "サポートされていないOS ({os}) です。Serpantinum は Arch Linux、Fedora、Void Linux、Gentoo およびそれらの派生ディストリビューションをサポートしています。",
+      "error_unsupported": "サポートされていないOS ({os}) です。Pizza Shell は Arch Linux、Fedora、Void Linux、Gentoo およびそれらの派生ディストリビューションをサポートしています。",
       "error_not_found": "OSを検出できません。/etc/os-release が見つかりません。",
       "unknown_cpu": "不明なCPU",
       "unknown_gpu": "不明 / 仮想マシン",
@@ -957,16 +957,16 @@
       "menu_install": "インストール",
       "menu_exit": "終了",
       "menu_uninstall": "アンインストール",
-      "uninstall_title": "Serpantinum をアンインストールしてもよろしいですか？",
-      "uninstall_removes": "シェル、serpantinum-core, serpantinum-audio, serpantinum-gamma、SDDM テーマ、および Serpantinum の設定・状態・キャッシュが削除され、テーマを適用したアプリ、Qt、SDDM はシステムの既定に戻ります。",
+      "uninstall_title": "Pizza Shell をアンインストールしてもよろしいですか？",
+      "uninstall_removes": "シェル、serpantinum-core, serpantinum-audio, serpantinum-gamma、SDDM テーマ、および Pizza Shell の設定・状態・キャッシュが削除され、テーマを適用したアプリ、Qt、SDDM はシステムの既定に戻ります。",
       "uninstall_keeps": "Ski、コンポジター、その設定、壁紙、システムパッケージは変更されません。",
       "uninstall_cancel": "いいえ、戻る",
-      "uninstall_confirm": "はい、Serpantinum をアンインストール",
+      "uninstall_confirm": "はい、Pizza Shell をアンインストール",
       "error_no_compositor": "続行する前に、少なくとも1つのサポートされているコンポジターを選択する必要があります。",
       "tagline": "あなたのために作られたデスクトップシェル",
       "support_creator": "開発者を支援:",
       "buy_coffee": "このプロジェクトを気に入っていただけたら、コーヒーを一杯奢ってください！",
-      "installed_success": "✔ Serpantinum {ver} ({commit}) が正常にインストールされました。",
+      "installed_success": "✔ Pizza Shell {ver} ({commit}) が正常にインストールされました。",
       "failed_packages": "以下のパッケージのインストール中にエラーが発生しました:",
       "restart_prompt": "開始するにはコンポジターを再起動するか、'serpantinumd start' を実行してください。",
       "ask_reboot": "再起動しますか？ [y/n] ",
@@ -1015,10 +1015,10 @@
       "hint_filter": "絞り込み",
       "hint_toggle_log": "ログ切替",
       "hint_scroll": "スクロール",
-      "progress_installing": "Serpantinum をインストール中",
-      "progress_updating": "Serpantinum をアップデート中",
-      "progress_reinstalling": "Serpantinum を再インストール中",
-      "progress_uninstalling": "Serpantinum をアンインストール中",
+      "progress_installing": "Pizza Shell をインストール中",
+      "progress_updating": "Pizza Shell をアップデート中",
+      "progress_reinstalling": "Pizza Shell を再インストール中",
+      "progress_uninstalling": "Pizza Shell をアンインストール中",
       "progress_step_of": "ステップ {current} / {total}",
       "progress_steps_title": "インストール手順",
       "progress_output_title": "ライブ出力",
@@ -1057,17 +1057,17 @@
       "backup": "既存のコンポジター設定をバックアップ",
       "deps": "システムパッケージとフォントをインストール",
       "ski": "ファイルマネージャー Ski をインストール",
-      "audio": "Serpantinum オーディオエンジンをインストール",
-      "gamma": "Serpantinum ブルーライトフィルターをインストール",
-      "core": "Serpantinum コアサービスをインストール",
+      "audio": "Pizza Shell オーディオエンジンをインストール",
+      "gamma": "Pizza Shell ブルーライトフィルターをインストール",
+      "core": "Pizza Shell コアサービスをインストール",
       "deploy": "シェルとコンポジター設定を配置",
       "sddm": "SDDM ディスプレイマネージャーを設定",
       "wallpapers": "壁紙パックをインストール",
       "config": "設定とサービスを初期化",
       "finalize": "バージョン状態を保存して完了",
-      "uninstall_stop": "Serpantinum とデーモンを停止",
+      "uninstall_stop": "Pizza Shell とデーモンを停止",
       "uninstall_reset": "アプリのテーマと Qt の既定を復元",
-      "uninstall_remove": "Serpantinum のファイルと設定を削除"
+      "uninstall_remove": "Pizza Shell のファイルと設定を削除"
     },
     "deps": {
       "syncing": "システムパッケージを同期および更新中 (pacman -Syyu)...",
@@ -1099,20 +1099,20 @@
     "audio": {
       "building": "このシステム用のビルド済みオーディオエンジンがないため、ソースからビルドしています...",
       "checksum_failed": "オーディオエンジンのダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Serpantinum オーディオエンジンをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/serpantinum-audio からインストールできます。",
-      "installed": "Serpantinum オーディオエンジン {version} をインストールしました",
-      "install_failed": "Serpantinum オーディオエンジンのインストールに失敗しました。github.com/ilyamiro/serpantinum-audio からインストールするまでイコライザーは動作しません。",
-      "installing": "Serpantinum オーディオエンジンをインストールしています...",
-      "up_to_date": "-> Serpantinum オーディオエンジン {version} は既にインストールされています。"
+      "download_failed": "Pizza Shell オーディオエンジンをダウンロードできなかったため、スキップします。後で github.com/exieeeznomain/pizza-shell-audio からインストールできます。",
+      "installed": "Pizza Shell オーディオエンジン {version} をインストールしました",
+      "install_failed": "Pizza Shell オーディオエンジンのインストールに失敗しました。github.com/exieeeznomain/pizza-shell-audio からインストールするまでイコライザーは動作しません。",
+      "installing": "Pizza Shell オーディオエンジンをインストールしています...",
+      "up_to_date": "-> Pizza Shell オーディオエンジン {version} は既にインストールされています。"
     },
     "core": {
       "checksum_failed": "コアサービスのダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Serpantinum コアサービスをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/serpantinum-core からインストールできます。",
-      "installed": "Serpantinum コアサービス {version} をインストールしました",
-      "install_failed": "Serpantinum コアサービスのインストールに失敗しました。github.com/ilyamiro/serpantinum-core からインストールするまで、システム使用状況、キーボードロック表示、クリップボードは動作しません。",
-      "installing": "Serpantinum コアサービスをインストールしています...",
+      "download_failed": "Pizza Shell コアサービスをダウンロードできなかったため、スキップします。後で github.com/exieeeznomain/pizza-shell-core からインストールできます。",
+      "installed": "Pizza Shell コアサービス {version} をインストールしました",
+      "install_failed": "Pizza Shell コアサービスのインストールに失敗しました。github.com/exieeeznomain/pizza-shell-core からインストールするまで、システム使用状況、キーボードロック表示、クリップボードは動作しません。",
+      "installing": "Pizza Shell コアサービスをインストールしています...",
       "unsupported_arch": "ビルド済みのコアサービスパッケージは x86_64 のみ提供されているため、スキップします。",
-      "up_to_date": "-> Serpantinum コアサービス {version} は既にインストールされています。"
+      "up_to_date": "-> Pizza Shell コアサービス {version} は既にインストールされています。"
     },
     "wallpapers": {
       "downloading": "壁紙パックをダウンロード中...",
@@ -1124,12 +1124,12 @@
     },
     "gamma": {
       "checksum_failed": "ブルーライトフィルターのダウンロードがチェックサム検証に失敗したため、スキップします。",
-      "download_failed": "Serpantinum ブルーライトフィルターをダウンロードできなかったため、スキップします。後で github.com/ilyamiro/serpantinum-gamma からインストールできます。",
-      "installed": "Serpantinum ブルーライトフィルター {version} をインストールしました",
-      "install_failed": "Serpantinum ブルーライトフィルターのインストールに失敗しました。github.com/ilyamiro/serpantinum-gamma からインストールするまで動作しません。",
-      "installing": "Serpantinum ブルーライトフィルターをインストールしています...",
+      "download_failed": "Pizza Shell ブルーライトフィルターをダウンロードできなかったため、スキップします。後で github.com/exieeeznomain/pizza-shell-gamma からインストールできます。",
+      "installed": "Pizza Shell ブルーライトフィルター {version} をインストールしました",
+      "install_failed": "Pizza Shell ブルーライトフィルターのインストールに失敗しました。github.com/exieeeznomain/pizza-shell-gamma からインストールするまで動作しません。",
+      "installing": "Pizza Shell ブルーライトフィルターをインストールしています...",
       "unsupported_arch": "ビルド済みのブルーライトフィルターパッケージは x86_64 のみ提供されているため、スキップします。",
-      "up_to_date": "-> Serpantinum ブルーライトフィルター {version} は既にインストールされています。"
+      "up_to_date": "-> Pizza Shell ブルーライトフィルター {version} は既にインストールされています。"
     },
     "ski": {
       "checksum_failed": "Ski のダウンロードがチェックサム検証に失敗したため、スキップします。",
@@ -1141,10 +1141,10 @@
       "up_to_date": "-> Ski {version} は既にインストールされています。"
     },
     "uninstall": {
-      "stopping": "Serpantinum とそのサービスを停止しています...",
+      "stopping": "Pizza Shell とそのサービスを停止しています...",
       "resetting": "アプリのテーマをシステムの既定に戻しています...",
-      "removing": "Serpantinum のファイルを削除しています...",
-      "done": "Serpantinum をアンインストールしました。不要であれば、コンポジター設定から自動起動の行を削除してください。"
+      "removing": "Pizza Shell のファイルを削除しています...",
+      "done": "Pizza Shell をアンインストールしました。不要であれば、コンポジター設定から自動起動の行を削除してください。"
     },
     "self_update": {
       "sudo_prompt": "システム更新の手順を完了するには管理者権限が必要です。",
@@ -1164,7 +1164,7 @@
   },
   "guide": {
     "about": {
-      "title": "Serpantinum",
+      "title": "Pizza Shell",
       "loading": "読み込み中...",
       "unknown": "不明",
       "version_by": "v{version} • by {author}",
@@ -1183,7 +1183,7 @@
         "uptime": "稼働時間",
         "default_os": "Linux"
       },
-      "github_repo": "ilyamiro/serpantinum"
+      "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
       "welcome": "ようこそ",
@@ -1344,14 +1344,14 @@
         },
         "update": {
           "title": "アップデートの通知",
-          "desc": "Serpantinum のアップデート通知の見た目を選択します"
+          "desc": "Pizza Shell のアップデート通知の見た目を選択します"
         },
         "preview_weather_summary": "まもなく強い雨",
         "preview_weather_body": "約 20 分後に雨が降り始めます",
         "preview_battery_summary": "バッテリー残量低下",
         "preview_battery_body": "残り 15%",
         "preview_update_summary": "アップデートがあります",
-        "preview_update_body": "Serpantinum の新しいバージョンの準備ができました",
+        "preview_update_body": "Pizza Shell の新しいバージョンの準備ができました",
         "tab": {
           "default": "通常",
           "screenshot": "スクリーンショット",
@@ -2168,7 +2168,7 @@
     "theme": {
       "font": {
         "title": "フォント",
-        "desc": "Serpantinum で使用するデフォルトフォントを選択します",
+        "desc": "Pizza Shell で使用するデフォルトフォントを選択します",
         "select": "選択..."
       },
       "radius": {
@@ -2321,13 +2321,13 @@
           "failed": "設定を更新できませんでした: {line}"
         },
         "hint": {
-          "select_in_app": "アプリの設定で Serpantinum テーマを選択してください",
+          "select_in_app": "アプリの設定で Pizza Shell テーマを選択してください",
           "restart": "新しい色を反映するには開いているウィンドウを再起動してください",
           "neovim": ":colorscheme serpantinum を実行すると使えます",
           "helix": "新しい色を反映するには開いているエディターで :config-reload を実行してください",
           "fastfetch": "fastfetch -c serpantinum を実行すると使えます",
-          "spicetify": "spicetify config current_theme Serpantinum を実行してから spicetify apply を実行してください",
-          "discord": "クライアントのテーマ設定で Serpantinum を有効にしてください",
+          "spicetify": "spicetify config current_theme Pizza Shell を実行してから spicetify apply を実行してください",
+          "discord": "クライアントのテーマ設定で Pizza Shell を有効にしてください",
           "emacs": "M-x load-theme serpantinum を実行すると使えます",
           "steam": "Millennium で Material-Theme をインストールし、その色設定で Matugen を選択してください",
           "heroic": "Heroic のカスタムテーマのパスをテーマフォルダーに設定し、serpantinum を選択してください",
