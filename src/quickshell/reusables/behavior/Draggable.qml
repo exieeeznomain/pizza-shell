@@ -215,7 +215,7 @@ Item {
         GlassFill {
             id: trackGlass
             anchors.fill: parent
-            active: false
+            visible: false
             allowed: false
         }
 
@@ -245,7 +245,7 @@ Item {
             GlassFill {
                 id: fillGlass
                 anchors.fill: parent
-                active: false
+                visible: false
                 allowed: false
             }
 
@@ -272,7 +272,7 @@ Item {
         GlassFill {
             id: handleGlass
             anchors.fill: parent
-            active: false
+            visible: false
             allowed: false
         }
 

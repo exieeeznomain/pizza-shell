@@ -82,7 +82,7 @@ Item {
         GlassFill {
             id: glass
             anchors.fill: parent
-            active: false
+            visible: false
             allowed: false
         }
 
