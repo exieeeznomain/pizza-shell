@@ -610,7 +610,7 @@ def main():
     pad_x = max(0, (cols - LOGO_PIXEL_WIDTH) // 2)
     margin = " " * pad_x
 
-    title = "S E R P A N T I N U M"
+    title = "P I Z Z A  S H E L L"
     subtitle = "40×44 pixel art  •  40×22 terminal cells"
     hint = "Press any key to close"
 

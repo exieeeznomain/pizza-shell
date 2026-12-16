@@ -1380,7 +1380,7 @@ class InstallerTUI:
         elif len(WORDMARK_2[0]) <= avail_w:
             wm_raw = WORDMARK_2
         else:
-            wm_raw = ("◆  S E R P A N T I N U M  ◆",)
+            wm_raw = ("◆  P I Z Z A  S H E L L  ◆",)
 
         wm_styled = [th.gradient(r, logo_stops, bold=True) for r in wm_raw]
         right_block = list(wm_styled)
