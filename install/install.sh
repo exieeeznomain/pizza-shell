@@ -25,7 +25,7 @@ done
 
 RAW_SLUG="${REPO_SLUG:-exieeeznomain/pizza-shell}"
 REPO_SLUG="$(printf '%s' "$RAW_SLUG" | tr -d '\r\n\t ' | sed 's/[^a-zA-Z0-9_\/-]//g')"
-CACHE_BASE="${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum-installer"
+CACHE_BASE="${XDG_CACHE_HOME:-$HOME/.cache}/pizza-shell-installer"
 export REPO_SLUG
 export SERPANTINUM_INSTALLER=1
 
