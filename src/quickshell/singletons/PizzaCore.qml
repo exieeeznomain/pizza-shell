@@ -51,7 +51,7 @@ QtObject {
 
     function lockScreen() {
         if (typeof ShellRouter !== "undefined") {
-            ShellRouter.handleCommand("lock", "", "");
+            ShellRouter.lockScreen();
         }
     }
 

@@ -460,6 +460,18 @@ Scope {
         }
     }
 
+    Component.onCompleted: {
+        if (typeof ShellRouter !== "undefined" && typeof ShellRouter.registerLock === "function") {
+            ShellRouter.registerLock(root);
+        }
+    }
+
+    Component.onDestruction: {
+        if (typeof ShellRouter !== "undefined" && typeof ShellRouter.unregisterLock === "function") {
+            ShellRouter.unregisterLock(root);
+        }
+    }
+
 
     QtObject {
         id: lockUI

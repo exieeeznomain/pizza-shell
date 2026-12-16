@@ -10,6 +10,23 @@ QtObject {
     property var masterWindow: null
     property var settingsWindow: null
     property var idleService: null
+    property var lockService: null
+
+    function registerLock(inst) {
+        if (inst) router.lockService = inst;
+    }
+
+    function unregisterLock(inst) {
+        if (!inst || router.lockService === inst) {
+            router.lockService = null;
+        }
+    }
+
+    function lockScreen() {
+        if (router.lockService && typeof router.lockService.lockStatic === "function") {
+            router.lockService.lockStatic();
+        }
+    }
 
     function registerSettingsWindow(win) {
         if (win) router.settingsWindow = win;

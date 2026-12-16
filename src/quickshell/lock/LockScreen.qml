@@ -30,7 +30,7 @@ FocusScope {
 
     Rectangle {
         anchors.fill: parent
-        color: ThemeBackend.crust
+        color: "#000000"
         z: -1
     }
 
