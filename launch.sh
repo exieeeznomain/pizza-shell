@@ -7,4 +7,4 @@ main="$project/src/quickshell/Shell.qml"
 if pgrep -f "quickshell.*${main}" >/dev/null 2>&1 || qs list -p "$main" 2>/dev/null | grep -q '^Instance '; then
     exec qs ipc -p "$main" call main forceReload
 fi
-exec "$project/bin/serpantinumd" start
+exec "$project/bin/pizza-shelld" start

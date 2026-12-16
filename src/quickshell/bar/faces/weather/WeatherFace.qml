@@ -110,7 +110,7 @@ BarFaceBase {
         property vector4d swayDur: Qt.vector4d(1.4, 1.75, 2.1, 2.45)
         property vector4d rotDur: Qt.vector4d(9, 11, 13, 15)
 
-        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/festive_snowfall.frag.qsb"
+        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/festive_snowfall.frag.qsb"
     }
 
     Item {

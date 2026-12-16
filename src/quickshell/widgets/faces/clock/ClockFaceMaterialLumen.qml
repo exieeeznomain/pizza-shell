@@ -142,7 +142,7 @@ Item {
             property vector4d weights2: root.weights2
             property vector4d params: Qt.vector4d(root.faceSize * 0.435, root.faceSize * 0.042, 0.0, 0.0)
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/gauges/clock_lumen_dial.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/gauges/clock_lumen_dial.frag.qsb"
         }
 
         Item {

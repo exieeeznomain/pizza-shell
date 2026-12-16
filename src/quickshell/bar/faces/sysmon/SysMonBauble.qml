@@ -82,7 +82,7 @@ Item {
         property color stripeColor: Festive.red
         property color snowColor: Festive.snow
 
-        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/gauges/christmas_bauble.frag.qsb"
+        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/gauges/christmas_bauble.frag.qsb"
     }
 
     Canvas {

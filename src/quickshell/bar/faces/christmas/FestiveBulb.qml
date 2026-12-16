@@ -51,6 +51,6 @@ Item {
         property color l2: l0
         property color l3: l0
 
-        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/festive_bulbs.frag.qsb"
+        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/festive_bulbs.frag.qsb"
     }
 }

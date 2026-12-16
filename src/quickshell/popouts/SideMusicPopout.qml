@@ -222,7 +222,7 @@ PanelWindow {
             property vector4d k1: musicSurface.k1
             property vector4d o0: musicSurface.o0
             property vector4d o1: musicSurface.o1
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/surface_field_tex.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/ui/surface_field_tex.frag.qsb"
         }
 
         Item {

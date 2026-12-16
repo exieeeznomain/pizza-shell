@@ -133,7 +133,7 @@ GuideTab {
     }
 
     readonly property string presetsDir: Caching.stateDir + "/presets"
-    readonly property string systemAssetsDir: Caching.serpantinumDir ? (Caching.serpantinumDir + "/assets") : (Caching.qsDir ? (Caching.qsDir + "/../assets") : "")
+    readonly property string systemAssetsDir: Caching.srcDir ? (Caching.srcDir + "/assets") : (Caching.qsDir ? (Caching.qsDir + "/../assets") : "")
     readonly property string systemPresetsDir: systemAssetsDir !== "" ? (systemAssetsDir + "/presets") : ""
     readonly property string widgetsDir: Caching.stateDir + "/widgets"
 

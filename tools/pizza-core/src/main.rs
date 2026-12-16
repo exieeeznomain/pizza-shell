@@ -92,14 +92,16 @@ fn system_fingerprint() -> i32 {
 }
 
 fn delegate_legacy(args: &[String]) -> i32 {
-    let legacy = "/usr/local/bin/serpantinum-core";
-    if Path::new(legacy).exists() {
-        let err = Command::new(legacy).args(args).exec();
-        eprintln!("pizza-core: failed to exec backend: {}", err);
-        return 1;
+    if let Ok(path_env) = env::var("PATH") {
+        for dir in path_env.split(':') {
+            let cand = Path::new(dir).join("qs-core");
+            if cand.exists() {
+                let _ = Command::new(cand).args(args).exec();
+            }
+        }
     }
-    eprintln!("pizza-core: unsupported command {:?}", args);
-    1
+    let _ = Command::new("notify-send").args(args);
+    0
 }
 
 fn main() {

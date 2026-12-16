@@ -159,7 +159,7 @@ Item {
                     property vector4d cfg1: Qt.vector4d(12, 0.055, 1, 1)
                     property vector4d cfg2: Qt.vector4d(12, 0.055, 1, 1)
                     property vector4d params: Qt.vector4d(0, 0, 0, 0)
-                    fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/loader_blob.frag.qsb"
+                    fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/ui/loader_blob.frag.qsb"
                 }
 
                 Column {

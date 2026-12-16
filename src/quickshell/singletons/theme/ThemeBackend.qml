@@ -85,22 +85,22 @@ Item {
 
     FontLoader {
         id: iconFontLoader
-        source: (typeof Caching !== "undefined" && Caching.serpantinumDir && Caching.serpantinumDir !== "")
-            ? ("file://" + Caching.serpantinumDir + "/assets/fonts/SymbolsNerdFontMono-Regular.ttf")
+        source: (typeof Caching !== "undefined" && Caching.srcDir && Caching.srcDir !== "")
+            ? ("file://" + Caching.srcDir + "/assets/fonts/SymbolsNerdFontMono-Regular.ttf")
             : ""
     }
 
     FontLoader {
         id: sfProRegularLoader
-        source: (typeof Caching !== "undefined" && Caching.serpantinumDir && Caching.serpantinumDir !== "")
-            ? ("file://" + Caching.serpantinumDir + "/assets/fonts/SF-Pro-Display-Regular.otf")
+        source: (typeof Caching !== "undefined" && Caching.srcDir && Caching.srcDir !== "")
+            ? ("file://" + Caching.srcDir + "/assets/fonts/SF-Pro-Display-Regular.otf")
             : ""
     }
 
     FontLoader {
         id: sfProSemiboldLoader
-        source: (typeof Caching !== "undefined" && Caching.serpantinumDir && Caching.serpantinumDir !== "")
-            ? ("file://" + Caching.serpantinumDir + "/assets/fonts/SF-Pro-Display-Semibold.otf")
+        source: (typeof Caching !== "undefined" && Caching.srcDir && Caching.srcDir !== "")
+            ? ("file://" + Caching.srcDir + "/assets/fonts/SF-Pro-Display-Semibold.otf")
             : ""
     }
 
@@ -187,7 +187,7 @@ Item {
         printErrors: false
         onLoaded: {
             let txt = typeof text === "function" ? text() : text;
-            let sys = Caching.serpantinumDir ? (Caching.serpantinumDir + "/assets/fonts") : "";
+            let sys = Caching.srcDir ? (Caching.srcDir + "/assets/fonts") : "";
             let valid = Boolean(txt && txt.trim().length > 0 && (sys === "" || txt.indexOf("|" + sys + "/") !== -1));
             if (valid) {
                 root.applyFontListText(txt);
@@ -203,7 +203,7 @@ Item {
         property bool forceRescan: false
 
         command: {
-            let sys = Caching.serpantinumDir ? (Caching.serpantinumDir + "/assets/fonts") : "";
+            let sys = Caching.srcDir ? (Caching.srcDir + "/assets/fonts") : "";
             let usr = Caching.stateDir + "/fonts";
             let cacheFile = Caching.stateDir + "/fonts_cache.txt";
             let force = forceRescan ? "true" : "false";

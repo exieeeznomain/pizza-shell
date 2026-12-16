@@ -19,5 +19,5 @@ ShaderEffect {
     readonly property real dash: dashLength * lineWidth
     readonly property real startOffset: circle ? Math.PI * circleRadius : 0
 
-    fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/candy_ring.frag.qsb"
+    fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/candy_ring.frag.qsb"
 }

@@ -35,14 +35,14 @@ Singleton {
     property bool _started: false
     property string _lastNotifiedKey: ""
 
-    readonly property string engineScript: (typeof Caching !== "undefined" && Caching.serpantinumDir)
-        ? (Caching.serpantinumDir + "/scripts/update/engine.py")
+    readonly property string engineScript: (typeof Caching !== "undefined" && Caching.srcDir)
+        ? (Caching.srcDir + "/scripts/update/engine.py")
         : ""
-    readonly property string terminalScript: (typeof Caching !== "undefined" && Caching.serpantinumDir)
-        ? (Caching.serpantinumDir + "/scripts/update/open_terminal.sh")
+    readonly property string terminalScript: (typeof Caching !== "undefined" && Caching.srcDir)
+        ? (Caching.srcDir + "/scripts/update/open_terminal.sh")
         : ""
-    readonly property string cliPath: (typeof Caching !== "undefined" && Caching.serpantinumDir)
-        ? (Caching.serpantinumDir + "/../bin/serpantinum")
+    readonly property string cliPath: (typeof Caching !== "undefined" && Caching.srcDir)
+        ? (Caching.srcDir + "/../bin/serpantinum")
         : "serpantinum"
     readonly property string updateStateDir: (typeof Caching !== "undefined")
         ? (Caching.stateDir + "/update")
@@ -99,7 +99,7 @@ Singleton {
     }
 
     function _openAboutTab() {
-        let serpDir = (typeof Caching !== "undefined" && Caching.serpantinumDir) ? Caching.serpantinumDir : "";
+        let serpDir = (typeof Caching !== "undefined" && Caching.srcDir) ? Caching.srcDir : "";
         if (serpDir) {
             Quickshell.execDetached(["bash", "-c", "[ -f \"$1/scripts/settings.sh\" ] && exec bash \"$1/scripts/settings.sh\" open about", "_", serpDir]);
         }
@@ -358,7 +358,7 @@ Singleton {
 
     FileView {
         id: pkgVersionFileView
-        path: (typeof Caching !== "undefined" && Caching.serpantinumDir ? Caching.serpantinumDir : "") + "/version.txt"
+        path: (typeof Caching !== "undefined" && Caching.srcDir ? Caching.srcDir : "") + "/version.txt"
         onFileChanged: pkgVersionFileView.reload()
         onLoaded: {
             let content = this.text();

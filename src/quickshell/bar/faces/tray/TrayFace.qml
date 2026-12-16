@@ -160,7 +160,7 @@ BarFaceBase {
                     layer.smooth: true
                     layer.effect: ShaderEffect {
                         property color accentColor: root.moduleAccent
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/icon_recolor.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/ui/icon_recolor.frag.qsb"
                     }
                 }
 

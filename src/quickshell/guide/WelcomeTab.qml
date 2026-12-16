@@ -16,7 +16,7 @@ GuideTab {
             Layout.preferredWidth: Math.min(rootObj.s(156), welcome.height * 0.38, welcome.width * 0.6)
             Layout.preferredHeight: Layout.preferredWidth
             Layout.bottomMargin: rootObj.s(10)
-            source: "file://" + Caching.serpantinumDir + "/assets/pizza-logo.png"
+            source: "file://" + Caching.srcDir + "/assets/pizza-logo.png"
             fillMode: Image.PreserveAspectFit
             mipmap: true
         }

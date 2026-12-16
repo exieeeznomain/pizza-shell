@@ -202,6 +202,6 @@ Item {
         property real strokeWidth: root.lineWidth
         property real padX: root.contentMargins
 
-        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/gauges/history_graph.frag.qsb"
+        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/gauges/history_graph.frag.qsb"
     }
 }

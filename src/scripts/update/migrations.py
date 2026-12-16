@@ -93,7 +93,7 @@ def run_pending_migrations(
         backup_dir = paths.backups_dir / mid
         backup_dir.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ)
-        env["SERPANTINUM_DIR"] = str(Path(tree_root).resolve() / "src")
+        env["PIZZA_SRC_DIR"] = str(Path(tree_root).resolve() / "src")
         env["SERPANTINUM_STATE_DIR"] = str(paths.state_dir)
         env["SERPANTINUM_CONFIG_DIR"] = str(paths.config_dir)
         env["SERPANTINUM_BACKUP_DIR"] = str(backup_dir)

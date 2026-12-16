@@ -18,6 +18,6 @@ Loader {
         property real lineWidth: gridLoader.lineWidth
         property color lineColor: gridLoader.lineColor
 
-        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/grid_pattern.frag.qsb"
+        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/ui/grid_pattern.frag.qsb"
     }
 }

@@ -25,7 +25,7 @@ Notification {
                 }
             }
         }
-        Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/settings.sh", "open", "about"]);
+        Quickshell.execDetached(["bash", Caching.srcDir + "/scripts/settings.sh", "open", "about"]);
         doClose();
     }
 

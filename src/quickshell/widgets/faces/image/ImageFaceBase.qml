@@ -65,7 +65,7 @@ Item {
                 property real expandProgress: 0.0
                 property real fitMargin: 0.0
                 property real dpr: (Screen.devicePixelRatio && Screen.devicePixelRatio > 0) ? Screen.devicePixelRatio : 1
-                fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/rounded_image.frag.qsb"
+                fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/ui/rounded_image.frag.qsb"
             }
         }
 
@@ -85,7 +85,7 @@ Item {
                     property vector2d itemSize: Qt.vector2d(width, height)
                     property vector4d radii: Qt.vector4d(root.cornerRadius, root.cornerRadius, root.cornerRadius, root.cornerRadius)
                     property real fillAlpha: 0.0
-                    fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/rounded_mask.frag.qsb"
+                    fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/ui/rounded_mask.frag.qsb"
                 }
             }
         }

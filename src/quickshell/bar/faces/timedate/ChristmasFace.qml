@@ -105,7 +105,7 @@ Item {
         property vector4d swayDur: Qt.vector4d(1.5, 1.8, 2.1, 1)
         property vector4d rotDur: Qt.vector4d(9, 11.5, 14, 1)
 
-        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/festive_snowfall.frag.qsb"
+        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/festive_snowfall.frag.qsb"
     }
 
     component Drift: Canvas {

@@ -202,7 +202,7 @@ Item {
                 live: true
             }
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/curtain_wipe.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/curtain_wipe.frag.qsb"
         }
 
         ShaderEffect {
@@ -227,7 +227,7 @@ Item {
                 live: true
             }
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_blizzard.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_blizzard.frag.qsb"
         }
 
         ShaderEffect {
@@ -250,7 +250,7 @@ Item {
                 live: true
             }
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_shatter.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_shatter.frag.qsb"
         }
 
         ShaderEffect {
@@ -273,7 +273,7 @@ Item {
                 live: true
             }
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_curl.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_curl.frag.qsb"
         }
 
         ShaderEffect {
@@ -298,7 +298,7 @@ Item {
                 live: true
             }
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_burn.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_burn.frag.qsb"
         }
 
         ShaderEffect {
@@ -322,7 +322,7 @@ Item {
                 live: true
             }
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_drop.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_drop.frag.qsb"
         }
 
         ShaderEffect {
@@ -345,7 +345,7 @@ Item {
                 live: true
             }
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_flip.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_flip.frag.qsb"
         }
 
         ShaderEffect {
@@ -370,7 +370,7 @@ Item {
                 live: true
             }
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_glitch.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_glitch.frag.qsb"
         }
     }
 }

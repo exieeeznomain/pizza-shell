@@ -164,7 +164,7 @@ BarFaceBase {
                     property color accentColor: hoverArea.containsMouse ? Qt.lighter(root.tone, 1.15) : root.tone
                     property vector4d params: Qt.vector4d(root.s(0.9), 0.0, 0.0, 0.0)
 
-                    fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/gauges/circular_wave_gauge.frag.qsb"
+                    fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/gauges/circular_wave_gauge.frag.qsb"
                 }
 
                 Text {

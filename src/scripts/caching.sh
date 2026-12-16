@@ -2,19 +2,19 @@
 
 declare -F qs_ensure_cache >/dev/null && return 0
 
-if [ -z "${SERPANTINUM_DIR:-}" ]; then
+if [ -z "${PIZZA_SRC_DIR:-}" ]; then
     _src_path="${BASH_SOURCE[0]}"
     if [[ "$_src_path" == /* && ! -L "$_src_path" ]]; then
         _script_dir="${_src_path%/*}"
-        export SERPANTINUM_DIR="${_script_dir%/*}"
+        export PIZZA_SRC_DIR="${_script_dir%/*}"
     else
         _script_dir="$(dirname "$(realpath "$_src_path")")"
-        export SERPANTINUM_DIR="${_script_dir%/*}"
+        export PIZZA_SRC_DIR="${_script_dir%/*}"
     fi
     unset _src_path _script_dir
 fi
 
-export QS_DIR="$SERPANTINUM_DIR/quickshell"
+export QS_DIR="$PIZZA_SRC_DIR/quickshell"
 export MAIN_QML="$QS_DIR/Shell.qml"
 export IPC_SOCKET="${XDG_RUNTIME_DIR:-/tmp}/pizza-shell.sock"
 
@@ -65,10 +65,10 @@ qs_ensure_cache "focustime"
 
 if [ -z "${SERPANTINUM_INSTALLER:-}" ]; then
     ver=""
-    if [ -f "$SERPANTINUM_DIR/version.txt" ]; then
-        read -r ver < "$SERPANTINUM_DIR/version.txt" 2>/dev/null
-    elif [ -f "${SERPANTINUM_DIR%/*}/version.txt" ]; then
-        read -r ver < "${SERPANTINUM_DIR%/*}/version.txt" 2>/dev/null
+    if [ -f "$PIZZA_SRC_DIR/version.txt" ]; then
+        read -r ver < "$PIZZA_SRC_DIR/version.txt" 2>/dev/null
+    elif [ -f "${PIZZA_SRC_DIR%/*}/version.txt" ]; then
+        read -r ver < "${PIZZA_SRC_DIR%/*}/version.txt" 2>/dev/null
     fi
     if [ ! -f "$QS_STATE_DIR/version" ]; then
         [ -z "$ver" ] && ver="${SERPANTINUM_VERSION:-2.0.0}"

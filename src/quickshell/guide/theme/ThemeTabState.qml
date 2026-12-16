@@ -228,7 +228,7 @@ GuideTab {
         id: themesLoader
         running: false
         command: {
-            let assetsPath = Caching.serpantinumDir ? (Caching.serpantinumDir + "/assets/themes") : "";
+            let assetsPath = Caching.srcDir ? (Caching.srcDir + "/assets/themes") : "";
             let userPath = Caching.stateDir + "/themes";
             let cachePath = Caching.getCacheDir("themes") + "/theme_sort_cache.json";
             let scriptPath = Caching.qsDir ? (Caching.qsDir + "/guide/theme/theme_sorter.py") : "theme_sorter.py";

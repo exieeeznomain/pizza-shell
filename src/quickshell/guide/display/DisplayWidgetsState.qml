@@ -254,7 +254,7 @@ GuideTab {
         id: presetsLoader
         running: false
         command: {
-            let assetsDir = Caching.serpantinumDir ? (Caching.serpantinumDir + "/assets/widgets") : "";
+            let assetsDir = Caching.srcDir ? (Caching.srcDir + "/assets/widgets") : "";
             let userDir = Caching.stateDir + "/widgets/presets";
             let pyScript =
                 "import os, json, glob, sys\n" +

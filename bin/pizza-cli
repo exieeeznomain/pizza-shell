@@ -25,20 +25,20 @@ fi
 _parent="${TREE_ROOT%/*}"
 if [[ "${_parent##*/}" == "versions" ]]; then
     _base="${_parent%/*}"
-    if [[ -n "$SERPANTINUM_DIR" && "$SERPANTINUM_DIR" != "${_base}"/* ]]; then
+    if [[ -n "$PIZZA_SRC_DIR" && "$PIZZA_SRC_DIR" != "${_base}"/* ]]; then
         BIN_DIR="$(cd -P -- "$BIN_DIR" && pwd -P)"
         TREE_ROOT="${BIN_DIR%/*}"
         : "${TREE_ROOT:=/}"
         _parent="${TREE_ROOT%/*}"
         _base="${_parent%/*}"
     fi
-    case "$SERPANTINUM_DIR" in
-        "${_base}"/*) unset SERPANTINUM_DIR ;;
+    case "$PIZZA_SRC_DIR" in
+        "${_base}"/*) unset PIZZA_SRC_DIR ;;
     esac
 fi
 unset _src _parent _base
-export SERPANTINUM_DIR="$TREE_ROOT/src"
-export MAIN_QML="$SERPANTINUM_DIR/quickshell/Shell.qml"
+export PIZZA_SRC_DIR="$TREE_ROOT/src"
+export MAIN_QML="$PIZZA_SRC_DIR/quickshell/Shell.qml"
 
 DAEMON_RUN_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 [ -d "$DAEMON_RUN_DIR" ] || DAEMON_RUN_DIR="/tmp"
@@ -86,7 +86,7 @@ if [[ "$1" == "msg" && -n "$2" && "$2" != "-h" && "$2" != "--help" ]]; then
     ensure_daemon
     shift
     [[ "$1" == "workspace" ]] && shift
-    source "$SERPANTINUM_DIR/scripts/qs_manager.sh" "$@"
+    source "$PIZZA_SRC_DIR/scripts/qs_manager.sh" "$@"
     exit $?
 fi
 
@@ -97,60 +97,60 @@ case "$1" in
         ;;
     volume)
         shift
-        source "$SERPANTINUM_DIR/scripts/volume.sh" "$@"
+        source "$PIZZA_SRC_DIR/scripts/volume.sh" "$@"
         exit $?
         ;;
     lock)
         shift
-        source "$SERPANTINUM_DIR/scripts/lock.sh" "$@"
+        source "$PIZZA_SRC_DIR/scripts/lock.sh" "$@"
         exit $?
         ;;
     reload)
         shift
-        source "$SERPANTINUM_DIR/scripts/reload.sh" "$@"
+        source "$PIZZA_SRC_DIR/scripts/reload.sh" "$@"
         exit $?
         ;;
     exit|suspend|hibernate|reboot|poweroff)
-        if [ -f "$SERPANTINUM_DIR/scripts/system/$1.sh" ]; then
+        if [ -f "$PIZZA_SRC_DIR/scripts/system/$1.sh" ]; then
             _cmd="$1"
             shift
-            source "$SERPANTINUM_DIR/scripts/system/${_cmd}.sh" "$@"
+            source "$PIZZA_SRC_DIR/scripts/system/${_cmd}.sh" "$@"
             exit $?
         fi
         ;;
     redactor|weather|location|screenshot|location_manual|gamma|settings)
-        if [ -f "$SERPANTINUM_DIR/scripts/$1.sh" ]; then
+        if [ -f "$PIZZA_SRC_DIR/scripts/$1.sh" ]; then
             _cmd="$1"
             shift
-            source "$SERPANTINUM_DIR/scripts/${_cmd}.sh" "$@"
+            source "$PIZZA_SRC_DIR/scripts/${_cmd}.sh" "$@"
             exit $?
         fi
         ;;
     colorpicker)
         ensure_daemon
         shift
-        source "$SERPANTINUM_DIR/scripts/screenshot.sh" --color-picker "$@"
+        source "$PIZZA_SRC_DIR/scripts/screenshot.sh" --color-picker "$@"
         exit $?
         ;;
     update)
         shift
-        exec python3 -I "$SERPANTINUM_DIR/scripts/update/engine.py" cli "$@"
+        exec python3 -I "$PIZZA_SRC_DIR/scripts/update/engine.py" cli "$@"
         ;;
     ipc)
-        if [[ "$2" != "-h" && "$2" != "--help" && -f "$SERPANTINUM_DIR/quickshell/Shell.qml" ]]; then
+        if [[ "$2" != "-h" && "$2" != "--help" && -f "$PIZZA_SRC_DIR/quickshell/Shell.qml" ]]; then
             ensure_daemon
             shift
-            exec quickshell -p "$SERPANTINUM_DIR/quickshell/Shell.qml" ipc "$@"
+            exec quickshell -p "$PIZZA_SRC_DIR/quickshell/Shell.qml" ipc "$@"
         fi
         ;;
 esac
 
-QS_CACHE_FAST=1 source "$SERPANTINUM_DIR/scripts/caching.sh"
-source "$SERPANTINUM_DIR/scripts/config.sh"
-source "$SERPANTINUM_DIR/scripts/i18n.sh"
+QS_CACHE_FAST=1 source "$PIZZA_SRC_DIR/scripts/caching.sh"
+source "$PIZZA_SRC_DIR/scripts/config.sh"
+source "$PIZZA_SRC_DIR/scripts/i18n.sh"
 
 if [ -z "$MAIN_QML" ]; then
-    export MAIN_QML="$(find "$SERPANTINUM_DIR/quickshell" -type f \( -name "Shell.qml" -o -name "Bar.qml" \) 2>/dev/null | head -n 1)"
+    export MAIN_QML="$(find "$PIZZA_SRC_DIR/quickshell" -type f \( -name "Shell.qml" -o -name "Bar.qml" \) 2>/dev/null | head -n 1)"
 fi
 
 terminate_and_wait() {
@@ -185,12 +185,12 @@ get_installed_version() {
         ver="$SERPANTINUM_VERSION"
     fi
     if [ -z "$ver" ]; then
-        if [ -n "$SERPANTINUM_DIR" ] && [ -f "$SERPANTINUM_DIR/version.txt" ]; then
-            ver=$(cat "$SERPANTINUM_DIR/version.txt" 2>/dev/null | xargs)
+        if [ -n "$PIZZA_SRC_DIR" ] && [ -f "$PIZZA_SRC_DIR/version.txt" ]; then
+            ver=$(cat "$PIZZA_SRC_DIR/version.txt" 2>/dev/null | xargs)
         elif [ -f "$(dirname "$BIN_DIR")/version.txt" ]; then
             ver=$(cat "$(dirname "$BIN_DIR")/version.txt" 2>/dev/null | xargs)
-        elif [ -n "$SERPANTINUM_DIR" ] && [ -f "$(dirname "$SERPANTINUM_DIR")/version.txt" ]; then
-            ver=$(cat "$(dirname "$SERPANTINUM_DIR")/version.txt" 2>/dev/null | xargs)
+        elif [ -n "$PIZZA_SRC_DIR" ] && [ -f "$(dirname "$PIZZA_SRC_DIR")/version.txt" ]; then
+            ver=$(cat "$(dirname "$PIZZA_SRC_DIR")/version.txt" 2>/dev/null | xargs)
         fi
     fi
     if [ -z "$ver" ]; then
@@ -354,7 +354,7 @@ stop_daemon() {
     if [ -n "$MAIN_QML" ]; then
         pkill -KILL -f "quickshell.*$MAIN_QML" 2>/dev/null
     fi
-    bash "$SERPANTINUM_DIR/scripts/gamma.sh" stop >/dev/null 2>&1
+    bash "$PIZZA_SRC_DIR/scripts/gamma.sh" stop >/dev/null 2>&1
     command -v serpantinum-core >/dev/null 2>&1 && serpantinum-core quit >/dev/null 2>&1
     command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio ctl quit >/dev/null 2>&1
 
@@ -469,7 +469,7 @@ cli_wallpaper_files() {
 
 cli_theme_find() {
     local file name
-    for file in "$SERPANTINUM_DIR"/assets/themes/*.json; do
+    for file in "$PIZZA_SRC_DIR"/assets/themes/*.json; do
         name="$(basename "$file" .json)"
         if [[ "${name,,}" == "${1,,}" ]]; then
             echo "$file"
@@ -489,7 +489,7 @@ cli_monitors() {
 
 cli_check_updates() {
     local status_json out
-    status_json="$(python3 -I "$SERPANTINUM_DIR/scripts/update/engine.py" status --json)"
+    status_json="$(python3 -I "$PIZZA_SRC_DIR/scripts/update/engine.py" status --json)"
     [ -n "$status_json" ] || exit 1
     out="$(jq -c '{local: (.current // "2.0.0"), remote: (.target // .current // "2.0.0"), has_update: ((.target != null) and (.target != .current))}' <<< "$status_json")"
     [ -n "$out" ] || exit 1
@@ -550,7 +550,7 @@ cli_set_theme() {
 
 cli_app_theme() {
     local id="$1" listing current next enabled
-    local engine="$SERPANTINUM_DIR/scripts/theming/apptheme.py"
+    local engine="$PIZZA_SRC_DIR/scripts/theming/apptheme.py"
     [ -n "$id" ] || cli_usage "set theme app <id> [on|off|toggle]"
     export QS_STATE_DIR="${QS_STATE_DIR:-$HOME/.local/state/serpantinum}" QS_SETTINGS="$CONFIG_SETTINGS_JSON"
     listing="$(python3 "$engine" list)" || exit 1
@@ -643,7 +643,7 @@ cli_info_group() {
         dock) json="$(cli_settings_json '{enabled: (.dock.enabled != false), autohide: (.dock.autohide == true)}')" ;;
         sfx) json="$(cli_settings_json '{mute: (.general.muteSfx == true)}')" ;;
         theme)
-            json="$(cli_settings_json --argjson p "$(cli_list_json "$SERPANTINUM_DIR"/assets/themes/*.json)" \
+            json="$(cli_settings_json --argjson p "$(cli_list_json "$PIZZA_SRC_DIR"/assets/themes/*.json)" \
                 '{preset: (.theme.activePreset // "Matugen"), matugen: (.theme.matugen != false), apps: (.theme.apps // ["cava", "gtk", "kitty", "qt"]), presets: $p}')"
             ;;
         lang)
@@ -771,7 +771,7 @@ fi
 
 if [[ "$1" == "update" ]]; then
     shift
-    exec python3 -I "$SERPANTINUM_DIR/scripts/update/engine.py" cli "$@"
+    exec python3 -I "$PIZZA_SRC_DIR/scripts/update/engine.py" cli "$@"
 fi
 
 if [[ "$1" == "launch" ]]; then
@@ -800,16 +800,16 @@ if [[ "$1" == "launch" ]]; then
     shift 2
     export SERPANTINUM_LAUNCH_ARGS="$*"
 
-    QML_FILE=$(find "$SERPANTINUM_DIR/quickshell" -type f -name "${QML_NAME}.qml" 2>/dev/null | head -n 1)
+    QML_FILE=$(find "$PIZZA_SRC_DIR/quickshell" -type f -name "${QML_NAME}.qml" 2>/dev/null | head -n 1)
 
     if [ -n "$QML_FILE" ]; then
         ensure_daemon
         export SERPANTINUM_TARGET_FILE="$QML_FILE"
         QS_LOG_RULES="quickshell.dbus.properties.warning=false;quickshell.service.sni.watcher.warning=false"
         [ -n "${QT_LOGGING_RULES:-}" ] && QS_LOG_RULES="${QS_LOG_RULES};${QT_LOGGING_RULES}"
-        exec quickshell --log-rules "$QS_LOG_RULES" -p "$SERPANTINUM_DIR/quickshell/Runner.qml"
+        exec quickshell --log-rules "$QS_LOG_RULES" -p "$PIZZA_SRC_DIR/quickshell/Runner.qml"
     else
-        echo "$(t "cli.error_qml_not_found" NAME="${QML_NAME}" DIR="$SERPANTINUM_DIR/quickshell/")"
+        echo "$(t "cli.error_qml_not_found" NAME="${QML_NAME}" DIR="$PIZZA_SRC_DIR/quickshell/")"
         exit 1
     fi
 fi
@@ -822,7 +822,7 @@ fi
 
 if [[ "$1" == "settings" ]]; then
     shift
-    exec "$SERPANTINUM_DIR/scripts/settings.sh" "$@"
+    exec "$PIZZA_SRC_DIR/scripts/settings.sh" "$@"
 fi
 
 if [[ "$1" == "msg" ]]; then
@@ -835,7 +835,7 @@ if [[ "$1" == "msg" ]]; then
     if [[ "$1" == "workspace" ]]; then
         shift
     fi
-    exec "$SERPANTINUM_DIR/scripts/qs_manager.sh" "$@"
+    exec "$PIZZA_SRC_DIR/scripts/qs_manager.sh" "$@"
 fi
 
 if [[ "$1" == "ipc" ]]; then
@@ -846,14 +846,14 @@ if [[ "$1" == "ipc" ]]; then
 
     ensure_daemon
 
-    SHELL_QML=$(find "$SERPANTINUM_DIR/quickshell" -type f -name "Shell.qml" 2>/dev/null | head -n 1)
+    SHELL_QML=$(find "$PIZZA_SRC_DIR/quickshell" -type f -name "Shell.qml" 2>/dev/null | head -n 1)
 
     if [ -z "$SHELL_QML" ] && [ -n "$MAIN_QML" ]; then
         SHELL_QML="$MAIN_QML"
     fi
 
     if [ -z "$SHELL_QML" ]; then
-        echo "$(t "cli.error_shell_qml_not_found" DIR="$SERPANTINUM_DIR/quickshell/")"
+        echo "$(t "cli.error_shell_qml_not_found" DIR="$PIZZA_SRC_DIR/quickshell/")"
         exit 1
     fi
 
@@ -889,7 +889,7 @@ case "$1" in
     colorpicker)
         ensure_daemon
         shift
-        exec "$SERPANTINUM_DIR/scripts/screenshot.sh" --color-picker "$@"
+        exec "$PIZZA_SRC_DIR/scripts/screenshot.sh" --color-picker "$@"
         ;;
 esac
 
@@ -919,9 +919,9 @@ for s in "${ALLOWED_SCRIPTS[@]}"; do
     fi
 done
 
-SCRIPT_PATH="$SERPANTINUM_DIR/scripts/${COMMAND}.sh"
-if [ ! -f "$SCRIPT_PATH" ] && [ -f "$SERPANTINUM_DIR/scripts/system/${COMMAND}.sh" ]; then
-    SCRIPT_PATH="$SERPANTINUM_DIR/scripts/system/${COMMAND}.sh"
+SCRIPT_PATH="$PIZZA_SRC_DIR/scripts/${COMMAND}.sh"
+if [ ! -f "$SCRIPT_PATH" ] && [ -f "$PIZZA_SRC_DIR/scripts/system/${COMMAND}.sh" ]; then
+    SCRIPT_PATH="$PIZZA_SRC_DIR/scripts/system/${COMMAND}.sh"
 fi
 
 if [ "$IS_ALLOWED" = true ] && [ -f "$SCRIPT_PATH" ]; then

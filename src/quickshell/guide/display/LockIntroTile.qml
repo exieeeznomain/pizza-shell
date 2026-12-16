@@ -241,7 +241,7 @@ Rectangle {
                         property color color3: ThemeBackend.blue
                         property color color4: ThemeBackend.mauve
                         property var source: desktopMock
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/curtain_wipe.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/curtain_wipe.frag.qsb"
                     }
                 }
 
@@ -259,7 +259,7 @@ Rectangle {
                         property color green: Festive.green
                         property color gold: Festive.gold
                         property var source: desktopMock
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_blizzard.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_blizzard.frag.qsb"
                     }
                 }
 
@@ -274,7 +274,7 @@ Rectangle {
                         property color crackColor: ThemeBackend.sapphire
                         property color shadowColor: ThemeBackend.crust
                         property var source: desktopMock
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_shatter.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_shatter.frag.qsb"
                     }
                 }
 
@@ -289,7 +289,7 @@ Rectangle {
                         property color shadowColor: ThemeBackend.crust
                         property color highlightColor: ThemeBackend.text
                         property var source: desktopMock
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_curl.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_curl.frag.qsb"
                     }
                 }
 
@@ -306,7 +306,7 @@ Rectangle {
                         property color yellowColor: ThemeBackend.yellow
                         property color crustColor: ThemeBackend.crust
                         property var source: desktopMock
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_burn.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_burn.frag.qsb"
                     }
                 }
 
@@ -322,7 +322,7 @@ Rectangle {
                         property color tintColor: ThemeBackend.sapphire
                         property color shadowColor: ThemeBackend.crust
                         property var source: desktopMock
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_drop.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_drop.frag.qsb"
                     }
                 }
 
@@ -337,7 +337,7 @@ Rectangle {
                         property color accentColor: ThemeBackend.sapphire
                         property color shadowColor: ThemeBackend.crust
                         property var source: desktopMock
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_flip.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_flip.frag.qsb"
                     }
                 }
 
@@ -354,7 +354,7 @@ Rectangle {
                         property color textColor: ThemeBackend.text
                         property color crustColor: ThemeBackend.crust
                         property var source: desktopMock
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/lock_glitch.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/lock_glitch.frag.qsb"
                     }
                 }
             }

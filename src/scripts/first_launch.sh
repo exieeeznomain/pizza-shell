@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
-SERPANTINUM_DIR="$(dirname "$SCRIPT_DIR")"
+PIZZA_SRC_DIR="$(dirname "$SCRIPT_DIR")"
 
 source "$SCRIPT_DIR/caching.sh" 2>/dev/null || true
 source "$SCRIPT_DIR/config.sh" 2>/dev/null || true
@@ -30,19 +30,19 @@ check_status() {
     fi
 
     START_QML=""
-    if [ -f "$SERPANTINUM_DIR/quickshell/serp/Start.qml" ]; then
-        START_QML="$SERPANTINUM_DIR/quickshell/serp/Start.qml"
-    elif [ -f "$SERPANTINUM_DIR/quickshell/Start.qml" ]; then
-        START_QML="$SERPANTINUM_DIR/quickshell/Start.qml"
+    if [ -f "$PIZZA_SRC_DIR/quickshell/serp/Start.qml" ]; then
+        START_QML="$PIZZA_SRC_DIR/quickshell/serp/Start.qml"
+    elif [ -f "$PIZZA_SRC_DIR/quickshell/Start.qml" ]; then
+        START_QML="$PIZZA_SRC_DIR/quickshell/Start.qml"
     else
-        START_QML="$(find "$SERPANTINUM_DIR/quickshell" -type f -name "Start.qml" 2>/dev/null | head -n 1)"
+        START_QML="$(find "$PIZZA_SRC_DIR/quickshell" -type f -name "Start.qml" 2>/dev/null | head -n 1)"
     fi
 
     echo "FIRST|$RANDOM_WP|$START_QML"
 }
 
 open_guide() {
-    local script_path="$SERPANTINUM_DIR/scripts/qs_manager.sh"
+    local script_path="$PIZZA_SRC_DIR/scripts/qs_manager.sh"
     if [ -f "$script_path" ]; then
         bash "$script_path" open settings welcome
     fi

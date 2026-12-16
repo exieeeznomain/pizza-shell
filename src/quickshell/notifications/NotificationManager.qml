@@ -348,7 +348,7 @@ Item {
                 AppMatcher.execDetached(["sh", "-c", "if command -v ski >/dev/null 2>&1; then exec ski \"$1\"; else exec xdg-open \"$1\"; fi", "sh", dir + "/"]);
             }
         } else if (id.startsWith("open-settings:")) {
-            Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/settings.sh", "open", id.substring(14)]);
+            Quickshell.execDetached(["bash", Caching.srcDir + "/scripts/settings.sh", "open", id.substring(14)]);
         }
     }
 

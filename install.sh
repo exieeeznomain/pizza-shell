@@ -134,11 +134,10 @@ fi
 
 # 4. Install CLI binaries into ~/.local/bin
 mkdir -p "$LOCAL_BIN"
-chmod +x "${REPO_DIR}/bin/pizza-shell" "${REPO_DIR}/bin/serpantinum" "${REPO_DIR}/bin/serpantinumd" "${REPO_DIR}/launch.sh" 2>/dev/null || true
+chmod +x "${REPO_DIR}/bin/pizza-shell" "${REPO_DIR}/bin/pizza-cli" "${REPO_DIR}/bin/pizza-shelld" "${REPO_DIR}/launch.sh" 2>/dev/null || true
 ln -sf "${REPO_DIR}/bin/pizza-shell" "${LOCAL_BIN}/pizza-shell"
 ln -sf "${REPO_DIR}/bin/pizza-shelld" "${LOCAL_BIN}/pizza-shelld"
 ln -sf "${REPO_DIR}/bin/pizza-core" "${LOCAL_BIN}/pizza-core"
-ln -sf "${REPO_DIR}/bin/serpantinum" "${LOCAL_BIN}/serpantinum"
 ok "Linked pizza-shell into ${LOCAL_BIN}"
 
 # 5. Lock screen PAM check

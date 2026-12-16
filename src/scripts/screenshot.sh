@@ -98,8 +98,8 @@ if [ "$VIDEO_BACKEND" = "wf-recorder" ]; then
 fi
 
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
-if [ -n "${SERPANTINUM_DIR:-}" ] && [ -f "$SERPANTINUM_DIR/scripts/caching.sh" ]; then
-    SCRIPT_DIR="$SERPANTINUM_DIR/scripts"
+if [ -n "${PIZZA_SRC_DIR:-}" ] && [ -f "$PIZZA_SRC_DIR/scripts/caching.sh" ]; then
+    SCRIPT_DIR="$PIZZA_SRC_DIR/scripts"
 elif [[ "${BASH_SOURCE[0]}" == /* && ! -L "${BASH_SOURCE[0]}" ]]; then
     SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
 else

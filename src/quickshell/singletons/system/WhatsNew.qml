@@ -9,7 +9,7 @@ Item {
 
     readonly property string release: "2.7.3"
 
-    readonly property string helperScript: Caching.serpantinumDir + "/scripts/whats_new.sh"
+    readonly property string helperScript: Caching.srcDir + "/scripts/whats_new.sh"
 
     property bool isOpen: false
     property string previousVersion: ""

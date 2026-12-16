@@ -83,7 +83,7 @@ GuideTab {
                             Image {
                                 id: aboutLogo
                                 anchors.fill: parent
-                                source: "file://" + (typeof Caching !== "undefined" && Caching.serpantinumDir ? Caching.serpantinumDir : "/home/exieeez/Project/pizza-shell/src") + "/assets/pizza-logo.png"
+                                source: "file://" + (typeof Caching !== "undefined" && Caching.srcDir ? Caching.srcDir : "/home/exieeez/Project/pizza-shell/src") + "/assets/pizza-logo.png"
                                 sourceSize: Qt.size(Math.ceil(rootObj.s(160) * Screen.devicePixelRatio), Math.ceil(rootObj.s(160) * Screen.devicePixelRatio))
                                 fillMode: Image.PreserveAspectFit
                                 smooth: true

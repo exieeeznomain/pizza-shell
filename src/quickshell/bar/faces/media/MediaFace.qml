@@ -168,7 +168,7 @@ BarFaceBase {
             property vector2d feather: root.isVertical
                 ? Qt.vector2d(0, Math.min(height * 0.5, width))
                 : Qt.vector2d(Math.min(width * 0.5, height), 0)
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/soft_edge_mask.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/soft_edge_mask.frag.qsb"
         }
 
         Item {

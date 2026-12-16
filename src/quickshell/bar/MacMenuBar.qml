@@ -235,12 +235,12 @@ Item {
             if (ToplevelManager.activeToplevel) ToplevelManager.activeToplevel.close();
         }},
         { sep: true },
-        { text: isRu ? "Режим сна" : "Sleep", icon: "󰤄", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/suspend.sh"]) },
-        { text: isRu ? "Перезагрузить..." : "Restart...", icon: "󰑓", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/reboot.sh"]) },
-        { text: isRu ? "Выключить..." : "Shut Down...", icon: "", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/poweroff.sh"]) },
+        { text: isRu ? "Режим сна" : "Sleep", icon: "󰤄", action: () => Quickshell.execDetached(["bash", Caching.srcDir + "/scripts/system/suspend.sh"]) },
+        { text: isRu ? "Перезагрузить..." : "Restart...", icon: "󰑓", action: () => Quickshell.execDetached(["bash", Caching.srcDir + "/scripts/system/reboot.sh"]) },
+        { text: isRu ? "Выключить..." : "Shut Down...", icon: "", action: () => Quickshell.execDetached(["bash", Caching.srcDir + "/scripts/system/poweroff.sh"]) },
         { sep: true },
         { text: isRu ? "Заблокировать экран" : "Lock Screen", icon: "󰌾", shortcut: "^⌘Q", action: () => { root.appleMenuOpen = false; lockDelayTimer.restart(); } },
-        { text: (isRu ? "Завершить сеанс " : "Log Out ") + (Quickshell.env("USER") || "user") + "...", icon: "󰍃", shortcut: "⇧⌘Q", action: () => Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/exit.sh"]) }
+        { text: (isRu ? "Завершить сеанс " : "Log Out ") + (Quickshell.env("USER") || "user") + "...", icon: "󰍃", shortcut: "⇧⌘Q", action: () => Quickshell.execDetached(["bash", Caching.srcDir + "/scripts/system/exit.sh"]) }
     ]
 
     Loader {
@@ -958,7 +958,7 @@ Item {
                         layer.smooth: true
                         layer.effect: ShaderEffect {
                             property color accentColor: ThemeBackend.text
-                            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/icon_recolor.frag.qsb"
+                            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/ui/icon_recolor.frag.qsb"
                         }
                     }
                     function openTrayMenu(action) {

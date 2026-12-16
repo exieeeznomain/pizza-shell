@@ -13,5 +13,5 @@ ShaderEffect {
 
     readonly property vector2d itemSize: Qt.vector2d(width, height)
 
-    fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/effects/candy_frame.frag.qsb"
+    fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/effects/candy_frame.frag.qsb"
 }

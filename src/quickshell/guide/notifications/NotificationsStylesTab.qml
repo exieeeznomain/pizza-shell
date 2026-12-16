@@ -122,7 +122,7 @@ GuideTab {
             let p = String(paths[k] || "");
             if (/\.(png|jpe?g|webp|bmp)$/i.test(p)) return p;
         }
-        return Caching.serpantinumDir ? Caching.serpantinumDir + "/assets/logo-pixel.png" : "";
+        return Caching.srcDir ? Caching.srcDir + "/assets/logo-pixel.png" : "";
     }
 
     onVisibleChanged: if (!visible) notifCfg.flush()

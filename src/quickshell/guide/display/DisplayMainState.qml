@@ -16,7 +16,7 @@ GuideTab {
     property bool animateCards: false
     readonly property bool niri: compositor === "niri"
     readonly property bool ru: I18n.currentLang === "ru"
-    readonly property string outputHelper: Caching.serpantinumDir + "/scripts/display_niri.py"
+    readonly property string outputHelper: Caching.srcDir + "/scripts/display_niri.py"
     property string selectedName: ""
     readonly property var activeOutputs: monitorsList.filter(m => m.active)
     readonly property var selectedOutput: monitorsList.find(m => m.name === selectedName)

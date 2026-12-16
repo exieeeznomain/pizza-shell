@@ -14,7 +14,7 @@ Item {
     signal accepted()
 
     readonly property real u: Scaler.s(1)
-    readonly property string assetsDir: Caching.serpantinumDir + "/assets"
+    readonly property string assetsDir: Caching.srcDir + "/assets"
 
     implicitHeight: content.implicitHeight
 

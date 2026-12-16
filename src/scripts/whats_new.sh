@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 
 SCRIPT_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
-SERPANTINUM_DIR="$(dirname "$SCRIPT_DIR")"
+PIZZA_SRC_DIR="$(dirname "$SCRIPT_DIR")"
 
 STATE_DIR="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum}"
 SEEN_FILE="$STATE_DIR/whats_new.seen"
 
 installed_version() {
     local ver=""
-    if [ -f "$SERPANTINUM_DIR/version.txt" ]; then
-        read -r ver < "$SERPANTINUM_DIR/version.txt"
-    elif [ -f "$(dirname "$SERPANTINUM_DIR")/version.txt" ]; then
-        read -r ver < "$(dirname "$SERPANTINUM_DIR")/version.txt"
+    if [ -f "$PIZZA_SRC_DIR/version.txt" ]; then
+        read -r ver < "$PIZZA_SRC_DIR/version.txt"
+    elif [ -f "$(dirname "$PIZZA_SRC_DIR")/version.txt" ]; then
+        read -r ver < "$(dirname "$PIZZA_SRC_DIR")/version.txt"
     fi
     echo "${ver#v}"
 }

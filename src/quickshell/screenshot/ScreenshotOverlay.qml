@@ -1785,7 +1785,7 @@ ShellOverlayWindow {
     function performQrScan() {
         Quickshell.execDetached(["rm", "-f", Caching.getRunDir("screenshot") + "/qr_result"]);
         root.isScanningQr = true; root.showQrPopup = false; qrModel.clear();
-        let cmd = `bash ${Caching.serpantinumDir}/scripts/screenshot.sh --geometry "${root.geometryString}" --scan-qr`;
+        let cmd = `bash ${Caching.srcDir}/scripts/screenshot.sh --geometry "${root.geometryString}" --scan-qr`;
         cmd += root.frozenSourceArgs();
         Quickshell.execDetached(["bash", "-c", cmd]);
         qrWaitTimer.start();
@@ -1813,7 +1813,7 @@ ShellOverlayWindow {
     function handleColorPicked(formatted, hex, rgb, hsl, r, g, b, keepOpen) {
         let args = [
             "bash",
-            `${Caching.serpantinumDir}/scripts/screenshot.sh`,
+            `${Caching.srcDir}/scripts/screenshot.sh`,
             "--copy-color", formatted,
             "--color-hex", hex,
             "--color-rgb", rgb,
@@ -1830,7 +1830,7 @@ ShellOverlayWindow {
     }
 
     function performOcr() {
-        let cmd = `bash ${Caching.serpantinumDir}/scripts/screenshot.sh --geometry "${root.geometryString}" --ocr`;
+        let cmd = `bash ${Caching.srcDir}/scripts/screenshot.sh --geometry "${root.geometryString}" --ocr`;
         let useFrozen = root.frozenSourceArgs() !== "";
         if (useFrozen) {
             cmd += root.frozenSourceArgs();
@@ -1864,7 +1864,7 @@ ShellOverlayWindow {
 
     function executeCapture(openEditor, isRecord) {
         root.flushAudioPrefs();
-        let cmd = `bash ${Caching.serpantinumDir}/scripts/screenshot.sh --geometry "${root.geometryString}"`;
+        let cmd = `bash ${Caching.srcDir}/scripts/screenshot.sh --geometry "${root.geometryString}"`;
         let useFrozen = !isRecord && root.frozenSourceArgs() !== "";
         if (useFrozen) {
             cmd += root.frozenSourceArgs();

@@ -80,7 +80,7 @@ GuideTab {
     readonly property bool showEmptyGraphic: Boolean(notifSettings.showEmptyGraphic !== undefined ? notifSettings.showEmptyGraphic : true)
     readonly property string emptyGraphicPath: String(notifSettings.emptyGraphicPath || "").replace(/^file:\/\//, "")
     readonly property string defaultEmptyGif: Festive.decorations ? "pushy-christmas.gif" : "pushy.gif"
-    readonly property string emptyGraphicSource: emptyGraphicPath !== "" ? ("file://" + emptyGraphicPath) : (Caching.serpantinumDir ? ("file://" + Caching.serpantinumDir + "/assets/" + defaultEmptyGif) : Qt.resolvedUrl("../../../assets/" + defaultEmptyGif))
+    readonly property string emptyGraphicSource: emptyGraphicPath !== "" ? ("file://" + emptyGraphicPath) : (Caching.srcDir ? ("file://" + Caching.srcDir + "/assets/" + defaultEmptyGif) : Qt.resolvedUrl("../../../assets/" + defaultEmptyGif))
     readonly property bool rightClickClose: Boolean(notifSettings.rightClickClose !== undefined ? notifSettings.rightClickClose : true)
     readonly property int timeoutLow: Number(notifSettings.timeoutLow !== undefined ? notifSettings.timeoutLow : 5)
     readonly property int timeoutNormal: Number(notifSettings.timeoutNormal !== undefined ? notifSettings.timeoutNormal : 5)
@@ -168,7 +168,7 @@ GuideTab {
         id: soundsLoader
         running: false
         command: {
-            let assetsPath = Caching.serpantinumDir ? (Caching.serpantinumDir + "/assets/sounds/notifications") : (Caching.qsDir ? (Caching.qsDir + "/../assets/sounds/notifications") : "");
+            let assetsPath = Caching.srcDir ? (Caching.srcDir + "/assets/sounds/notifications") : (Caching.qsDir ? (Caching.qsDir + "/../assets/sounds/notifications") : "");
             let userPath = Caching.stateDir + "/sounds/notifications";
             let script =
                 "mkdir -p \"" + userPath + "\"; " +

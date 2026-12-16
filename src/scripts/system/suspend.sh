@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-if [ -n "${SERPANTINUM_DIR:-}" ] && [ -f "$SERPANTINUM_DIR/scripts/lock.sh" ]; then
-    LOCK_SCRIPT="$SERPANTINUM_DIR/scripts/lock.sh"
+if [ -n "${PIZZA_SRC_DIR:-}" ] && [ -f "$PIZZA_SRC_DIR/scripts/lock.sh" ]; then
+    LOCK_SCRIPT="$PIZZA_SRC_DIR/scripts/lock.sh"
 elif [[ "${BASH_SOURCE[0]}" == /* && ! -L "${BASH_SOURCE[0]}" ]]; then
     _sdir="${BASH_SOURCE[0]%/*}"
     LOCK_SCRIPT="${_sdir%/*}/lock.sh"

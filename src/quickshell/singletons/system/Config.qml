@@ -14,7 +14,7 @@ Item {
     // The installer and the settings UI share the same Pizza Shell defaults.
     FileView {
         id: templateFile
-        path: Caching.serpantinumDir + "/../config/pizza-shell/settings.json"
+        path: Caching.srcDir + "/../config/pizza-shell/settings.json"
         blockLoading: true
         watchChanges: true
         onFileChanged: reload()

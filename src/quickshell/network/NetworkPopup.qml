@@ -1782,7 +1782,7 @@ HostedPanel {
                                     onTriggered: nodeLinesCanvas.updateBeams()
                                 }
 
-                                fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/vfx/node_beams_clipped.frag.qsb"
+                                fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/vfx/node_beams_clipped.frag.qsb"
                             }
                         }
                     }

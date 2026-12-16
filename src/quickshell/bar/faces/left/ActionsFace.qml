@@ -68,7 +68,7 @@ BarFaceBase {
 
     function openColorPicker() {
         let scr = barWindow ? barWindow.screen : null;
-        let args = ["bash", Caching.serpantinumDir + "/scripts/screenshot.sh", "--color-picker"];
+        let args = ["bash", Caching.srcDir + "/scripts/screenshot.sh", "--color-picker"];
         if (scr && scr.name) {
             args.push("--monitor", scr.name);
         }

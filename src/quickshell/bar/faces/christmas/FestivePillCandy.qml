@@ -24,5 +24,5 @@ ShaderEffect {
         running: candy.marching && candy.visible
     }
 
-    fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/widgets/candy_stripes.frag.qsb"
+    fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/widgets/candy_stripes.frag.qsb"
 }

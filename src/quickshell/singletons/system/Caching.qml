@@ -7,9 +7,9 @@ import "DirState.js" as DirState
 QtObject {
     id: root
 
-    readonly property string serpantinumDir: Quickshell.env("SERPANTINUM_DIR")
+    readonly property string srcDir: Quickshell.env("PIZZA_SRC_DIR")
         || Quickshell.shellDir + "/.."
-    readonly property string qsDir: Quickshell.env("QS_DIR") || (serpantinumDir + "/quickshell")
+    readonly property string qsDir: Quickshell.env("QS_DIR") || (srcDir + "/quickshell")
 
     readonly property string home: Quickshell.env("HOME") || ""
     readonly property string xdgRuntimeDir: Quickshell.env("XDG_RUNTIME_DIR") || ""

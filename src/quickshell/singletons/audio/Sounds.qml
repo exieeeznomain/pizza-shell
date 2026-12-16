@@ -7,7 +7,7 @@ import "../../"
 Item {
     id: root
 
-    readonly property string soundsDir: Caching.serpantinumDir + "/assets/sounds/"
+    readonly property string soundsDir: Caching.srcDir + "/assets/sounds/"
 
     property var activeHandles: ({})
     property int nextHandleId: 1

@@ -658,7 +658,7 @@ ShellRoot {
                         property vector4d params: Qt.vector4d(barWindow.activeTransitionType === 8 ? barWindow.hexSize : (barWindow.wipeIsVertical ? 1.0 : 0.0), barWindow.swipeDirection, barWindow.transitionSeed, 0.0)
                         property color tint: "transparent"
 
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/transitions/wallpaper_transition.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/transitions/wallpaper_transition.frag.qsb"
                     }
 
                     Item {
@@ -740,7 +740,7 @@ ShellRoot {
                         property vector4d params: Qt.vector4d(barWindow.activeTransitionType === 8 ? barWindow.hexSize : (barWindow.wipeIsVertical ? 1.0 : 0.0), barWindow.swipeDirection, barWindow.transitionSeed, 0.0)
                         property color tint: "transparent"
 
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/transitions/wallpaper_transition.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/transitions/wallpaper_transition.frag.qsb"
                     }
 
                     Item {
@@ -822,7 +822,7 @@ ShellRoot {
                         property vector4d params: Qt.vector4d(barWindow.activeTransitionType === 8 ? barWindow.hexSize : (barWindow.wipeIsVertical ? 1.0 : 0.0), barWindow.swipeDirection, barWindow.transitionSeed, 1.0)
                         property color tint: ThemeBackend.mauve
 
-                        fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/transitions/wallpaper_transition.frag.qsb"
+                        fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/transitions/wallpaper_transition.frag.qsb"
                     }
                 }
 

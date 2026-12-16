@@ -142,7 +142,7 @@ Item {
             property color tertiaryColor: face.tertiaryTone
             property color baseColor: face.isCompact ? Qt.lighter(ThemeBackend.surface0, 1.12) : ThemeBackend.surface0
 
-            fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/widgets/focus_prism.frag.qsb"
+            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/widgets/focus_prism.frag.qsb"
         }
 
         Item {

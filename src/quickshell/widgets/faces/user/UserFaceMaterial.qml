@@ -238,7 +238,7 @@ Item {
                 textFontSize: root.u(13)
                 accentColor: Qt.tint(ThemeBackend.text, Qt.alpha(Festive.decorations ? Festive.red : ThemeBackend.mauve, Festive.decorations ? 0.2 : 0.12))
                 textColor: ThemeBackend.crust
-                onClicked: Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/lock.sh"])
+                onClicked: Quickshell.execDetached(["bash", Caching.srcDir + "/scripts/lock.sh"])
             }
 
             IconButton {
@@ -279,7 +279,7 @@ Item {
                     id: rebootTimer
                     interval: 450
                     repeat: false
-                    onTriggered: Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/reboot.sh"])
+                    onTriggered: Quickshell.execDetached(["bash", Caching.srcDir + "/scripts/system/reboot.sh"])
                 }
             }
 
@@ -309,7 +309,7 @@ Item {
                     id: poweroffTimer
                     interval: 450
                     repeat: false
-                    onTriggered: Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/system/poweroff.sh"])
+                    onTriggered: Quickshell.execDetached(["bash", Caching.srcDir + "/scripts/system/poweroff.sh"])
                 }
             }
         }

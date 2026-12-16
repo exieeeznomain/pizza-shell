@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 declare -F qs_ensure_cache >/dev/null || {
-    if [ -n "${SERPANTINUM_DIR:-}" ] && [ -f "$SERPANTINUM_DIR/scripts/caching.sh" ]; then
-        source "$SERPANTINUM_DIR/scripts/caching.sh"
+    if [ -n "${PIZZA_SRC_DIR:-}" ] && [ -f "$PIZZA_SRC_DIR/scripts/caching.sh" ]; then
+        source "$PIZZA_SRC_DIR/scripts/caching.sh"
     elif [[ "${BASH_SOURCE[0]}" == /* && ! -L "${BASH_SOURCE[0]}" ]]; then
         source "${BASH_SOURCE[0]%/*}/caching.sh"
     else
