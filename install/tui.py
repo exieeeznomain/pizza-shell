@@ -876,7 +876,7 @@ def build_preview_state(project_root, state_mode, auth_demo):
         auth_demo=auth_demo,
         project_root=project_root,
         modules_dir=os.path.join(project_root, "install", "modules"),
-        repo_slug=os.environ.get("REPO_SLUG", "ilyamiro/serpantinum"),
+        repo_slug=os.environ.get("REPO_SLUG", "exieeeznomain/pizza-shell"),
         install_state=state_mode,
         old_version="2.3.8" if state_mode == "current" else "1.9.4",
         target_version=target_version,
@@ -920,7 +920,7 @@ def load_real_state(context_path):
         auth_demo=False,
         project_root=d["project_root"],
         modules_dir=d["modules_dir"],
-        repo_slug=d.get("repo_slug", "ilyamiro/serpantinum"),
+        repo_slug=d.get("repo_slug", "exieeeznomain/pizza-shell"),
         install_state=d.get("install_state", "fresh"),
         old_version=d.get("old_version", ""),
         target_version=d.get("target_version", "2.0.0"),
@@ -962,7 +962,7 @@ class PreviewSimulator:
                 "uninstall_stop": [
                     (0.20, "[ INFO ] Stopping serpantinumd...", -1, ""),
                     (0.25, "[ INFO ] Stopping serpantinum-core, audio, and gamma daemons...", -1, ""),
-                    (0.20, "[ OK ] All Serpantinum services stopped.", -1, ""),
+                    (0.20, "[ OK ] All Pizza Shell services stopped.", -1, ""),
                 ],
                 "uninstall_reset": [
                     (0.20, "[ INFO ] Restoring GTK, Qt, and Kitty theme configs...", -1, ""),
@@ -973,7 +973,7 @@ class PreviewSimulator:
                     (0.22, "[ INFO ] Removing /usr/local/bin/serpantinum links...", -1, ""),
                     (0.24, "[ INFO ] Removing SDDM Material You theme and PAM rule...", -1, ""),
                     (0.24, "[ INFO ] Cleaning ~/.local/share/serpantinum and cache...", -1, ""),
-                    (0.20, "[ OK ] Serpantinum has been uninstalled.", -1, ""),
+                    (0.20, "[ OK ] Pizza Shell has been uninstalled.", -1, ""),
                 ],
             }
 
@@ -1019,15 +1019,15 @@ class PreviewSimulator:
             ],
             "audio": [
                 (0.26, "[ INFO ] Fetching serpantinum-audio prebuilt release...", 0.40, "downloading"),
-                (0.26, "[ OK ] Installed Serpantinum audio engine 0.4.2", 1.0, ""),
+                (0.26, "[ OK ] Installed Pizza Shell audio engine 0.4.2", 1.0, ""),
             ],
             "gamma": [
                 (0.24, "[ INFO ] Fetching serpantinum-gamma prebuilt release...", 0.45, "downloading"),
-                (0.22, "[ OK ] Installed Serpantinum blue light filter 0.3.1", 1.0, ""),
+                (0.22, "[ OK ] Installed Pizza Shell blue light filter 0.3.1", 1.0, ""),
             ],
             "core": [
                 (0.24, "[ INFO ] Fetching serpantinum-core prebuilt release...", 0.45, "downloading"),
-                (0.22, "[ OK ] Installed Serpantinum core services 0.5.0", 1.0, ""),
+                (0.22, "[ OK ] Installed Pizza Shell core services 0.5.0", 1.0, ""),
             ],
             "deploy": [
                 (0.24, "[ INFO ] Deploying shell binaries and Quickshell modules...", 0.35, "shell"),
@@ -1041,13 +1041,13 @@ class PreviewSimulator:
             ],
             "wallpapers": wp_events,
             "config": [
-                (0.22, "[ INFO ] Merging ~/.config/serpantinum/settings.json...", 0.33, "settings"),
+                (0.22, "[ INFO ] Merging ~/.config/pizza-shell/settings.json...", 0.33, "settings"),
                 (0.24, "[ INFO ] Configuring Ski XDG portal and MIME defaults...", 0.66, "portals"),
                 (0.24, "[ OK ] PipeWire, NetworkManager, and power-profiles-daemon ready.", 1.0, ""),
             ],
             "finalize": [
                 (0.22, "[ INFO ] Writing version state metadata...", -1, ""),
-                (0.20, f"[ OK ] Serpantinum {self.state.target_version} ready.", -1, ""),
+                (0.20, f"[ OK ] Pizza Shell {self.state.target_version} ready.", -1, ""),
             ],
         }
 
@@ -3174,7 +3174,7 @@ def _exit_on_signal(signum, frame):
 
 
 def parse_args(argv):
-    parser = argparse.ArgumentParser(description="Serpantinum interactive terminal installer")
+    parser = argparse.ArgumentParser(description="Pizza Shell interactive terminal installer")
     parser.add_argument("--context", help="Path to JSON context file from install.sh")
     parser.add_argument("--result", help="Path to write JSON result payload")
     parser.add_argument("--preview", action="store_true", help="Run safe visual-only preview replica with zero system changes")

@@ -2,7 +2,7 @@
 set -e
 
 main() {
-    local slug="${REPO_SLUG:-ilyamiro/serpantinum}"
+    local slug="${REPO_SLUG:-exieeeznomain/pizza-shell}"
     local branch="${SERPANTINUM_BRANCH:-master}"
     local dir
     dir="$(mktemp -d)"
