@@ -222,7 +222,8 @@ Item {
 
     Item {
         id: body
-        anchors.top: parent.top
+        anchors.top: macContentHeader.visible ? macContentHeader.bottom : parent.top
+        anchors.topMargin: macContentHeader.visible ? popup.s(6) : 0
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
