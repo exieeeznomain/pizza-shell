@@ -48,13 +48,13 @@ Flickable {
         root._owningTab = null;
     }
 
-    property real edgeMargin: root.s(6)
+    property real edgeMargin: root.s(4)
     property real bottomEdgeMargin: root.s(4)
-    property real spacing: root.s(12)
+    property real spacing: root.s(18)
     property real topPadding: root.s(4)
     property real bottomPadding: root.s(20)
-    property real leftPadding: root.s(18)
-    property real rightPadding: root.s(18)
+    property real leftPadding: root.s(20)
+    property real rightPadding: root.s(20)
     property bool backgroundClickable: false
 
     readonly property alias contentColumn: contentCol

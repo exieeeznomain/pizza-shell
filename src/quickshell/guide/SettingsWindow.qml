@@ -6,10 +6,10 @@ FloatingWindow {
     id: win
     title: "Pizza Shell Settings"
     color: "transparent"
-    implicitWidth: 960
-    implicitHeight: 650
-    width: 960
-    height: 650
+    implicitWidth: 840
+    implicitHeight: 660
+    width: 840
+    height: 660
     visible: false
 
     property string activeArg: ""

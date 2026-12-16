@@ -17,12 +17,12 @@ Rectangle {
     readonly property int expTab: popup ? popup.expandedTab : -1
     readonly property int curSub: popup ? popup.currentSubTab : -1
     readonly property int expSub: popup ? popup.expandedSub : -1
-    readonly property real headerH: popup.s(34)
-    readonly property real subH: popup.s(30)
+    readonly property real headerH: popup.s(30)
+    readonly property real subH: popup.s(28)
     readonly property real gap: popup.s(2)
     readonly property real subIndent: popup.compact ? 0 : popup.s(16)
-    readonly property real iconBox: popup.s(22)
-    readonly property color activeColor: ThemeBackend.isLight ? "#007aff" : "#0a84ff"
+    readonly property real iconBox: popup.s(20)
+    readonly property color activeColor: ThemeBackend.isLight ? "#007AFF" : "#0A84FF"
     readonly property color idleColor: ThemeBackend.subtext1
     readonly property color hoverFill: Qt.alpha(ThemeBackend.text, 0.06)
 
@@ -126,8 +126,8 @@ Rectangle {
     x: I18n.rtl ? (parent.width - width) : 0
     anchors.top: parent.top
     anchors.bottom: parent.bottom
-    width: popup.compact ? popup.s(64) : popup.s(232)
-    color: ThemeBackend.isLight ? Qt.rgba(0.92, 0.92, 0.94, 0.96) : Qt.rgba(0.15, 0.15, 0.17, 0.96)
+    width: popup.compact ? popup.s(64) : popup.s(245)
+    color: ThemeBackend.isLight ? Qt.rgba(242/255, 242/255, 247/255, 0.94) : Qt.rgba(38/255, 38/255, 41/255, 0.94)
 
     topLeftRadius: !I18n.rtl ? popup.s(14) : 0
     bottomLeftRadius: !I18n.rtl ? popup.s(14) : 0
@@ -299,8 +299,8 @@ Rectangle {
             Rectangle {
                 id: activeHighlight
                 z: -1
-                radius: popup.s(9)
-                color: ThemeBackend.isLight ? "#007aff" : "#0a84ff"
+                radius: popup.s(7)
+                color: ThemeBackend.isLight ? "#007AFF" : "#0A84FF"
                 property bool ready: false
                 Timer { interval: 500; running: true; onTriggered: activeHighlight.ready = true }
 

@@ -10,9 +10,9 @@ Item {
     implicitHeight: 32
 
     property int horizontalPadding: 10
-    property int cornerRadius: 10
-    property real trackWidth: 36
-    property real trackHeight: 20
+    property int cornerRadius: 11
+    property real trackWidth: 38
+    property real trackHeight: 22
 
     property string buttonText: ""
     property string buttonIcon: ""
@@ -90,8 +90,8 @@ Item {
             implicitHeight: root.trackHeight
             radius: height / 2
             color: root.checked
-                ? (ThemeBackend.isLight ? "#007aff" : "#0a84ff")
-                : (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, root.isHoveredOrHighlighted ? 0.22 : 0.16) : Qt.rgba(1, 1, 1, root.isHoveredOrHighlighted ? 0.24 : 0.18))
+                ? (ThemeBackend.isLight ? "#007AFF" : "#0A84FF")
+                : (ThemeBackend.isLight ? "#E5E5EA" : "#3A3A3C")
             border.width: 0
             opacity: root.enabled ? 1.0 : 0.5
             Layout.alignment: Qt.AlignVCenter

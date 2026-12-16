@@ -13,7 +13,7 @@ Item {
     Rectangle {
         z: -1
         anchors.fill: parent
-        color: ThemeBackend.isLight ? "#f5f5f7" : "#1c1c1e"
+        color: ThemeBackend.isLight ? "#F5F5F7" : "#1E1E20"
         topRightRadius: popup.s(14)
         bottomRightRadius: popup.s(14)
     }
@@ -25,10 +25,10 @@ Item {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.topMargin: popup.s(10)
-        anchors.leftMargin: popup.s(18)
-        anchors.rightMargin: popup.s(18)
-        height: popup.s(34)
+        anchors.topMargin: popup.s(8)
+        anchors.leftMargin: popup.s(20)
+        anchors.rightMargin: popup.s(20)
+        height: popup.s(36)
         z: 5
         spacing: popup.s(12)
 

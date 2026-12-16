@@ -8,7 +8,7 @@ Item {
     id: root
 
     property int horizontalPadding: 11
-    property int cornerRadius: 8
+    property int cornerRadius: 6
 
     property string buttonText: ""
     property string subText: ""
@@ -71,12 +71,12 @@ Item {
         clip: true
         readonly property bool isPrimaryAccent: Qt.colorEqual(root.accentColor, ThemeBackend.mauve)
         color: isPrimaryAccent
-            ? ((btnMa.pressed && root.enabled) ? "#0062cc" : (root.isHoveredOrHighlighted ? "#1a84ff" : (ThemeBackend.isLight ? "#007aff" : "#0a84ff")))
+            ? ((btnMa.pressed && root.enabled) ? "#0062cc" : (root.isHoveredOrHighlighted ? "#1a84ff" : (ThemeBackend.isLight ? "#007AFF" : "#0A84FF")))
             : root.withBgOpacity((btnMa.pressed && root.enabled)
                 ? (ThemeBackend.isLight ? "#e5e5ea" : "#48484a")
-                : (root.isHoveredOrHighlighted ? (ThemeBackend.isLight ? "#f2f2f7" : "#3a3a3c") : (ThemeBackend.isLight ? "#ffffff" : "#323235")))
+                : (root.isHoveredOrHighlighted ? (ThemeBackend.isLight ? "#f2f2f7" : "#424245") : (ThemeBackend.isLight ? "#FFFFFF" : "#3A3A3D")))
         border.width: isPrimaryAccent ? 0 : 1
-        border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.10) : Qt.rgba(1, 1, 1, 0.10)
+        border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.12)
         opacity: 1.0
 
         GlassFill {
