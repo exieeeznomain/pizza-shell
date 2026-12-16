@@ -8,43 +8,7 @@ SettingsBlob {
     id: section
     required property var tab
     readonly property var rootObj: tab.rootObj
-    property alias barPosDropdown: barPosDropdown
     property alias barMonitorSelector: barMonitorSelector
-
-    SettingsRow {
-        rootObj: section.tab.rootObj
-        settingId: "bar_position"
-        searchKeywords: "bar position placement side edge top bottom left right sidebar"
-        icon: "󱂬"
-        title: I18n.t("guide.bar.position.title")
-        description: I18n.t("guide.bar.position.desc")
-
-        Dropdown {
-            id: barPosDropdown
-            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-            implicitWidth: rootObj.s(180)
-            implicitHeight: rootObj.s(32)
-            options: [I18n.t("guide.bar.position.top"), I18n.t("guide.bar.position.bottom"), I18n.t("guide.bar.position.left"), I18n.t("guide.bar.position.right")]
-            currentIndex: section.tab.barPosition === "bottom" ? 1 : (section.tab.barPosition === "left" ? 2 : (section.tab.barPosition === "right" ? 3 : 0))
-            accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface0
-            hoverColor: ThemeBackend.surface1
-            dropdownColor: ThemeBackend.surface0
-            borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
-            textColor: ThemeBackend.text
-            activeTextColor: ThemeBackend.crust
-            cornerRadius: ThemeBackend.borderRadius
-            fontPixelSize: rootObj.s(11)
-            onValueChanged: function(index, value) {
-                section.tab.clearPendingGroup();
-                let pos = "top";
-                if (index === 1) pos = "bottom";
-                else if (index === 2) pos = "left";
-                else if (index === 3) pos = "right";
-                section.tab.setBarSetting("position", pos);
-            }
-        }
-    }
 
     SettingsRow {
         rootObj: section.tab.rootObj

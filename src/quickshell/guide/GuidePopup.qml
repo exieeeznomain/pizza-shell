@@ -776,11 +776,7 @@ Item {
             name: "Bar",
             icon: "󰖲",
             separatorBefore: true,
-            file: "bar/BarGeneralTab.qml",
-            subtabs: [
-                { id: "BarGeneral", key: "bar_general", name: "General", icon: "󰍜", file: "bar/BarGeneralTab.qml" },
-                { id: "BarModules", key: "bar_modules", name: "Modules", icon: "󰐱", file: "bar/BarModulesTab.qml" }
-            ]
+            file: "bar/BarGeneralTab.qml"
         },
         {
             id: "Notifications",

@@ -175,50 +175,6 @@ SettingsBlob {
 
     SettingsRow {
         rootObj: section.tab.rootObj
-        settingId: "border_radius"
-        icon: "󰞁"
-        title: I18n.t("guide.theme.radius.title")
-        description: I18n.t("guide.theme.radius.desc")
-        searchKeywords: "border radius corner round curvature rounding px"
-
-        NumberSelector {
-            id: radiusSelector
-            implicitWidth: rootObj.s(150)
-            implicitHeight: rootObj.s(32)
-            from: 0
-            to: 64
-            stepSize: 1
-            decimals: 0
-            suffix: "px"
-            value: section.tab.currentBorderRadius
-            baseColor: ThemeBackend.surface0
-            accentColor: ThemeBackend.mauve
-            buttonColor: ThemeBackend.surface1
-            buttonTextColor: ThemeBackend.text
-            textColor: ThemeBackend.text
-            subTextColor: ThemeBackend.subtext0
-            borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
-            cornerRadius: ThemeBackend.borderRadius
-            fontFamily: ThemeBackend.fontFamily
-            fontPixelSize: rootObj.s(11)
-            onValueChanged: function(val) {
-                let num = (typeof val === "number" && !isNaN(val)) ? val : value;
-                let rounded = Math.round(num);
-                let snapped = section.tab.getSnappedRadius(rounded);
-                if (!isNaN(snapped) && snapped >= 0 && snapped <= 64 && section.tab.currentBorderRadius !== snapped) {
-                    section.tab.setBorderRadiusDebounced(snapped);
-                }
-            }
-            onTriggered: {
-                let rounded = Math.round(radiusSelector.value);
-                let snapped = section.tab.getSnappedRadius(rounded);
-                section.tab.setBorderRadius(snapped);
-            }
-        }
-    }
-
-    SettingsRow {
-        rootObj: section.tab.rootObj
         settingId: "element_opacity"
         visible: !(section.tab.currentBlurBackground && section.tab.currentBlurStyle === "liquid")
         icon: "󰃟"

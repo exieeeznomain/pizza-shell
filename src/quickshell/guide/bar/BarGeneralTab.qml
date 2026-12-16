@@ -12,7 +12,6 @@ BarGeneralState {
             placementSection.barMonitorSelector.reloadMonitors();
         } else {
             clearPendingGroup();
-            if (placementSection.barPosDropdown.isOpen) placementSection.barPosDropdown.closePopup();
         }
     }
 
@@ -23,10 +22,6 @@ BarGeneralState {
         onBackgroundClicked: barTabRoot.clearPendingGroup()
 
         BarPlacementSection { id: placementSection; tab: barTabRoot }
-
-        BarStyleSection { tab: barTabRoot }
-
-        BarAutohideSection { tab: barTabRoot }
 
         BarLayoutEditor { tab: barTabRoot }
     }

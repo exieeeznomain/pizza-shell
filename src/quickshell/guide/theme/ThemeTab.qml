@@ -43,11 +43,7 @@ ThemeTabState {
         id: scrollView
         rootObj: themeTabRoot.rootObj
 
-        ThemeCommunityBanner { tab: themeTabRoot; scrollView: scrollView }
-
         ThemeAppearanceSection { id: appearanceSection; tab: themeTabRoot }
-
-        ThemeChristmasRow { tab: themeTabRoot; scrollView: scrollView }
 
         ThemePresetsSection { tab: themeTabRoot; scrollView: scrollView }
     }

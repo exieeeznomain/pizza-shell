@@ -125,8 +125,6 @@ GuideTab {
 
         GeneralProfileSection { id: profileSection; tab: generalTabRoot }
 
-        GeneralAudioSection { tab: generalTabRoot }
-
         GeneralBehaviorSection { tab: generalTabRoot }
 
         GeneralTimeSection { tab: generalTabRoot }
