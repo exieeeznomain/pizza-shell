@@ -21,10 +21,10 @@ QtObject {
     readonly property string xdgVideosDir: xdgUserDir("VIDEOS", "Videos")
 
     readonly property string configDir: Quickshell.env("QS_CONFIG_DIR") || (xdgConfigHome + "/pizza-shell")
-    readonly property string dataDir: Quickshell.env("QS_DATA_DIR") || (xdgDataHome + "/serpantinum")
-    readonly property string stateDir: Quickshell.env("QS_STATE_DIR") || (xdgStateHome + "/serpantinum")
-    readonly property string cacheDir: Quickshell.env("QS_CACHE_DIR") || (xdgCacheHome + "/serpantinum")
-    readonly property string runDir: Quickshell.env("QS_RUN_DIR") || ((xdgRuntimeDir !== "" ? xdgRuntimeDir : "/tmp") + "/serpantinum")
+    readonly property string dataDir: Quickshell.env("QS_DATA_DIR") || (xdgDataHome + "/pizza-shell")
+    readonly property string stateDir: Quickshell.env("QS_STATE_DIR") || (xdgStateHome + "/pizza-shell")
+    readonly property string cacheDir: Quickshell.env("QS_CACHE_DIR") || (xdgCacheHome + "/pizza-shell")
+    readonly property string runDir: Quickshell.env("QS_RUN_DIR") || ((xdgRuntimeDir !== "" ? xdgRuntimeDir : "/tmp") + "/pizza-shell")
     readonly property string logDir: Quickshell.env("QS_LOG_DIR") || (runDir + "/logs")
 
     property FileView _userDirsFile: FileView {

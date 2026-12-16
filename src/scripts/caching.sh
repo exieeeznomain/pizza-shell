@@ -16,14 +16,21 @@ fi
 
 export QS_DIR="$SERPANTINUM_DIR/quickshell"
 export MAIN_QML="$QS_DIR/Shell.qml"
-export IPC_SOCKET="${XDG_RUNTIME_DIR:-/tmp}/serpantinum.sock"
+export IPC_SOCKET="${XDG_RUNTIME_DIR:-/tmp}/pizza-shell.sock"
 
-export QS_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum"
-export QS_STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum"
-export QS_RUN_DIR="${QS_RUN_DIR:-${XDG_RUNTIME_DIR:-/tmp}/serpantinum}"
+export QS_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/pizza-shell"
+export QS_STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell"
+export QS_RUN_DIR="${QS_RUN_DIR:-${XDG_RUNTIME_DIR:-/tmp}/pizza-shell}"
 export QS_LOG_DIR="${QS_LOG_DIR:-$QS_RUN_DIR/logs}"
 export QS_CONFIG_DIR="${QS_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/pizza-shell}"
 export QS_SETTINGS="${QS_SETTINGS:-$QS_CONFIG_DIR/settings.json}"
+
+if [[ ! -d "$QS_STATE_DIR" && -d "${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum" ]]; then
+    cp -a "${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum" "$QS_STATE_DIR" 2>/dev/null || true
+fi
+if [[ ! -d "$QS_CACHE_DIR" && -d "${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum" ]]; then
+    cp -a "${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum" "$QS_CACHE_DIR" 2>/dev/null || true
+fi
 
 [[ -d "$QS_LOG_DIR" && -d "$QS_CACHE_DIR" && -d "$QS_STATE_DIR" ]] || mkdir -p "$QS_CACHE_DIR" "$QS_STATE_DIR" "$QS_RUN_DIR" "$QS_LOG_DIR"
 
