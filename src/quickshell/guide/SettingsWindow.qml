@@ -8,7 +8,8 @@ FloatingWindow {
     color: "transparent"
     implicitWidth: 960
     implicitHeight: 650
-    minimumSize: Qt.size(720, 480)
+    width: 960
+    height: 650
     visible: false
 
     property string activeArg: ""
