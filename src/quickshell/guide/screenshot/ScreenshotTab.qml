@@ -224,8 +224,11 @@ GuideTab {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: rootObj.s(8)
-        spacing: rootObj.s(6)
+        anchors.leftMargin: rootObj.s(18)
+        anchors.rightMargin: rootObj.s(18)
+        anchors.topMargin: rootObj.s(6)
+        anchors.bottomMargin: rootObj.s(16)
+        spacing: rootObj.s(12)
 
         SettingsBlob {
             SettingsRow {
@@ -246,9 +249,7 @@ GuideTab {
                     onToggled: function(c) { screenshotTabRoot.updateCaptureOnRelease(c); }
                 }
             }
-        }
 
-        SettingsBlob {
             SettingsRow {
                 rootObj: screenshotTabRoot.rootObj
                 settingId: "screenshot_directory"
