@@ -75,9 +75,26 @@ def render_logo():
             try:
                 rgba = logo_pixel.decode_png_rgba(png)
                 if rgba:
-                    lines = logo_pixel.render_halfblocks(rgba, target_w=24)
-                    for ln in lines:
-                        print(center_line(ln, 24))
+                    cols = 24
+                    rows = 12
+                    sampled = logo_pixel._sample_rgba(rgba, rgba[0], rgba[1], cols, rows * 2)
+                    pixels = sampled[2] if isinstance(sampled, tuple) else sampled
+                    for ry in range(rows):
+                        row_str = []
+                        for cx in range(cols):
+                            tr, tg, tb, ta = pixels[(ry * 2) * cols + cx]
+                            br, bg_, bb, ba = pixels[(ry * 2 + 1) * cols + cx]
+                            top_on = ta >= 48
+                            bot_on = ba >= 48
+                            if top_on and bot_on:
+                                row_str.append(f"\x1b[38;2;{tr};{tg};{tb};48;2;{br};{bg_};{bb}m▀\x1b[0m")
+                            elif top_on:
+                                row_str.append(f"\x1b[38;2;{tr};{tg};{tb}m▀\x1b[0m")
+                            elif bot_on:
+                                row_str.append(f"\x1b[38;2;{br};{bg_};{bb}m▄\x1b[0m")
+                            else:
+                                row_str.append(" ")
+                        print(center_line("".join(row_str), cols))
                     return
             except Exception:
                 pass
