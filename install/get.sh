@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-main() {
-    local slug="${REPO_SLUG:-exieeeznomain/pizza-shell}"
-    local branch="${SERPANTINUM_BRANCH:-master}"
-    export REPO_SLUG="$slug"
-    export SERPANTINUM_BRANCH="$branch"
-    local dir
-    dir="$(mktemp -d)"
-    trap 'rm -rf "$dir"' EXIT
-    curl -fsSL "https://raw.githubusercontent.com/${slug}/${branch}/install/install.sh" -o "$dir/install.sh"
-    if [ -t 0 ]; then
-        bash "$dir/install.sh" "$@"
-    elif [ -r /dev/tty ]; then
-        bash "$dir/install.sh" "$@" < /dev/tty
-    else
-        bash "$dir/install.sh" "$@"
-    fi
-}
+REPO_SLUG="${REPO_SLUG:-exieeeznomain/pizza-shell}"
+BRANCH="${PIZZA_BRANCH:-master}"
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/pizza-shell-installer"
 
-main "$@"
+if [ ! -d "${CACHE_DIR}/.git" ]; then
+    rm -rf "$CACHE_DIR"
+    git clone --depth 1 --branch "$BRANCH" "https://github.com/${REPO_SLUG}.git" "$CACHE_DIR"
+else
+    git -C "$CACHE_DIR" fetch --depth 1 origin "$BRANCH" 2>/dev/null || true
+    git -C "$CACHE_DIR" reset --hard FETCH_HEAD 2>/dev/null || true
+fi
+
+if [ -t 0 ]; then
+    exec python3 "${CACHE_DIR}/install/pizza_tui.py" "$@"
+elif [ -r /dev/tty ]; then
+    exec python3 "${CACHE_DIR}/install/pizza_tui.py" "$@" < /dev/tty
+else
+    exec bash "${CACHE_DIR}/install.sh" "$@"
+fi
