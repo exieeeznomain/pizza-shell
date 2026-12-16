@@ -73,24 +73,6 @@ var SURFACES = {
             "right": { anchor: "center" }
         }
     },
-    "music": {
-        id: "music",
-        aliases: ["media"],
-        host: "master",
-        comp: "media/MusicPopup.qml",
-        barRelative: true,
-        draggable: false,
-        preservePosition: false,
-        exclusiveGroup: "popover",
-        w: 625,
-        h: 565,
-        pos: {
-            "top": { anchor: "top-left", mt: 52, ml: 5 },
-            "bottom": { anchor: "bottom-left", mb: 52, ml: 5 },
-            "left": { anchor: "top-left", mt: 5, ml: 52 },
-            "right": { anchor: "top-right", mt: 5, mr: 52 }
-        }
-    },
     "notifications": {
         id: "notifications",
         aliases: [],

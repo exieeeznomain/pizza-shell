@@ -248,19 +248,6 @@ Item {
                 }
 
                 Item { Layout.fillWidth: true }
-
-                Text {
-                    text: "󰓃"
-                    font.family: ThemeBackend.iconFont
-                    font.pixelSize: Math.max(15, Math.min(20, root.height * 0.095))
-                    color: ThemeBackend.subtext0
-                    MouseArea {
-                        anchors.fill: parent
-                        anchors.margins: -6
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: ShellRouter.toggle("music")
-                    }
-                }
             }
         }
     }
