@@ -101,23 +101,23 @@ Item {
 
             PasswordInput {
                 id: passField
-                implicitWidth: screenRoot.s(196)
-                implicitHeight: screenRoot.s(30)
-                lockBoxColor: Qt.rgba(1, 1, 1, 0.28)
-                baseColor: Qt.rgba(1, 1, 1, 0.22)
-                hoverColor: Qt.rgba(1, 1, 1, 0.26)
-                focusColor: Qt.rgba(1, 1, 1, 0.26)
-                activeColor: Qt.rgba(1, 1, 1, 0.28)
-                accentColor: Qt.rgba(1, 1, 1, 0.45)
+                implicitWidth: screenRoot.s(210)
+                implicitHeight: screenRoot.s(34)
+                lockBoxColor: Qt.rgba(1, 1, 1, 0.34)
+                baseColor: Qt.rgba(1, 1, 1, 0.20)
+                hoverColor: Qt.rgba(1, 1, 1, 0.24)
+                focusColor: Qt.rgba(1, 1, 1, 0.24)
+                activeColor: Qt.rgba(1, 1, 1, 0.26)
+                accentColor: Qt.rgba(1, 1, 1, 0.50)
                 textColor: "#ffffff"
-                subTextColor: Qt.rgba(1, 1, 1, 0.65)
+                subTextColor: Qt.rgba(1, 1, 1, 0.68)
                 errorColor: "#ff6961"
-                busyColor: Qt.rgba(1, 1, 1, 0.70)
-                cornerRadius: screenRoot.s(15)
+                busyColor: Qt.rgba(1, 1, 1, 0.72)
+                cornerRadius: screenRoot.s(17)
                 horizontalPadding: screenRoot.s(14)
                 fontFamily: ThemeBackend.sfProFont
-                fontPixelSize: screenRoot.s(12)
-                horizontalAlignment: TextInput.AlignLeft
+                fontPixelSize: screenRoot.s(14)
+                horizontalAlignment: TextInput.AlignHCenter
                 placeholderText: I18n.currentLang === "ru" ? "Введите пароль" : "Enter Password"
                 showCaret: true
                 enabled: !screenRoot.isPlayingIntro && !screenRoot.isUnlocking
