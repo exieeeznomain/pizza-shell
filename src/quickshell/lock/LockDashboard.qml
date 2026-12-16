@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import "../"
-import "../reusables"
 
 Item {
     id: dashboard
@@ -24,49 +23,68 @@ Item {
             yScale: screenRoot.isUnlocking ? screenRoot.foldScaleY : 1.0
         }
 
-        // Translucent macOS Password Pill with clear focus animation
+        // Translucent macOS Password Pill with native dots (••••••)
         Rectangle {
             id: passPillFrame
             Layout.alignment: Qt.AlignHCenter
-            width: screenRoot.s(220)
-            height: screenRoot.s(36)
+            width: screenRoot.s(210)
+            height: screenRoot.s(34)
             radius: height / 2
-            readonly property bool focusedState: passField.hasFocus || passField.activeFocus || (screenRoot.rootLock.locked && !screenRoot.isUnlocking)
+            readonly property bool focusedState: passField.activeFocus || (screenRoot.rootLock.locked && !screenRoot.isUnlocking)
             color: focusedState ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(1, 1, 1, 0.16)
-            border.width: focusedState ? 2 : 1
+            border.width: focusedState ? 1.5 : 1
             border.color: screenRoot.lockUI.failed
                 ? "#ff6961"
-                : (focusedState ? Qt.rgba(1, 1, 1, 0.85) : Qt.rgba(1, 1, 1, 0.32))
-            scale: focusedState ? 1.04 : 1.0
+                : (focusedState ? Qt.rgba(1, 1, 1, 0.78) : Qt.rgba(1, 1, 1, 0.32))
+            scale: focusedState ? 1.03 : 1.0
+
+            property real shakeX: 0
+            transform: Translate { x: passPillFrame.shakeX }
+
+            SequentialAnimation {
+                id: shakeAnim
+                NumberAnimation { target: passPillFrame; property: "shakeX"; to: -10; duration: 45; easing.type: Easing.InOutQuad }
+                NumberAnimation { target: passPillFrame; property: "shakeX"; to: 10; duration: 45; easing.type: Easing.InOutQuad }
+                NumberAnimation { target: passPillFrame; property: "shakeX"; to: -8; duration: 45; easing.type: Easing.InOutQuad }
+                NumberAnimation { target: passPillFrame; property: "shakeX"; to: 8; duration: 45; easing.type: Easing.InOutQuad }
+                NumberAnimation { target: passPillFrame; property: "shakeX"; to: -4; duration: 45; easing.type: Easing.InOutQuad }
+                NumberAnimation { target: passPillFrame; property: "shakeX"; to: 0; duration: 45; easing.type: Easing.InOutQuad }
+            }
 
             Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack; easing.overshoot: 1.4 } }
             Behavior on color { ColorAnimation { duration: 160 } }
             Behavior on border.color { ColorAnimation { duration: 160 } }
 
-            PasswordInput {
+            Text {
+                anchors.centerIn: parent
+                visible: passField.text.length === 0
+                text: I18n.currentLang === "ru" ? "Введите пароль" : "Enter Password"
+                font.family: ThemeBackend.sfProFont
+                font.pixelSize: screenRoot.s(13)
+                color: Qt.rgba(1, 1, 1, 0.72)
+            }
+
+            TextInput {
                 id: passField
                 anchors.fill: parent
-                lockBoxColor: Qt.rgba(1, 1, 1, 0.42)
-                baseColor: "transparent"
-                hoverColor: "transparent"
-                focusColor: "transparent"
-                activeColor: "transparent"
-                accentColor: Qt.rgba(1, 1, 1, 0.85)
-                textColor: "#ffffff"
-                subTextColor: Qt.rgba(1, 1, 1, 0.72)
-                errorColor: "#ff6961"
-                busyColor: Qt.rgba(1, 1, 1, 0.72)
-                cornerRadius: screenRoot.s(18)
-                horizontalPadding: screenRoot.s(14)
-                fontFamily: ThemeBackend.sfProFont
-                fontPixelSize: screenRoot.s(14)
+                anchors.leftMargin: screenRoot.s(16)
+                anchors.rightMargin: screenRoot.s(16)
+                verticalAlignment: TextInput.AlignVCenter
                 horizontalAlignment: TextInput.AlignHCenter
-                placeholderText: I18n.currentLang === "ru" ? "Введите пароль" : "Enter Password"
-                showCaret: true
+                echoMode: TextInput.Password
+                passwordCharacter: "•"
+                font.family: ThemeBackend.sfProFont
+                font.pixelSize: screenRoot.s(15)
+                font.letterSpacing: screenRoot.s(2)
+                color: "#ffffff"
+                selectionColor: Qt.rgba(1, 1, 1, 0.35)
+                cursorVisible: true
                 enabled: !screenRoot.isPlayingIntro && !screenRoot.isUnlocking
-                hasError: screenRoot.lockUI.failed
-                isBusy: screenRoot.lockUI.authenticating
-                isWidgetVisible: screenRoot.rootLock.locked
+                focus: true
+
+                function triggerShake() {
+                    shakeAnim.restart();
+                }
 
                 onActiveFocusChanged: {
                     if (!activeFocus && screenRoot.rootLock.locked && !screenRoot.isUnlocking) {
@@ -74,8 +92,13 @@ Item {
                     }
                 }
 
-                onAccepted: (finalText) => {
-                    screenRoot.lockUI.submitPassword(finalText);
+                onAccepted: {
+                    screenRoot.lockUI.submitPassword(passField.text);
+                }
+
+                onTextEdited: {
+                    screenRoot.lockUI.passwordText = passField.text;
+                    if (!screenRoot.inputActive) screenRoot.inputActive = true;
                 }
 
                 Component.onCompleted: {
@@ -89,15 +112,6 @@ Item {
                             passField.text = screenRoot.lockUI.passwordText;
                         }
                     }
-                }
-
-                onCleared: {
-                    screenRoot.lockUI.passwordText = "";
-                }
-
-                onTextEdited: (newText) => {
-                    screenRoot.lockUI.passwordText = newText;
-                    if (!screenRoot.inputActive) screenRoot.inputActive = true;
                 }
             }
         }

@@ -52,8 +52,24 @@ PopupWindow {
     }
 
     onCcPageChanged: {
-        if (open && ccPage === "wifi") wifiListPoll.running = true;
-        if (open && ccPage === "bluetooth") btListPoll.running = true;
+        if (open && ccPage === "wifi") {
+            wifiListPoll.running = false;
+            wifiListPoll.running = true;
+        }
+        if (open && ccPage === "bluetooth") {
+            btListPoll.running = false;
+            btListPoll.running = true;
+        }
+    }
+
+    Timer {
+        id: wifiScanTimer
+        interval: 4000
+        running: ccPopup.open && ccPopup.ccPage === "wifi" && ccPopup.wifiOn
+        repeat: true
+        onTriggered: {
+            if (!wifiListPoll.running) wifiListPoll.running = true;
+        }
     }
 
     Process {
@@ -73,7 +89,7 @@ PopupWindow {
 
     Process {
         id: wifiListPoll
-        command: ["sh", "-c", "nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY dev wifi list 2>/dev/null | head -n 14"]
+        command: ["sh", "-c", "nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY dev wifi list --rescan yes 2>/dev/null | head -n 16"]
         stdout: StdioCollector {
             onStreamFinished: {
                 let lines = text.trim().split("\n");
