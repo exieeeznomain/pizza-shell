@@ -127,6 +127,20 @@ stage_system() {
         fi
     done
 
+    for rc in "$HOME/.bashrc" "$HOME/.zshrc" "$HOME/.profile"; do
+        [ -f "$rc" ] || continue
+        if ! grep -qF '$HOME/.local/bin' "$rc" && ! grep -qF '.local/bin' "$rc"; then
+            printf '\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$rc"
+        fi
+    done
+    if [ -d "$HOME/.config/fish" ]; then
+        local fish_cfg="$HOME/.config/fish/config.fish"
+        touch "$fish_cfg"
+        if ! grep -qF '.local/bin' "$fish_cfg"; then
+            printf '\nfish_add_path ~/.local/bin\n' >> "$fish_cfg"
+        fi
+    fi
+
     if [ -d /etc/pam.d ] && [ ! -f /etc/pam.d/quickshell ]; then
         printf "auth\tinclude\tsystem-auth\naccount\tinclude\tsystem-auth\npassword\tinclude\tsystem-auth\nsession\tinclude\tsystem-auth\n" \
             | sudo tee /etc/pam.d/quickshell >/dev/null || true

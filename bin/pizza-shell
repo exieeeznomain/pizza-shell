@@ -1,12 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 SHELL_QML="${SCRIPT_DIR}/../src/quickshell/Shell.qml"
 
 case "${1:-}" in
+  start|stop|status)
+    exec "${SCRIPT_DIR}/pizza-shelld" "$1"
+    ;;
+  restart)
+    "${SCRIPT_DIR}/pizza-shelld" stop >/dev/null 2>&1 || true
+    sleep 0.3
+    exec "${SCRIPT_DIR}/pizza-shelld" start
+    ;;
   reload)
-    exec qs ipc -p "${SHELL_QML}" call main forceReload
+    qs ipc -p "${SHELL_QML}" call main forceReload >/dev/null 2>&1 || {
+      "${SCRIPT_DIR}/pizza-shelld" stop >/dev/null 2>&1 || true
+      sleep 0.3
+      exec "${SCRIPT_DIR}/pizza-shelld" start
+    }
     ;;
   settings)
     exec qs ipc -p "${SHELL_QML}" call main embeddedSettings toggle "${2:-}"
