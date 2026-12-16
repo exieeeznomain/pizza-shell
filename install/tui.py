@@ -271,11 +271,11 @@ class Theme:
         else:
             self.depth = 4
 
-        self.c_accent = (116, 199, 236)
-        self.c_accent_hi = (137, 220, 235)
-        self.c_gold = (216, 199, 112)
-        self.c_lavender = (203, 166, 247)
-        self.c_success = (166, 227, 161)
+        self.c_accent = (10, 132, 255)
+        self.c_accent_hi = (90, 200, 250)
+        self.c_gold = (255, 159, 10)
+        self.c_lavender = (255, 69, 58)
+        self.c_success = (48, 209, 88)
         self.c_warn = (250, 179, 135)
         self.c_danger = (243, 139, 168)
         self.c_text = (235, 238, 245)
@@ -1380,7 +1380,7 @@ class InstallerTUI:
         elif len(WORDMARK_2[0]) <= avail_w:
             wm_raw = WORDMARK_2
         else:
-            wm_raw = ("◆  P I Z Z A  S H E L L  ◆",)
+            wm_raw = ("Pizza Shell  ·  v0.1 beta",)
 
         wm_styled = [th.gradient(r, logo_stops, bold=True) for r in wm_raw]
         right_block = list(wm_styled)
