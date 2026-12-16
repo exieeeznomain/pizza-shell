@@ -1,0 +1,13 @@
+[SddmGreeterTheme]
+Name=Pizza Shell
+Description=macOS-inspired SDDM login theme for Pizza Shell
+Author=exieeeznomain
+License=AGPL-3.0
+Type=sddm-theme
+Version=0.1
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=pizza-shell
+Theme-API=2.0
+QtVersion=6

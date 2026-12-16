@@ -146,6 +146,15 @@ stage_system() {
             | sudo tee /etc/pam.d/quickshell >/dev/null || true
     fi
 
+    if [ -d "$ROOT_DIR/src/sddm/pizza-shell" ] && [ -d /usr/share/sddm/themes ]; then
+        sudo mkdir -p /usr/share/sddm/themes/pizza-shell || true
+        sudo cp -rf "$ROOT_DIR/src/sddm/pizza-shell/"* /usr/share/sddm/themes/pizza-shell/ || true
+        sudo mkdir -p /etc/sddm.conf.d || true
+        sudo rm -f /etc/sddm.conf.d/10-material-you.conf || true
+        printf "[Theme]\nCurrent=pizza-shell\nThemeDir=/usr/share/sddm/themes\n" \
+            | sudo tee /etc/sddm.conf.d/10-pizza-shell.conf >/dev/null || true
+    fi
+
     mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/pizza-shell/wallpaper"
     mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell"
     mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/pizza-shell"
