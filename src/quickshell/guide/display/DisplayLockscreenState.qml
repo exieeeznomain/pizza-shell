@@ -13,18 +13,6 @@ GuideTab {
     ConfigSection {
         id: lockCfg
         section: "lockscreen"
-        defaults: ({
-            "fingerprintEnabled": true,
-            "attemptLimitEnabled": false,
-            "passwordMaxAttempts": 5,
-            "fingerprintMaxAttempts": 5,
-            "backgroundMode": "follow",
-            "customBackground": "",
-            "promptBackdropMode": "desktop",
-            "wallpaperBlur": 50,
-            "introMode": "custom",
-            "introPool": ["wave"]
-        })
     }
 
     readonly property var lockscreenSettings: lockCfg.values

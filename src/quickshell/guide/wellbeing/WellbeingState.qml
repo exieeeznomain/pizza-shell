@@ -16,7 +16,7 @@ GuideTab {
     readonly property color textMain: ThemeBackend.text
     readonly property color textSub: ThemeBackend.subtext0
     readonly property color textDim: ThemeBackend.overlay0
-    readonly property color textAccent: ThemeBackend.mauve
+    readonly property color textAccent: "#007aff"
 
     readonly property var monthNames: [
         I18n.t("guide.wellbeing.months.january"),

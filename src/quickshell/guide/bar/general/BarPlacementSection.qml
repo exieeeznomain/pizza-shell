@@ -35,9 +35,25 @@ SettingsBlob {
             inactiveTextColor: ThemeBackend.text
             bgOpacity: 1.0
             onSelectionChanged: function(selected) {
-                section.tab.clearPendingGroup();
                 section.tab.setBarMonitors(selected);
             }
+        }
+    }
+
+    SettingsRow {
+        rootObj: section.rootObj
+        settingId: "bar_background"
+        searchKeywords: "menu bar background transparent верхняя панель строка меню без фона прозрачная"
+        icon: "󰘖"
+        title: I18n.currentLang === "ru" ? "Фон строки меню" : "Menu bar background"
+        description: I18n.currentLang === "ru"
+            ? "Выключите, чтобы убрать подложку и размытие под верхней панелью."
+            : "Turn off to remove the backdrop and blur behind the top bar."
+
+        Toggle {
+            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+            checked: Config.peekSetting("bar.background", true) !== false
+            onToggled: value => Config.setSetting("bar.background", value)
         }
     }
 
@@ -74,7 +90,7 @@ SettingsBlob {
             id: barWidthSlider
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             Layout.rightMargin: rootObj.s(8)
-            implicitWidth: rootObj.s(220)
+            implicitWidth: rootObj.s(178)
             implicitHeight: rootObj.s(18)
             from: 5
             to: 100
@@ -83,12 +99,11 @@ SettingsBlob {
             showValueBubble: true
             valueFormatter: function(v) { return Math.round(v) + "%" }
             value: section.tab.currentBarWidth
-            backgroundColor: ThemeBackend.surface0
-            accentColor: ThemeBackend.mauve
-            handleColor: ThemeBackend.text
+            backgroundColor: Qt.alpha(ThemeBackend.text, 0.14)
+            accentColor: "#007aff"
+            handleColor: "white"
             handleBorderColor: ThemeBackend.mantle
             onMoved: function(val) {
-                section.tab.clearPendingGroup();
                 let rounded = Math.round(val);
                 if (section.tab.currentBarWidth !== rounded) {
                     section.tab.setBarSettingDebounced("width", rounded);
@@ -112,7 +127,7 @@ SettingsBlob {
             id: barThicknessSlider
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             Layout.rightMargin: rootObj.s(8)
-            implicitWidth: rootObj.s(220)
+            implicitWidth: rootObj.s(178)
             implicitHeight: rootObj.s(18)
             from: 28
             to: 48
@@ -121,12 +136,11 @@ SettingsBlob {
             showValueBubble: true
             valueFormatter: function(v) { return Math.round(v / 40 * 100) + "%" }
             value: section.tab.currentBarThickness
-            backgroundColor: ThemeBackend.surface0
-            accentColor: ThemeBackend.mauve
-            handleColor: ThemeBackend.text
+            backgroundColor: Qt.alpha(ThemeBackend.text, 0.14)
+            accentColor: "#007aff"
+            handleColor: "white"
             handleBorderColor: ThemeBackend.mantle
             onMoved: function(val) {
-                section.tab.clearPendingGroup();
                 let rounded = Math.round(val);
                 if (section.tab.currentBarThickness !== rounded) {
                     section.tab.setBarSettingDebounced("height", rounded);
@@ -134,29 +148,6 @@ SettingsBlob {
             }
             onDragFinished: {
                 section.tab.flushBarSettings();
-            }
-        }
-    }
-
-    SettingsRow {
-        id: centerByEdgesBox
-        rootObj: section.tab.rootObj
-        settingId: "bar_center_by_edges"
-        searchKeywords: "bar center alignment edges balance modules middle"
-        icon: "󰉹"
-        title: I18n.t("guide.bar.center_by_edges.title")
-        description: (section.tab.barPosition === "left" || section.tab.barPosition === "right") ? I18n.t("guide.bar.center_by_edges.desc_vertical") : I18n.t("guide.bar.center_by_edges.desc")
-
-        Toggle {
-            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-            checked: section.tab.centerByEdges
-            accentColor: ThemeBackend.mauve
-            baseColor: ThemeBackend.surface1
-            handleColor: ThemeBackend.crust
-            handleOffColor: ThemeBackend.text
-            onToggled: function(c) {
-                section.tab.clearPendingGroup();
-                section.tab.setBarSetting("centerByEdges", c);
             }
         }
     }

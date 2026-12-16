@@ -12,7 +12,7 @@ Notification {
 
     fullSummary: model ? (model.summary || I18n.t("network.tabs.bluetooth", "Bluetooth")) : I18n.t("network.tabs.bluetooth", "Bluetooth")
     fullBody: model ? (model.body || "") : ""
-    accentColor: isChristmas ? Festive.green : ThemeBackend.blue
+    accentColor: "#007aff"
     expanded: true
     overrideClick: true
 
@@ -21,22 +21,12 @@ Notification {
     }
 
     iconArea: [
-        Item {
-            anchors.fill: parent
-
-            Rectangle {
-                anchors.fill: parent
-                radius: width / 2
-                color: Qt.alpha(faceRoot.accentColor, 0.15)
-            }
-
-            Text {
-                anchors.centerIn: parent
-                text: "󰂯"
-                font.family: ThemeBackend.iconFont
-                font.pixelSize: s(22)
-                color: faceRoot.accentColor
-            }
+        Text {
+            anchors.centerIn: parent
+            text: "󰂯"
+            font.family: ThemeBackend.iconFont
+            font.pixelSize: faceRoot.iconSize * 0.65
+            color: "white"
         }
     ]
 
@@ -45,7 +35,7 @@ Notification {
             Layout.fillWidth: true
             horizontalAlignment: I18n.textAlignment
             text: I18n.t("network.tabs.bluetooth", "Bluetooth")
-            font.family: ThemeBackend.fontFamily
+            font.family: ThemeBackend.sfProFont
             font.weight: Font.Bold
             font.pixelSize: s(11)
             color: faceRoot.bodyText

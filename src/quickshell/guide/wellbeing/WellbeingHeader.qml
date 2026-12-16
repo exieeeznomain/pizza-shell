@@ -26,7 +26,7 @@ RowLayout {
         Layout.preferredWidth: rootObj.s(32)
         Layout.preferredHeight: rootObj.s(32)
         size: rootObj.s(32)
-        cornerRadius: ThemeBackend.borderRadius
+        cornerRadius: rootObj.s(7)
         buttonIcon: "󰁍"
         iconFontSize: rootObj.s(16)
         accentColor: ThemeBackend.surface0
@@ -40,12 +40,12 @@ RowLayout {
     Switch {
         id: modeSwitch
         visible: !header.tab.isSettingsView && !header.inApp
-        Layout.preferredWidth: rootObj.s(150)
+        Layout.preferredWidth: rootObj.s(138)
         Layout.preferredHeight: rootObj.s(32)
         options: [I18n.t("guide.wellbeing.day"), I18n.t("guide.wellbeing.week")]
-        accentColor: ThemeBackend.mauve
+        accentColor: "#007aff"
         textColor: ThemeBackend.subtext0
-        cornerRadius: ThemeBackend.borderRadius
+        cornerRadius: rootObj.s(7)
         baseColor: Qt.alpha(ThemeBackend.surface0, 0.6)
         fontPixelSize: rootObj.s(12)
         onToggled: function(i) { header.tab.isWeekView = i === 1; }
@@ -72,7 +72,7 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         Layout.maximumWidth: header.width * 0.4
         elide: Text.ElideRight
-        font.family: ThemeBackend.fontFamily
+        font.family: ThemeBackend.sfProFont
         font.weight: Font.DemiBold
         font.pixelSize: rootObj.s(16)
         color: header.tab.textMain
@@ -86,7 +86,7 @@ RowLayout {
         Layout.preferredWidth: rootObj.s(30)
         Layout.preferredHeight: rootObj.s(30)
         size: rootObj.s(30)
-        cornerRadius: ThemeBackend.borderRadius
+        cornerRadius: rootObj.s(7)
         buttonIcon: "󰅁"
         iconFontSize: rootObj.s(15)
         accentColor: ThemeBackend.surface0
@@ -102,11 +102,11 @@ RowLayout {
 
         Text {
             anchors.centerIn: parent
-            width: Math.max(0, parent.width - 2 * (todayButton.width + rootObj.s(8)))
+            width: Math.max(0, parent.width - (todayButton.shown ? 2 * (todayButton.width + rootObj.s(8)) : 0))
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
-            font.family: ThemeBackend.fontFamily
+            font.family: ThemeBackend.sfProFont
             font.weight: Font.DemiBold
             font.pixelSize: rootObj.s(15)
             color: header.tab.textMain
@@ -126,7 +126,7 @@ RowLayout {
             Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
             height: rootObj.s(30)
             horizontalPadding: rootObj.s(12)
-            cornerRadius: ThemeBackend.borderRadius
+            cornerRadius: rootObj.s(7)
             textFontSize: rootObj.s(12)
             accentColor: ThemeBackend.surface0
             textColor: ThemeBackend.text
@@ -140,7 +140,7 @@ RowLayout {
         Layout.preferredWidth: rootObj.s(30)
         Layout.preferredHeight: rootObj.s(30)
         size: rootObj.s(30)
-        cornerRadius: ThemeBackend.borderRadius
+        cornerRadius: rootObj.s(7)
         buttonIcon: "󰅂"
         iconFontSize: rootObj.s(15)
         accentColor: ThemeBackend.surface0
@@ -152,10 +152,10 @@ RowLayout {
         Layout.preferredWidth: rootObj.s(32)
         Layout.preferredHeight: rootObj.s(32)
         size: rootObj.s(32)
-        cornerRadius: ThemeBackend.borderRadius
+        cornerRadius: rootObj.s(7)
         buttonIcon: "󰒓"
         iconFontSize: rootObj.s(16)
-        accentColor: header.tab.isSettingsView ? ThemeBackend.mauve : ThemeBackend.surface0
+        accentColor: header.tab.isSettingsView ? "#007aff" : ThemeBackend.surface0
         textColor: header.tab.isSettingsView ? ThemeBackend.crust : (ThemeBackend.liquidGlass ? "#ffffff" : (isHoveredOrHighlighted ? ThemeBackend.text : header.iconText))
         onClicked: header.tab.isSettingsView = !header.tab.isSettingsView
     }

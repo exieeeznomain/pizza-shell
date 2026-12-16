@@ -10,7 +10,7 @@ Rectangle {
 
     Layout.preferredWidth: rootObj.s(72)
     Layout.preferredHeight: rootObj.s(72)
-    radius: ThemeBackend.borderRadius
+    radius: width / 2
     color: ThemeBackend.surface0
 
     Loader {
@@ -59,7 +59,7 @@ Rectangle {
             Rectangle {
                 id: maskRect
                 anchors.fill: parent
-                radius: ThemeBackend.borderRadius
+                radius: width / 2
                 color: "black"
                 visible: false
                 layer.enabled: true

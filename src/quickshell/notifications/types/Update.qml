@@ -11,8 +11,8 @@ Notification {
     styleType: "update"
 
     fullSummary: model ? (model.summary || "Update Available") : "Update Available"
-    fullBody: model && model.body !== "" ? model.body : "A new version of Serpantinum is available."
-    accentColor: ThemeBackend.green
+    fullBody: model && model.body !== "" ? model.body : "A new version of Pizza Shell is available."
+    accentColor: "#65778b"
     overrideClick: true
 
     onCardClicked: {
@@ -30,22 +30,12 @@ Notification {
     }
 
     iconArea: [
-        Item {
-            anchors.fill: parent
-
-            Rectangle {
-                anchors.fill: parent
-                radius: width / 2
-                color: Qt.alpha(ThemeBackend.green, 0.15)
-            }
-
-            Text {
-                anchors.centerIn: parent
-                text: "󰚰"
-                font.family: ThemeBackend.fontFamily
-                font.pixelSize: s(22)
-                color: ThemeBackend.green
-            }
+        Text {
+            anchors.centerIn: parent
+            text: "󰚰"
+            font.family: ThemeBackend.iconFont
+            font.pixelSize: faceRoot.iconSize * 0.65
+            color: "white"
         }
     ]
 
@@ -53,8 +43,8 @@ Notification {
         Text {
             Layout.fillWidth: true
             horizontalAlignment: I18n.textAlignment
-            text: model ? (model.displayName || model.appName || "Serpantinum Updater") : "Serpantinum Updater"
-            font.family: ThemeBackend.fontFamily
+            text: model ? (model.displayName || model.appName || "Pizza Shell Updater") : "Pizza Shell Updater"
+            font.family: ThemeBackend.sfProFont
             font.weight: Font.Bold
             font.pixelSize: s(11)
             color: faceRoot.bodyText

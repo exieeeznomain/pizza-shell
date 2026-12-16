@@ -10,7 +10,8 @@ Rectangle {
     readonly property bool isSettingsBlob: true
 
     property real cornerRadius: Scaler.s(10)
-    property color baseColor: ThemeBackend.isLight ? "#FFFFFF" : "#28282B"
+    property color baseColor: Qt.alpha(
+        ThemeBackend.isLight ? "#ffffff" : "#28282b", ThemeBackend.liquidGlass ? 0.55 : 1)
 
     default property alias content: blobCol.data
 

@@ -19,7 +19,7 @@ SettingsBlob {
 
         Toggle {
             checked: section.tab.muteSfx
-            accentColor: ThemeBackend.mauve
+            accentColor: "#007aff"
             baseColor: ThemeBackend.surface1
             handleColor: ThemeBackend.crust
             handleOffColor: ThemeBackend.text
@@ -53,8 +53,8 @@ SettingsBlob {
             valueFormatter: function(v) { return Math.round(v) + "%" }
             value: section.tab.sfxVolume
             backgroundColor: ThemeBackend.surface0
-            accentColor: ThemeBackend.mauve
-            handleColor: ThemeBackend.text
+            accentColor: "#007aff"
+            handleColor: "white"
             handleBorderColor: ThemeBackend.mantle
             onMoved: function(val) {
                 let rounded = Math.round(val);
@@ -67,6 +67,7 @@ SettingsBlob {
             }
             onDragFinished: {
                 section.tab.flushGeneralSettings();
+                Sounds.playSfx("reusables/toggle/sfx.wav");
             }
         }
     }

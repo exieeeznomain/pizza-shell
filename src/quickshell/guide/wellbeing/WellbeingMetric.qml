@@ -17,7 +17,7 @@ ColumnLayout {
     Text {
         Layout.fillWidth: true
         elide: Text.ElideRight
-        font.family: ThemeBackend.fontFamily
+        font.family: ThemeBackend.sfProFont
         font.weight: Font.DemiBold
         font.pixelSize: rootObj.s(12)
         color: metric.tab.textSub
@@ -42,7 +42,7 @@ ColumnLayout {
         Text {
             Layout.fillWidth: true
             elide: Text.ElideRight
-            font.family: ThemeBackend.fontFamily
+            font.family: ThemeBackend.sfProFont
             font.weight: Font.Bold
             font.pixelSize: metric.valueSize
             color: metric.tab.textMain
@@ -54,7 +54,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: metric.detail !== ""
         elide: Text.ElideRight
-        font.family: ThemeBackend.fontFamily
+        font.family: ThemeBackend.sfProFont
         font.weight: Font.Medium
         font.pixelSize: rootObj.s(11)
         color: metric.tab.textDim

@@ -11,6 +11,11 @@ import "../"
 Item {
     id: root
     property var barWindow: null
+    readonly property color menuHighlight: "#005ecb"
+
+    function shown(key) {
+        return Config.peekSetting("bar.menuItems." + key, true) !== false;
+    }
 
     property date now: new Date()
     Timer {
@@ -324,7 +329,7 @@ Item {
                             visible: !modelData.sep
                             anchors.fill: parent
                             radius: 7
-                            color: aMa.containsMouse ? ThemeBackend.mauve : "transparent"
+                            color: aMa.containsMouse ? root.menuHighlight : "transparent"
 
                             RowLayout {
                                 anchors.fill: parent
@@ -451,7 +456,7 @@ Item {
                             visible: !modelData.sep
                             anchors.fill: parent
                             radius: 7
-                            color: itemMa.containsMouse ? ThemeBackend.mauve : "transparent"
+                            color: itemMa.containsMouse ? root.menuHighlight : "transparent"
 
                             RowLayout {
                                 anchors.fill: parent
@@ -607,7 +612,7 @@ Item {
                         Layout.fillWidth: true
                         height: 28
                         radius: 8
-                        color: isCur ? ThemeBackend.mauve : (pMa.containsMouse ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)) : "transparent")
+                        color: isCur ? root.menuHighlight : (pMa.containsMouse ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)) : "transparent")
 
                         RowLayout {
                             anchors.fill: parent
@@ -650,7 +655,7 @@ Item {
                     Layout.fillWidth: true
                     height: 26
                     radius: 8
-                    color: batSetMa.containsMouse ? ThemeBackend.mauve : "transparent"
+                    color: batSetMa.containsMouse ? root.menuHighlight : "transparent"
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.left: parent.left
@@ -820,6 +825,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         z: -1
+        visible: Config.peekSetting("bar.background", true) !== false
         color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.48) : Qt.rgba(0.04, 0.05, 0.07, 0.36)
     }
 
@@ -834,6 +840,7 @@ Item {
             spacing: 12
 
             Item {
+                visible: root.shown("system")
                 width: 28
                 height: root.height
                 Rectangle {
@@ -866,6 +873,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
+                visible: root.shown("application")
                 text: root.activeAppName
                 font.family: ThemeBackend.sfProFont
                 font.weight: Font.Bold
@@ -877,6 +885,7 @@ Item {
                 model: root.menusModel
                 Item {
                     id: menuHeaderItem
+                    visible: root.shown("menus")
                     required property var modelData
                     required property int index
                     width: lbl.implicitWidth + 16
@@ -924,7 +933,7 @@ Item {
             spacing: 12
 
             Repeater {
-                model: SystemTray.items
+                model: root.shown("tray") ? SystemTray.items : null
                 Item {
                     id: macTrayIcon
                     required property var modelData
@@ -992,7 +1001,7 @@ Item {
 
             Item {
                 id: batIconBtn
-                visible: typeof SysData !== "undefined" && !SystemInfo.isDesktop
+                visible: root.shown("battery") && typeof SysData !== "undefined" && !SystemInfo.isDesktop
                 width: batRow.implicitWidth + 8
                 height: root.height
                 Rectangle {
@@ -1074,6 +1083,7 @@ Item {
 
             Item {
                 id: volIconBtn
+                visible: root.shown("volume")
                 width: 26
                 height: root.height
                 Rectangle {
@@ -1105,6 +1115,7 @@ Item {
 
             Item {
                 id: wifiIconBtn
+                visible: root.shown("wifi")
                 width: 24
                 height: root.height
                 Text {
@@ -1132,6 +1143,7 @@ Item {
 
             Item {
                 id: btIconBtn
+                visible: root.shown("bluetooth")
                 width: 24
                 height: root.height
                 Text {
@@ -1159,6 +1171,7 @@ Item {
 
             Item {
                 id: searchIconBtn
+                visible: root.shown("search")
                 width: 24
                 height: root.height
                 Text {
@@ -1180,6 +1193,7 @@ Item {
 
             Item {
                 id: ccIconBtn
+                visible: root.shown("controlCenter")
                 width: 24
                 height: root.height
                 Rectangle {
@@ -1243,6 +1257,7 @@ Item {
             }
 
             Item {
+                visible: root.shown("clock")
                 width: dtLbl.implicitWidth + 4
                 height: root.height
                 Text {

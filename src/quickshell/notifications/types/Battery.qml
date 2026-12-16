@@ -10,7 +10,6 @@ import "../battery"
 Notification {
     id: faceRoot
     styleType: "battery"
-    materialIconFrame: false
 
     function iconValue() {
         var n = delegateWrapper ? delegateWrapper.realNotif : null;
@@ -46,17 +45,6 @@ Notification {
     accentColor: kindAccent()
     iconFullBleed: hasKind
 
-    bgContent: [
-        BatteryCardBackground {
-            anchors.fill: parent
-            visible: faceRoot.hasKind
-            kind: faceRoot.kind
-            radius: ThemeBackend.borderRadius
-            surface: ThemeBackend.surface1
-            mirror: I18n.rtl
-        }
-    ]
-
     iconArea: [
         Item {
             anchors.fill: parent
@@ -74,7 +62,7 @@ Notification {
                 text: "󰁹"
                 font.family: ThemeBackend.iconFont
                 font.pixelSize: s(24)
-                color: faceRoot.accentColor
+                color: "white"
             }
         }
     ]
@@ -84,7 +72,7 @@ Notification {
             Layout.fillWidth: true
             horizontalAlignment: I18n.textAlignment
             text: I18n.t("notifications.types.battery.title", "Battery")
-            font.family: ThemeBackend.fontFamily
+            font.family: ThemeBackend.sfProFont
             font.weight: Font.Bold
             font.pixelSize: s(11)
             color: faceRoot.bodyText

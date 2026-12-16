@@ -11,17 +11,11 @@ Rectangle {
     Layout.preferredWidth: 1
     Layout.fillHeight: lName !== "available"
     implicitHeight: Math.max(rootObj.s(lName === "available" ? 68 : 90), titleText.implicitHeight + (flowList.childrenRect.height > 0 ? flowList.childrenRect.height : flowList.implicitHeight) + rootObj.s(30))
-    color: dragGlass.active ? "transparent" : Qt.alpha(ThemeBackend.base, 0.7)
-    radius: dragBoxRoot.tab.cardRadius
+    readonly property bool dropTarget: tab.currentPlaceholderList === lName
+    color: dropTarget ? "#19007aff" : Qt.alpha(ThemeBackend.text, 0.045)
+    radius: rootObj.s(8)
+    border.color: dropTarget ? "#007aff" : Qt.alpha(ThemeBackend.text, 0.06)
     clip: true
-
-    GlassFill {
-        id: dragGlass
-        anchors.fill: parent
-        radius: parent.radius
-        tintColor: ThemeBackend.base
-        tintAmount: 0.25
-    }
 
     property var listModel
     property string lName
@@ -50,7 +44,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.leftMargin: rootObj.s(12)
         text: dragBoxRoot.title
-        font.family: ThemeBackend.fontFamily
+        font.family: ThemeBackend.sfProFont
         font.pixelSize: rootObj.s(11)
         font.weight: Font.Medium
         color: ThemeBackend.subtext0
@@ -83,7 +77,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.leftMargin: rootObj.s(12)
         anchors.rightMargin: rootObj.s(12)
-        spacing: rootObj.s(8)
+        spacing: rootObj.s(5)
 
         Repeater {
             model: listModel

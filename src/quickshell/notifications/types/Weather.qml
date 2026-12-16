@@ -10,7 +10,6 @@ import "../weather"
 Notification {
     id: faceRoot
     styleType: "weather"
-    materialIconFrame: false
 
     function iconValue() {
         var n = delegateWrapper ? delegateWrapper.realNotif : null;
@@ -54,18 +53,6 @@ Notification {
     fullBody: model ? (model.body || I18n.t("notifications.types.weather.fallback_body")) : ""
     accentColor: kindAccent()
     iconFullBleed: hasKind
-    decorOverFile: isChristmas ? "WeatherChristmasOver.qml" : ""
-
-    bgContent: [
-        WeatherCardBackground {
-            anchors.fill: parent
-            visible: faceRoot.hasKind
-            kind: faceRoot.kind
-            radius: faceRoot.cardRadius
-            surface: faceRoot.cardSurface
-            mirror: I18n.rtl
-        }
-    ]
 
     iconArea: [
         Item {
@@ -73,25 +60,9 @@ Notification {
 
             WeatherIllustration {
                 anchors.fill: parent
-                visible: faceRoot.hasKind && !faceRoot.isMaterial
+                visible: faceRoot.hasKind
                 kind: faceRoot.kind
                 radius: Math.max(0, parent.parent.radius)
-            }
-
-            Loader {
-                id: materialTileLoader
-                anchors.fill: parent
-                active: faceRoot.hasKind && faceRoot.isMaterial
-                visible: active
-                onActiveChanged: if (active) setSource(Qt.resolvedUrl("../styles/WeatherMaterialTile.qml"), { kind: faceRoot.kind })
-                Component.onCompleted: if (active) setSource(Qt.resolvedUrl("../styles/WeatherMaterialTile.qml"), { kind: faceRoot.kind })
-            }
-
-            Binding {
-                target: materialTileLoader.item
-                property: "kind"
-                value: faceRoot.kind
-                when: materialTileLoader.item !== null
             }
 
             Text {
@@ -100,7 +71,7 @@ Notification {
                 text: "󰖕"
                 font.family: ThemeBackend.iconFont
                 font.pixelSize: s(24)
-                color: faceRoot.accentColor
+                color: "white"
             }
         }
     ]
@@ -110,7 +81,7 @@ Notification {
             Layout.fillWidth: true
             horizontalAlignment: I18n.textAlignment
             text: I18n.t("notifications.types.weather.title", "Weather")
-            font.family: ThemeBackend.fontFamily
+            font.family: ThemeBackend.sfProFont
             font.weight: Font.Bold
             font.pixelSize: s(11)
             color: faceRoot.bodyText

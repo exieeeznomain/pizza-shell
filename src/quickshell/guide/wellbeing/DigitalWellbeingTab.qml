@@ -33,7 +33,7 @@ WellbeingState {
     }
 
     ColumnLayout {
-        width: parent.width - rootObj.s(16)
+        width: Math.max(0, parent.width - rootObj.s(48))
         height: parent.height - rootObj.s(12)
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top

@@ -20,18 +20,6 @@ GuideTab {
     ConfigSection {
         id: generalCfg
         section: "general"
-        defaults: ({
-            "language": "en",
-            "openGuideAtStartup": false,
-            "wallpaperDir": "",
-            "workspaceCount": 8,
-            "avatarPath": "",
-            "muteSfx": false,
-            "sfxVolume": 100,
-            "quickactions": true,
-            "dailyPing": true,
-            "autoUpdate": true
-        })
     }
 
     readonly property var generalSettings: generalCfg.values
@@ -156,5 +144,16 @@ GuideTab {
 
             GeneralTelemetrySection { tab: generalTabRoot }
         }
+
+        Text {
+            text: I18n.currentLang === "ru" ? "Звуки интерфейса" : "Interface sounds"
+            font.family: ThemeBackend.sfProFont
+            font.weight: Font.DemiBold
+            font.pixelSize: generalTabRoot.rootObj.s(13)
+            color: ThemeBackend.text
+            Layout.leftMargin: generalTabRoot.rootObj.s(4)
+            Layout.bottomMargin: generalTabRoot.rootObj.s(-4)
+        }
+        GeneralAudioSection { tab: generalTabRoot }
     }
 }

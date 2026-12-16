@@ -6,7 +6,7 @@ Item {
     visible: false
 
     property string section: ""
-    property var defaults: ({})
+    property var defaults: section ? (Config.defaults[section] || {}) : Config.defaults
 
     property int _revision: 0
     property var _pendingPatch: ({})

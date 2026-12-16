@@ -232,10 +232,10 @@ SettingsBlob {
                 I18n.t("guide.theme.blur_background.style.liquid", "Liquid glass")
             ]
             currentIndex: section.tab.currentBlurStyle === "liquid" ? 1 : 0
-            accentColor: ThemeBackend.mauve
+            accentColor: ThemeBackend.liquidGlass ? (ThemeBackend.isLight ? "#0064d8" : "#f5f5f7") : ThemeBackend.mauve
             baseColor: ThemeBackend.surface1
             textColor: ThemeBackend.text
-            activeTextColor: ThemeBackend.crust
+            activeTextColor: ThemeBackend.liquidGlass ? (ThemeBackend.isLight ? "#ffffff" : "#17171a") : ThemeBackend.crust
             onValueChanged: function(index, value) {
                 section.tab.updateBlurStyleSetting(index === 1 ? "liquid" : "blur");
             }

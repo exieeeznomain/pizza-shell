@@ -1,148 +1,62 @@
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Layouts
-import Quickshell
 import "../"
 import "../reusables"
 
 GuideTab {
-    id: welcomeTabRoot
-
+    id: welcome
     revealed: true
-
-    function activateTab() {
-        revealed = true;
-        logoFillLevel = 0.0;
-        logoFillAnim.restart();
-    }
-
-    onVisibleChanged: {
-        if (visible) activateTab();
-    }
-
-    Component.onCompleted: {
-        if (visible) activateTab();
-    }
-
-    property real titleWavePhase: 0.0
-    NumberAnimation on titleWavePhase {
-        running: welcomeTabRoot.visible
-        loops: Animation.Infinite
-        from: 0
-        to: Math.PI * 2
-        duration: 7000
-    }
-
-    Connections {
-        target: rootObj
-        function onActivationCounterChanged() {
-            if (welcomeTabRoot.visible) {
-                activateTab();
-            }
-        }
-        function onVisibleChanged() {
-            if (rootObj && rootObj.visible && welcomeTabRoot.visible) {
-                activateTab();
-            }
-        }
-    }
-
-    property real logoFillLevel: 1.15
-
-    NumberAnimation {
-        id: logoFillAnim
-        target: welcomeTabRoot
-        property: "logoFillLevel"
-        from: 0.0
-        to: 1.15
-        duration: 6500
-        easing.type: Easing.OutCubic
-    }
 
     ColumnLayout {
         anchors.centerIn: parent
-        spacing: rootObj.s(25)
+        spacing: rootObj.s(5)
 
-        Item {
-            id: logoContainer
+        Image {
             Layout.alignment: Qt.AlignHCenter
-            width: rootObj.s(240)
-            height: rootObj.s(240)
-
-            Image {
-                anchors.centerIn: parent
-                width: rootObj.s(210)
-                height: rootObj.s(210)
-                source: "file://" + (typeof Caching !== "undefined" && Caching.serpantinumDir ? Caching.serpantinumDir : "/home/exieeez/Project/pizza-shell/src") + "/assets/pizza-logo.png"
-                sourceSize: Qt.size(width, height)
-                fillMode: Image.PreserveAspectFit
-                smooth: true
-                antialiasing: true
-            }
+            Layout.preferredWidth: Math.min(rootObj.s(156), welcome.height * 0.38, welcome.width * 0.6)
+            Layout.preferredHeight: Layout.preferredWidth
+            Layout.bottomMargin: rootObj.s(10)
+            source: "file://" + Caching.serpantinumDir + "/assets/pizza-logo.png"
+            fillMode: Image.PreserveAspectFit
+            mipmap: true
         }
 
-        ColumnLayout {
+        Text {
             Layout.alignment: Qt.AlignHCenter
-            spacing: rootObj.s(4)
-
-            Row {
-                Layout.alignment: Qt.AlignHCenter
-                spacing: 0
-
-                property string mainTitle: "Pizza Shell"
-                property string verText: " v0.1 beta"
-                property string fullText: mainTitle + verText
-
-                Repeater {
-                    model: Array.from(parent.fullText)
-                    Text {
-                        required property string modelData
-                        required property int index
-
-                        text: modelData === " " ? "\u00A0" : modelData
-                        font.family: ThemeBackend.sfProFont
-                        font.weight: index < 11 ? Font.Black : Font.Bold
-                        font.pixelSize: index < 11 ? rootObj.s(32) : rootObj.s(14)
-                        color: index < 11 ? ThemeBackend.text : ThemeBackend.subtext0
-
-                        anchors.bottom: parent.bottom
-                        anchors.bottomMargin: index < 11 ? 0 : rootObj.s(4)
-
-                        transform: Translate {
-                            y: Math.sin(welcomeTabRoot.titleWavePhase - index * 0.35) * rootObj.s(2.5)
-                        }
-                    }
-                }
-            }
-
-            Text {
-                text: I18n.t("guide.welcome.by_author", { author: "exieeeznomain" })
-                font.family: ThemeBackend.sfProFont
-                font.pixelSize: rootObj.s(14)
-                color: ThemeBackend.subtext0
-                Layout.alignment: Qt.AlignHCenter
-            }
+            text: "Pizza Shell"
+            font.family: ThemeBackend.sfProFont
+            font.weight: Font.Bold
+            font.pixelSize: rootObj.s(28)
+            color: ThemeBackend.text
         }
 
-        RowLayout {
+        Text {
             Layout.alignment: Qt.AlignHCenter
-            spacing: rootObj.s(16)
+            text: "v0.1 beta"
+            font.family: ThemeBackend.sfProFont
+            font.pixelSize: rootObj.s(14)
+            color: ThemeBackend.subtext1
+        }
 
-            ClickButton {
-                id: aboutBtn
-                Layout.preferredWidth: rootObj.s(130)
-                Layout.preferredHeight: rootObj.s(48)
-                horizontalPadding: rootObj.s(12)
-                cornerRadius: rootObj.s(12)
-                buttonText: I18n.t("guide.welcome.about")
-                textFontSize: rootObj.s(14)
-                buttonIcon: ""
-                iconFontSize: rootObj.s(16)
-                accentColor: ThemeBackend.surface0
-                textColor: ThemeBackend.text
+        Text {
+            Layout.alignment: Qt.AlignHCenter
+            text: I18n.t("guide.welcome.by_author", { author: "exieeeznomain" })
+            font.family: ThemeBackend.sfProFont
+            font.pixelSize: rootObj.s(12)
+            color: ThemeBackend.subtext0
+        }
 
-                onTriggered: rootObj.gotoTab("About")
-            }
+        ClickButton {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: rootObj.s(16)
+            Layout.preferredHeight: rootObj.s(28)
+            horizontalPadding: rootObj.s(16)
+            cornerRadius: rootObj.s(7)
+            buttonText: I18n.t("guide.welcome.about")
+            textFontSize: rootObj.s(13)
+            accentColor: ThemeBackend.isLight ? "#007aff" : "#0a84ff"
+            textColor: "white"
+            onTriggered: rootObj.gotoTab("About")
         }
     }
 }

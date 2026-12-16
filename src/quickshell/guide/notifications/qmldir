@@ -6,3 +6,4 @@ NotificationsTimeoutSection 1.0 NotificationsTimeoutSection.qml
 NotificationsStyleSection 1.0 NotificationsStyleSection.qml
 NotificationStyleCard 1.0 NotificationStyleCard.qml
 NotificationsStylesTab 1.0 NotificationsStylesTab.qml
+BannerPreview 1.0 BannerPreview.qml

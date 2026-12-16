@@ -602,9 +602,13 @@ ShellOverlayWindow {
     }
     Shortcut {
         sequence: "Space"
+        autoRepeat: false
+        enabled: root.visible && !root.isSelecting && !root.showQrPopup && !root.isScanningQr
         onActivated: {
             if (root.isColorPickerMode) {
                 colorPickerOverlay.pickCurrent(false);
+            } else if (root.hasSelection) {
+                root.executeCapture(false, root.isVideoMode);
             }
         }
     }
@@ -1510,9 +1514,9 @@ ShellOverlayWindow {
                     width: Math.max(s(84), capLbl.implicitWidth + s(26))
                     height: s(34)
                     radius: s(17)
-                    color: actionArea.pressed
-                        ? (root.isVideoMode ? Qt.darker(ThemeBackend.red, 1.15) : Qt.darker(ThemeBackend.mauve, 1.15))
-                        : (actionArea.containsMouse ? (root.isVideoMode ? Qt.lighter(ThemeBackend.red, 1.12) : Qt.lighter(ThemeBackend.mauve, 1.12)) : (root.isVideoMode ? ThemeBackend.red : ThemeBackend.mauve))
+                    readonly property color baseColor: root.isVideoMode ? "#c52b34" : "#0064d8"
+                    color: actionArea.pressed ? Qt.darker(baseColor, 1.2)
+                        : actionArea.containsMouse ? Qt.lighter(baseColor, 1.06) : baseColor
                     Behavior on color { ColorAnimation { duration: 140 } }
 
                     Text {

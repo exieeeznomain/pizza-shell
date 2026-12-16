@@ -53,22 +53,6 @@ GuideTab {
     ConfigSection {
         id: notifCfg
         section: "notifications"
-        defaults: ({
-            "dnd": false,
-            "defaultStyle": "classic",
-            "position": "top right",
-            "horizontalPosition": notificationsTabRoot.presetRightH,
-            "verticalPosition": notificationsTabRoot.presetTopV,
-            "sound": true,
-            "soundFile": "",
-            "showEmptyGraphic": true,
-            "emptyGraphicPath": "",
-            "rightClickClose": true,
-            "timeoutLow": 5,
-            "timeoutNormal": 5,
-            "timeoutCritical": 15,
-            "overrideAppTimeouts": false
-        })
     }
 
     readonly property var notifSettings: notifCfg.values
@@ -91,7 +75,6 @@ GuideTab {
         if (notifSettings.verticalPosition !== undefined) return Number(notifSettings.verticalPosition);
         return presetTopV;
     }
-    readonly property string defaultStyle: String(notifSettings.defaultStyle !== undefined ? notifSettings.defaultStyle : "classic")
     readonly property bool soundEnabled: Boolean(notifSettings.sound !== undefined ? notifSettings.sound : true)
     readonly property string selectedSound: String(notifSettings.soundFile !== undefined ? notifSettings.soundFile : "")
     readonly property bool showEmptyGraphic: Boolean(notifSettings.showEmptyGraphic !== undefined ? notifSettings.showEmptyGraphic : true)
@@ -349,13 +332,17 @@ GuideTab {
     GuideScrollView {
         rootObj: notificationsTabRoot.rootObj
 
+        spacing: rootObj.s(12)
+
+        SettingsPreview { tab: notificationsTabRoot }
+
         NotificationPositionRow { id: positionRow; tab: notificationsTabRoot }
 
         NotificationsBehaviorSection { tab: notificationsTabRoot }
 
-        NotificationsTimeoutSection { tab: notificationsTabRoot }
-
         NotificationsSoundSection { id: soundSection; tab: notificationsTabRoot }
+
+        NotificationsTimeoutSection { tab: notificationsTabRoot }
 
         RowLayout {
             Layout.fillWidth: true
@@ -368,15 +355,15 @@ GuideTab {
 
             ClickButton {
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                implicitHeight: rootObj.s(36)
+                implicitHeight: rootObj.s(28)
                 horizontalPadding: rootObj.s(16)
                 buttonText: I18n.t("guide.notifications.test", "Test notification")
                 buttonIcon: "󰂚"
                 iconFontSize: rootObj.s(16)
                 textFontSize: rootObj.s(12)
-                accentColor: ThemeBackend.mauve
-                textColor: ThemeBackend.crust
-                cornerRadius: ThemeBackend.borderRadius
+                accentColor: "#007aff"
+                textColor: "white"
+                cornerRadius: rootObj.s(7)
                 onClicked: {
                     Quickshell.execDetached([
                         "serpantinum-core", "notify",

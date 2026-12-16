@@ -28,21 +28,14 @@ Rectangle {
     function cellColor(val) {
         if (val <= 0) return Qt.alpha(ThemeBackend.surface1, 0.55);
         let ratio = Math.pow(Math.min(1.0, val / Math.max(chart.tab.maxWeekHour, 1)), 0.6);
-        return Qt.alpha(ThemeBackend.mauve, 0.22 + 0.78 * ratio);
+        return Qt.alpha("#007aff", 0.22 + 0.78 * ratio);
     }
 
     Layout.fillWidth: true
     Layout.preferredHeight: rootObj.s(280)
-    radius: Math.min(ThemeBackend.borderRadius, rootObj.s(32))
-    color: gf8.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
-
-    GlassFill {
-        id: gf8
-        anchors.fill: parent
-        radius: parent.radius
-        tintColor: Qt.alpha(ThemeBackend.surface0, 0.4)
-        tintAmount: 0.25
-    }
+    radius: rootObj.s(10)
+    color: ThemeBackend.isLight ? "#ffffff" : "#28282b"
+    border.color: Qt.alpha(ThemeBackend.text, 0.08)
 
     opacity: chart.tab.introMidLeft
     transform: Translate { y: rootObj.s(20) * (1 - chart.tab.introMidLeft) }
@@ -75,7 +68,7 @@ Rectangle {
                             width: dayLabels.width
                             height: (dayLabels.height - chart.gap * 6) / 7
                             text: chart.dayNames[index].substring(0, 3)
-                            font.family: ThemeBackend.fontFamily
+                            font.family: ThemeBackend.sfProFont
                             font.weight: (isTarget || chart.hoverDay === index) ? Font.Bold : Font.Medium
                             font.pixelSize: rootObj.s(11)
                             color: (isTarget || chart.hoverDay === index) ? chart.tab.textMain : chart.tab.textSub
@@ -147,7 +140,7 @@ Rectangle {
                         Text {
                             id: tipText
                             anchors.centerIn: parent
-                            font.family: ThemeBackend.fontFamily
+                            font.family: ThemeBackend.sfProFont
                             font.weight: Font.DemiBold
                             font.pixelSize: rootObj.s(11)
                             color: ThemeBackend.text
@@ -176,7 +169,7 @@ Rectangle {
                         model: [0, 6, 12, 18]
                         delegate: Text {
                             x: modelData * (gridArea.cellW + chart.gap)
-                            font.family: ThemeBackend.fontFamily
+                            font.family: ThemeBackend.sfProFont
                             font.weight: Font.Medium
                             font.pixelSize: rootObj.s(10)
                             color: chart.tab.textDim
@@ -191,7 +184,7 @@ Rectangle {
                 spacing: rootObj.s(4)
 
                 Text {
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.weight: Font.Medium
                     font.pixelSize: rootObj.s(10)
                     color: chart.tab.textDim
@@ -204,12 +197,12 @@ Rectangle {
                         width: rootObj.s(10)
                         height: rootObj.s(10)
                         radius: rootObj.s(3)
-                        color: modelData === 0 ? Qt.alpha(ThemeBackend.surface1, 0.55) : Qt.alpha(ThemeBackend.mauve, 0.22 + 0.78 * Math.pow(modelData, 0.6))
+                        color: modelData === 0 ? Qt.alpha(ThemeBackend.surface1, 0.55) : Qt.alpha("#007aff", 0.22 + 0.78 * Math.pow(modelData, 0.6))
                     }
                 }
 
                 Text {
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.weight: Font.Medium
                     font.pixelSize: rootObj.s(10)
                     color: chart.tab.textDim

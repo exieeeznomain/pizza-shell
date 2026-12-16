@@ -13,9 +13,8 @@ Notification {
 
     fullSummary: model ? (model.summary || I18n.t("notifications.types.screenshot.fallback_summary")) : ""
     fullBody: model && model.body !== "" ? model.body : I18n.t("notifications.types.screenshot.click_to_open")
-    accentColor: isChristmas ? (urgency === 2 ? Festive.red : Festive.green) : ThemeBackend.mauve
-    iconBoxVisible: !isMaterial && !isChristmas
-    decorOverFile: isChristmas ? "ScreenshotChristmasOver.qml" : (isMaterial ? "ScreenshotMaterialOver.qml" : "")
+    accentColor: "#7958d9"
+    iconFullBleed: true
     overrideClick: true
 
     readonly property string imageSource: {
@@ -72,59 +71,21 @@ Notification {
         doClose();
     }
 
-    bgContent: [
-        Item {
-            anchors.fill: parent
-
-            Rectangle {
-                id: bgMask
-                anchors.fill: parent
-                radius: faceRoot.cardRadius
-                color: "black"
-                visible: false
-                layer.enabled: true
-            }
-
-            BoundedImage {
-                id: rawBgImg
-                anchors.fill: parent
-                source: faceRoot.imageSource
-                fillMode: Image.PreserveAspectCrop
-                asynchronous: true
-                visible: false
-            }
-
-            MultiEffect {
-                anchors.fill: parent
-                source: rawBgImg
-                maskSource: bgMask
-                maskEnabled: true
-                colorization: faceRoot.isMaterial ? 0.85 : 0.0
-                colorizationColor: faceRoot.accentColor
-                opacity: faceRoot.isMaterial ? 0.26 : (ThemeBackend.liquidGlass ? 0.3 : 0.22 * ThemeBackend.elementOpacity)
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                radius: faceRoot.cardRadius
-                visible: !ThemeBackend.liquidGlass && !faceRoot.isMaterial
-                gradient: Gradient {
-                    orientation: Gradient.Vertical
-                    GradientStop { position: 0.0; color: Qt.alpha(ThemeBackend.surface0, 0.45 * ThemeBackend.elementOpacity) }
-                    GradientStop { position: 1.0; color: Qt.alpha(ThemeBackend.surface0, 0.65 * ThemeBackend.elementOpacity) }
-                }
-            }
-        }
-    ]
-
     iconArea: [
+        BoundedImage {
+            id: thumbnail
+            anchors.fill: parent
+            source: faceRoot.imageSource
+            fillMode: Image.PreserveAspectCrop
+            asynchronous: true
+        },
         Text {
+            visible: thumbnail.status !== Image.Ready
             anchors.centerIn: parent
-            visible: !faceRoot.isChristmas
             text: "󰄀"
             font.family: ThemeBackend.iconFont
-            font.pixelSize: s(24)
-            color: faceRoot.accentColor
+            font.pixelSize: faceRoot.iconSize * 0.6
+            color: "white"
         }
     ]
 
@@ -133,7 +94,7 @@ Notification {
             Layout.fillWidth: true
             horizontalAlignment: I18n.textAlignment
             text: model ? (model.displayName || model.appName || I18n.t("notifications.types.screenshot.badge")) : I18n.t("notifications.types.screenshot.badge")
-            font.family: ThemeBackend.fontFamily
+            font.family: ThemeBackend.sfProFont
             font.weight: Font.Bold
             font.pixelSize: s(11)
             color: faceRoot.bodyText

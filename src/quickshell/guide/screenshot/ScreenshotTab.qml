@@ -18,13 +18,11 @@ GuideTab {
     ConfigSection {
         id: generalCfg
         section: "general"
-        defaults: ({ "screenshotCaptureOnRelease": false })
     }
 
     ConfigSection {
         id: rootCfg
         section: ""
-        defaults: ({ "screenshotDir": "" })
     }
 
     readonly property bool captureOnRelease: Boolean(generalCfg.values.screenshotCaptureOnRelease)

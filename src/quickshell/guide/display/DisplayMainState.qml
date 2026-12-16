@@ -14,6 +14,58 @@ GuideTab {
     property var displaySettings: JSON.parse(JSON.stringify(Config.getSetting("display", defaultDisplaySettings)))
     property var monitorsList: DisplayCache.monitors
     property bool animateCards: false
+    readonly property bool niri: compositor === "niri"
+    readonly property bool ru: I18n.currentLang === "ru"
+    readonly property string outputHelper: Caching.serpantinumDir + "/scripts/display_niri.py"
+    property string selectedName: ""
+    readonly property var activeOutputs: monitorsList.filter(m => m.active)
+    readonly property var selectedOutput: monitorsList.find(m => m.name === selectedName)
+        || activeOutputs.find(m => m.primary) || activeOutputs[0] || monitorsList[0] || null
+    readonly property bool applying: changeProcess.running
+    property string displayError: ""
+    property int secondsLeft: 0
+
+    function change(name, key, value) {
+        if (!niri || applying) return;
+        displayError = "";
+        changeProcess.command = ["python3", outputHelper, name, key, JSON.stringify(value)];
+        changeProcess.running = true;
+    }
+    function confirm(keep) {
+        if (secondsLeft > 0 && applying) changeProcess.write(keep ? "keep\n" : "cancel\n");
+        secondsLeft = 0;
+    }
+    Timer {
+        running: displayTabRoot.secondsLeft > 0
+        interval: 1000
+        repeat: true
+        onTriggered: displayTabRoot.secondsLeft--
+    }
+    Process {
+        id: changeProcess
+        stdinEnabled: true
+        stdout: SplitParser {
+            onRead: line => {
+                if (!line) return;
+                const result = JSON.parse(line);
+                if (result.status === "preview") {
+                    displayTabRoot.secondsLeft = 15;
+                    if (!displayTabRoot.visible) displayTabRoot.confirm(false);
+                } else if (result.status === "saved" && changeProcess.command[3] === "scale") {
+                    displayTabRoot.updateMonitorSetting(changeProcess.command[2], "scale", Number(changeProcess.command[4]));
+                } else if (result.status === "error") {
+                    console.warn("Display:", result.message);
+                }
+            }
+        }
+        onExited: code => {
+            displayTabRoot.secondsLeft = 0;
+            if (code !== 0) displayTabRoot.displayError = displayTabRoot.ru
+                ? "Не удалось применить настройки. Проверьте подключение и расположение экранов."
+                : "Could not apply settings. Check the connections and display arrangement.";
+            reloadMonitorsDebounceTimer.restart();
+        }
+    }
 
     readonly property string compositor: Compositor.name
 
@@ -235,33 +287,29 @@ GuideTab {
     Process {
         id: monitorDetector
         running: false
-        command: ["bash", "-c", Compositor.outputQueryCommand()]
+        command: displayTabRoot.niri ? ["python3", displayTabRoot.outputHelper] : ["bash", "-c", Compositor.outputQueryCommand()]
         stdout: StdioCollector {
             onStreamFinished: {
                 let out = this.text;
-                if (!out) return;
+                if (!out || displayTabRoot.applying) return;
                 let mList = [];
                 try {
                     let data = JSON.parse(out.trim());
                     if (displayTabRoot.compositor === "niri") {
-                        let keys = Object.keys(data);
-                        for (let i = 0; i < keys.length; i++) {
-                            let k = keys[i];
-                            let item = data[k];
-                            let modeIdx = (item.current_mode !== undefined && item.current_mode !== null) ? item.current_mode : 0;
-                            let modes = item.modes || [];
-                            let m = modes[modeIdx] || modes[0] || {};
-                            let w = m.width || 0;
-                            let h = m.height || 0;
-                            let rr = m.refresh_rate ? Math.round(m.refresh_rate / 1000) : 60;
-                            let sc = item.scale !== undefined ? item.scale : 1.0;
-                            let isOff = item.active === false || item.is_active === false || (modes.length > 0 && (item.current_mode === null || item.current_mode === undefined));
+                        for (const k of Object.keys(data).sort()) {
+                            const item = data[k];
+                            const modes = item.modes || [];
+                            const m = modes[item.current_mode] || modes.find(o => o.is_preferred) || modes[0] || {};
+                            const logical = item.logical;
                             mList.push({
-                                name: k,
-                                dimensions: w + "x" + h,
-                                framerate: rr.toString(),
-                                scale: sc,
-                                active: !isOff
+                                name: k, model: item.model || k, make: item.make || "",
+                                dimensions: (m.width || 0) + "x" + (m.height || 0),
+                                framerate: String((m.refresh_rate || 0) / 1000),
+                                scale: logical?.scale || 1, active: !!logical,
+                                logical: logical, primary: !!item.primary,
+                                rotation: item.rotation || "normal",
+                                vrrSupported: item.vrr_supported, vrr: item.vrr_enabled,
+                                modes: modes, rate: m.refresh_rate
                             });
                         }
                     } else if (displayTabRoot.compositor === "mango") {
@@ -348,7 +396,7 @@ GuideTab {
     }
 
     function reloadMonitors() {
-        if (monitorDetector.running) return;
+        if (monitorDetector.running || applying) return;
         monitorDetector.running = true;
     }
 
@@ -469,6 +517,7 @@ GuideTab {
             displayTabRoot.refreshDisplaySettings();
             displayTabRoot.reloadMonitors();
         } else {
+            confirm(false);
             reloadMonitorsDebounceTimer.stop();
         }
     }

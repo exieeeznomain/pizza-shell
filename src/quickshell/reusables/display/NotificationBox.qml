@@ -1,3 +1,4 @@
+import "../../notifications/BannerStyle.js" as BannerStyle
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -528,35 +529,15 @@ Item {
                             Item {
                                 id: groupHeaderWrapper
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: groupStyle.isChristmas ? root.s(72) : root.s(60)
+                                Layout.preferredHeight: groupStyle.cardStyle === "compact" ? root.s(52) : root.s(62)
 
                                 Item {
                                     id: groupStyle
                                     visible: false
                                     readonly property string styleType: groupWrapper.customType === "system" ? "battery" : groupWrapper.customType
-                                    readonly property string cardStyle: {
-                                        let n = Config.rawSettings ? Config.rawSettings.notifications : null;
-                                        let v = n ? n[styleType + "Style"] : undefined;
-                                        return v ? String(v) : "classic";
-                                    }
-                                    readonly property bool isChristmas: cardStyle === "christmas"
-                                    readonly property bool isMaterial: cardStyle === "material"
-                                    readonly property bool styled: isChristmas || isMaterial
-                                    function s(v) { return root.s(v); }
-                                    readonly property real cardRadius: isChristmas ? Math.max(root.cardRadius, root.s(16)) : (isMaterial ? Math.max(root.cardRadius, root.s(20)) : root.cardRadius)
-                                    readonly property real contentTopPad: (groupHeaderWrapper.height - root.s(40)) / 2
-                                    readonly property color accentColor: isChristmas ? Festive.green : ThemeBackend.mauve
-                                    readonly property bool decorActive: groupHeaderWrapper.visible && root.visible
-                                    readonly property bool isHovered: groupHeaderMa.containsMouse
-                                    readonly property bool showIcon: true
-                                    readonly property int urgency: 1
-                                    readonly property real timestamp: typeof latestTimestamp !== "undefined" && latestTimestamp ? latestTimestamp : 1
-                                    readonly property color surface: isChristmas ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.08)) : (isMaterial ? Qt.tint(ThemeBackend.surface1, Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.07)) : ThemeBackend.surface1)
-
-                                    function loadDecor(loader, file) {
-                                        if (file === "") loader.source = "";
-                                        else loader.setSource(Qt.resolvedUrl("../../notifications/styles/" + file), { card: groupStyle });
-                                    }
+                                    readonly property string cardStyle: BannerStyle.resolve(Config.peekSetting("notifications." + styleType + "Style", "banner"))
+                                    readonly property real cardRadius: root.s(BannerStyle.radius(cardStyle))
+                                    readonly property color surface: BannerStyle.surface(ThemeBackend.isLight)
                                 }
 
                                 Rectangle {
@@ -564,7 +545,7 @@ Item {
                                     anchors.fill: groupHeaderCard
                                     radius: groupStyle.cardRadius
                                     visible: false
-                                    layer.enabled: groupStyle.styled && root.visible
+                                    layer.enabled: root.visible
                                 }
 
                                 Rectangle {
@@ -620,7 +601,7 @@ Item {
                                     anchors.fill: parent
                                     radius: groupStyle.cardRadius
                                     property color baseColor: (typeof unreadCount !== "undefined" && unreadCount > 0) ? Qt.lighter(groupStyle.surface, 1.05) : groupStyle.surface
-                                    layer.enabled: groupStyle.styled && root.visible
+                                    layer.enabled: root.visible
                                     layer.smooth: true
                                     layer.effect: MultiEffect {
                                         maskEnabled: true
@@ -644,13 +625,6 @@ Item {
                                         Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                                     }
 
-                                    Loader {
-                                        id: groupDecorUnder
-                                        anchors.fill: parent
-                                        readonly property string file: groupStyle.isChristmas ? "ChristmasUnder.qml" : (groupStyle.isMaterial ? "MaterialDecor.qml" : "")
-                                        onFileChanged: groupStyle.loadDecor(groupDecorUnder, file)
-                                        Component.onCompleted: groupStyle.loadDecor(groupDecorUnder, file)
-                                    }
 
                                     MouseArea {
                                         id: groupHeaderMa
@@ -768,7 +742,6 @@ Item {
                                             Rectangle {
                                                 anchors.fill: parent
                                                 radius: root.s(10)
-                                                visible: !groupStyle.isMaterial
                                                 color: groupIconGlass.active ? "transparent" : ThemeBackend.faded(ThemeBackend.surface2)
 
                                                 GlassFill {
@@ -1000,14 +973,6 @@ Item {
                                         }
                                     }
 
-                                    Loader {
-                                        id: groupDecorOver
-                                        anchors.fill: parent
-                                        z: 2
-                                        readonly property string file: groupStyle.isChristmas ? "ChristmasOver.qml" : ""
-                                        onFileChanged: groupStyle.loadDecor(groupDecorOver, file)
-                                        Component.onCompleted: groupStyle.loadDecor(groupDecorOver, file)
-                                    }
                                 }
                             }
 

@@ -17,7 +17,7 @@ Item {
     ListView {
         id: weekAppList
         anchors.fill: parent
-        spacing: rootObj.s(8)
+        spacing: 0
         model: details.tab.weekAppListModel
         interactive: true
         clip: true
@@ -32,23 +32,25 @@ Item {
         delegate: Rectangle {
             id: weekAppDelegateCard
             width: ListView.view.width
-            height: rootObj.s(52)
-            radius: ThemeBackend.borderRadius
-            color: gfWeekRow.active ? "transparent" : (weekRowMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.45) : Qt.alpha(ThemeBackend.surface0, 0.4))
+            height: rootObj.s(48)
+            topLeftRadius: index === 0 ? rootObj.s(10) : 0
+            topRightRadius: topLeftRadius
+            bottomLeftRadius: index === weekAppList.count - 1 ? rootObj.s(10) : 0
+            bottomRightRadius: bottomLeftRadius
+            color: weekRowMa.containsMouse ? Qt.alpha(ThemeBackend.text, 0.1) : (ThemeBackend.isLight ? "#ffffff" : "#28282b")
+            Rectangle {
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: parent.width - rootObj.s(28)
+                height: 1
+                visible: index < weekAppList.count - 1
+                color: Qt.alpha(ThemeBackend.text, 0.08)
+            }
 
             Behavior on color { ColorAnimation { duration: 150 } }
 
             transform: Translate { y: (index * rootObj.s(12)) * (1 - details.tab.introBottom) }
 
-            GlassFill {
-                id: gfWeekRow
-                anchors.fill: parent
-                radius: parent.radius
-                tintColor: Qt.alpha(ThemeBackend.surface0, 0.4)
-                tintAmount: 0.25
-                press: weekRowMa.pressed ? 0.8 : (weekRowMa.containsMouse ? 0.25 : 0)
-                Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-            }
 
             MouseArea {
                 id: weekRowMa
@@ -112,7 +114,7 @@ Item {
                         anchors.centerIn: parent
                         visible: !weekAppIcon.visible && weekAppIcon.status !== Image.Loading
                         text: model.name ? model.name.charAt(0).toUpperCase() : "?"
-                        font.family: ThemeBackend.fontFamily
+                        font.family: ThemeBackend.sfProFont
                         font.pixelSize: rootObj.s(13)
                         font.bold: true
                         color: details.tab.textMain
@@ -126,7 +128,7 @@ Item {
 
                     Text {
                         Layout.fillWidth: true
-                        font.family: ThemeBackend.fontFamily
+                        font.family: ThemeBackend.sfProFont
                         font.weight: Font.DemiBold
                         font.pixelSize: rootObj.s(13)
                         color: details.tab.textMain
@@ -141,7 +143,7 @@ Item {
                         Item {
                             Layout.fillWidth: true
                             Layout.alignment: Qt.AlignVCenter
-                            height: rootObj.s(10)
+                            height: rootObj.s(5)
                             Rectangle {
                                 anchors.fill: parent
                                 radius: rootObj.s(5)
@@ -166,7 +168,7 @@ Item {
                                 Rectangle {
                                     anchors.fill: parent
                                     radius: rootObj.s(5)
-                                    color: ThemeBackend.mauve
+                                    color: "#007aff"
                                     visible: !pbFill2.active
                                 }
 
@@ -175,7 +177,7 @@ Item {
                                     anchors.fill: parent
                                     radius: rootObj.s(5)
                                     forceClear: true
-                                    tintColor: ThemeBackend.mauve
+                                    tintColor: "#007aff"
                                     tintAmount: 0.6
                                     tintStrength: 1.0
                                 }

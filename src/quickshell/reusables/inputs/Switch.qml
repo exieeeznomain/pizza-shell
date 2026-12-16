@@ -275,7 +275,7 @@ Item {
                         font.pixelSize: root.fontPixelSize
                         fontSizeMode: Text.Fit
                         minimumPixelSize: root.minFontPixelSize
-                        color: (root.currentIndex === optionItem.index && !ThemeBackend.liquidGlass) ? root.activeTextColor : root.textColor
+                        color: (root.currentIndex === optionItem.index && !bgShape.lensGlassActive) ? root.activeTextColor : root.textColor
                         Behavior on color { ColorAnimation { duration: 250 } }
                     }
 

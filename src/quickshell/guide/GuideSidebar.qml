@@ -1,15 +1,16 @@
 import QtQuick
-import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
 import "../"
+import "general"
 import "../reusables"
 import "../reusables/buttons"
 
 Rectangle {
     id: sidebar
     required property var popup
+    property alias searchHost: searchSlot
     property alias tabsView: tabsFlickable
     property alias tabsItems: tabsRepeater
 
@@ -17,17 +18,17 @@ Rectangle {
     readonly property int expTab: popup ? popup.expandedTab : -1
     readonly property int curSub: popup ? popup.currentSubTab : -1
     readonly property int expSub: popup ? popup.expandedSub : -1
-    readonly property real headerH: popup.s(30)
+    readonly property real headerH: popup.s(34)
     readonly property real subH: popup.s(28)
     readonly property real gap: popup.s(2)
     readonly property real subIndent: popup.compact ? 0 : popup.s(16)
-    readonly property real iconBox: popup.s(20)
-    readonly property color activeColor: ThemeBackend.isLight ? "#007AFF" : "#0A84FF"
-    readonly property color idleColor: ThemeBackend.subtext1
+    readonly property real iconBox: popup.s(24)
+    readonly property color activeColor: ThemeBackend.isLight ? "#0074eb" : "#096ed7"
+    readonly property color idleColor: ThemeBackend.text
     readonly property color hoverFill: Qt.alpha(ThemeBackend.text, 0.06)
 
     function itemRadius(h) {
-        return Math.min(h / 2, ThemeBackend.borderRadius);
+        return Math.min(h / 2, popup.s(7));
     }
 
     component SubRow: Rectangle {
@@ -42,7 +43,7 @@ Rectangle {
         Layout.preferredHeight: sidebar.subH
         radius: sidebar.itemRadius(height)
 
-        readonly property color fg: isCurrent ? sidebar.activeColor : (subMa.containsMouse ? ThemeBackend.text : sidebar.idleColor)
+        readonly property color fg: isCurrent ? "white" : (subMa.containsMouse ? ThemeBackend.text : sidebar.idleColor)
         color: (!isCurrent && subMa.containsMouse && !subHoverGlass.active) ? sidebar.hoverFill : "transparent"
         Behavior on color { ColorAnimation { duration: 90 } }
 
@@ -59,19 +60,17 @@ Rectangle {
         RowLayout {
             layoutDirection: I18n.layoutDirection
             anchors.fill: parent
-            anchors.leftMargin: popup.compact ? (subRow.width - sidebar.iconBox) / 2 : popup.s(14)
-            anchors.rightMargin: popup.compact ? (subRow.width - sidebar.iconBox) / 2 : popup.s(14)
-            spacing: popup.s(12)
+            anchors.leftMargin: popup.compact ? (subRow.width - sidebar.iconBox) / 2 : popup.s(8)
+            anchors.rightMargin: popup.compact ? (subRow.width - sidebar.iconBox) / 2 : popup.s(8)
+            spacing: popup.s(8)
 
-            Text {
-                Layout.preferredWidth: sidebar.iconBox
+            SectionIcon {
+                Layout.preferredWidth: popup.s(19)
+                Layout.preferredHeight: popup.s(19)
                 Layout.alignment: Qt.AlignVCenter
-                horizontalAlignment: Text.AlignHCenter
-                text: subRow.entry.icon || "󰒓"
-                font.family: ThemeBackend.iconFont
-                font.pixelSize: popup.s(16)
-                color: subRow.fg
-                Behavior on color { ColorAnimation { duration: 90 } }
+                section: subRow.entry.key
+                tile: false
+                ink: subRow.fg
             }
 
             Text {
@@ -126,13 +125,15 @@ Rectangle {
     x: I18n.rtl ? (parent.width - width) : 0
     anchors.top: parent.top
     anchors.bottom: parent.bottom
-    width: popup.compact ? popup.s(64) : popup.s(245)
-    color: ThemeBackend.isLight ? Qt.rgba(242/255, 242/255, 247/255, 0.94) : Qt.rgba(38/255, 38/255, 41/255, 0.94)
+    width: popup.compact ? popup.s(64) : popup.s(224)
+    color: popup.glassActive
+        ? (ThemeBackend.isLight ? "#30ffffff" : "#32111520")
+        : (ThemeBackend.isLight ? "#e8e9ed" : "#29292d")
 
-    topLeftRadius: !I18n.rtl ? popup.s(14) : 0
-    bottomLeftRadius: !I18n.rtl ? popup.s(14) : 0
-    topRightRadius: I18n.rtl ? popup.s(14) : 0
-    bottomRightRadius: I18n.rtl ? popup.s(14) : 0
+    topLeftRadius: !I18n.rtl ? popup.frameRadius : 0
+    bottomLeftRadius: !I18n.rtl ? popup.frameRadius : 0
+    topRightRadius: I18n.rtl ? popup.frameRadius : 0
+    bottomRightRadius: I18n.rtl ? popup.frameRadius : 0
 
     Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
@@ -148,91 +149,32 @@ Rectangle {
         color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.08)
     }
 
-    function macBadgeColor(key) {
-        const k = String(key || "").toLowerCase();
-        if (k.indexOf("theme") >= 0 || k.indexOf("notif") >= 0) return "#ff375f";
-        if (k.indexOf("wallpaper") >= 0 || k.indexOf("macos") >= 0) return "#5e5ce6";
-        if (k.indexOf("bar") >= 0 || k.indexOf("dock") >= 0 || k.indexOf("display") >= 0) return ThemeBackend.mauve;
-        if (k.indexOf("idle") >= 0 || k.indexOf("wellbeing") >= 0) return ThemeBackend.teal;
-        if (k.indexOf("launcher") >= 0 || k.indexOf("osd") >= 0 || k.indexOf("screenshot") >= 0) return "#ff9f0a";
-        return "#8e8e93";
-    }
+    readonly property var rootObj: popup
+    readonly property string currentAvatarSourcePath: String(Config.getSetting("general.avatarPath", "") || SystemInfo.avatarPath || "").replace(/^file:\/\//, "")
 
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: popup.s(12)
         spacing: popup.s(8)
 
-        // macOS Traffic Lights + drag handle
         Item {
+            id: searchSlot
             visible: !popup.compact
             Layout.fillWidth: true
-            Layout.preferredHeight: popup.s(20)
-
-            MouseArea {
-                anchors.fill: parent
-                onPressed: {
-                    if (Window.window && typeof Window.window.startSystemMove === "function") {
-                        Window.window.startSystemMove();
-                    }
-                }
-            }
-
-            Row {
-                anchors.left: parent.left
-                anchors.leftMargin: popup.s(4)
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: popup.s(8)
-
-                Rectangle {
-                    width: popup.s(12); height: width; radius: width / 2
-                    color: "#ff5f57"
-                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: popup.closePopup() }
-                }
-                Rectangle {
-                    width: popup.s(12); height: width; radius: width / 2
-                    color: "#febc2e"
-                }
-                Rectangle {
-                    width: popup.s(12); height: width; radius: width / 2
-                    color: "#28c840"
-                }
-            }
+            Layout.preferredHeight: popup.s(29)
         }
 
-        // macOS Search Pill
-        Rectangle {
-            visible: !popup.compact
-            Layout.fillWidth: true
+        Text {
+            visible: popup.compact
+            Layout.alignment: Qt.AlignHCenter
             Layout.preferredHeight: popup.s(30)
-            radius: height / 2
-            color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.09)
-            border.width: 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.08)
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: popup.s(10)
-                anchors.rightMargin: popup.s(10)
-                spacing: popup.s(6)
-                Text {
-                    text: "󰍉"
-                    font.family: ThemeBackend.iconFont
-                    font.pixelSize: popup.s(13)
-                    color: ThemeBackend.subtext0
-                }
-                Text {
-                    Layout.fillWidth: true
-                    text: I18n.currentLang === "ru" ? "Поиск" : "Search"
-                    font.family: ThemeBackend.sfProFont
-                    font.pixelSize: popup.s(12)
-                    color: ThemeBackend.subtext0
-                }
-            }
-
+            verticalAlignment: Text.AlignVCenter
+            text: popup.searchActive ? "󰅖" : "󰍉"
+            font.family: ThemeBackend.iconFont
+            font.pixelSize: popup.s(19)
+            color: ThemeBackend.text
             MouseArea {
                 anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
                 onClicked: popup.searchActive ? popup.closeSearch() : popup.openSearch()
             }
         }
@@ -247,21 +189,10 @@ Rectangle {
             Layout.bottomMargin: popup.s(4)
             spacing: popup.s(10)
 
-            Rectangle {
-                width: popup.s(36)
-                height: popup.s(36)
-                radius: width / 2
-                color: ThemeBackend.mauve
-                clip: true
-
-                Text {
-                    anchors.centerIn: parent
-                    text: (Quickshell.env("USER") || "U").charAt(0).toUpperCase()
-                    font.family: ThemeBackend.sfProFont
-                    font.bold: true
-                    font.pixelSize: popup.s(16)
-                    color: "#ffffff"
-                }
+            AvatarPreview {
+                Layout.preferredWidth: popup.s(40)
+                Layout.preferredHeight: popup.s(40)
+                tab: sidebar
             }
 
             ColumnLayout {
@@ -277,9 +208,9 @@ Rectangle {
                     Layout.fillWidth: true
                 }
                 Text {
-                    text: "Pizza Shell · macOS"
+                    text: "Pizza Shell"
                     font.family: ThemeBackend.sfProFont
-                    font.pixelSize: popup.s(10)
+                    font.pixelSize: popup.s(11)
                     color: ThemeBackend.subtext0
                     elide: Text.ElideRight
                     Layout.fillWidth: true
@@ -300,7 +231,7 @@ Rectangle {
                 id: activeHighlight
                 z: -1
                 radius: popup.s(7)
-                color: ThemeBackend.isLight ? "#007AFF" : "#0A84FF"
+                color: sidebar.activeColor
                 property bool ready: false
                 Timer { interval: 500; running: true; onTriggered: activeHighlight.ready = true }
 
@@ -415,24 +346,15 @@ Rectangle {
                             RowLayout {
                                 layoutDirection: I18n.layoutDirection
                                 anchors.fill: parent
-                                anchors.leftMargin: popup.compact ? (header.width - sidebar.iconBox) / 2 : popup.s(14)
-                                anchors.rightMargin: popup.compact ? (header.width - sidebar.iconBox) / 2 : popup.s(14)
-                                spacing: popup.s(12)
+                                anchors.leftMargin: popup.compact ? (header.width - sidebar.iconBox) / 2 : popup.s(8)
+                                anchors.rightMargin: popup.compact ? (header.width - sidebar.iconBox) / 2 : popup.s(8)
+                                spacing: popup.s(8)
 
-                                Rectangle {
-                                    Layout.preferredWidth: popup.s(22)
-                                    Layout.preferredHeight: popup.s(22)
+                                SectionIcon {
+                                    Layout.preferredWidth: sidebar.iconBox
+                                    Layout.preferredHeight: sidebar.iconBox
                                     Layout.alignment: Qt.AlignVCenter
-                                    radius: popup.s(6)
-                                    color: sidebar.macBadgeColor(tabDelegate.modelData.key || tabDelegate.modelData.id)
-
-                                    Text {
-                                        anchors.centerIn: parent
-                                        text: tabDelegate.modelData.icon || "󰒓"
-                                        font.family: ThemeBackend.iconFont
-                                        font.pixelSize: popup.s(13)
-                                        color: "#ffffff"
-                                    }
+                                    section: tabDelegate.modelData.key
                                 }
 
                                 Text {

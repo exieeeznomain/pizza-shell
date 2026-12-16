@@ -7,8 +7,9 @@ import "DirState.js" as DirState
 QtObject {
     id: root
 
-    readonly property string serpantinumDir: Quickshell.env("SERPANTINUM_DIR") || ""
-    readonly property string qsDir: Quickshell.env("QS_DIR") || ""
+    readonly property string serpantinumDir: Quickshell.env("SERPANTINUM_DIR")
+        || Quickshell.shellDir + "/.."
+    readonly property string qsDir: Quickshell.env("QS_DIR") || (serpantinumDir + "/quickshell")
 
     readonly property string home: Quickshell.env("HOME") || ""
     readonly property string xdgRuntimeDir: Quickshell.env("XDG_RUNTIME_DIR") || ""
@@ -19,7 +20,7 @@ QtObject {
     readonly property string xdgPicturesDir: xdgUserDir("PICTURES", "Pictures")
     readonly property string xdgVideosDir: xdgUserDir("VIDEOS", "Videos")
 
-    readonly property string configDir: Quickshell.env("QS_CONFIG_DIR") || (xdgConfigHome + "/serpantinum")
+    readonly property string configDir: Quickshell.env("QS_CONFIG_DIR") || (xdgConfigHome + "/pizza-shell")
     readonly property string dataDir: Quickshell.env("QS_DATA_DIR") || (xdgDataHome + "/serpantinum")
     readonly property string stateDir: Quickshell.env("QS_STATE_DIR") || (xdgStateHome + "/serpantinum")
     readonly property string cacheDir: Quickshell.env("QS_CACHE_DIR") || (xdgCacheHome + "/serpantinum")

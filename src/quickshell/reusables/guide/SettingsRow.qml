@@ -291,13 +291,14 @@ Rectangle {
     }
 
     property real cornerRadius: root.s(10)
-    property color baseColor: root.inBlob ? (root.blobPlacement.nested ? Qt.alpha(ThemeBackend.surface1, 0.25) : "transparent") : Qt.alpha(ThemeBackend.surface0, 0.4)
-    property color hoverColor: Qt.alpha(ThemeBackend.surface1, 0.4)
+    property color baseColor: root.inBlob ? "transparent" : Qt.alpha(
+        ThemeBackend.isLight ? "#ffffff" : "#28282b", ThemeBackend.liquidGlass ? 0.55 : 1)
+    property color hoverColor: Qt.tint(baseColor, Qt.alpha(ThemeBackend.text, 0.055))
     property color borderColor: "transparent"
     property int borderWidth: 0
 
     property real horizontalPadding: root.s(14)
-    property real verticalPadding: root.s(10)
+    property real verticalPadding: root.s(8)
     property real spacing: root.s(10)
     property real innerSpacing: root.s(10)
     property real textSpacing: root.s(2)
@@ -317,7 +318,7 @@ Rectangle {
     property string description: ""
     property string fontFamily: ThemeBackend.sfProFont
     property int titlePixelSize: 13
-    property int descriptionPixelSize: 11
+    property int descriptionPixelSize: 12
     property bool titleBold: false
     property color titleColor: ThemeBackend.text
     property color descriptionColor: ThemeBackend.subtext0
@@ -327,7 +328,7 @@ Rectangle {
     property Component customLeftContent: null
 
     property bool fillControlWidth: false
-    property real stackBelowWidth: 560
+    property real stackBelowWidth: 500
     readonly property bool stacked: !root.fillControlWidth && root.width < root.s(root.stackBelowWidth)
     property bool showDivider: false
     property color dividerColor: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.07) : Qt.rgba(1, 1, 1, 0.08)
@@ -361,9 +362,7 @@ Rectangle {
         return base;
     }
     readonly property bool glassActive: rowGlassLoader.item !== null && rowGlassLoader.item.active
-    color: root.highlightFlash > 0.001
-        ? Qt.alpha(ThemeBackend.mauve, root.highlightFlash * 0.16)
-        : (root.inBlob ? "transparent" : (ThemeBackend.isLight ? "#FFFFFF" : "#28282B"))
+    color: root.stateColor
     border.width: root.inBlob ? 0 : 1
     border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.06) : Qt.rgba(1, 1, 1, 0.08)
     clip: true
@@ -424,7 +423,7 @@ Rectangle {
                 let tc = root._effectiveIconText;
                 return (ThemeBackend.liquidGlass && (0.2126 * tc.r + 0.7152 * tc.g + 0.0722 * tc.b) < 0.5) ? ThemeBackend.text : tc;
             }
-            opacity: 0.5
+            opacity: 0.85
         }
     }
 

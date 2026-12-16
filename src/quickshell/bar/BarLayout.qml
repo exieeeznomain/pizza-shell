@@ -578,7 +578,7 @@ Item {
         kind: "bar"
         publishShape: true
         filletRadius: Math.max(contentWrapper.isFill ? contentWrapper.cornerRadius : 0, solidBackground.topLeftRadius, solidBackground.topRightRadius, solidBackground.bottomRightRadius, solidBackground.bottomLeftRadius)
-        visible: solidBackground.visible
+        visible: solidBackground.visible && Config.peekSetting("bar.background", true) !== false
         opacity: solidBackground.opacity
         color: Qt.alpha(ThemeBackend.base, (barWindow && barWindow.barOpacity !== undefined) ? barWindow.barOpacity : 1.0)
         rects: {

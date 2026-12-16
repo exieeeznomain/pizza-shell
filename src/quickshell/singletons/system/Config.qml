@@ -11,6 +11,24 @@ Item {
     readonly property string userConfigDir: Caching.configDir
     readonly property string settingsJsonPath: Quickshell.env("QS_SETTINGS") ? Quickshell.env("QS_SETTINGS") : (userConfigDir + "/settings.json")
 
+    // The installer and the settings UI share the same Pizza Shell defaults.
+    FileView {
+        id: templateFile
+        path: Caching.serpantinumDir + "/../config/pizza-shell/settings.json"
+        blockLoading: true
+        watchChanges: true
+        onFileChanged: reload()
+    }
+
+    readonly property var defaults: {
+        try {
+            return JSON.parse(templateFile.text());
+        } catch (error) {
+            console.warn("Cannot load Pizza Shell defaults", error);
+            return {};
+        }
+    }
+
     property bool dataReady: false
     property var rawSettings: ({})
     readonly property var barMonitors: (rawSettings && rawSettings.bar && Array.isArray(rawSettings.bar.monitors)) ? rawSettings.bar.monitors : null

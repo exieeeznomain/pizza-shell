@@ -96,7 +96,7 @@ Rectangle {
             spacing: rootObj.s(8)
 
             Text {
-                text: modelData.name
+                text: monDelegate.tab.niri && modelData.model !== modelData.name ? modelData.model + "  ·  " + modelData.name : modelData.name
                 font.family: ThemeBackend.fontFamily
                 font.pixelSize: rootObj.s(16)
                 font.bold: true
@@ -106,7 +106,7 @@ Rectangle {
             Item { Layout.fillWidth: true }
 
             Text {
-                text: modelData.dimensions + " • " + modelData.framerate + "Hz"
+                text: monitorPowered ? modelData.dimensions.replace("x", " × ") + " · " + modelData.framerate + (tab.ru ? " Гц" : " Hz") : (tab.ru ? "Выключен" : "Off")
                 font.family: ThemeBackend.fontFamily
                 font.pixelSize: rootObj.s(12)
                 color: ThemeBackend.subtext0
@@ -114,7 +114,7 @@ Rectangle {
         }
 
         SettingsRow {
-            visible: monDelegate.tab.monitorsList.length > 1
+            visible: monDelegate.tab.monitorsList.length > 1 || !monDelegate.monitorPowered
             rootObj: monDelegate.rootObj
             settingId: "display_monitor_enable_" + monDelegate.monName
             section: monDelegate.monName
@@ -126,12 +126,18 @@ Rectangle {
 
             Toggle {
                 id: powerToggle
+                enabled: !monDelegate.tab.niri || !monDelegate.monitorPowered || monDelegate.tab.activeOutputs.length > 1
                 checked: monDelegate.monitorPowered
                 accentColor: ThemeBackend.mauve
                 baseColor: ThemeBackend.surface1
                 handleColor: ThemeBackend.crust
                 handleOffColor: ThemeBackend.text
                 onToggled: function(c) {
+                    if (monDelegate.tab.niri) {
+                        powerToggle.checked = Qt.binding(() => monDelegate.monitorPowered);
+                        monDelegate.tab.change(monDelegate.monName, "enabled", c);
+                        return;
+                    }
                     monDelegate.monitorPowered = c;
                     monDelegate.tab.applyMonitorPower(monDelegate.monName, c);
                 }
@@ -142,6 +148,12 @@ Rectangle {
                     value: monDelegate.monitorPowered
                 }
             }
+        }
+
+        DisplayModeControls {
+            visible: monDelegate.tab.niri && monDelegate.monitorPowered
+            tab: monDelegate.tab
+            output: monDelegate.modelData
         }
 
         SettingsGroup {
@@ -269,7 +281,7 @@ Rectangle {
         }
 
         SettingsRow {
-            visible: monDelegate.tab.compositor !== "mango"
+            visible: !monDelegate.tab.niri && monDelegate.tab.compositor !== "mango"
             rootObj: monDelegate.rootObj
             settingId: "display_uiscale_" + monDelegate.monName
             section: monDelegate.monName

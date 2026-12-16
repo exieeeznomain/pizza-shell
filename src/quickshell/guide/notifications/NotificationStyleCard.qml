@@ -1,139 +1,69 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../"
-import "../../reusables"
 
 Rectangle {
-    id: styleCard
+    id: card
     required property var tab
     required property var variant
-    property bool selected: false
-    property string faceFile: "Default.qml"
-    property var sampleModel: ({})
-    readonly property bool onScreen: typeof tab.inView === "function" ? tab.inView(styleCard) : tab.visible
-
-    onOnScreenChanged: loadPreview()
-
-    function loadPreview() {
-        if (!onScreen) {
-            if (preview.status !== Loader.Null) preview.source = "";
-            return;
-        }
-        if (preview.status !== Loader.Null) return;
-        preview.setSource(Qt.resolvedUrl("../../notifications/types/" + faceFile), {
-            root: rootObj,
-            cardStyle: variant.id,
-            model: sampleModel
-        });
-    }
-
-    readonly property var rootObj: tab.rootObj
-    property real popScale: 1.0
-    property real flashOpacity: 0.0
-
+    required property string faceFile
+    required property var sampleModel
+    required property bool selected
+    readonly property var ui: tab.rootObj
     signal picked(string id)
 
     Layout.fillWidth: true
-    Layout.preferredWidth: 1
-    Layout.alignment: Qt.AlignTop
-    implicitHeight: innerCol.implicitHeight + rootObj.s(16)
-    radius: ThemeBackend.borderRadius
-    clip: true
+    implicitHeight: Math.max(ui.s(52), face.implicitHeight + ui.s(20))
+    radius: ui.s(10)
+    color: Qt.alpha(ThemeBackend.text, hover.hovered ? 0.09 : 0.045)
+    border.width: selected ? 2 : 1
+    border.color: selected ? "#007aff" : Qt.alpha(ThemeBackend.text, 0.08)
+    activeFocusOnTab: true
+    Keys.onSpacePressed: picked(variant.id)
+    Keys.onReturnPressed: picked(variant.id)
+    Accessible.role: Accessible.RadioButton
+    Accessible.name: variant.name
+    Accessible.checked: selected
+    Accessible.onPressAction: picked(variant.id)
 
-    color: ThemeBackend.liquidGlass ? "transparent" : (mouse.pressed
-        ? Qt.darker(ThemeBackend.surface0, 1.15)
-        : (selected
-            ? (mouse.containsMouse ? Qt.lighter(ThemeBackend.surface0, 1.30) : Qt.lighter(ThemeBackend.surface0, 1.24))
-            : (mouse.containsMouse ? Qt.lighter(ThemeBackend.surface0, 1.10) : ThemeBackend.surface0)))
-
-    GlassFill {
-        id: glass
+    RowLayout {
         anchors.fill: parent
-        allowed: styleCard.onScreen
-        radius: parent.radius
-        tintColor: ThemeBackend.surface0
-        tintAmount: styleCard.selected ? 0.45 : 0.25
-        press: mouse.pressed ? 0.8 : (mouse.containsMouse ? 0.25 : 0)
-        pulse: Math.min(1, styleCard.flashOpacity * 2.5)
-        Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-    }
-
-    Behavior on color { ColorAnimation { duration: 150 } }
-
-    scale: (mouse.pressed ? 0.985 : (mouse.containsMouse ? 1.015 : 1.0)) * styleCard.popScale
-    Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
-
-    Rectangle {
-        anchors.fill: parent
-        radius: parent.radius
-        color: "#ffffff"
-        opacity: styleCard.flashOpacity
-        visible: !glass.active && styleCard.flashOpacity > 0.001
-    }
-
-    NumberAnimation {
-        id: flashAnim
-        target: styleCard
-        property: "flashOpacity"
-        to: 0
-        duration: 400
-        easing.type: Easing.OutExpo
-    }
-
-    SequentialAnimation {
-        id: popAnim
-        NumberAnimation { target: styleCard; property: "popScale"; to: 1.02; duration: 100; easing.type: Easing.OutQuad }
-        NumberAnimation { target: styleCard; property: "popScale"; to: 1.0; duration: 400; easing.type: Easing.OutQuint }
-    }
-
-    ColumnLayout {
-        id: innerCol
-        anchors.fill: parent
-        anchors.margins: rootObj.s(8)
-        spacing: rootObj.s(8)
-
-        Item {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            implicitHeight: preview.item ? preview.item.implicitHeight : 0
-
-            Loader {
-                id: preview
-                width: parent.width
-                anchors.verticalCenter: parent.verticalCenter
-                enabled: false
-                visible: styleCard.onScreen
-                Component.onCompleted: styleCard.loadPreview()
-            }
+        anchors.margins: card.ui.s(10)
+        spacing: card.ui.s(8)
+        Rectangle {
+            Layout.preferredWidth: card.ui.s(16)
+            Layout.preferredHeight: card.ui.s(16)
+            radius: width / 2
+            border.color: card.selected ? "#007aff" : ThemeBackend.subtext0
+            border.width: card.selected ? card.ui.s(5) : 1
+            color: card.selected ? "white" : "transparent"
         }
-
         Text {
             Layout.fillWidth: true
-            Layout.leftMargin: rootObj.s(2)
-            Layout.rightMargin: rootObj.s(2)
-            Layout.bottomMargin: rootObj.s(2)
-            horizontalAlignment: I18n.textAlignment
-            text: styleCard.variant.name
-            font.family: ThemeBackend.fontFamily
-            font.pixelSize: rootObj.s(13)
-            font.weight: Font.Bold
+            Layout.minimumWidth: card.ui.s(60)
+            text: card.variant.name
+            font.family: ThemeBackend.sfProFont
+            font.pixelSize: card.ui.s(13)
             color: ThemeBackend.text
+            wrapMode: Text.Wrap
+        }
+        Loader {
+            id: face
+            Layout.preferredWidth: card.ui.s(350)
+            Layout.minimumWidth: 0
+            Layout.fillWidth: true
+            Layout.maximumWidth: card.ui.s(350)
+            enabled: false
+            active: card.tab.visible && card.visible
+            source: "../../notifications/types/" + card.faceFile
+            onLoaded: {
+                item.root = card.ui;
+                item.cardStyle = card.variant.id;
+                item.model = card.sampleModel;
+            }
         }
     }
 
-    MouseArea {
-        id: mouse
-        anchors.fill: parent
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onClicked: {
-            popAnim.start();
-            styleCard.flashOpacity = 0.15;
-            flashAnim.start();
-            if (typeof Sounds !== "undefined") {
-                Sounds.playSfx("reusables/clickbutton/click.wav");
-            }
-            styleCard.picked(styleCard.variant.id);
-        }
-    }
+    HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
+    TapHandler { onTapped: card.picked(card.variant.id) }
 }

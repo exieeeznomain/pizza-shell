@@ -7,19 +7,14 @@ BarGeneralState {
     id: barTabRoot
 
     onVisibleChanged: {
-        if (visible) {
-            loadModuleModels();
-            placementSection.barMonitorSelector.reloadMonitors();
-        } else {
-            clearPendingGroup();
-        }
+        if (visible) placementSection.barMonitorSelector.reloadMonitors();
     }
 
     GuideScrollView {
         rootObj: barTabRoot.rootObj
-        backgroundClickable: true
-        onMovementStarted: barTabRoot.clearPendingGroup()
-        onBackgroundClicked: barTabRoot.clearPendingGroup()
+        spacing: rootObj.s(12)
+
+        BarSnapshot { tab: barTabRoot }
 
         BarPlacementSection { id: placementSection; tab: barTabRoot }
 

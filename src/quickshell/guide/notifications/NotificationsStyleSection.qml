@@ -11,33 +11,20 @@ SettingsRow {
     property string faceFile: "Default.qml"
     property var sampleModel: ({})
 
+    readonly property bool ru: I18n.currentLang === "ru"
     readonly property var styles: [
-        { id: "classic", name: I18n.t("guide.notifications.style.classic", "Classic") },
-        { id: "material", name: I18n.t("guide.notifications.style.material", "Material") },
-        { id: "christmas", name: I18n.t("guide.notifications.style.christmas", "Christmas") }
+        { id: "banner", name: ru ? "Баннер" : "Banner" },
+        { id: "compact", name: ru ? "Компактный" : "Compact" },
+        { id: "detailed", name: ru ? "Подробный" : "Detailed" }
     ]
 
     rootObj: tab.rootObj
     settingId: "notifications_" + typeId + "_style"
 
-    bottomContent: GridLayout {
-        id: stylesGrid
+    bottomContent: ColumnLayout {
         Layout.fillWidth: true
-        columns: Math.max(1, Math.min(3, Math.floor((parent ? parent.width : 0) / section.rootObj.s(260))))
-        rowSpacing: section.rootObj.s(10)
-        columnSpacing: section.rootObj.s(10)
-
-        readonly property real maxCardHeight: {
-            let m = 0;
-            for (let i = 0; i < styleRepeater.count; i++) {
-                let it = styleRepeater.itemAt(i);
-                if (it) m = Math.max(m, it.implicitHeight);
-            }
-            return m;
-        }
-
+        spacing: section.rootObj.s(8)
         Repeater {
-            id: styleRepeater
             model: section.styles
             delegate: NotificationStyleCard {
                 required property var modelData
@@ -45,7 +32,6 @@ SettingsRow {
                 variant: modelData
                 faceFile: section.faceFile
                 sampleModel: section.sampleModel
-                Layout.preferredHeight: stylesGrid.maxCardHeight > 0 ? stylesGrid.maxCardHeight : implicitHeight
                 selected: section.tab.styleOf(section.typeId) === modelData.id
                 onPicked: id => section.tab.setStyle(section.typeId, id)
             }

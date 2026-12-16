@@ -12,7 +12,6 @@ MusicEqView 1.0 MusicEqView.qml
 MusicLyricsView 1.0 MusicLyricsView.qml
 MusicPlayChristmasDecor 1.0 MusicPlayChristmasDecor.qml
 MusicPlayerState 1.0 MusicPlayerState.qml
-MusicPopup 1.0 MusicPopup.qml
 MusicPresetButton 1.0 MusicPresetButton.qml
 MusicSeekChristmasDecor 1.0 MusicSeekChristmasDecor.qml
 MusicTrackControls 1.0 MusicTrackControls.qml

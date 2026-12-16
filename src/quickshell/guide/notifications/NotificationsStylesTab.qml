@@ -1,3 +1,4 @@
+import "../../notifications/BannerStyle.js" as BannerStyle
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -104,18 +105,11 @@ GuideTab {
     ConfigSection {
         id: notifCfg
         section: "notifications"
-        defaults: ({
-            "defaultStyle": "classic",
-            "screenshotStyle": "classic",
-            "weatherStyle": "classic",
-            "batteryStyle": "classic",
-            "updateStyle": "classic"
-        })
     }
 
     function styleOf(typeId) {
         let v = notifCfg.values[typeId + "Style"];
-        return v ? String(v) : "classic";
+        return BannerStyle.resolve(v);
     }
 
     function setStyle(typeId, styleId) {
@@ -142,7 +136,7 @@ GuideTab {
         anchors.leftMargin: rootObj.s(8)
         anchors.rightMargin: rootObj.s(8)
         implicitHeight: typeChips.implicitHeight + rootObj.s(16)
-        radius: ThemeBackend.borderRadius
+        radius: rootObj.s(8)
         color: ThemeBackend.liquidGlass ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
         clip: true
 
@@ -171,14 +165,14 @@ GuideTab {
                     readonly property var info: stylesTabRoot.typeInfo[modelData]
 
                     height: rootObj.s(30)
-                    cornerRadius: ThemeBackend.borderRadius
+                    cornerRadius: rootObj.s(8)
                     horizontalPadding: rootObj.s(10)
                     buttonIcon: info.icon
                     buttonText: info.name
                     iconFontSize: rootObj.s(14)
                     textFontSize: rootObj.s(12)
-                    accentColor: selected ? ThemeBackend.mauve : ThemeBackend.surface0
-                    textColor: selected ? ThemeBackend.crust : ThemeBackend.text
+                    accentColor: selected ? "#007aff" : ThemeBackend.surface0
+                    textColor: selected ? "white" : ThemeBackend.text
                     onClicked: stylesTabRoot.selectType(modelData)
                 }
             }
@@ -198,7 +192,7 @@ GuideTab {
                     tab: stylesTabRoot
                     typeId: "default"
                     faceFile: "Default.qml"
-                    searchKeywords: "notifications style look appearance theme card regular default classic material you expressive christmas festive holiday"
+                    searchKeywords: "notifications style look appearance theme card regular default banner compact detailed"
                     icon: "󰂚"
                     title: I18n.t("guide.notifications.style.default.title", "Regular notifications")
                     description: I18n.t("guide.notifications.style.default.desc", "Choose the look of regular app notifications")
@@ -221,7 +215,7 @@ GuideTab {
                     tab: stylesTabRoot
                     typeId: "screenshot"
                     faceFile: "Screenshot.qml"
-                    searchKeywords: "notifications style screenshot capture screen look appearance material christmas"
+                    searchKeywords: "notifications style screenshot capture screen look appearance banner compact detailed"
                     icon: "󰄀"
                     title: I18n.t("guide.notifications.style.screenshot.title", "Screenshot notifications")
                     description: I18n.t("guide.notifications.style.screenshot.desc", "Choose the look of notifications for saved screenshots")
@@ -245,7 +239,7 @@ GuideTab {
                     tab: stylesTabRoot
                     typeId: "weather"
                     faceFile: "Weather.qml"
-                    searchKeywords: "notifications style weather forecast rain alert look appearance material christmas"
+                    searchKeywords: "notifications style weather forecast rain alert look appearance banner compact detailed"
                     icon: "󰖕"
                     title: I18n.t("guide.notifications.style.weather.title", "Weather notifications")
                     description: I18n.t("guide.notifications.style.weather.desc", "Choose the look of weather alerts and forecasts")
@@ -269,7 +263,7 @@ GuideTab {
                     tab: stylesTabRoot
                     typeId: "battery"
                     faceFile: "Battery.qml"
-                    searchKeywords: "notifications style battery power low charge look appearance material christmas"
+                    searchKeywords: "notifications style battery power low charge look appearance banner compact detailed"
                     icon: "󰁹"
                     title: I18n.t("guide.notifications.style.battery.title", "Battery notifications")
                     description: I18n.t("guide.notifications.style.battery.desc", "Choose the look of battery warnings")
@@ -293,7 +287,7 @@ GuideTab {
                     tab: stylesTabRoot
                     typeId: "update"
                     faceFile: "Update.qml"
-                    searchKeywords: "notifications style update upgrade new version look appearance material christmas"
+                    searchKeywords: "notifications style update upgrade new version look appearance banner compact detailed"
                     icon: "󰚰"
                     title: I18n.t("guide.notifications.style.update.title", "Update notifications")
                     description: I18n.t("guide.notifications.style.update.desc", "Choose the look of Pizza Shell update notices")

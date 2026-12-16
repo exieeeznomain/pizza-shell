@@ -11,28 +11,9 @@ import "ThemePresetCache.js" as PresetCache
 GuideTab {
     id: themeTabRoot
 
-    property var defaultThemeSettings: ({
-        "fontFamily": ThemeBackend.fontFamily,
-        "borderRadius": ThemeBackend.borderRadius,
-        "elementOpacity": 100,
-        "blurBackground": false,
-        "blurStyle": "blur",
-        "liquidBlur": 100,
-        "liquidDarkness": 35,
-        "liquidRefraction": 100,
-        "liquidRim": 100,
-        "liquidSaturation": 120,
-        "christmasDecorations": false,
-        "activePreset": "Matugen",
-        "matugen": true,
-        "mode": "dark",
-        "colors": {}
-    })
-
     ConfigSection {
         id: themeCfg
         section: "theme"
-        defaults: themeTabRoot.defaultThemeSettings
     }
 
     ConfigSection {

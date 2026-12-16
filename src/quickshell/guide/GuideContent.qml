@@ -9,22 +9,47 @@ import "../reusables/buttons"
 Item {
     id: contentArea
     required property var popup
+    required property Item searchHost
+    readonly property color paneColor: ThemeBackend.isLight ? "#f5f5f7" : "#242426"
 
     Rectangle {
         z: -1
         anchors.fill: parent
-        color: ThemeBackend.isLight ? "#F5F5F7" : "#1E1E20"
-        topRightRadius: popup.s(14)
-        bottomRightRadius: popup.s(14)
+        color: popup.glassActive ? Qt.alpha(contentArea.paneColor, ThemeBackend.isLight ? 0.46 : 0.43) : contentArea.paneColor
+        topRightRadius: I18n.rtl ? 0 : popup.frameRadius
+        bottomRightRadius: topRightRadius
+        topLeftRadius: I18n.rtl ? popup.frameRadius : 0
+        bottomLeftRadius: topLeftRadius
     }
 
-    // macOS System Settings top header (< | > + section title)
-    RowLayout {
-        id: macContentHeader
-        visible: !popup.searchActive
+    MouseArea {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
+        height: popup.s(50)
+        z: 4
+        onDoubleClicked: popup.toggleMaximize()
+        DragHandler {
+            target: null
+            onActiveChanged: if (active) contentArea.Window.window.startSystemMove()
+        }
+    }
+
+    WindowControls {
+        id: controls
+        popup: contentArea.popup
+        ink: ThemeBackend.text
+        anchors.right: parent.right
+        anchors.rightMargin: popup.s(12)
+        anchors.verticalCenter: macContentHeader.verticalCenter
+        z: 6
+    }
+
+    RowLayout {
+        id: macContentHeader
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: controls.left
         anchors.topMargin: popup.s(8)
         anchors.leftMargin: popup.s(20)
         anchors.rightMargin: popup.s(20)
@@ -32,57 +57,30 @@ Item {
         z: 5
         spacing: popup.s(12)
 
-        MouseArea {
-            anchors.fill: parent
-            z: -1
-            onPressed: {
-                if (Window.window && typeof Window.window.startSystemMove === "function") {
-                    Window.window.startSystemMove();
-                }
-            }
-        }
-
-        Rectangle {
-            Layout.preferredWidth: popup.s(56)
-            Layout.preferredHeight: popup.s(28)
-            radius: popup.s(14)
-            color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.05) : Qt.rgba(1, 1, 1, 0.08)
-            border.width: 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.12)
-
-            Row {
-                anchors.centerIn: parent
-                spacing: popup.s(10)
-                Text {
-                    text: "‹"
-                    font.family: ThemeBackend.sfProFont
-                    font.pixelSize: popup.s(18)
-                    color: ThemeBackend.text
-                    opacity: 0.75
-                    MouseArea {
-                        anchors.fill: parent
-                        anchors.margins: -4
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: popup.prevTab()
+        Row {
+            visible: !popup.searchActive
+            Repeater {
+                model: [-1, 1]
+                delegate: Rectangle {
+                    required property int modelData
+                    width: popup.s(30)
+                    height: width
+                    radius: popup.s(7)
+                    enabled: modelData < 0 ? popup.historyIndex > 0 : popup.historyIndex + 1 < popup.history.length
+                    color: navMouse.containsMouse && enabled ? Qt.alpha(ThemeBackend.text, 0.08) : "transparent"
+                    Text {
+                        anchors.centerIn: parent
+                        text: parent.modelData < 0 ? "󰅁" : "󰅂"
+                        font.family: ThemeBackend.iconFont
+                        font.pixelSize: popup.s(20)
+                        color: ThemeBackend.text
+                        opacity: parent.enabled ? 0.85 : 0.24
                     }
-                }
-                Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 1
-                    height: popup.s(14)
-                    color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.12) : Qt.rgba(1, 1, 1, 0.14)
-                }
-                Text {
-                    text: "›"
-                    font.family: ThemeBackend.sfProFont
-                    font.pixelSize: popup.s(18)
-                    color: ThemeBackend.text
-                    opacity: 0.75
                     MouseArea {
+                        id: navMouse
                         anchors.fill: parent
-                        anchors.margins: -4
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: popup.nextTab()
+                        hoverEnabled: true
+                        onClicked: popup.browseHistory(parent.modelData)
                     }
                 }
             }
@@ -90,12 +88,17 @@ Item {
 
         Text {
             Layout.fillWidth: true
-            text: popup.currentTabModel
-                ? I18n.t("guide.tabs." + (popup.currentTabModel.key || popup.currentTabModel.id).toLowerCase(), popup.currentTabModel.name || popup.currentTabModel.id)
-                : ""
+            text: {
+                if (popup.searchActive) return I18n.currentLang === "ru" ? "Поиск" : "Search";
+                const tab = popup.currentTabModel;
+                if (!tab) return "";
+                if (tab.subtabs && tab.subtabs[popup.currentSubTab])
+                    return popup.subTitle(tab, popup.currentSubTab);
+                return popup.tabTitle(tab);
+            }
             font.family: ThemeBackend.sfProFont
             font.weight: Font.Bold
-            font.pixelSize: popup.s(15)
+            font.pixelSize: popup.s(17)
             color: ThemeBackend.text
             elide: Text.ElideRight
         }
@@ -233,8 +236,10 @@ Item {
 
     Item {
         id: body
-        anchors.top: macContentHeader.visible ? macContentHeader.bottom : parent.top
-        anchors.topMargin: macContentHeader.visible ? popup.s(6) : 0
+        opacity: popup.searchActive ? 0 : 1
+        enabled: !popup.searchActive
+        anchors.top: macContentHeader.bottom
+        anchors.topMargin: popup.s(6)
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
@@ -318,56 +323,46 @@ Item {
 
     Rectangle {
         id: searchOverlay
-        anchors.fill: parent
-        color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-        topRightRadius: !I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-        bottomRightRadius: !I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-        topLeftRadius: I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
-        bottomLeftRadius: I18n.rtl ? ThemeBackend.clampedBorderRadius : 0
+        anchors.fill: body
+        color: popup.glassActive ? "transparent" : contentArea.paneColor
+        radius: popup.frameRadius
         property real reveal: popup.searchActive ? 1.0 : 0.0
         Behavior on reveal { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
         visible: popup.searchActive || reveal > 0.001
         opacity: reveal
         z: 10
 
-        WallpaperBlur {
-            z: -1
-            anchors.fill: parent
-            standalone: true
-            surfaceEnabled: searchOverlay.visible
-            topLeftRadius: parent.topLeftRadius
-            topRightRadius: parent.topRightRadius
-            bottomLeftRadius: parent.bottomLeftRadius
-            bottomRightRadius: parent.bottomRightRadius
-        }
-
         Item {
             id: header
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            height: contentArea.searchHeaderHeight
+            height: popup.compact ? contentArea.searchHeaderHeight : popup.s(12)
             transform: Translate { y: popup.s(-10) * (1.0 - searchOverlay.reveal) }
 
             Input {
                 id: searchField
+                parent: popup.compact ? header : contentArea.searchHost
+                onHasFocusChanged: {
+                    if (hasFocus && !popup.searchActive) popup.openSearch();
+                }
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.leftMargin: popup.s(12)
-                anchors.rightMargin: popup.s(12)
-                implicitHeight: popup.s(40)
-                height: popup.s(40)
+                anchors.leftMargin: popup.compact ? popup.s(12) : 0
+                anchors.rightMargin: anchors.leftMargin
+                height: popup.compact ? popup.s(36) : contentArea.searchHost.height
                 leadingIcon: "󰍉"
                 placeholderText: I18n.t("guide.search.placeholder", "Search settings...")
                 showClearButton: true
                 fontPixelSize: popup.s(12)
-                baseColor: Qt.alpha(ThemeBackend.surface0, 0.6)
-                accentColor: ThemeBackend.mauve
+                fontFamily: ThemeBackend.sfProFont
+                baseColor: Qt.alpha(ThemeBackend.text, 0.07)
+                accentColor: "#007aff"
                 textColor: ThemeBackend.text
                 subTextColor: ThemeBackend.subtext0
                 borderColor: Qt.alpha(ThemeBackend.surface2, 0.4)
-                cornerRadius: ThemeBackend.borderRadius
+                cornerRadius: popup.s(7)
 
                 onTextEdited: (txt) => {
                     popup.searchQuery = txt;

@@ -17,37 +17,11 @@ GuideTab {
     ConfigSection {
         id: generalCfg
         section: "general"
-        defaults: ({
-            "weatherInterval": 30,
-            "weatherUnit": "metric"
-        })
     }
 
     ConfigSection {
         id: alertsCfg
         section: "weatherAlerts"
-        defaults: ({
-            "enabled": true,
-            "dailyForecast": false,
-            "governmentWarnings": true,
-            "quietHours": true,
-            "quietStart": 22,
-            "quietEnd": 5,
-            "rain_soon": true,
-            "snow_soon": true,
-            "heavy_rain": true,
-            "heavy_snow": true,
-            "thunderstorm": true,
-            "ice": true,
-            "fog": true,
-            "temp_rise": true,
-            "temp_drop": true,
-            "hot": true,
-            "cold": true,
-            "wind": true,
-            "uv": true,
-            "air_quality": true
-        })
     }
 
     readonly property int weatherInterval: Number(generalCfg.values.weatherInterval !== undefined ? generalCfg.values.weatherInterval : 30)

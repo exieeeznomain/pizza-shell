@@ -20,7 +20,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        spacing: rootObj.s(8)
+        spacing: 0
 
         opacity: 1.0 - bottomPanel.tab.appViewFocus
         visible: opacity > 0
@@ -33,7 +33,7 @@ Item {
             topPadding: rootObj.s(24)
             bottomPadding: rootObj.s(24)
             horizontalAlignment: Text.AlignHCenter
-            font.family: ThemeBackend.fontFamily
+            font.family: ThemeBackend.sfProFont
             font.weight: Font.Medium
             font.pixelSize: rootObj.s(13)
             color: bottomPanel.tab.textDim
@@ -46,23 +46,25 @@ Item {
             delegate: Rectangle {
                 id: appDelegateCard
                 width: appList.width
-                height: rootObj.s(52)
-                radius: ThemeBackend.borderRadius
-                color: gfRow.active ? "transparent" : (rowMa.containsMouse ? Qt.alpha(ThemeBackend.surface1, 0.45) : Qt.alpha(ThemeBackend.surface0, 0.4))
+                height: rootObj.s(48)
+                topLeftRadius: index === 0 ? rootObj.s(10) : 0
+                topRightRadius: topLeftRadius
+                bottomLeftRadius: index === bottomPanel.tab.appListModel.count - 1 ? rootObj.s(10) : 0
+                bottomRightRadius: bottomLeftRadius
+                color: rowMa.containsMouse ? Qt.alpha(ThemeBackend.text, 0.1) : (ThemeBackend.isLight ? "#ffffff" : "#28282b")
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: parent.width - rootObj.s(28)
+                    height: 1
+                    visible: index < bottomPanel.tab.appListModel.count - 1
+                    color: Qt.alpha(ThemeBackend.text, 0.08)
+                }
 
                 Behavior on color { ColorAnimation { duration: 150 } }
 
                 transform: Translate { y: (index * rootObj.s(12)) * (1 - bottomPanel.tab.introBottom) }
 
-                GlassFill {
-                    id: gfRow
-                    anchors.fill: parent
-                    radius: parent.radius
-                    tintColor: Qt.alpha(ThemeBackend.surface0, 0.4)
-                    tintAmount: 0.25
-                    press: rowMa.pressed ? 0.8 : (rowMa.containsMouse ? 0.25 : 0)
-                    Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-                }
 
                 MouseArea {
                     id: rowMa
@@ -126,7 +128,7 @@ Item {
                             anchors.centerIn: parent
                             visible: !appRowIcon.visible && appRowIcon.status !== Image.Loading
                             text: model.name ? model.name.charAt(0).toUpperCase() : "?"
-                            font.family: ThemeBackend.fontFamily
+                            font.family: ThemeBackend.sfProFont
                             font.pixelSize: rootObj.s(13)
                             font.bold: true
                             color: bottomPanel.tab.textMain
@@ -140,7 +142,7 @@ Item {
 
                         Text {
                             Layout.fillWidth: true
-                            font.family: ThemeBackend.fontFamily
+                            font.family: ThemeBackend.sfProFont
                             font.weight: Font.DemiBold
                             font.pixelSize: rootObj.s(13)
                             color: bottomPanel.tab.textMain
@@ -155,7 +157,7 @@ Item {
                             Item {
                                 Layout.fillWidth: true
                                 Layout.alignment: Qt.AlignVCenter
-                                height: rootObj.s(10)
+                                height: rootObj.s(5)
                                 Rectangle {
                                     anchors.fill: parent
                                     radius: rootObj.s(5)
@@ -180,7 +182,7 @@ Item {
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: rootObj.s(5)
-                                        color: ThemeBackend.mauve
+                                        color: "#007aff"
                                         visible: !pbFill1.active
                                     }
 
@@ -189,7 +191,7 @@ Item {
                                         anchors.fill: parent
                                         radius: rootObj.s(5)
                                         forceClear: true
-                                        tintColor: ThemeBackend.mauve
+                                        tintColor: "#007aff"
                                         tintAmount: 0.6
                                         tintStrength: 1.0
                                     }
@@ -222,16 +224,9 @@ Item {
         sourceComponent: Rectangle {
             id: appChartCard
             anchors.fill: parent
-            radius: ThemeBackend.borderRadius
-            color: gf7.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
-
-            GlassFill {
-                id: gf7
-                anchors.fill: parent
-                radius: parent.radius
-                tintColor: Qt.alpha(ThemeBackend.surface0, 0.4)
-                tintAmount: 0.25
-            }
+            radius: rootObj.s(10)
+            color: ThemeBackend.isLight ? "#ffffff" : "#28282b"
+            border.color: Qt.alpha(ThemeBackend.text, 0.08)
 
             opacity: bottomPanel.tab.appViewFocus
             visible: opacity > 0
@@ -260,7 +255,7 @@ Item {
                     }
 
                     Text {
-                        font.family: ThemeBackend.fontFamily
+                        font.family: ThemeBackend.sfProFont
                         font.weight: Font.DemiBold
                         font.pixelSize: rootObj.s(13)
                         color: bottomPanel.tab.textMain
@@ -317,15 +312,15 @@ Item {
 
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { font.family: ThemeBackend.fontFamily; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "00:00" }
+                    Text { font.family: ThemeBackend.sfProFont; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "00:00" }
                     Item { Layout.fillWidth: true }
-                    Text { font.family: ThemeBackend.fontFamily; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "06:00" }
+                    Text { font.family: ThemeBackend.sfProFont; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "06:00" }
                     Item { Layout.fillWidth: true }
-                    Text { font.family: ThemeBackend.fontFamily; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "12:00" }
+                    Text { font.family: ThemeBackend.sfProFont; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "12:00" }
                     Item { Layout.fillWidth: true }
-                    Text { font.family: ThemeBackend.fontFamily; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "18:00" }
+                    Text { font.family: ThemeBackend.sfProFont; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "18:00" }
                     Item { Layout.fillWidth: true }
-                    Text { font.family: ThemeBackend.fontFamily; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "23:00" }
+                    Text { font.family: ThemeBackend.sfProFont; font.weight: Font.Medium; font.pixelSize: rootObj.s(10); color: bottomPanel.tab.textDim; text: "23:00" }
                 }
             }
         }

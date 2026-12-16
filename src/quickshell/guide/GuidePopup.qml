@@ -15,6 +15,16 @@ Item {
     visible: false
     focus: true
 
+    readonly property bool maximized: Window.window?.visibility === Window.Maximized || Window.window?.visibility === Window.FullScreen
+    readonly property bool liveBackdrop: ThemeBackend.liquidGlass && !!Quickshell.env("NIRI_SOCKET")
+    readonly property bool glassActive: liveBackdrop || (settingsGlass.active && settingsGlass.liquid)
+    readonly property real frameRadius: maximized ? 0 : s(13)
+    function toggleMaximize() {
+        const win = root.Window.window;
+        if (maximized) win.showNormal();
+        else win.showMaximized();
+    }
+
     readonly property bool isGuidePopup: true
     property int openModalCount: 0
     readonly property bool handlesEscape: searchActive || openModalCount > 0 || focusInContent()
@@ -31,7 +41,27 @@ Item {
     property bool crawlingSearch: false
     readonly property int currentSlot: tabLoadOrder(currentTab, hasSubTabs ? currentSubTab : -1)
 
+    property var history: []
+    property int historyIndex: -1
+
+    // A tab and its subtab change separately. Record the final pair.
+    function rememberPage() {
+        if (!visible) return;
+        const page = currentTab + ":" + (hasSubTabs ? currentSubTab : 0);
+        if (history[historyIndex] === page) return;
+        history = history.slice(0, historyIndex + 1).concat(page).slice(-64);
+        historyIndex = history.length - 1;
+    }
+
+    function browseHistory(step) {
+        const next = historyIndex + step;
+        if (next < 0 || next >= history.length) return;
+        historyIndex = next;
+        gotoTab(history[next]);
+    }
+
     onCurrentSlotChanged: {
+        Qt.callLater(rememberPage);
         if (visible) settleTab();
     }
 
@@ -105,7 +135,7 @@ Item {
     property int searchLoadCursor: 0
     property bool searchIndexReady: false
     property string searchCacheSaved: ""
-    readonly property string searchCacheStamp: Updater.packageVersion + "|" + I18n.currentLang + "|v2"
+    readonly property string searchCacheStamp: Updater.packageVersion + "|" + I18n.currentLang + "|v5"
 
     onSearchCacheStampChanged: {
         if (!searchIndexReady && searchCacheFile.loaded) loadSearchCache(searchCacheFile.text());
@@ -735,16 +765,6 @@ Item {
             file: "general/GeneralTab.qml",
             subtabs: [
                 { id: "GeneralMain", key: "general_main", name: "General", icon: "󰒓", file: "general/GeneralTab.qml" },
-                {
-                    id: "GeneralPresets",
-                    key: "general_presets",
-                    name: "Presets",
-                    icon: "󰆓",
-                    subtabs: [
-                        { id: "GeneralPresetsPersonal", key: "general_presets_personal", name: "Personal", icon: "󰀄", file: "general/GeneralPresetsTab.qml" },
-                        { id: "GeneralPresetsCommunity", key: "general_presets_community", name: "Community", icon: "󰡉", file: "general/CommunityPresetsTab.qml" }
-                    ]
-                },
                 { id: "GeneralWeather", key: "general_weather", name: "Weather", icon: "󰖕", file: "general/GeneralWeatherTab.qml" }
             ]
         },
@@ -1093,6 +1113,7 @@ Item {
     onVisibleChanged: {
         if (visible) {
             settleTab();
+            Qt.callLater(rememberPage);
             forceActiveFocus();
             focusTimer.restart();
             resetAndPlayIntro();
@@ -1131,6 +1152,7 @@ Item {
     Component.onCompleted: {
         if (visible) {
             settleTab();
+            Qt.callLater(rememberPage);
             forceActiveFocus();
             focusTimer.restart();
             resetAndPlayIntro();
@@ -1360,21 +1382,46 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: root.s(14)
-            color: ThemeBackend.isLight ? Qt.rgba(0.96, 0.96, 0.97, 0.98) : Qt.rgba(0.11, 0.11, 0.12, 0.97)
-            border.width: 1
-            border.color: ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.16) : Qt.rgba(1, 1, 1, 0.12)
+            radius: root.frameRadius
+            readonly property color baseTint: ThemeBackend.isLight ? "#f5f5f7" : "#181820"
+            color: root.liveBackdrop ? Qt.alpha(baseTint, 0.42)
+                : (ThemeBackend.isLight ? "#f5f5f7" : "#242426")
             clip: true
-            property Item glassBackdropItem: null
+            readonly property Item glassBackdropItem: root.liveBackdrop ? null : settingsGlass
+            readonly property Item glassCoordSpace: root
+            readonly property point glassCoordOffset: Qt.point(
+                (settingsGlass.screenWidth - width) / 2,
+                (settingsGlass.screenHeight - height) / 2)
 
-            // Inner macOS highlight edge
+            // Retain the wallpaper shader on compositors without Niri's live blur.
+            WallpaperBlur {
+                id: settingsGlass
+                anchors.fill: parent
+                radius: root.frameRadius
+                standalone: true
+                surfaceEnabled: root.visible && ThemeBackend.liquidGlass && !root.liveBackdrop
+                tint: 0.06
+                bezelSize: root.s(15)
+                rim: 0.68
+            }
+
             Rectangle {
                 anchors.fill: parent
-                anchors.margins: 1
-                radius: root.s(13)
+                radius: root.frameRadius
+                visible: root.liveBackdrop
+                gradient: Gradient {
+                    GradientStop { position: 0; color: "#17ffffff" }
+                    GradientStop { position: 0.12; color: "#04ffffff" }
+                    GradientStop { position: 1; color: "#08000000" }
+                }
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                radius: root.frameRadius
                 color: "transparent"
-                border.width: 1
-                border.color: ThemeBackend.isLight ? Qt.rgba(1, 1, 1, 0.70) : Qt.rgba(1, 1, 1, 0.06)
+                border.width: root.maximized ? 0 : 1
+                border.color: ThemeBackend.isLight ? "#24000000" : "#24ffffff"
                 z: 50
             }
 
@@ -1385,6 +1432,7 @@ Item {
 
             GuideContent {
                 id: contentArea
+                searchHost: sidebar.searchHost
                 popup: root
                 x: I18n.rtl ? 0 : sidebar.width
                 width: Math.max(0, parent.width - sidebar.width)

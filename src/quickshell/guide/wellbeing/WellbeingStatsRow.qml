@@ -27,16 +27,9 @@ RowLayout {
         Layout.minimumWidth: rootObj.s(230)
         Layout.fillHeight: true
         implicitHeight: timeLayout.implicitHeight + rootObj.s(32)
-        radius: ThemeBackend.borderRadius
-        color: timeGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
-
-        GlassFill {
-            id: timeGlass
-            anchors.fill: parent
-            radius: parent.radius
-            tintColor: Qt.alpha(ThemeBackend.surface0, 0.4)
-            tintAmount: 0.25
-        }
+        radius: rootObj.s(10)
+        color: ThemeBackend.isLight ? "#ffffff" : "#28282b"
+        border.color: Qt.alpha(ThemeBackend.text, 0.08)
 
         ColumnLayout {
             id: timeLayout
@@ -47,9 +40,17 @@ RowLayout {
             spacing: rootObj.s(2)
 
             Text {
-                font.family: ThemeBackend.fontFamily
-                font.weight: Font.Black
-                font.pixelSize: rootObj.s(38)
+                text: I18n.t("guide.wellbeing.daily_usage")
+                font.family: ThemeBackend.sfProFont
+                font.pixelSize: rootObj.s(12)
+                font.weight: Font.DemiBold
+                color: stats.tab.textSub
+            }
+
+            Text {
+                font.family: ThemeBackend.sfProFont
+                font.weight: Font.Bold
+                font.pixelSize: rootObj.s(30)
                 color: stats.tab.textMain
                 text: stats.tab.formatTimeLarge(stats.tab.animatedTotalSeconds).replace(/ /g, " ")
             }
@@ -68,7 +69,7 @@ RowLayout {
                 Text {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.weight: Font.Medium
                     font.pixelSize: rootObj.s(11)
                     color: (stats.noData || stats.diff === 0) ? stats.tab.textDim : stats.deltaColor
@@ -99,7 +100,7 @@ RowLayout {
                         height: parent.height
                         width: parent.width * Math.min(1, stats.tab.totalSeconds / Math.max(1, stats.limit))
                         radius: parent.radius
-                        color: stats.overLimit ? ThemeBackend.red : ThemeBackend.mauve
+                        color: stats.overLimit ? ThemeBackend.red : "#007aff"
                         Behavior on width { NumberAnimation { duration: 600; easing.type: Easing.OutQuint } }
                     }
                 }
@@ -107,7 +108,7 @@ RowLayout {
                 Text {
                     Layout.fillWidth: true
                     elide: Text.ElideRight
-                    font.family: ThemeBackend.fontFamily
+                    font.family: ThemeBackend.sfProFont
                     font.weight: Font.Medium
                     font.pixelSize: rootObj.s(11)
                     color: stats.overLimit && !ThemeBackend.liquidGlass ? ThemeBackend.red : stats.tab.textDim
@@ -135,16 +136,9 @@ RowLayout {
             Layout.preferredWidth: rootObj.s(125)
             Layout.minimumWidth: rootObj.s(100)
             Layout.fillHeight: true
-            radius: ThemeBackend.borderRadius
-            color: cardGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
-
-            GlassFill {
-                id: cardGlass
-                anchors.fill: parent
-                radius: parent.radius
-                tintColor: Qt.alpha(ThemeBackend.surface0, 0.4)
-                tintAmount: 0.25
-            }
+            radius: rootObj.s(10)
+            color: ThemeBackend.isLight ? "#ffffff" : "#28282b"
+            border.color: Qt.alpha(ThemeBackend.text, 0.08)
 
             WellbeingMetric {
                 anchors.left: parent.left

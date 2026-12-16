@@ -12,8 +12,8 @@ SettingsBlob {
     component TimeoutStepper: NumberSelector {
         required property string settingKey
         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-        implicitWidth: section.rootObj.s(130)
-        implicitHeight: section.rootObj.s(32)
+        implicitWidth: section.rootObj.s(116)
+        implicitHeight: section.rootObj.s(26)
         from: 0
         to: 300
         stepSize: 1
@@ -21,12 +21,12 @@ SettingsBlob {
         suffix: "s"
         specialZeroText: I18n.t("guide.notifications.timeout_never", "Never")
         baseColor: ThemeBackend.surface0
-        accentColor: ThemeBackend.mauve
+        accentColor: "#007aff"
         buttonColor: ThemeBackend.surface1
         buttonTextColor: ThemeBackend.text
         textColor: ThemeBackend.text
         borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
-        cornerRadius: ThemeBackend.borderRadius
+        cornerRadius: rootObj.s(6)
         fontPixelSize: section.rootObj.s(11)
         onValueChanged: {
             let secs = Math.round(value);
@@ -80,7 +80,7 @@ SettingsBlob {
         Toggle {
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             checked: section.tab.overrideAppTimeouts
-            accentColor: ThemeBackend.mauve
+            accentColor: "#007aff"
             baseColor: ThemeBackend.surface1
             handleColor: ThemeBackend.crust
             handleOffColor: ThemeBackend.text
