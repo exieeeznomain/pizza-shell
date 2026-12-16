@@ -84,7 +84,7 @@ class UpdatePaths:
         resolved_cache = Path(qs_cache) if qs_cache else (xdg_cache_home() / "serpantinum")
 
         qs_config = os.environ.get("QS_CONFIG_DIR", "").strip()
-        resolved_config = Path(qs_config) if qs_config else (xdg_config_home() / "serpantinum")
+        resolved_config = Path(qs_config) if qs_config else (xdg_config_home() / "pizza-shell")
 
         sys_prefix = os.environ.get("SERPANTINUM_SYSTEM_PREFIX", "").strip() or "/usr/local"
 

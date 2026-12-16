@@ -10,7 +10,7 @@ declare -F qs_ensure_cache >/dev/null || {
     fi
 }
 
-CONFIG_SETTINGS_JSON="${QS_SETTINGS:-$HOME/.config/serpantinum/settings.json}"
+CONFIG_SETTINGS_JSON="$QS_SETTINGS"
 
 _config_ensure_settings() {
     local dir="."

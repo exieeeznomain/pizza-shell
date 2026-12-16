@@ -1,4 +1,4 @@
-CONFIG_DIR="$HOME/.config/serpantinum"
+CONFIG_DIR="${QS_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/pizza-shell}"
 CONFIG_FILE="$CONFIG_DIR/settings.json"
 
 init_serpantinum_config() {
@@ -6,10 +6,15 @@ init_serpantinum_config() {
     local wallpaper_dir="$2"
     local install_state="$3"
     local is_reinstall="$4"
-    local template_json="$project_root/config/serpantinum/settings.json"
+    local template_json="$project_root/config/pizza-shell/settings.json"
     local script_path="$project_root/src/scripts/location.sh"
 
-    if [[ "$install_state" == "current" && "$is_reinstall" != "true" ]]; then
+    local legacy="${XDG_CONFIG_HOME:-$HOME/.config}/serpantinum/settings.json"
+    if [[ ! -e "$CONFIG_FILE" && -s "$legacy" ]] && jq -e 'type == "object"' "$legacy" >/dev/null; then
+        mkdir -p "$CONFIG_DIR" && cp -n "$legacy" "$CONFIG_FILE" || return 1
+    fi
+
+    if [[ -s "$CONFIG_FILE" && "$install_state" == "current" && "$is_reinstall" != "true" ]]; then
         return 0
     fi
 

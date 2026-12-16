@@ -22,7 +22,8 @@ export QS_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum"
 export QS_STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum"
 export QS_RUN_DIR="${QS_RUN_DIR:-${XDG_RUNTIME_DIR:-/tmp}/serpantinum}"
 export QS_LOG_DIR="${QS_LOG_DIR:-$QS_RUN_DIR/logs}"
-export QS_SETTINGS="${XDG_CONFIG_HOME:-$HOME/.config}/serpantinum/settings.json"
+export QS_CONFIG_DIR="${QS_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/pizza-shell}"
+export QS_SETTINGS="${QS_SETTINGS:-$QS_CONFIG_DIR/settings.json}"
 
 [[ -d "$QS_LOG_DIR" && -d "$QS_CACHE_DIR" && -d "$QS_STATE_DIR" ]] || mkdir -p "$QS_CACHE_DIR" "$QS_STATE_DIR" "$QS_RUN_DIR" "$QS_LOG_DIR"
 

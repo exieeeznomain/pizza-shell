@@ -66,7 +66,7 @@ class Context:
         self.palette = self.work / "palette.json"
         self.state_file = self.work / "apps-state.json"
         settings = os.environ.get("QS_SETTINGS", "")
-        self.settings = Path(settings) if settings and os.path.isabs(settings) else self.config_home / "serpantinum" / "settings.json"
+        self.settings = Path(settings) if settings and os.path.isabs(settings) else Path(os.environ.get("QS_CONFIG_DIR") or self.config_home / "pizza-shell") / "settings.json"
         builtin = os.environ.get("SERPANTINUM_APPTHEME_BUILTIN", "")
         self.builtin_dir = Path(builtin) if builtin else Path(__file__).resolve().parent.parent.parent / "assets" / "matugen" / "apps"
         self.user_dir = self.config_home / "serpantinum" / "matugen" / "apps"

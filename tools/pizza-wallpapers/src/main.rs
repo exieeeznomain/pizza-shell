@@ -47,7 +47,17 @@ fn serp_wall_cache() -> PathBuf {
 }
 
 fn read_wallpaper_dir() -> PathBuf {
-    let settings_path = home_dir().join(".config/serpantinum/settings.json");
+    let settings_path = env::var_os("QS_SETTINGS")
+        .filter(|path| !path.is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            let config = glib::user_config_dir();
+            env::var_os("QS_CONFIG_DIR")
+                .filter(|path| !path.is_empty())
+                .map(PathBuf::from)
+                .unwrap_or_else(|| config.join("pizza-shell"))
+                .join("settings.json")
+        });
     if let Ok(raw) = fs::read_to_string(&settings_path) {
         if let Ok(json) = serde_json::from_str::<serde_json::Value>(&raw) {
             if let Some(dir) = json.get("wallpaperDir").and_then(|v| v.as_str()) {

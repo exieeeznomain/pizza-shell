@@ -190,7 +190,7 @@ ski_set_portal_preference() {
 }
 
 ski_set_dock_entry() {
-    local settings="${XDG_CONFIG_HOME:-$HOME/.config}/serpantinum/settings.json"
+    local settings="${XDG_CONFIG_HOME:-$HOME/.config}/pizza-shell/settings.json"
     [ -s "$settings" ] || return 0
     command -v jq >/dev/null 2>&1 || return 0
 

@@ -1,0 +1,293 @@
+{
+  "general": {
+    "language": "en",
+    "avatarPath": "",
+    "muteSfx": false,
+    "autoUpdate": true,
+    "weatherInterval": 30,
+    "weatherUnit": "metric",
+    "openGuideAtStartup": false,
+    "wallpaperDir": "",
+    "workspaceCount": 8,
+    "sfxVolume": 100,
+    "quickactions": true,
+    "dailyPing": true,
+    "screenshotCaptureOnRelease": false
+  },
+  "syspanel": {
+    "clipExpandProgress": 0,
+    "clipExpanded": false,
+    "clipState": 1
+  },
+  "bar": {
+    "background": true,
+    "position": "top",
+    "width": 100,
+    "height": 40,
+    "opacity": 100,
+    "style": "fill",
+    "time": {
+      "format": "HH:mm:ss"
+    },
+    "autohide": false,
+    "autohideTimeout": 1000,
+    "modules": {
+      "left": [
+        "left",
+        "workspaces",
+        "media"
+      ],
+      "center": [
+        [
+          "timedate",
+          "info",
+          "weather"
+        ]
+      ],
+      "right": [
+        "tray",
+        [
+          "kb",
+          "wifi",
+          "bt",
+          "vol",
+          "bat"
+        ]
+      ]
+    },
+    "workspacesStyle": "pills",
+    "focusStyle": "default",
+    "workspaceCount": 8,
+    "hideEmptyWorkspaces": false,
+    "timeStyle": "classic",
+    "timeShowDate": true,
+    "visBarCount": 16,
+    "visAlignment": "center",
+    "visContinuous": false,
+    "sysmonStyle": "wave",
+    "sysmonLineThickness": 2,
+    "wellbeingStyle": "pill",
+    "wellbeingShowTime": true,
+    "wellbeingLineThickness": 2,
+    "menuStyle": "button",
+    "wifiStyle": "button",
+    "wifiShowIcon": true,
+    "wifiShowName": true,
+    "btStyle": "button",
+    "btShowIcon": true,
+    "btShowName": true,
+    "volStyle": "button",
+    "volShowIcon": true,
+    "volShowPercent": true,
+    "volLineThickness": 2,
+    "micStyle": "button",
+    "micShowIcon": true,
+    "micShowPercent": true,
+    "micLineThickness": 2,
+    "kbStyle": "button",
+    "kbShowIcon": true,
+    "mediaInfoMode": "duration",
+    "mediaWidth": 120,
+    "mediaShowIcon": true,
+    "mediaShowControls": true,
+    "mediaHideWhenIdle": false,
+    "mediaStyle": "classic",
+    "mediaTimeMode": "elapsed",
+    "mediaShowTime": true,
+    "batStyle": "classic",
+    "batShowPercent": true,
+    "batShowIcon": true,
+    "weatherStyle": "default",
+    "weatherShowIcon": true,
+    "trayStyle": "default",
+    "dockApps": [
+      {
+        "name": "Kitty",
+        "comment": "Fast, feature-rich, GPU based terminal",
+        "desktop_id": "kitty.desktop",
+        "icon": "kitty"
+      },
+      {
+        "name": "Files",
+        "comment": "Access and organize files",
+        "desktop_id": "ski.desktop",
+        "icon": "ski"
+      }
+    ],
+    "dockIconsOnly": false,
+    "dockEnableScrolling": false,
+    "dockVisibleElements": 7,
+    "dockFocusRunning": true,
+    "dockShowRunningIndicators": true,
+    "dockShowRunningApps": true,
+    "dockRunningScope": "auto",
+    "distinctPills": false,
+    "centerByEdges": true,
+    "groupColors": {}
+  },
+  "theme": {
+    "fontFamily": "Adwaita Mono",
+    "borderRadius": 10,
+    "activePreset": "Matugen",
+    "matugen": true,
+    "mode": "dark",
+    "elementOpacity": 100,
+    "blurBackground": false,
+    "blurStyle": "blur",
+    "liquidBlur": 100,
+    "liquidDarkness": 35,
+    "liquidRefraction": 100,
+    "liquidRim": 100,
+    "liquidSaturation": 120,
+    "christmasDecorations": false,
+    "colors": {}
+  },
+  "idle": {
+    "enabled": true,
+    "actions": {
+      "dim": {
+        "id": "dim",
+        "timeout": 150,
+        "enabled": true,
+        "respectInhibitors": true,
+        "mprisInhibit": true,
+        "command": "",
+        "resumeCommand": "",
+        "isCustom": false
+      },
+      "dpms": {
+        "id": "dpms",
+        "timeout": 450,
+        "enabled": true,
+        "respectInhibitors": true,
+        "mprisInhibit": true,
+        "command": "",
+        "resumeCommand": "",
+        "isCustom": false
+      },
+      "lock": {
+        "id": "lock",
+        "timeout": 300,
+        "enabled": true,
+        "respectInhibitors": true,
+        "mprisInhibit": true,
+        "command": "",
+        "resumeCommand": "",
+        "isCustom": false
+      },
+      "suspend": {
+        "id": "suspend",
+        "timeout": 600,
+        "enabled": true,
+        "respectInhibitors": true,
+        "mprisInhibit": true,
+        "command": "",
+        "resumeCommand": "",
+        "isCustom": false
+      }
+    }
+  },
+  "notifications": {
+    "dnd": false,
+    "position": "top right",
+    "sound": true,
+    "soundFile": "",
+    "defaultStyle": "banner",
+    "showEmptyGraphic": true,
+    "emptyGraphicPath": "",
+    "rightClickClose": true,
+    "timeoutLow": 5,
+    "timeoutNormal": 5,
+    "timeoutCritical": 15,
+    "overrideAppTimeouts": false,
+    "screenshotStyle": "banner",
+    "weatherStyle": "banner",
+    "batteryStyle": "banner",
+    "updateStyle": "banner"
+  },
+  "display": {
+    "monitors": {
+      "eDP-1": {
+        "enabled": false,
+        "scale": 1
+      }
+    }
+  },
+  "dock": {
+    "enabled": true,
+    "position": "bottom",
+    "onTop": true,
+    "elementSize": 44,
+    "floating": false,
+    "background": true,
+    "exclusive": false,
+    "autohide": false,
+    "smartAutohide": true,
+    "autohideTimeout": 1000,
+    "editing": false,
+    "apps": [
+      {
+        "name": "Kitty",
+        "comment": "Fast, feature-rich, GPU based terminal",
+        "desktop_id": "kitty",
+        "icon": "kitty"
+      },
+      {
+        "name": "Files",
+        "comment": "Access and organize files",
+        "desktop_id": "ski",
+        "icon": "ski"
+      }
+    ],
+    "overrideBoundsCorrection": false,
+    "enableScrolling": false,
+    "visibleElements": 7,
+    "scrollingElements": 7,
+    "maxVisibleElements": 7,
+    "maxElements": 7,
+    "hoverScale": 120,
+    "cascadeScale": false,
+    "iconsOnly": false,
+    "focusRunning": true,
+    "showRunningIndicators": true,
+    "showRunningApps": false,
+    "runningScope": "auto"
+  },
+  "weatherAlerts": {
+    "enabled": true,
+    "dailyForecast": false,
+    "governmentWarnings": true,
+    "quietHours": true,
+    "quietStart": 22,
+    "quietEnd": 5,
+    "rain_soon": true,
+    "snow_soon": true,
+    "heavy_rain": true,
+    "heavy_snow": true,
+    "thunderstorm": true,
+    "ice": true,
+    "fog": true,
+    "temp_rise": true,
+    "temp_drop": true,
+    "hot": true,
+    "cold": true,
+    "wind": true,
+    "uv": true,
+    "air_quality": true
+  },
+  "lockscreen": {
+    "fingerprintEnabled": true,
+    "attemptLimitEnabled": false,
+    "passwordMaxAttempts": 5,
+    "fingerprintMaxAttempts": 5,
+    "backgroundMode": "follow",
+    "customBackground": "",
+    "promptBackdropMode": "desktop",
+    "wallpaperBlur": 50,
+    "introMode": "custom",
+    "introPool": [
+      "wave"
+    ]
+  },
+  "screenshotDir": ""
+}

@@ -26,7 +26,7 @@ render_wallpaper_progress() {
 }
 
 get_wallpaper_dir() {
-    local settings="${XDG_CONFIG_HOME:-$HOME/.config}/serpantinum/settings.json"
+    local settings="${XDG_CONFIG_HOME:-$HOME/.config}/pizza-shell/settings.json"
     local saved=""
     if [ -s "$settings" ] && command -v jq &>/dev/null; then
         saved="$(jq -r '[.wallpaperDir, .wallpaper_dir] | map(select(type == "string" and length > 0)) | .[0] // ""' "$settings" 2>/dev/null || true)"
