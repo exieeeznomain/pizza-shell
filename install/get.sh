@@ -4,6 +4,8 @@ set -e
 main() {
     local slug="${REPO_SLUG:-exieeeznomain/pizza-shell}"
     local branch="${SERPANTINUM_BRANCH:-master}"
+    export REPO_SLUG="$slug"
+    export SERPANTINUM_BRANCH="$branch"
     local dir
     dir="$(mktemp -d)"
     trap 'rm -rf "$dir"' EXIT
