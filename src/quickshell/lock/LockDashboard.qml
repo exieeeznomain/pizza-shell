@@ -24,64 +24,80 @@ Item {
             yScale: screenRoot.isUnlocking ? screenRoot.foldScaleY : 1.0
         }
 
-        // Translucent macOS Password Pill
-        PasswordInput {
-            id: passField
+        // Translucent macOS Password Pill with clear focus animation
+        Rectangle {
+            id: passPillFrame
             Layout.alignment: Qt.AlignHCenter
-            implicitWidth: screenRoot.s(210)
-            implicitHeight: screenRoot.s(34)
-            lockBoxColor: Qt.rgba(1, 1, 1, 0.34)
-            baseColor: Qt.rgba(1, 1, 1, 0.20)
-            hoverColor: Qt.rgba(1, 1, 1, 0.24)
-            focusColor: Qt.rgba(1, 1, 1, 0.24)
-            activeColor: Qt.rgba(1, 1, 1, 0.26)
-            accentColor: Qt.rgba(1, 1, 1, 0.50)
-            textColor: "#ffffff"
-            subTextColor: Qt.rgba(1, 1, 1, 0.68)
-            errorColor: "#ff6961"
-            busyColor: Qt.rgba(1, 1, 1, 0.72)
-            cornerRadius: screenRoot.s(17)
-            horizontalPadding: screenRoot.s(14)
-            fontFamily: ThemeBackend.sfProFont
-            fontPixelSize: screenRoot.s(14)
-            horizontalAlignment: TextInput.AlignHCenter
-            placeholderText: I18n.currentLang === "ru" ? "Введите пароль" : "Enter Password"
-            showCaret: true
-            enabled: !screenRoot.isPlayingIntro && !screenRoot.isUnlocking
-            hasError: screenRoot.lockUI.failed
-            isBusy: screenRoot.lockUI.authenticating
-            isWidgetVisible: screenRoot.rootLock.locked
+            width: screenRoot.s(220)
+            height: screenRoot.s(36)
+            radius: height / 2
+            color: passField.hasFocus ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(1, 1, 1, 0.16)
+            border.width: passField.hasFocus ? 2 : 1
+            border.color: screenRoot.lockUI.failed
+                ? "#ff6961"
+                : (passField.hasFocus ? Qt.rgba(1, 1, 1, 0.85) : Qt.rgba(1, 1, 1, 0.32))
+            scale: passField.hasFocus ? 1.04 : 1.0
 
-            onActiveFocusChanged: {
-                if (!activeFocus && screenRoot.rootLock.locked && !screenRoot.isUnlocking) {
-                    Qt.callLater(screenRoot.restoreFocus);
-                }
-            }
+            Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack; easing.overshoot: 1.4 } }
+            Behavior on color { ColorAnimation { duration: 160 } }
+            Behavior on border.color { ColorAnimation { duration: 160 } }
 
-            onAccepted: (finalText) => {
-                screenRoot.lockUI.submitPassword(finalText);
-            }
+            PasswordInput {
+                id: passField
+                anchors.fill: parent
+                lockBoxColor: Qt.rgba(1, 1, 1, 0.42)
+                baseColor: "transparent"
+                hoverColor: "transparent"
+                focusColor: "transparent"
+                activeColor: "transparent"
+                accentColor: Qt.rgba(1, 1, 1, 0.85)
+                textColor: "#ffffff"
+                subTextColor: Qt.rgba(1, 1, 1, 0.72)
+                errorColor: "#ff6961"
+                busyColor: Qt.rgba(1, 1, 1, 0.72)
+                cornerRadius: screenRoot.s(18)
+                horizontalPadding: screenRoot.s(14)
+                fontFamily: ThemeBackend.sfProFont
+                fontPixelSize: screenRoot.s(14)
+                horizontalAlignment: TextInput.AlignHCenter
+                placeholderText: I18n.currentLang === "ru" ? "Введите пароль" : "Enter Password"
+                showCaret: true
+                enabled: !screenRoot.isPlayingIntro && !screenRoot.isUnlocking
+                hasError: screenRoot.lockUI.failed
+                isBusy: screenRoot.lockUI.authenticating
+                isWidgetVisible: screenRoot.rootLock.locked
 
-            Component.onCompleted: {
-                passField.text = screenRoot.lockUI.passwordText;
-            }
-
-            Connections {
-                target: screenRoot.lockUI
-                function onPasswordTextChanged() {
-                    if (passField.text !== screenRoot.lockUI.passwordText) {
-                        passField.text = screenRoot.lockUI.passwordText;
+                onActiveFocusChanged: {
+                    if (!activeFocus && screenRoot.rootLock.locked && !screenRoot.isUnlocking) {
+                        Qt.callLater(screenRoot.restoreFocus);
                     }
                 }
-            }
 
-            onCleared: {
-                screenRoot.lockUI.passwordText = "";
-            }
+                onAccepted: (finalText) => {
+                    screenRoot.lockUI.submitPassword(finalText);
+                }
 
-            onTextEdited: (newText) => {
-                screenRoot.lockUI.passwordText = newText;
-                if (!screenRoot.inputActive) screenRoot.inputActive = true;
+                Component.onCompleted: {
+                    passField.text = screenRoot.lockUI.passwordText;
+                }
+
+                Connections {
+                    target: screenRoot.lockUI
+                    function onPasswordTextChanged() {
+                        if (passField.text !== screenRoot.lockUI.passwordText) {
+                            passField.text = screenRoot.lockUI.passwordText;
+                        }
+                    }
+                }
+
+                onCleared: {
+                    screenRoot.lockUI.passwordText = "";
+                }
+
+                onTextEdited: (newText) => {
+                    screenRoot.lockUI.passwordText = newText;
+                    if (!screenRoot.inputActive) screenRoot.inputActive = true;
+                }
             }
         }
 
