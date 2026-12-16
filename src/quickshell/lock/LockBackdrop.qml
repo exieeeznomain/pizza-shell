@@ -38,7 +38,7 @@ Item {
             anchors.fill: parent
             source: screenRoot.wallpaperSource
             fillMode: Image.PreserveAspectCrop
-            asynchronous: true
+            asynchronous: false
             cache: true
             sourceSize: Qt.size(Math.ceil(parent.width * (Screen.devicePixelRatio || 1)), Math.ceil(parent.height * (Screen.devicePixelRatio || 1)))
             onStatusChanged: {
@@ -85,7 +85,7 @@ Item {
             anchors.fill: parent
             source: screenRoot.wallpaperSource
             fillMode: Image.PreserveAspectCrop
-            asynchronous: true
+            asynchronous: false
             cache: true
             sourceSize: Qt.size(Math.ceil(parent.width * (Screen.devicePixelRatio || 1)), Math.ceil(parent.height * (Screen.devicePixelRatio || 1)))
 
