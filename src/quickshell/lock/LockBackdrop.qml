@@ -12,7 +12,7 @@ Item {
     anchors.fill: parent
 
     readonly property real wallpaperReveal: screenRoot.isPlayingIntro ? 1.0 : screenRoot.panelReveal
-    readonly property bool showFrozenDesktop: screenRoot.lockSettings.promptBackdropMode !== "wallpaper"
+    readonly property bool showFrozenDesktop: false
     readonly property real blurStrength: {
         let v = Number(screenRoot.lockSettings.wallpaperBlur);
         return isNaN(v) ? 0.5 : Math.max(0, Math.min(100, v)) / 100;
