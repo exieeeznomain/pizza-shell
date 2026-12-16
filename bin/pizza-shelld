@@ -5,9 +5,9 @@ USE_VULKAN=false
 DAEMON_ARGS=("$@")
 DAEMON_RUN_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 [ -d "$DAEMON_RUN_DIR" ] || DAEMON_RUN_DIR="/tmp"
-DAEMON_PID_FILE="$DAEMON_RUN_DIR/serpantinumd.pid"
-DAEMON_LOCK_FILE="$DAEMON_RUN_DIR/serpantinumd.lock"
-LEGACY_PID_FILE="/tmp/serpantinumd.pid"
+DAEMON_PID_FILE="$DAEMON_RUN_DIR/pizza-shelld.pid"
+DAEMON_LOCK_FILE="$DAEMON_RUN_DIR/pizza-shelld.lock"
+LEGACY_PID_FILE="/tmp/pizza-shelld.pid"
 
 BIN_DIR="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 TREE_ROOT="$(dirname "$BIN_DIR")"
@@ -40,7 +40,7 @@ is_daemon() {
     is_alive "$1" || return 1
     local cmdline
     cmdline="$(tr '\0' ' ' < "/proc/$1/cmdline" 2>/dev/null)"
-    [[ "$cmdline" == *serpantinumd* ]]
+    [[ "$cmdline" == *pizza-shelld* ]]
 }
 
 legacy_daemon_pid() {
@@ -55,7 +55,7 @@ legacy_daemon_pids() {
     local fd pid target
     for fd in /proc/[0-9]*/fd/9; do
         target="$(readlink "$fd" 2>/dev/null)"
-        [ "$target" = "/tmp/serpantinumd.lock" ] || [ "$target" = "/tmp/serpantinumd.lock (deleted)" ] || continue
+        [ "$target" = "/tmp/pizza-shelld.lock" ] || [ "$target" = "/tmp/pizza-shelld.lock (deleted)" ] || continue
         pid="${fd#/proc/}"
         pid="${pid%%/*}"
         [ "$pid" != "$$" ] && is_daemon "$pid" && echo "$pid"
@@ -107,7 +107,7 @@ get_all_children() {
 }
 
 get_installed_version() {
-    local version_file="${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum/version"
+    local version_file="${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell/version"
     local ver=""
     if [ -f "$version_file" ]; then
         ver=$(awk -F= '/^SERPANTINUM_VERSION=/{gsub(/["'\'' ]/, "", $2); print $2}' "$version_file")
@@ -161,7 +161,7 @@ while [ $# -gt 0 ]; do
             shift
             ;;
         -V|--version)
-            echo "serpantinumd v$(get_installed_version)"
+            echo "pizza-shelld v$(get_installed_version)"
             exit 0
             ;;
         -h|--help)
@@ -196,21 +196,21 @@ if [ "$COMMAND" == "stop" ]; then
     if [ -n "$pid" ] && is_alive "$pid"; then
         terminate_and_wait "$pid" 3
     else
-        pkill -TERM -f "serpantinum-core screentime track" 2>/dev/null
+        pkill -TERM -f "pizza-core screentime track" 2>/dev/null
         if [ -n "$MAIN_QML" ]; then
             pkill -TERM -f "quickshell.*$MAIN_QML" 2>/dev/null
         fi
         sleep 0.2
     fi
 
-    pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+    pkill -KILL -f "pizza-core screentime track" 2>/dev/null
     if [ -n "$MAIN_QML" ]; then
         pkill -KILL -f "quickshell.*$MAIN_QML" 2>/dev/null
     fi
     pkill -TERM -f "wl-paste --watch echo 1" 2>/dev/null
     bash "$PIZZA_SRC_DIR/scripts/gamma.sh" stop >/dev/null 2>&1
-    command -v serpantinum-core >/dev/null 2>&1 && serpantinum-core quit >/dev/null 2>&1
-    command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio ctl quit >/dev/null 2>&1
+    command -v pizza-core >/dev/null 2>&1 && pizza-core quit >/dev/null 2>&1
+    command -v pizza-shell-audio >/dev/null 2>&1 && pizza-shell-audio ctl quit >/dev/null 2>&1
 
     rm -f "$DAEMON_PID_FILE" 2>/dev/null
     echo "$(t "daemon.cli.stopped")"
@@ -281,7 +281,7 @@ if [ "$COMMAND" == "start" ]; then
             exit 1
         fi
 
-        pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+        pkill -KILL -f "pizza-core screentime track" 2>/dev/null
         if [ -n "$MAIN_QML" ]; then
             pkill -KILL -f "quickshell.*$MAIN_QML" 2>/dev/null
         fi
@@ -309,7 +309,7 @@ if [ "$COMMAND" == "start" ]; then
         for legacy_pid in $(legacy_daemon_pids); do
             terminate_and_wait "$legacy_pid" 3
         done
-        { exec 8>>"/tmp/serpantinumd.lock"; } 2>/dev/null && flock -w 2 8 2>/dev/null
+        { exec 8>>"/tmp/pizza-shelld.lock"; } 2>/dev/null && flock -w 2 8 2>/dev/null
         echo $$ > "$LEGACY_PID_FILE" 2>/dev/null
     fi
 
@@ -325,7 +325,7 @@ if [ "$COMMAND" == "start" ]; then
         for group in "$QS_PID" "$LAUNCH_PID"; do
             [ -n "$group" ] && kill -TERM -- "-$group" 2>/dev/null
         done
-        pkill -TERM -f "serpantinum-core screentime track" 2>/dev/null
+        pkill -TERM -f "pizza-core screentime track" 2>/dev/null
 
         local count=0
         while [ "$count" -lt 20 ]; do
@@ -339,10 +339,10 @@ if [ "$COMMAND" == "start" ]; then
         for group in "$QS_PID" "$LAUNCH_PID"; do
             [ -n "$group" ] && kill -KILL -- "-$group" 2>/dev/null
         done
-        pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+        pkill -KILL -f "pizza-core screentime track" 2>/dev/null
         bash "$PIZZA_SRC_DIR/scripts/gamma.sh" stop 8>&- 9>&- >/dev/null 2>&1
-        command -v serpantinum-core >/dev/null 2>&1 && serpantinum-core quit 8>&- 9>&- >/dev/null 2>&1
-        command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio ctl quit 8>&- 9>&- >/dev/null 2>&1
+        command -v pizza-core >/dev/null 2>&1 && pizza-core quit 8>&- 9>&- >/dev/null 2>&1
+        command -v pizza-shell-audio >/dev/null 2>&1 && pizza-shell-audio ctl quit 8>&- 9>&- >/dev/null 2>&1
     }
 
     exec_current_daemon() {
@@ -352,7 +352,7 @@ if [ "$COMMAND" == "start" ]; then
         rm -f "$DAEMON_PID_FILE" 2>/dev/null
         [ "$(cat "$LEGACY_PID_FILE" 2>/dev/null)" = "$$" ] && rm -f "$LEGACY_PID_FILE" 2>/dev/null
         unset PIZZA_SRC_DIR MAIN_QML
-        exec "$BASE_DIR/current/bin/serpantinumd" "${DAEMON_ARGS[@]}"
+        exec "$BASE_DIR/current/bin/pizza-shelld" "${DAEMON_ARGS[@]}"
     }
 
     cleanup() {
@@ -389,7 +389,7 @@ if [ "$COMMAND" == "start" ]; then
     trap on_signal SIGINT SIGTERM SIGHUP
     trap cleanup EXIT
 
-    STATE_DIR_ROOT="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum}"
+    STATE_DIR_ROOT="${QS_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell}"
     UPDATE_STATE_DIR="$STATE_DIR_ROOT/update"
     ENGINE_PY="$PIZZA_SRC_DIR/scripts/update/engine.py"
 
@@ -407,7 +407,7 @@ if [ "$COMMAND" == "start" ]; then
         fi
     fi
 
-    if [ -n "$BASE_DIR" ] && [ -x "$BASE_DIR/current/bin/serpantinumd" ] && [ "$(realpath "$BASE_DIR/current" 2>/dev/null)" != "$TREE_ROOT" ]; then
+    if [ -n "$BASE_DIR" ] && [ -x "$BASE_DIR/current/bin/pizza-shelld" ] && [ "$(realpath "$BASE_DIR/current" 2>/dev/null)" != "$TREE_ROOT" ]; then
         exec_current_daemon
     fi
 
@@ -417,7 +417,7 @@ if [ "$COMMAND" == "start" ]; then
         [ -f "$STATE_DIR_ROOT/niri-overview-migrated" ] || bash "$PIZZA_SRC_DIR/scripts/migrate_niri_overview.sh"
         [ -f "$STATE_DIR_ROOT/easyeffects-migrated" ] || bash "$PIZZA_SRC_DIR/scripts/migrate_easyeffects.sh"
         [ -f "$STATE_DIR_ROOT/cliphist-migrated" ] || bash "$PIZZA_SRC_DIR/scripts/migrate_cliphist.sh"
-        command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio start
+        command -v pizza-shell-audio >/dev/null 2>&1 && pizza-shell-audio start
     ) 8>&- 9>&- >/dev/null 2>&1 &
 
     setsid bash "$PIZZA_SRC_DIR/quickshell/guide/wellbeing/launch_daemon.sh" 8>&- 9>&- &

@@ -42,8 +42,8 @@ export MAIN_QML="$PIZZA_SRC_DIR/quickshell/Shell.qml"
 
 DAEMON_RUN_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 [ -d "$DAEMON_RUN_DIR" ] || DAEMON_RUN_DIR="/tmp"
-DAEMON_PID_FILE="$DAEMON_RUN_DIR/serpantinumd.pid"
-LEGACY_PID_FILE="/tmp/serpantinumd.pid"
+DAEMON_PID_FILE="$DAEMON_RUN_DIR/pizza-shelld.pid"
+LEGACY_PID_FILE="/tmp/pizza-shelld.pid"
 
 is_alive() {
     local pid="$1"
@@ -59,7 +59,7 @@ legacy_daemon_pid() {
     [ "$LEGACY_PID_FILE" != "$DAEMON_PID_FILE" ] || return 0
     local pid
     pid="$(cat "$LEGACY_PID_FILE" 2>/dev/null)"
-    is_alive "$pid" && [[ "$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null)" == *serpantinumd* ]] && echo "$pid"
+    is_alive "$pid" && [[ "$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null)" == *pizza-shelld* ]] && echo "$pid"
 }
 
 ensure_daemon() {
@@ -69,7 +69,7 @@ ensure_daemon() {
 
     if [ -z "$pid" ] || ! is_alive "$pid"; then
         [ "$VERBOSE" = true ] && echo "$(t "cli.starting_daemon")"
-        "$BIN_DIR/serpantinumd" start > /dev/null 2>&1 &
+        "$BIN_DIR/pizza-shelld" start > /dev/null 2>&1 &
 
         local count=0
         while [ "$count" -lt 15 ]; do
@@ -93,7 +93,7 @@ fi
 case "$1" in
     brightness)
         shift
-        exec serpantinum-core brightness "$@"
+        exec pizza-core brightness "$@"
         ;;
     volume)
         shift
@@ -176,7 +176,7 @@ terminate_and_wait() {
 }
 
 get_installed_version() {
-    local version_file="${XDG_STATE_HOME:-$HOME/.local/state}/serpantinum/version"
+    local version_file="${XDG_STATE_HOME:-$HOME/.local/state}/pizza-shell/version"
     local ver=""
     if [ -f "$version_file" ]; then
         ver=$(awk -F= '/^SERPANTINUM_VERSION=/{gsub(/["'\'' ]/, "", $2); print $2}' "$version_file")
@@ -252,17 +252,17 @@ show_help() {
     echo "  -h, --help                   $(t "cli.help_desc")"
     echo ""
     echo "$(t "cli.examples")"
-    echo "  serpantinum launch start"
-    echo "  serpantinum settings theme"
-    echo "  serpantinum msg workspace 1"
-    echo "  serpantinum msg workspace 2 move"
-    echo "  serpantinum msg open network wifi"
-    echo "  serpantinum msg toggle launcher"
-    echo "  serpantinum msg toggle clipboard"
-    echo "  serpantinum weather --current-temp"
-    echo "  serpantinum kill"
-    echo "  serpantinum restart"
-    echo "  serpantinum update"
+    echo "  pizza-shell launch start"
+    echo "  pizza-shell settings theme"
+    echo "  pizza-shell msg workspace 1"
+    echo "  pizza-shell msg workspace 2 move"
+    echo "  pizza-shell msg open network wifi"
+    echo "  pizza-shell msg toggle launcher"
+    echo "  pizza-shell msg toggle clipboard"
+    echo "  pizza-shell weather --current-temp"
+    echo "  pizza-shell kill"
+    echo "  pizza-shell restart"
+    echo "  pizza-shell update"
     echo ""
 }
 
@@ -315,7 +315,7 @@ while [[ "$1" == -* ]]; do
             shift
             ;;
         -V|--version)
-            echo "serpantinum v$(get_installed_version)"
+            echo "pizza-shell v$(get_installed_version)"
             exit 0
             ;;
         -h|--help)
@@ -343,26 +343,26 @@ stop_daemon() {
     if [ -n "$pid" ] && is_alive "$pid"; then
         terminate_and_wait "$pid" 3
     else
-        pkill -TERM -f "serpantinum-core screentime track" 2>/dev/null
+        pkill -TERM -f "pizza-core screentime track" 2>/dev/null
         if [ -n "$MAIN_QML" ]; then
             pkill -TERM -f "quickshell.*$MAIN_QML" 2>/dev/null
         fi
         sleep 0.2
     fi
 
-    pkill -KILL -f "serpantinum-core screentime track" 2>/dev/null
+    pkill -KILL -f "pizza-core screentime track" 2>/dev/null
     if [ -n "$MAIN_QML" ]; then
         pkill -KILL -f "quickshell.*$MAIN_QML" 2>/dev/null
     fi
     bash "$PIZZA_SRC_DIR/scripts/gamma.sh" stop >/dev/null 2>&1
-    command -v serpantinum-core >/dev/null 2>&1 && serpantinum-core quit >/dev/null 2>&1
-    command -v serpantinum-audio >/dev/null 2>&1 && serpantinum-audio ctl quit >/dev/null 2>&1
+    command -v pizza-core >/dev/null 2>&1 && pizza-core quit >/dev/null 2>&1
+    command -v pizza-shell-audio >/dev/null 2>&1 && pizza-shell-audio ctl quit >/dev/null 2>&1
 
     rm -f "$DAEMON_PID_FILE" 2>/dev/null
 }
 
 cli_usage() {
-    echo "$(t "cli.usage_label") serpantinum $*" >&2
+    echo "$(t "cli.usage_label") pizza-shell $*" >&2
     exit 1
 }
 
@@ -481,9 +481,9 @@ cli_theme_find() {
 
 cli_monitors() {
     if [[ "$1" == "--json" ]]; then
-        serpantinum-core monitors | jq '[.[] | {name, width, height, refreshRate}]'
+        pizza-core monitors | jq '[.[] | {name, width, height, refreshRate}]'
     else
-        serpantinum-core monitors | jq -r '.[].name'
+        pizza-core monitors | jq -r '.[].name'
     fi
 }
 
@@ -552,7 +552,7 @@ cli_app_theme() {
     local id="$1" listing current next enabled
     local engine="$PIZZA_SRC_DIR/scripts/theming/apptheme.py"
     [ -n "$id" ] || cli_usage "set theme app <id> [on|off|toggle]"
-    export QS_STATE_DIR="${QS_STATE_DIR:-$HOME/.local/state/serpantinum}" QS_SETTINGS="$CONFIG_SETTINGS_JSON"
+    export QS_STATE_DIR="${QS_STATE_DIR:-$HOME/.local/state/pizza-shell}" QS_SETTINGS="$CONFIG_SETTINGS_JSON"
     listing="$(python3 "$engine" list)" || exit 1
     if ! jq -e --arg i "$id" '.apps | any(.id == $i)' <<< "$listing" >/dev/null; then
         echo "$(t "cli.error_unknown_app" ID="$id")" >&2
@@ -884,7 +884,7 @@ case "$1" in
         ;;
     brightness)
         shift
-        exec serpantinum-core brightness "$@"
+        exec pizza-core brightness "$@"
         ;;
     colorpicker)
         ensure_daemon

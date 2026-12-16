@@ -9,13 +9,13 @@ case "${1:-}" in
     exec qs ipc -p "${SHELL_QML}" call main forceReload
     ;;
   settings)
-    exec "${SCRIPT_DIR}/serpantinum" ipc call main embeddedSettings toggle "${2:-}"
+    exec qs ipc -p "${SHELL_QML}" call main embeddedSettings toggle "${2:-}"
     ;;
   lock)
-    exec "${SCRIPT_DIR}/serpantinum" ipc call lock activateStatic
+    exec qs ipc -p "${SHELL_QML}" call lock activateStatic
     ;;
   wallpapers)
-    exec "${SCRIPT_DIR}/serpantinum" ipc call main toggle wallpaper
+    exec qs ipc -p "${SHELL_QML}" call main toggle wallpaper
     ;;
   *)
     exec "${SCRIPT_DIR}/pizza-cli" "$@"
