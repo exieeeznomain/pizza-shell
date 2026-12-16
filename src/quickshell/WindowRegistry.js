@@ -113,7 +113,7 @@ var SURFACES = {
         id: "launcher",
         aliases: ["applauncher"],
         host: "standalone",
-        comp: "launcher/Launcher.qml",
+        comp: "launcher/MacSpotlight.qml",
         barRelative: true,
         draggable: false,
         preservePosition: false,
@@ -178,16 +178,6 @@ var SURFACES = {
         draggable: false,
         preservePosition: false,
         exclusiveGroup: "popover"
-    },
-    "floating": {
-        id: "floating",
-        aliases: ["quickactions"],
-        host: "standalone",
-        comp: "quickactions/Floating.qml",
-        barRelative: false,
-        draggable: false,
-        preservePosition: false,
-        exclusiveGroup: "none"
     }
 };
 

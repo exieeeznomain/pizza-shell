@@ -6,11 +6,7 @@ HostedPanel 1.0 HostedPanel.qml
 PopoutMenuWindow 1.0 popouts/PopoutMenuWindow.qml
 
 Bar 1.0 bar/Bar.qml
-Floating 1.0 quickactions/Floating.qml
-FloatingEdgeTrigger 1.0 quickactions/FloatingEdgeTrigger.qml
 Clipboard 1.0 clipboard/Clipboard.qml
-Dashboard 1.0 calendar/Dashboard.qml
-Launcher 1.0 launcher/Launcher.qml
 MacSpotlight 1.0 launcher/MacSpotlight.qml
 ScreenshotOverlay 1.0 screenshot/ScreenshotOverlay.qml
 WallpaperEngine 1.0 wallpaper/WallpaperEngine.qml
@@ -18,9 +14,6 @@ WallpaperCarousel 1.0 wallpaper/WallpaperCarousel.qml
 Idle 1.0 idle/Idle.qml
 Lock 1.0 lock/Lock.qml
 LockRedactor 1.0 lock/redactor/LockRedactor.qml
-
-Start 1.0 serp/Start.qml
-Serpantinum 1.0 serp/Serpantinum.qml
 
 Osd 1.0 popouts/Osd.qml
 PopoutManager 1.0 popouts/PopoutManager.qml

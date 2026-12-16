@@ -48,10 +48,11 @@ Item {
 
             if (root.pendingStartQml.length > 0) {
                 startLoader.source = "file://" + root.pendingStartQml;
+                startLoader.active = true;
             } else {
-                startLoader.source = Qt.resolvedUrl("../../serp/Start.qml");
+                if (typeof PizzaCore !== "undefined") PizzaCore.openSettings("welcome");
+                root.finishSetup();
             }
-            startLoader.active = true;
         }
     }
 
