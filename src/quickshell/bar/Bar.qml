@@ -234,6 +234,7 @@ Scope {
                         onBarPositionChanged: autohideCtrl.triggerPositionChange()
 
                         property real barWidthPercent: {
+                            if (barPosition === "top") return 100;
                             let dummy = configRevision;
                             return (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.width !== undefined) ? Config.rawSettings.bar.width : 100;
                         }

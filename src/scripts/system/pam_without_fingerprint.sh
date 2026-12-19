@@ -8,7 +8,6 @@ SERVICE="${3:-pizza-shell}"
 [ -d "$SRC_DIR" ] || exit 1
 
 base="$SRC_DIR/$SERVICE"
-[ -e "$base" ] || base="$SRC_DIR/login"
 [ -r "$base" ] || exit 1
 
 rm -rf "$DEST_DIR"
@@ -25,7 +24,7 @@ for file in "$SRC_DIR"/*; do
 done
 
 if grep -qs "pam_fprintd" "$base"; then
-    grep -v "pam_fprintd" "$base" > "$DEST_DIR/pizza-shell-nofp"
+    grep -v "pam_fprintd" "$base" > "$DEST_DIR/${SERVICE}-nofp"
 else
-    cp -L "$base" "$DEST_DIR/pizza-shell-nofp"
+    cp -L "$base" "$DEST_DIR/${SERVICE}-nofp"
 fi

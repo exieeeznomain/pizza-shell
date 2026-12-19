@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "Hoş Geldiniz",
       "general": "Genel",
       "display": "Ekran",
       "bar": "Çubuk",
@@ -47,9 +46,6 @@
       "theme_apps": "Uygulama temaları",
       "theme_wallpapers": "Duvar kâğıtları",
       "general_main": "Genel",
-      "general_presets": "Ön ayarlar",
-      "general_presets_personal": "Kişisel",
-      "general_presets_community": "Topluluk",
       "general_weather": "Hava durumu",
       "notifications_main": "Bildirimler",
       "notifications_styles": "Stiller"
@@ -265,11 +261,6 @@
         "desc": "Kapak kapatıldığında olduğu gibi sistem askıya alınmadan önce oturumu kilitle"
       }
     },
-    "welcome": {
-      "by_author": "@{author} tarafından",
-      "about": "Hakkında",
-      "start_tutorial": "Tanıtımı başlat"
-    },
     "tutorial": {
       "start": "Başlat"
     },
@@ -294,14 +285,6 @@
       "sfxvolume": {
         "title": "Ses efektlerinin seviyesini değiştirin",
         "desc": "Sistem ses çıkışlarını etkilemez"
-      },
-      "quickactions": {
-        "title": "Hızlı işlemler",
-        "desc": "Kayan hızlı işlemler katmanını etkinleştirin"
-      },
-      "daily_ping": {
-        "title": "Günlük ping",
-        "desc": "Aktif kullanıcıları saymak için günde bir boş istek gönderir. Hiçbir veri eklenmez"
       },
       "location": {
         "title": "Konum",
@@ -330,65 +313,6 @@
       "screenshot_on_release": {
         "title": "Fare bırakıldığında bölgeyi yakala",
         "desc": "Deklanşöre tıklamadan, sürüklemeyi bitirir bitirmez ekran görüntüsünü alın"
-      },
-      "presets": {
-        "save": {
-          "title": "Mevcut kurulumu kaydet",
-          "desc": "Tüm ayarları, widget'ları, duvar kağıtlarını ve kilit ekranını ön ayar olarak kaydet",
-          "button": "Ön ayarı kaydet"
-        },
-        "empty": "Henüz ön ayar yok. Oluşturmak için mevcut kurulumunu kaydet",
-        "confirm": {
-          "title": "Ön ayar uygulansın mı?",
-          "desc": "Kendi ayarlarını önce kaydetmeden bu ön ayarı uygulamak istediğine emin misin? Mevcut ayarlarının üzerine yazılacak ve onları geri alamayacaksın.",
-          "dont_show": "Bunu bir daha gösterme",
-          "apply": "Uygula",
-          "cancel": "İptal"
-        },
-        "export": {
-          "button": "Dışa aktar",
-          "dialog": "Ön ayarı dışa aktar",
-          "title": "Ön ayarı dışa aktar"
-        },
-        "import": {
-          "button": "İçe aktar",
-          "desc": "Bir JSON dosyasından ön ayar ekleyin. Paylaşılabilir bir kopya kaydetmek için ön ayarın dışa aktar düğmesini kullanın",
-          "picker": "Ön ayar dosyası seç",
-          "title": "Ön ayarları içe ve dışa aktar"
-        },
-        "system": {
-          "christmas": "Noel"
-        },
-        "share": {
-          "done": "Hazır ayar dışa aktarıldı",
-          "saved": "{path} konumuna kaydedildi",
-          "failed": "Hazır ayar dışa aktarılamadı",
-          "button": "Paylaş",
-          "too_many_images": "Paylaşılan ön ayarlar en fazla {max} görsel içerebilir. Bunda {count} var"
-        },
-        "community": {
-          "installed": "Yüklenenler",
-          "installed_empty": "Henüz topluluk hazır ayarı yüklenmedi",
-          "browse_button": "Hazır ayarlara göz at",
-          "by": "yazan {author}",
-          "downloads": "{count} indirme",
-          "installing": "Yükleniyor",
-          "loading": "Yükleniyor",
-          "offline": "Hazır ayar mağazasına ulaşılamıyor. Bağlantınızı kontrol edin",
-          "notfound": "Bu hazır ayar artık mevcut değil",
-          "error": "Hazır ayar mağazası bir hata döndürdü",
-          "verify_failed": "İndirilen dosyalar doğrulamayı geçemedi",
-          "install_failed": "Hazır ayar yüklenemedi",
-          "install": {
-            "title": "Bu hazır ayar yüklensin mi?",
-            "button": "Yükle",
-            "apply": "Yükle ve uygula",
-            "applying": "Ön ayar uygulanıyor"
-          },
-          "from_file": "Bir dosyadan",
-          "file_invalid": "Bu dosya geçerli bir ön ayar değil",
-          "file_toolarge": "Bu ön ayar dosyası çok büyük"
-        }
       },
       "auto_update": {
         "title": "Otomatik güncellemeler",

@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
+import "ShortcutKeys.js" as ShortcutKeys
 import "../"
 import "../reusables"
 import "../reusables/guide"
@@ -20,18 +22,74 @@ GuideTab {
         return home + "/.config/niri/config/keybinds.kdl";
     }
     property string searchQuery: ""
+    onSearchQueryChanged: cancelEdit()
     property var parsedSections: []
+    property int editLine: -1
+    property string editError: ""
+
+    property string captured: ""
+    property var recorder: null
+    readonly property bool recording: editLine >= 0 && visible && !!recorder && recorder.activeFocus && !saveProcess.running
+
+    ShortcutInhibitor {
+        window: keybindsTabRoot.QsWindow.window
+        enabled: keybindsTabRoot.recording
+        onCancelled: keybindsTabRoot.cancelEdit()
+    }
+
+    function cancelEdit() {
+        editLine = -1;
+        recorder = null;
+        captured = "";
+        editError = "";
+    }
+
+    function capture(event) {
+        event.accepted = true;
+        if (event.isAutoRepeat) return;
+        const key = event.key;
+        if (key === Qt.Key_Escape && !event.modifiers) {
+            cancelEdit();
+            return;
+        }
+        if ([Qt.Key_Control, Qt.Key_Shift, Qt.Key_Alt, Qt.Key_Meta, Qt.Key_Super_L, Qt.Key_Super_R, Qt.Key_AltGr].includes(key)) return;
+        captured = ShortcutKeys.combination(key, event.modifiers);
+        editError = captured ? "" : (isRu ? "Клавиша не поддерживается" : "Unsupported key");
+    }
+
+    function applyShortcut(row, value) {
+        if (saveProcess.running || !value) return;
+        editError = "";
+        saveProcess.command = ["python3", Caching.srcDir + "/scripts/system/edit_keybind.py",
+                               keybindsPath, String(row.lineNumber), row.original, value.trim()];
+        saveProcess.running = true;
+    }
+
+    Process {
+        id: saveProcess
+        onExited: code => {
+            if (code === 0) {
+                keybindsTabRoot.cancelEdit();
+                keybindsFile.reload();
+            } else if (code === 3) {
+                editError = isRu ? "Неверное или занятое сочетание" : "Invalid or conflicting shortcut";
+            } else {
+                editError = isRu ? "Не удалось сохранить. Обнови список" : "Save failed. Refresh the list";
+            }
+        }
+    }
 
     FileView {
         id: keybindsFile
         path: keybindsTabRoot.keybindsPath
         watchChanges: true
         onLoaded: keybindsTabRoot.parseKdl(text())
-        onFileChanged: reload()
+        onFileChanged: { keybindsTabRoot.cancelEdit(); reload(); }
     }
 
     onVisibleChanged: {
         if (visible) keybindsFile.reload();
+        else cancelEdit();
     }
 
     function friendlyCategory(raw) {
@@ -53,6 +111,9 @@ GuideTab {
     function friendlyAction(actionRaw) {
         const a = actionRaw.trim();
         const ru = keybindsTabRoot.isRu;
+        if (a.includes("appSwitcher")) return a.includes("previous")
+            ? (ru ? "Предыдущее приложение" : "Previous application")
+            : (ru ? "Следующее приложение" : "Next application");
         if (a.indexOf("launcher") >= 0) return ru ? "Открыть Spotlight" : "Toggle Spotlight";
         if (a.indexOf("clipboard") >= 0) return ru ? "Буфер обмена" : "Toggle Clipboard";
         if (a.indexOf("wallpaper") >= 0) return ru ? "Выбор обоев" : "Wallpaper Picker";
@@ -135,6 +196,7 @@ GuideTab {
                 const combo = m[1];
                 const act = m[2].replace(/;\s*$/, "").trim();
                 current.items.push({
+                    lineNumber: i, original: lines[i],
                     combo: combo,
                     keys: combo.split("+"),
                     title: friendlyAction(act),
@@ -234,6 +296,8 @@ GuideTab {
                             }
 
                             RowLayout {
+                                id: bindRow
+                                readonly property bool editing: keybindsTabRoot.editLine === modelData.lineNumber
                                 Layout.fillWidth: true
                                 Layout.leftMargin: rootObj.s(14)
                                 Layout.rightMargin: rootObj.s(14)
@@ -253,7 +317,7 @@ GuideTab {
                                         Layout.fillWidth: true
                                     }
                                     Text {
-                                        text: modelData.rawAction
+                                        text: bindRow.editing && keybindsTabRoot.editError ? keybindsTabRoot.editError : modelData.rawAction
                                         font.family: ThemeBackend.sfProFont
                                         font.pixelSize: rootObj.s(11)
                                         color: ThemeBackend.subtext0
@@ -262,7 +326,36 @@ GuideTab {
                                     }
                                 }
 
+                                Rectangle {
+                                    visible: bindRow.editing
+                                    Layout.preferredWidth: rootObj.s(160)
+                                    Layout.preferredHeight: rootObj.s(28)
+                                    radius: rootObj.s(6)
+                                    color: ThemeBackend.surface1
+                                    id: shortcutInput
+                                    border.width: activeFocus ? 1 : 0
+                                    border.color: ThemeBackend.mauve
+                                    Keys.onShortcutOverride: event => event.accepted = true
+                                    Keys.onPressed: event => keybindsTabRoot.capture(event)
+                                    Text {
+                                        anchors.fill: parent
+                                        anchors.margins: rootObj.s(4)
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                        font.pixelSize: rootObj.s(12)
+                                        minimumPixelSize: 9
+                                        fontSizeMode: Text.HorizontalFit
+                                        color: ThemeBackend.text
+                                        text: keybindsTabRoot.captured || (keybindsTabRoot.isRu ? "Нажмите сочетание" : "Press shortcut")
+                                    }
+                                    MouseArea {
+                                        anchors.fill: parent
+                                        onClicked: shortcutInput.forceActiveFocus()
+                                    }
+                                }
+
                                 Row {
+                                    visible: !bindRow.editing
                                     spacing: rootObj.s(4)
                                     Repeater {
                                         model: modelData.keys
@@ -285,6 +378,31 @@ GuideTab {
                                             }
                                         }
                                     }
+                                }
+                                ClickButton {
+                                    visible: keybindsTabRoot.activeCompositor === "niri"
+                                    enabled: !saveProcess.running && (!bindRow.editing || keybindsTabRoot.captured !== "")
+                                    implicitHeight: rootObj.s(27)
+                                    buttonText: bindRow.editing ? (keybindsTabRoot.isRu ? "Сохранить" : "Save")
+                                                                : (keybindsTabRoot.isRu ? "Изменить" : "Edit")
+                                    onClicked: {
+                                        if (bindRow.editing) {
+                                            keybindsTabRoot.applyShortcut(modelData, keybindsTabRoot.captured);
+                                            return;
+                                        }
+                                        keybindsTabRoot.editError = "";
+                                        keybindsTabRoot.editLine = modelData.lineNumber;
+                                        keybindsTabRoot.captured = "";
+                                        keybindsTabRoot.recorder = shortcutInput;
+                                        shortcutInput.forceActiveFocus();
+                                    }
+                                }
+                                ClickButton {
+                                    visible: bindRow.editing
+                                    enabled: !saveProcess.running
+                                    implicitHeight: rootObj.s(27)
+                                    buttonText: "×"
+                                    onClicked: keybindsTabRoot.cancelEdit()
                                 }
                             }
                         }

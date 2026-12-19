@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "Dobro došli",
       "general": "Općenito",
       "display": "Zaslon",
       "bar": "Traka",
@@ -47,9 +46,6 @@
       "theme_apps": "Teme aplikacija",
       "theme_wallpapers": "Pozadine",
       "general_main": "Općenito",
-      "general_presets": "Predlošci",
-      "general_presets_personal": "Osobno",
-      "general_presets_community": "Zajednica",
       "general_weather": "Vrijeme",
       "notifications_main": "Obavijesti",
       "notifications_styles": "Stilovi"
@@ -265,11 +261,6 @@
         "desc": "Zaključaj sesiju prije obustave sustava, primjerice pri zatvaranju poklopca"
       }
     },
-    "welcome": {
-      "by_author": "autor: @{author}",
-      "about": "O programu",
-      "start_tutorial": "Pokreni vodič"
-    },
     "tutorial": {
       "start": "Pokreni"
     },
@@ -294,14 +285,6 @@
       "sfxvolume": {
         "title": "Promjena glasnoće zvučnih efekata",
         "desc": "Ne utječe na izlaze zvuka sustava"
-      },
-      "quickactions": {
-        "title": "Brze radnje",
-        "desc": "Omogući plutajući sloj brzih radnji"
-      },
-      "daily_ping": {
-        "title": "Dnevni ping",
-        "desc": "Šalje jedan prazan zahtjev dnevno radi brojanja aktivnih korisnika. Ne prilažu se nikakvi podaci"
       },
       "location": {
         "title": "Lokacija",
@@ -330,65 +313,6 @@
       "screenshot_on_release": {
         "title": "Snimi područje pri otpuštanju tipke miša",
         "desc": "Snimi zaslon čim završite povlačenje, bez klika na okidač"
-      },
-      "presets": {
-        "save": {
-          "title": "Spremi trenutačnu postavku",
-          "desc": "Spremi sve postavke, widgete, pozadine i zaključani zaslon kao predložak",
-          "button": "Spremi predložak"
-        },
-        "empty": "Još nema predložaka. Spremite trenutačnu postavku da biste izradili prvi predložak.",
-        "confirm": {
-          "title": "Primijeniti predložak?",
-          "desc": "Želite li doista primijeniti ovaj predložak prije nego što spremite vlastite postavke? Time ćete prebrisati postojeće postavke i nećete ih moći vratiti.",
-          "dont_show": "Nemoj mi ovo više prikazivati",
-          "apply": "Primijeni",
-          "cancel": "Odustani"
-        },
-        "import": {
-          "title": "Uvoz i izvoz predložaka",
-          "desc": "Dodajte predložak iz JSON datoteke. Gumbom za izvoz na predlošku možete spremiti kopiju koju je moguće dijeliti.",
-          "button": "Uvezi",
-          "picker": "Odaberi datoteku predloška"
-        },
-        "export": {
-          "title": "Izvezi predložak",
-          "button": "Izvezi",
-          "dialog": "Izvezi predložak"
-        },
-        "system": {
-          "christmas": "Božić"
-        },
-        "share": {
-          "done": "Predložak izvezen",
-          "saved": "Spremljeno u {path}",
-          "failed": "Izvoz predloška nije uspio",
-          "button": "Podijeli",
-          "too_many_images": "Dijeljeni predlošci mogu imati najviše {max} slika. Ovaj ima {count}"
-        },
-        "community": {
-          "installed": "Instalirano",
-          "installed_empty": "Još nema instaliranih predložaka zajednice",
-          "browse_button": "Pregledaj predloške",
-          "by": "autor: {author}",
-          "downloads": "Preuzimanja: {count}",
-          "installing": "Instaliranje",
-          "loading": "Učitavanje",
-          "offline": "Nije moguće doći do trgovine predložaka. Provjerite vezu",
-          "notfound": "Ovaj predložak više ne postoji",
-          "error": "Trgovina predložaka vratila je pogrešku",
-          "verify_failed": "Preuzete datoteke nisu prošle provjeru",
-          "install_failed": "Instalacija predloška nije uspjela",
-          "install": {
-            "title": "Instalirati ovaj predložak?",
-            "button": "Instaliraj",
-            "apply": "Instaliraj i primijeni",
-            "applying": "Primjena predloška"
-          },
-          "from_file": "Iz datoteke",
-          "file_invalid": "Ova datoteka nije valjana unaprijed postavka",
-          "file_toolarge": "Ova datoteka unaprijed postavke je prevelika"
-        }
       },
       "auto_update": {
         "title": "Automatska ažuriranja",

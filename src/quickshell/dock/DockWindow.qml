@@ -21,7 +21,7 @@ DockWindowApps {
         ))
     )
 
-    WlrLayershell.namespace: "qs-dock"
+    WlrLayershell.namespace: "qs-dock-" + (dockWindowRoot.myOutput || "default")
     WlrLayershell.layer: (dockWindowRoot.dockOnTop || dockWindowRoot.editMode) ? WlrLayer.Top : WlrLayer.Bottom
     WlrLayershell.keyboardFocus: dockWindowRoot.editMode
         ? Compositor.interactiveKeyboardFocus
@@ -236,6 +236,11 @@ DockWindowApps {
                 dockWindowRoot.loadAllDesktopApps();
             }
         }
+    }
+
+    BackgroundEffect.blurRegion: Region {
+        item: dockWindowRoot.dockBackground && dockWindowRoot.dockFloating && ThemeBackend.liquidGlass && dockContainerItem.revealProgress > 0.01 ? dockContainerItem : null
+        radius: dockContainerItem.dynamicCornerRadius
     }
 
     mask: Region {

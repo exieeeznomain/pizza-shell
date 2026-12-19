@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "Boas-vindas",
       "general": "Geral",
       "display": "Tela",
       "bar": "Barra",
@@ -47,9 +46,6 @@
       "theme_apps": "Tema dos aplicativos",
       "theme_wallpapers": "Papéis de parede",
       "general_main": "Geral",
-      "general_presets": "Predefinições",
-      "general_presets_personal": "Pessoais",
-      "general_presets_community": "Comunidade",
       "general_weather": "Clima",
       "notifications_main": "Notificações",
       "notifications_styles": "Estilos"
@@ -265,11 +261,6 @@
         "desc": "Bloquear a sessão antes de o sistema suspender, por exemplo ao fechar a tampa"
       }
     },
-    "welcome": {
-      "by_author": "por @{author}",
-      "about": "Sobre",
-      "start_tutorial": "Iniciar tutorial"
-    },
     "tutorial": {
       "start": "Iniciar"
     },
@@ -294,14 +285,6 @@
       "sfxvolume": {
         "title": "Volume dos efeitos sonoros",
         "desc": "Não afeta as saídas de áudio do sistema"
-      },
-      "quickactions": {
-        "title": "Ações rápidas",
-        "desc": "Ativa o overlay flutuante de ações rápidas"
-      },
-      "daily_ping": {
-        "title": "Ping diário",
-        "desc": "Envia uma solicitação vazia por dia para contar usuários ativos. Nenhum dado é anexado"
       },
       "location": {
         "title": "Localização",
@@ -330,65 +313,6 @@
       "screenshot_on_release": {
         "title": "Capturar ao soltar o mouse",
         "desc": "Tira a captura assim que terminar de arrastar, sem clicar no obturador"
-      },
-      "presets": {
-        "save": {
-          "title": "Salvar configuração atual",
-          "desc": "Salvar todas as configurações, widgets, papéis de parede e a tela de bloqueio como uma predefinição",
-          "button": "Salvar predefinição"
-        },
-        "empty": "Ainda não há predefinições. Salve sua configuração atual para criar uma",
-        "confirm": {
-          "title": "Aplicar predefinição?",
-          "desc": "Tem certeza de que deseja aplicar esta predefinição sem salvar suas configurações primeiro? Ela substituirá suas configurações atuais e você não poderá recuperá-las.",
-          "dont_show": "Não mostrar novamente",
-          "apply": "Aplicar",
-          "cancel": "Cancelar"
-        },
-        "export": {
-          "button": "Exportar",
-          "dialog": "Exportar predefinição",
-          "title": "Exportar predefinição"
-        },
-        "import": {
-          "button": "Importar",
-          "desc": "Adicione uma predefinição a partir de um arquivo JSON. Use o botão de exportar de uma predefinição para salvar uma cópia compartilhável",
-          "picker": "Selecionar arquivo de predefinição",
-          "title": "Importar e exportar predefinições"
-        },
-        "system": {
-          "christmas": "Natal"
-        },
-        "share": {
-          "done": "Predefinição exportada",
-          "saved": "Guardado em {path}",
-          "failed": "Não foi possível exportar a predefinição",
-          "button": "Compartilhar",
-          "too_many_images": "Presets compartilhados podem ter no máximo {max} imagens. Este tem {count}"
-        },
-        "community": {
-          "installed": "Instaladas",
-          "installed_empty": "Ainda não há predefinições da comunidade instaladas",
-          "browse_button": "Explorar predefinições",
-          "by": "por {author}",
-          "downloads": "{count} transferências",
-          "installing": "A instalar",
-          "loading": "A carregar",
-          "offline": "Não foi possível ligar à loja de predefinições. Verifique a sua ligação",
-          "notfound": "Esta predefinição já não existe",
-          "error": "A loja de predefinições devolveu um erro",
-          "verify_failed": "Os ficheiros transferidos falharam na verificação",
-          "install_failed": "Não foi possível instalar a predefinição",
-          "install": {
-            "title": "Instalar esta predefinição?",
-            "button": "Instalar",
-            "apply": "Instalar e aplicar",
-            "applying": "Aplicando predefinição"
-          },
-          "from_file": "De um arquivo",
-          "file_invalid": "Este arquivo não é uma predefinição válida",
-          "file_toolarge": "Este arquivo de predefinição é grande demais"
-        }
       },
       "auto_update": {
         "title": "Atualizações automáticas",

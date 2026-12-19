@@ -23,6 +23,7 @@ Item {
         case "theme": return 2;
         case "theme_apps": return 503;
         case "bar": return 3338;
+        case "dock": return 946;
         case "notifications_main":
         case "notifications": return 730;
         case "notifications_styles": return 1808;

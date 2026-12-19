@@ -73,9 +73,7 @@ SettingsBlob {
         settingId: "color_mode"
         icon: "󰔎"
         title: I18n.t("guide.theme.mode.title", "Color mode")
-        description: section.tab.useMatugen
-            ? I18n.t("guide.theme.mode.desc", "Switch the shell, GTK, Qt and other themed apps between light and dark")
-            : I18n.t("guide.theme.mode.fixed", "Fixed by the selected color theme. Choose Matugen to switch modes")
+        description: I18n.t("guide.theme.mode.desc", "Switch the shell, GTK, Qt and other themed apps between light and dark")
         searchKeywords: "color mode dark light theme night day white black gtk qt appearance"
 
         Switch {
@@ -85,7 +83,6 @@ SettingsBlob {
             implicitHeight: rootObj.s(32)
             cornerRadius: ThemeBackend.borderRadius
             fontPixelSize: rootObj.s(11)
-            enabled: section.tab.useMatugen
             options: [
                 I18n.t("guide.theme.mode.light", "Light"),
                 I18n.t("guide.theme.mode.dark", "Dark")
@@ -102,7 +99,7 @@ SettingsBlob {
             activeTextColor: ThemeBackend.crust
             onValueChanged: function(index, value) {
                 let mode = index === 0 ? "light" : "dark";
-                if (mode !== section.tab.currentMode) {
+                if (mode !== section.tab.effectiveMode) {
                     section.tab.updateModeSetting(mode);
                 }
             }

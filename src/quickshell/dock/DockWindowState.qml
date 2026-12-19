@@ -152,6 +152,13 @@ PanelWindow {
         if (hyprSpecialWorkspace && hyprSpecialWorkspace.toplevels && hyprSpecialWorkspace.toplevels.values.length > 0) {
             return true;
         }
+        if (Compositor.name === "niri") {
+            const spaces = NiriState.workspacesMap;
+            return Object.values(NiriState.windowsMap).some(w => {
+                const ws = spaces[w.workspace_id];
+                return ws && ws.output === myOutput && ws.is_active;
+            });
+        }
         return Compositor.isWorkspaceOccupied(myOutput, activeIndex);
     }
 

@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "欢迎",
       "general": "通用",
       "display": "显示",
       "bar": "顶栏",
@@ -47,9 +46,6 @@
       "theme_apps": "应用主题",
       "theme_wallpapers": "壁纸",
       "general_main": "通用",
-      "general_presets": "预设",
-      "general_presets_personal": "个人",
-      "general_presets_community": "社区",
       "general_weather": "天气",
       "notifications_main": "通知",
       "notifications_styles": "样式"
@@ -265,11 +261,6 @@
         "desc": "在系统挂起前锁定会话，例如合上盖子时"
       }
     },
-    "welcome": {
-      "by_author": "作者 @{author}",
-      "about": "关于",
-      "start_tutorial": "开始教程"
-    },
     "tutorial": {
       "start": "开始"
     },
@@ -294,14 +285,6 @@
       "sfxvolume": {
         "title": "调整音效音量",
         "desc": "不会影响系统音频输出"
-      },
-      "quickactions": {
-        "title": "快捷操作",
-        "desc": "启用悬浮快捷操作面板"
-      },
-      "daily_ping": {
-        "title": "每日 ping",
-        "desc": "每天发送一次空请求以统计活跃用户。不附带任何数据"
       },
       "location": {
         "title": "地理位置",
@@ -330,65 +313,6 @@
       "screenshot_on_release": {
         "title": "释放鼠标时截取区域",
         "desc": "完成拖选后立即截图，无需点击快门按钮"
-      },
-      "presets": {
-        "save": {
-          "title": "保存当前配置",
-          "desc": "将所有设置、小部件、壁纸和锁屏保存为预设",
-          "button": "保存预设"
-        },
-        "empty": "暂无预设。保存当前配置即可创建一个",
-        "confirm": {
-          "title": "应用预设？",
-          "desc": "确定要在未保存当前设置的情况下应用此预设吗？它将覆盖你现有的设置，且无法恢复。",
-          "dont_show": "不再显示",
-          "apply": "应用",
-          "cancel": "取消"
-        },
-        "export": {
-          "button": "导出",
-          "dialog": "导出预设",
-          "title": "导出预设"
-        },
-        "import": {
-          "button": "导入",
-          "desc": "从 JSON 文件添加预设。使用预设上的导出按钮可保存可分享的副本",
-          "picker": "选择预设文件",
-          "title": "导入和导出预设"
-        },
-        "system": {
-          "christmas": "圣诞节"
-        },
-        "share": {
-          "done": "预设已导出",
-          "saved": "已保存到 {path}",
-          "failed": "无法导出预设",
-          "button": "分享",
-          "too_many_images": "共享的预设最多可包含 {max} 张图片。此预设有 {count} 张"
-        },
-        "community": {
-          "installed": "已安装",
-          "installed_empty": "尚未安装社区预设",
-          "browse_button": "浏览预设",
-          "by": "作者:{author}",
-          "downloads": "{count} 次下载",
-          "installing": "正在安装",
-          "loading": "正在加载",
-          "offline": "无法连接到预设商店,请检查网络连接",
-          "notfound": "此预设已不存在",
-          "error": "预设商店返回了错误",
-          "verify_failed": "下载的文件未通过校验",
-          "install_failed": "无法安装预设",
-          "install": {
-            "title": "安装此预设?",
-            "button": "安装",
-            "apply": "安装并应用",
-            "applying": "正在应用预设"
-          },
-          "from_file": "来自文件",
-          "file_invalid": "此文件不是有效的预设",
-          "file_toolarge": "此预设文件过大"
-        }
       },
       "auto_update": {
         "title": "自动更新",

@@ -25,7 +25,8 @@ Item {
     property int revision: 0
     readonly property string snapshotDir: Caching.getCacheDir("wallpaper")
     readonly property string snapshotPath: snapshotDir + (screenName !== "" ? "/current_wallpaper_" + screenName + ".png" : "/current_wallpaper.png")
-    readonly property string snapshotUrl: "file://" + snapshotPath + "?rev=" + revision
+    property bool missingSnapshot: false
+    readonly property string snapshotUrl: "file://" + (missingSnapshot ? snapshotDir + "/current_wallpaper.png" : snapshotPath) + "?rev=" + revision
 
     signal textureReady()
 
@@ -44,7 +45,14 @@ Item {
     FileView {
         path: (provider.live && !provider.engine) ? provider.snapshotPath : ""
         watchChanges: true
-        onFileChanged: provider.revision++
+        printErrors: false
+        onPathChanged: provider.missingSnapshot = false
+        onLoadFailed: error => { provider.missingSnapshot = error === FileViewError.FileNotFound; }
+        onFileChanged: {
+            provider.missingSnapshot = false;
+            provider.revision++;
+            reload();
+        }
     }
 
     readonly property string newSource: layerSource(incomingSlot)

@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "시작",
       "general": "일반",
       "display": "디스플레이",
       "bar": "바",
@@ -47,9 +46,6 @@
       "theme_apps": "앱 테마",
       "theme_wallpapers": "배경화면",
       "general_main": "일반",
-      "general_presets": "프리셋",
-      "general_presets_personal": "개인",
-      "general_presets_community": "커뮤니티",
       "general_weather": "날씨",
       "notifications_main": "알림",
       "notifications_styles": "스타일"
@@ -265,11 +261,6 @@
         "desc": "덮개를 닫을 때 등 시스템이 절전 모드로 들어가기 전에 세션을 잠급니다"
       }
     },
-    "welcome": {
-      "by_author": "@{author} 제작",
-      "about": "정보",
-      "start_tutorial": "튜토리얼 시작"
-    },
     "tutorial": {
       "start": "시작"
     },
@@ -294,14 +285,6 @@
       "sfxvolume": {
         "title": "효과음 볼륨 조절",
         "desc": "시스템 오디오 출력에는 영향을 주지 않습니다"
-      },
-      "quickactions": {
-        "title": "퀵액션",
-        "desc": "떠 있는 퀵액션 오버레이를 활성화합니다"
-      },
-      "daily_ping": {
-        "title": "일일 핑",
-        "desc": "활성 사용자 수를 세기 위해 하루에 한 번 빈 요청을 보냅니다. 어떤 데이터도 포함되지 않습니다"
       },
       "location": {
         "title": "위치",
@@ -330,65 +313,6 @@
       "screenshot_on_release": {
         "title": "마우스를 뗄 때 영역 캡처",
         "desc": "셔터를 누르지 않고 드래그가 끝나면 즉시 스크린샷을 찍습니다"
-      },
-      "presets": {
-        "save": {
-          "title": "현재 설정 저장",
-          "desc": "모든 설정, 위젯, 배경화면 및 잠금 화면을 프리셋으로 저장",
-          "button": "프리셋 저장"
-        },
-        "empty": "아직 프리셋이 없습니다. 현재 설정을 저장하여 만드세요",
-        "confirm": {
-          "title": "프리셋을 적용할까요?",
-          "desc": "현재 설정을 먼저 저장하지 않고 이 프리셋을 적용하시겠습니까? 기존 설정을 덮어쓰며 복구할 수 없습니다.",
-          "dont_show": "다시 표시하지 않기",
-          "apply": "적용",
-          "cancel": "취소"
-        },
-        "export": {
-          "button": "내보내기",
-          "dialog": "프리셋 내보내기",
-          "title": "프리셋 내보내기"
-        },
-        "import": {
-          "button": "가져오기",
-          "desc": "JSON 파일에서 프리셋을 추가합니다. 프리셋의 내보내기 버튼으로 공유할 수 있는 사본을 저장하세요",
-          "picker": "프리셋 파일 선택",
-          "title": "프리셋 가져오기 및 내보내기"
-        },
-        "system": {
-          "christmas": "크리스마스"
-        },
-        "share": {
-          "done": "프리셋을 내보냈습니다",
-          "saved": "{path}에 저장했습니다",
-          "failed": "프리셋을 내보내지 못했습니다",
-          "button": "공유",
-          "too_many_images": "공유 프리셋에는 이미지를 최대 {max}개까지 넣을 수 있습니다. 이 프리셋에는 {count}개가 있습니다"
-        },
-        "community": {
-          "installed": "설치됨",
-          "installed_empty": "설치된 커뮤니티 프리셋이 아직 없습니다",
-          "browse_button": "프리셋 둘러보기",
-          "by": "작성자: {author}",
-          "downloads": "다운로드 {count}회",
-          "installing": "설치 중",
-          "loading": "불러오는 중",
-          "offline": "프리셋 스토어에 연결할 수 없습니다. 연결을 확인하세요",
-          "notfound": "이 프리셋은 더 이상 존재하지 않습니다",
-          "error": "프리셋 스토어에서 오류가 반환되었습니다",
-          "verify_failed": "다운로드한 파일이 검증에 실패했습니다",
-          "install_failed": "프리셋을 설치하지 못했습니다",
-          "install": {
-            "title": "이 프리셋을 설치할까요?",
-            "button": "설치",
-            "apply": "설치 후 적용",
-            "applying": "프리셋 적용 중"
-          },
-          "from_file": "파일에서",
-          "file_invalid": "이 파일은 올바른 프리셋이 아닙니다",
-          "file_toolarge": "이 프리셋 파일이 너무 큽니다"
-        }
       },
       "auto_update": {
         "title": "자동 업데이트",

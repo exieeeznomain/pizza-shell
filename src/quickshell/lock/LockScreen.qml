@@ -230,66 +230,23 @@ FocusScope {
     property real wingsReveal: 0.0
 
     function restoreFocus() {
-        if (!rootLock.locked || lockScreenRoot.isUnlocking) return;
-        if (lockScreenRoot.inputActive) {
-            if (!passwordInput.activeFocus) {
-                lockScreenRoot.focus = true;
-                lockScreenRoot.forceActiveFocus();
-                passwordInput.focus = true;
-                passwordInput.forceInputFocus();
-            }
-        } else {
-            if (!lockScreenRoot.activeFocus) {
-                lockScreenRoot.focus = true;
-                lockScreenRoot.forceActiveFocus();
-            }
-        }
+        if (!rootLock.locked || isUnlocking || isPlayingIntro) return;
+        if (!passwordInput.activeFocus) passwordInput.forceActiveFocus();
     }
 
     onActiveFocusChanged: {
-        if (!activeFocus && rootLock.locked && !isUnlocking) {
+        if (!activeFocus && rootLock.locked && !isUnlocking)
             Qt.callLater(lockScreenRoot.restoreFocus);
-        }
     }
 
-    Keys.onPressed: (event) => {
-        // A stalled compositor can hold back the key release (e.g. on resume from suspend),
-        // and the client-side repeat would then fill the password field. Only Backspace repeats.
-        if (event.isAutoRepeat && event.key !== Qt.Key_Backspace) {
-            event.accepted = true;
-            return;
-        }
-        if (!lockScreenRoot.isPlayingIntro && !lockScreenRoot.isUnlocking) {
-            if (!lockScreenRoot.inputActive) {
-                if (event.key !== Qt.Key_Escape) {
-                    lockScreenRoot.inputActive = true;
-                    lockScreenRoot.restoreFocus();
-                    if (event.text.length > 0 && event.key !== Qt.Key_Return && event.key !== Qt.Key_Enter && event.key !== Qt.Key_Tab && event.key !== Qt.Key_Backspace) {
-                        passwordInput.insertText(event.text);
-                    }
-                    event.accepted = true;
-                }
-            } else {
-                lockScreenRoot.restoreFocus();
-                if (event.key === Qt.Key_Escape) {
-                    if (lockScreenRoot.powerMenuOpen) {
-                        lockScreenRoot.powerMenuOpen = false;
-                    } else {
-                        lockScreenRoot.inputActive = false;
-                    }
-                    passwordInput.clear();
-                    event.accepted = true;
-                } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                    lockUI.submitPassword(passwordInput.text);
-                    event.accepted = true;
-                } else if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
-                    event.accepted = true;
-                } else if (event.text.length > 0 && event.key !== Qt.Key_Backspace) {
-                    passwordInput.insertText(event.text);
-                    event.accepted = true;
-                }
-            }
-        }
+    // TextInput handles the entire string, including the first character and IME.
+    Keys.onEscapePressed: event => {
+        event.accepted = true;
+        if (powerMenuOpen) powerMenuOpen = false;
+        else inputActive = false;
+        lockUI.passwordText = "";
+        passwordInput.clear();
+        restoreFocus();
     }
 
     SequentialAnimation {

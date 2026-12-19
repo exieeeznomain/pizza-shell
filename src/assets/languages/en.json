@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "Welcome",
       "general": "General",
       "display": "Display",
       "bar": "Bar",
@@ -48,9 +47,6 @@
       "theme_apps": "App theming",
       "theme_wallpapers": "Wallpapers",
       "general_main": "General",
-      "general_presets": "Presets",
-      "general_presets_personal": "Personal",
-      "general_presets_community": "Community",
       "general_weather": "Weather",
       "notifications_main": "Notifications",
       "notifications_styles": "Styles"
@@ -267,11 +263,6 @@
         "desc": "Lock the session before the system suspends, such as when closing the lid"
       }
     },
-    "welcome": {
-      "by_author": "by @{author}",
-      "about": "About",
-      "start_tutorial": "Start tutorial"
-    },
     "tutorial": {
       "start": "Start"
     },
@@ -296,14 +287,6 @@
       "sfxvolume": {
         "title": "Change the volume of sfx effects",
         "desc": "Doesn't affect system audio outputs"
-      },
-      "quickactions": {
-        "title": "Quickactions",
-        "desc": "Enable floating quickactions overlay"
-      },
-      "daily_ping": {
-        "title": "Daily ping",
-        "desc": "Send one empty request a day to count active users. No data is attached"
       },
       "location": {
         "title": "Location",
@@ -332,65 +315,6 @@
       "screenshot_on_release": {
         "title": "Capture region on mouse release",
         "desc": "Take the screenshot as soon as you finish dragging, without clicking the shutter"
-      },
-      "presets": {
-        "save": {
-          "title": "Save current setup",
-          "desc": "Save all settings, widgets, wallpapers and the lock screen as a preset",
-          "button": "Save preset"
-        },
-        "empty": "No presets yet. Save your current setup to create one",
-        "confirm": {
-          "title": "Apply preset?",
-          "desc": "Are you sure you want to apply this preset without saving your own settings first? It will override your existing settings, and you won't be able to recover them.",
-          "dont_show": "Do not show me this again",
-          "apply": "Apply",
-          "cancel": "Cancel"
-        },
-        "import": {
-          "title": "Import and export presets",
-          "desc": "Add a preset from a JSON file. Use the export button on a preset to save a shareable copy",
-          "button": "Import",
-          "picker": "Select preset file"
-        },
-        "export": {
-          "title": "Export preset",
-          "button": "Export",
-          "dialog": "Export preset"
-        },
-        "system": {
-          "christmas": "Christmas"
-        },
-        "share": {
-          "done": "Preset exported",
-          "saved": "Saved to {path}",
-          "failed": "Could not export preset",
-          "button": "Share",
-          "too_many_images": "Shared presets can have up to {max} images. This one has {count}"
-        },
-        "community": {
-          "installed": "Installed",
-          "installed_empty": "No community presets installed yet",
-          "browse_button": "Browse presets",
-          "by": "by {author}",
-          "downloads": "{count} downloads",
-          "installing": "Installing",
-          "loading": "Loading",
-          "offline": "Can't reach the preset store. Check your connection",
-          "notfound": "This preset no longer exists",
-          "error": "The preset store returned an error",
-          "verify_failed": "The downloaded files failed verification",
-          "install_failed": "Could not install the preset",
-          "install": {
-            "title": "Install this preset?",
-            "button": "Install",
-            "apply": "Install and apply",
-            "applying": "Applying preset"
-          },
-          "from_file": "From a file",
-          "file_invalid": "This file is not a valid preset",
-          "file_toolarge": "This preset file is too large"
-        }
       },
       "auto_update": {
         "title": "Automatic updates",

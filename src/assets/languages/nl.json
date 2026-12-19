@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "Welkom",
       "general": "Algemeen",
       "display": "Beeldscherm",
       "bar": "Balk",
@@ -47,9 +46,6 @@
       "theme_apps": "App-thema's",
       "theme_wallpapers": "Achtergronden",
       "general_main": "Algemeen",
-      "general_presets": "Voorinstellingen",
-      "general_presets_personal": "Persoonlijk",
-      "general_presets_community": "Community",
       "general_weather": "Weer",
       "notifications_main": "Meldingen",
       "notifications_styles": "Stijlen"
@@ -265,11 +261,6 @@
         "desc": "Vergrendel de sessie voordat het systeem in de slaapstand gaat, bijvoorbeeld bij het sluiten van het scherm"
       }
     },
-    "welcome": {
-      "by_author": "door @{author}",
-      "about": "Over",
-      "start_tutorial": "Zelfstudie starten"
-    },
     "tutorial": {
       "start": "Starten"
     },
@@ -294,14 +285,6 @@
       "sfxvolume": {
         "title": "Volume van geluidseffecten wijzigen",
         "desc": "Heeft geen invloed op het audiosysteemgeluid"
-      },
-      "quickactions": {
-        "title": "Snelle acties",
-        "desc": "Zwevend venster voor snelle acties inschakelen"
-      },
-      "daily_ping": {
-        "title": "Dagelijkse ping",
-        "desc": "Stuurt één leeg verzoek per dag om actieve gebruikers te tellen. Er worden geen gegevens meegestuurd"
       },
       "location": {
         "title": "Locatie",
@@ -330,65 +313,6 @@
       "screenshot_on_release": {
         "title": "Gebied vastleggen bij loslaten van muisknop",
         "desc": "Maak de schermafbeelding zodra u klaar bent met slepen, zonder op de ontspanknop te klikken"
-      },
-      "presets": {
-        "save": {
-          "title": "Huidige opstelling opslaan",
-          "desc": "Alle instellingen, widgets, achtergronden en het vergrendelscherm opslaan als voorinstelling",
-          "button": "Voorinstelling opslaan"
-        },
-        "empty": "Nog geen voorinstellingen. Sla je huidige opstelling op om er een te maken",
-        "confirm": {
-          "title": "Voorinstelling toepassen?",
-          "desc": "Weet je zeker dat je deze voorinstelling wilt toepassen zonder eerst je eigen instellingen op te slaan? Je huidige instellingen worden overschreven en kunnen niet worden hersteld.",
-          "dont_show": "Niet meer tonen",
-          "apply": "Toepassen",
-          "cancel": "Annuleren"
-        },
-        "export": {
-          "button": "Exporteren",
-          "dialog": "Voorinstelling exporteren",
-          "title": "Voorinstelling exporteren"
-        },
-        "import": {
-          "button": "Importeren",
-          "desc": "Voeg een voorinstelling toe vanuit een JSON-bestand. Gebruik de exportknop van een voorinstelling om een deelbare kopie op te slaan",
-          "picker": "Voorinstellingsbestand selecteren",
-          "title": "Voorinstellingen importeren en exporteren"
-        },
-        "system": {
-          "christmas": "Kerstmis"
-        },
-        "share": {
-          "done": "Preset geëxporteerd",
-          "saved": "Opgeslagen in {path}",
-          "failed": "Kan preset niet exporteren",
-          "button": "Delen",
-          "too_many_images": "Gedeelde presets mogen maximaal {max} afbeeldingen bevatten. Deze heeft er {count}"
-        },
-        "community": {
-          "installed": "Geïnstalleerd",
-          "installed_empty": "Nog geen community-presets geïnstalleerd",
-          "browse_button": "Presets bekijken",
-          "by": "door {author}",
-          "downloads": "{count} downloads",
-          "installing": "Installeren",
-          "loading": "Laden",
-          "offline": "Kan de presetwinkel niet bereiken. Controleer je verbinding",
-          "notfound": "Deze preset bestaat niet meer",
-          "error": "De presetwinkel gaf een fout terug",
-          "verify_failed": "De gedownloade bestanden hebben de controle niet doorstaan",
-          "install_failed": "Kan de preset niet installeren",
-          "install": {
-            "title": "Deze preset installeren?",
-            "button": "Installeren",
-            "apply": "Installeren en toepassen",
-            "applying": "Voorinstelling toepassen"
-          },
-          "from_file": "Uit een bestand",
-          "file_invalid": "Dit bestand is geen geldige preset",
-          "file_toolarge": "Dit presetbestand is te groot"
-        }
       },
       "auto_update": {
         "title": "Automatische updates",

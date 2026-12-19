@@ -269,7 +269,7 @@ void main() {
 
     // Soft 3D dome ambient light + inner bezel depth
     float ty = clamp((p.y + itemSize.y * 0.5) / max(itemSize.y, 1.0), 0.0, 1.0);
-    col += (1.0 - ty) * 0.045 * (1.0 - isNested);
+    col += (1.0 - ty) * 0.045 * (1.0 - isNested) * smoothstep(0.12, 0.42, rim);
 
     // Authentic silky Apple Liquid Glass directional specular rim + inner meniscus glow
     vec2 L = normalize(vec2(-0.7071, -0.7071));
@@ -277,7 +277,7 @@ void main() {
     float spec = pow(max(facing, 0.0), 2.6) * 0.78 + pow(max(-facing, 0.0), 3.2) * 0.42;
     float hair = exp(-t / 1.15);
     float meniscus = exp(-t / 5.0) * (0.045 + 0.11 * spec);
-    float effRim = max(rim, 0.42);
+    float effRim = max(rim, 0.0);
     float rimScale = mix(1.0, 0.30, isNested);
     float edgeHi = (hair * (0.04 + spec * 0.75) * 0.44 + meniscus * 0.90) * effRim * rimScale;
     col = mix(col, vec3(0.98, 0.99, 1.0), clamp(edgeHi, 0.0, 0.55));

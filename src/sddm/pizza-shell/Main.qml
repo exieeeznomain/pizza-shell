@@ -12,15 +12,32 @@ Rectangle {
     property int sessionIndex: sessionModel.lastIndex >= 0 ? sessionModel.lastIndex : 0
     property int userIndex: userModel.lastIndex >= 0 ? userModel.lastIndex : 0
     property string errorText: ""
+    property bool loggingIn: false
+
+    function currentUserName() {
+        var name = userModel.data(userModel.index(root.userIndex, 0), Qt.UserRole + 1);
+        return (name && String(name).trim() !== "") ? String(name) : (userModel.lastUser || "");
+    }
+
+    function submitLogin() {
+        if (root.loggingIn) return;
+        var u = root.currentUserName();
+        if (u === "" || passwordField.text.length === 0) return;
+        root.loggingIn = true;
+        root.errorText = "";
+        sddm.login(u, passwordField.text, root.sessionIndex);
+    }
 
     Connections {
         target: sddm
         function onLoginFailed() {
+            root.loggingIn = false;
             root.errorText = "Неверный пароль";
             passwordField.text = "";
             passwordField.forceActiveFocus();
         }
         function onLoginSucceeded() {
+            root.loggingIn = false;
             root.errorText = "";
         }
     }
@@ -173,8 +190,10 @@ Rectangle {
                 font.family: config.font || "SF Pro Display"
                 font.pixelSize: 14
                 focus: true
-                Keys.onReturnPressed: sddm.login(userModel.data(userModel.index(root.userIndex, 0), Qt.DisplayRole), passwordField.text, root.sessionIndex)
-                Keys.onEnterPressed: sddm.login(userModel.data(userModel.index(root.userIndex, 0), Qt.DisplayRole), passwordField.text, root.sessionIndex)
+                enabled: !root.loggingIn
+                onTextChanged: if (text.length > 0 && root.errorText !== "") root.errorText = ""
+                Keys.onReturnPressed: root.submitLogin()
+                Keys.onEnterPressed: root.submitLogin()
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
@@ -205,7 +224,7 @@ Rectangle {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: sddm.login(userModel.data(userModel.index(root.userIndex, 0), Qt.DisplayRole), passwordField.text, root.sessionIndex)
+                    onClicked: root.submitLogin()
                 }
             }
         }

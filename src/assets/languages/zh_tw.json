@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "歡迎",
       "general": "一般",
       "display": "顯示",
       "bar": "狀態列",
@@ -47,9 +46,6 @@
       "theme_apps": "應用程式主題",
       "theme_wallpapers": "桌布",
       "general_main": "一般",
-      "general_presets": "預設集",
-      "general_presets_personal": "個人",
-      "general_presets_community": "社群",
       "general_weather": "天氣",
       "notifications_main": "通知",
       "notifications_styles": "樣式"
@@ -265,11 +261,6 @@
         "desc": "在系統暫停前鎖定工作階段，例如闔上螢幕時"
       }
     },
-    "welcome": {
-      "by_author": "由 @{author} 製作",
-      "about": "關於",
-      "start_tutorial": "開始教學"
-    },
     "tutorial": {
       "start": "開始"
     },
@@ -294,14 +285,6 @@
       "sfxvolume": {
         "title": "調整音效音量",
         "desc": "不會影響系統音訊輸出"
-      },
-      "quickactions": {
-        "title": "快速控制項目",
-        "desc": "啟用浮動快速控制面板"
-      },
-      "daily_ping": {
-        "title": "每日 ping",
-        "desc": "每天傳送一次空白請求以統計活躍使用者。不附帶任何資料"
       },
       "location": {
         "title": "位置",
@@ -330,65 +313,6 @@
       "screenshot_on_release": {
         "title": "放開滑鼠時擷取區域",
         "desc": "拖曳選取完成放開滑鼠即刻擷取，無需按快門按鈕"
-      },
-      "presets": {
-        "save": {
-          "title": "儲存目前配置",
-          "desc": "將所有設定、小工具、桌布和鎖定畫面儲存為預設集",
-          "button": "儲存預設集"
-        },
-        "empty": "尚無預設集。儲存目前配置即可建立一個",
-        "confirm": {
-          "title": "套用預設集？",
-          "desc": "確定要在未儲存目前設定的情況下套用此預設集嗎？它將覆寫你現有的設定，且無法復原。",
-          "dont_show": "不再顯示",
-          "apply": "套用",
-          "cancel": "取消"
-        },
-        "export": {
-          "button": "匯出",
-          "dialog": "匯出預設",
-          "title": "匯出預設"
-        },
-        "import": {
-          "button": "匯入",
-          "desc": "從 JSON 檔案新增預設。使用預設上的匯出按鈕可儲存可分享的副本",
-          "picker": "選取預設檔案",
-          "title": "匯入與匯出預設"
-        },
-        "system": {
-          "christmas": "聖誕節"
-        },
-        "share": {
-          "done": "預設已匯出",
-          "saved": "已儲存至 {path}",
-          "failed": "無法匯出預設",
-          "button": "分享",
-          "too_many_images": "分享的預設最多可包含 {max} 張圖片。此預設有 {count} 張"
-        },
-        "community": {
-          "installed": "已安裝",
-          "installed_empty": "尚未安裝社群預設",
-          "browse_button": "瀏覽預設",
-          "by": "作者:{author}",
-          "downloads": "{count} 次下載",
-          "installing": "正在安裝",
-          "loading": "正在載入",
-          "offline": "無法連線至預設商店,請檢查網路連線",
-          "notfound": "此預設已不存在",
-          "error": "預設商店回傳了錯誤",
-          "verify_failed": "下載的檔案未通過驗證",
-          "install_failed": "無法安裝預設",
-          "install": {
-            "title": "安裝此預設?",
-            "button": "安裝",
-            "apply": "安裝並套用",
-            "applying": "正在套用預設"
-          },
-          "from_file": "來自檔案",
-          "file_invalid": "此檔案不是有效的預設",
-          "file_toolarge": "此預設檔案過大"
-        }
       },
       "auto_update": {
         "title": "自動更新",

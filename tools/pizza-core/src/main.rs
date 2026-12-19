@@ -91,6 +91,21 @@ fn system_fingerprint() -> i32 {
     delegate_legacy(&["system".into(), "fingerprint".into()])
 }
 
+fn screentime(args: &[String]) -> i32 {
+    // The installed executable is in bin/ next to the bundled libexec/ directory.
+    let backend = match env::current_exe() {
+        Ok(exe) => exe.with_file_name("../libexec/serpantinum-core"),
+        Err(err) => {
+            eprintln!("pizza-core screentime: {err}");
+            return 1;
+        }
+    };
+    // Preserve the command name used by pizza-shelld to stop the tracker.
+    let err = Command::new(backend).arg0("pizza-core").args(args).exec();
+    eprintln!("pizza-core screentime: {err}");
+    1
+}
+
 fn delegate_legacy(args: &[String]) -> i32 {
     if let Ok(path_env) = env::var("PATH") {
         for dir in path_env.split(':') {
@@ -111,6 +126,7 @@ fn main() {
         return;
     }
     let code = match args.first().map(|s| s.as_str()) {
+        Some("screentime") => screentime(&args),
         Some("brightness") => match args.get(1).map(|s| s.as_str()) {
             Some("get") => brightness_get(),
             Some("set") => {

@@ -1,6 +1,7 @@
 Dock 1.0 dock/Dock.qml
 Dim 1.0 Dim.qml
 Main 1.0 Main.qml
+AppSwitcher 1.0 AppSwitcher.qml
 ShellOverlayWindow 1.0 ShellOverlayWindow.qml
 HostedPanel 1.0 HostedPanel.qml
 PopoutMenuWindow 1.0 popouts/PopoutMenuWindow.qml
@@ -28,7 +29,6 @@ WidgetRedactor 1.0 widgets/redactor/WidgetRedactor.qml
 Polkit 1.0 polkit/Polkit.qml
 WellbeingLimitOverlay 1.0 guide/wellbeing/WellbeingLimitOverlay.qml
 WhatsNewPopup 1.0 whatsnew/WhatsNewPopup.qml
-PresetInstallPopup 1.0 guide/general/PresetInstallPopup.qml
 singleton PolkitService 1.0 polkit/PolkitService.qml
 singleton NotificationManager 1.0 notifications/NotificationManager.qml
 
@@ -63,7 +63,6 @@ singleton CurrentFocus 1.0 singletons/system/CurrentFocus.qml
 singleton DateTime 1.0 singletons/system/DateTime.qml
 singleton FirstLaunch 1.0 singletons/system/FirstLaunch.qml
 singleton WhatsNew 1.0 singletons/system/WhatsNew.qml
-singleton CommunityPresets 1.0 singletons/system/CommunityPresets.qml
 singleton I18n 1.0 singletons/system/I18n.qml
 singleton KeyboardLayout 1.0 singletons/system/KeyboardLayout.qml
 CompositorStateBase 1.0 singletons/system/CompositorStateBase.qml
@@ -78,7 +77,6 @@ singleton SysNotif 1.0 singletons/system/SysNotif.qml
 singleton TimerState 1.0 singletons/system/TimerState.qml
 singleton FocusTimer 1.0 singletons/system/FocusTimer.qml
 singleton Updater 1.0 singletons/system/Updater.qml
-singleton DailyPing 1.0 singletons/system/DailyPing.qml
 singleton WindowTracker 1.0 singletons/system/WindowTracker.qml
 singleton ShellSurfaces 1.0 singletons/system/ShellSurfaces.qml
 singleton SurfaceRegistry 1.0 singletons/system/SurfaceRegistry.qml

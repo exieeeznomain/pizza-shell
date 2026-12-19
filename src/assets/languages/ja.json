@@ -1186,7 +1186,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "ようこそ",
       "general": "一般",
       "display": "ディスプレイ",
       "bar": "バー",
@@ -1210,9 +1209,6 @@
       "theme_apps": "アプリのテーマ",
       "theme_wallpapers": "壁紙",
       "general_main": "一般",
-      "general_presets": "プリセット",
-      "general_presets_personal": "個人",
-      "general_presets_community": "コミュニティ",
       "general_weather": "天気",
       "notifications_main": "通知",
       "notifications_styles": "スタイル"
@@ -1428,11 +1424,6 @@
         "desc": "蓋を閉じたときなど、システムがサスペンドする前にセッションをロックします"
       }
     },
-    "welcome": {
-      "by_author": "by @{author}",
-      "about": "概要",
-      "start_tutorial": "チュートリアルを開始"
-    },
     "tutorial": {
       "start": "開始"
     },
@@ -1457,14 +1448,6 @@
       "sfxvolume": {
         "title": "効果音の音量を変更",
         "desc": "システムの音声出力には影響しません"
-      },
-      "quickactions": {
-        "title": "クイックアクション",
-        "desc": "フローティングクイックアクションオーバーレイを有効にします"
-      },
-      "daily_ping": {
-        "title": "デイリーping",
-        "desc": "アクティブユーザー数を数えるため、1日1回空のリクエストを送信します。データは一切含まれません"
       },
       "location": {
         "title": "位置情報",
@@ -1493,65 +1476,6 @@
       "screenshot_on_release": {
         "title": "マウスを離したときに領域をキャプチャ",
         "desc": "シャッターをクリックせず、ドラッグ終了時に即座にスクリーンショットを撮影します"
-      },
-      "presets": {
-        "save": {
-          "title": "現在の設定を保存",
-          "desc": "すべての設定、ウィジェット、壁紙、ロック画面をプリセットとして保存",
-          "button": "プリセットを保存"
-        },
-        "empty": "プリセットはまだありません。現在の設定を保存して作成しましょう",
-        "confirm": {
-          "title": "プリセットを適用しますか？",
-          "desc": "現在の設定を保存せずにこのプリセットを適用してもよろしいですか？既存の設定は上書きされ、復元できなくなります。",
-          "dont_show": "今後表示しない",
-          "apply": "適用",
-          "cancel": "キャンセル"
-        },
-        "export": {
-          "button": "エクスポート",
-          "dialog": "プリセットをエクスポート",
-          "title": "プリセットをエクスポート"
-        },
-        "import": {
-          "button": "インポート",
-          "desc": "JSON ファイルからプリセットを追加します。プリセットのエクスポートボタンで共有用のコピーを保存できます",
-          "picker": "プリセットファイルを選択",
-          "title": "プリセットのインポートとエクスポート"
-        },
-        "system": {
-          "christmas": "クリスマス"
-        },
-        "share": {
-          "done": "プリセットをエクスポートしました",
-          "saved": "{path} に保存しました",
-          "failed": "プリセットをエクスポートできませんでした",
-          "button": "共有",
-          "too_many_images": "共有するプリセットに含められる画像は最大 {max} 枚です。このプリセットには {count} 枚あります"
-        },
-        "community": {
-          "installed": "インストール済み",
-          "installed_empty": "インストール済みのコミュニティプリセットはまだありません",
-          "browse_button": "プリセットを見る",
-          "by": "作者: {author}",
-          "downloads": "{count} 回ダウンロード",
-          "installing": "インストール中",
-          "loading": "読み込み中",
-          "offline": "プリセットストアに接続できません。接続を確認してください",
-          "notfound": "このプリセットは存在しなくなりました",
-          "error": "プリセットストアがエラーを返しました",
-          "verify_failed": "ダウンロードしたファイルの検証に失敗しました",
-          "install_failed": "プリセットをインストールできませんでした",
-          "install": {
-            "title": "このプリセットをインストールしますか?",
-            "button": "インストール",
-            "apply": "インストールして適用",
-            "applying": "プリセットを適用中"
-          },
-          "from_file": "ファイルから",
-          "file_invalid": "このファイルは有効なプリセットではありません",
-          "file_toolarge": "このプリセットファイルは大きすぎます"
-        }
       },
       "auto_update": {
         "title": "自動更新",

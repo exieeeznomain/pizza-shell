@@ -50,7 +50,7 @@ Item {
                 startLoader.source = "file://" + root.pendingStartQml;
                 startLoader.active = true;
             } else {
-                if (typeof PizzaCore !== "undefined") PizzaCore.openSettings("welcome");
+                if (typeof PizzaCore !== "undefined") PizzaCore.openSettings("general");
                 root.finishSetup();
             }
         }

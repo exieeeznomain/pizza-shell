@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 import Quickshell.Services.Mpris
 import "../reusables"
 import "../singletons/widgetcontrols"
@@ -16,18 +17,35 @@ PopupWindow {
     property string ccPage: "" // "", "wifi", "bluetooth"
     signal closeRequested()
 
+    // Only blur the tiles. Keep the gaps completely transparent.
+    BackgroundEffect.blurRegion: Region {
+        Region { item: wifiTile.visible && ThemeBackend.blurBackground ? wifiTile : null; radius: wifiTile.radius }
+        Region { item: captureTile.visible && ThemeBackend.blurBackground ? captureTile : null; radius: captureTile.radius }
+        Region { item: focusTile.visible && ThemeBackend.blurBackground ? focusTile : null; radius: focusTile.radius }
+        Region { item: awakeTile.visible && ThemeBackend.blurBackground ? awakeTile : null; radius: awakeTile.radius }
+        Region { item: gammaTile.visible && ThemeBackend.blurBackground ? gammaTile : null; radius: gammaTile.radius }
+        Region { item: mediaTile.visible && ThemeBackend.blurBackground ? mediaTile : null; radius: mediaTile.radius }
+        Region { item: wallTile.visible && ThemeBackend.blurBackground ? wallTile : null; radius: wallTile.radius }
+        Region { item: btTile.visible && ThemeBackend.blurBackground ? btTile : null; radius: btTile.radius }
+        Region { item: soundTile.visible && ThemeBackend.blurBackground ? soundTile : null; radius: soundTile.radius }
+        Region { item: displayTile.visible && ThemeBackend.blurBackground ? displayTile : null; radius: displayTile.radius }
+        Region { item: editTile.visible && ThemeBackend.blurBackground ? editTile : null; radius: editTile.radius }
+        Region { item: wifiPanel.visible && ThemeBackend.blurBackground ? wifiPanel : null; radius: wifiPanel.radius }
+        Region { item: btPanel.visible && ThemeBackend.blurBackground ? btPanel : null; radius: btPanel.radius }
+    }
+
     visible: open
     anchor.window: barWindow
     anchor.rect.x: Math.max(12, (barWindow ? barWindow.width : 1920) - implicitWidth - 14)
     anchor.rect.y: anchorY
-    implicitWidth: 344
+    implicitWidth: 308
     implicitHeight: ccCol.implicitHeight + 16
     color: "transparent"
 
     readonly property bool isDark: !ThemeBackend.isLight
     readonly property bool isRu: I18n.currentLang === "ru"
     readonly property var player: Mpris.players.values.length > 0 ? Mpris.players.values[0] : null
-    readonly property string trackTitle: player && player.trackTitle ? player.trackTitle : (isRu ? "Исполняется" : "Now Playing")
+    readonly property string trackTitle: player && player.trackTitle ? player.trackTitle : (isRu ? "Нет музыки" : "Not Playing")
     readonly property string trackArtist: player && player.trackArtist ? player.trackArtist : ""
     readonly property string artUrl: player && player.trackArtUrl ? player.trackArtUrl : ""
     property real briVal: (typeof Brightness !== "undefined" && !isNaN(Brightness.value))
@@ -148,10 +166,9 @@ PopupWindow {
         }
     }
 
-    // Exact same Liquid Glass as desktop widgets + soft adaptive scrim for text legibility
     component GlassCard: Rectangle {
-        property color tintColor: ccPopup.isDark ? Qt.rgba(0.0, 0.0, 0.0, 0.16) : Qt.rgba(1, 1, 1, 0.16)
-        color: "transparent"
+        property color tintColor: "transparent"
+        color: !ThemeBackend.blurBackground ? ThemeBackend.base : ccPopup.isDark ? "#80363b48" : "#7abdc5d0"
         Behavior on tintColor { ColorAnimation { duration: 140 } }
 
         WallpaperBlur {
@@ -159,13 +176,15 @@ PopupWindow {
             z: -1
             anchors.fill: parent
             standalone: true
+            directSampling: true
             alwaysOn: true
+            opacity: ThemeBackend.liquidGlass ? 0.38 : 0.65
             screenOverride: ccPopup.barWindow ? ccPopup.barWindow.screen : null
-            surfaceEnabled: ccPopup.open
+            surfaceEnabled: ccPopup.open && parent.visible && ThemeBackend.blurBackground
             radius: parent.radius
             blurStrength: 0.35
             tint: 0.0
-            rim: 0.90
+            rim: 0.42
             bezelSize: 18
         }
         Connections {
@@ -190,7 +209,7 @@ PopupWindow {
         property bool active: false
         property bool hasArrow: false
         property color activeColor: "#ffffff"
-        property color activeIconColor: ThemeBackend.mauve
+        property color activeIconColor: "#007aff"
         signal iconClicked()
         signal clicked()
         signal rightClicked()
@@ -201,8 +220,8 @@ PopupWindow {
         scale: pillMa.pressed ? 0.96 : (pillMa.containsMouse ? 1.02 : 1.0)
         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
         tintColor: pillMa.containsMouse
-            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.18 : 0.32)
-            : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.08 : 0.18)
+            ? Qt.alpha(ThemeBackend.text, 0.08)
+            : "transparent"
 
         MouseArea {
             id: pillMa
@@ -220,8 +239,8 @@ PopupWindow {
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 9
-            anchors.rightMargin: 12
-            spacing: 10
+            anchors.rightMargin: 9
+            spacing: 7
 
             Rectangle {
                 width: 40
@@ -252,6 +271,8 @@ PopupWindow {
                 Text {
                     Layout.fillWidth: true
                     text: pillRoot.title
+                    minimumPixelSize: 11
+                    fontSizeMode: Text.HorizontalFit
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
@@ -271,6 +292,7 @@ PopupWindow {
 
             Text {
                 visible: pillRoot.hasArrow
+                Layout.preferredWidth: 5
                 text: "›"
                 font.family: ThemeBackend.fontFamily
                 font.pixelSize: 16
@@ -285,7 +307,7 @@ PopupWindow {
         property string icon: ""
         property bool active: false
         property color activeColor: "#ffffff"
-        property color activeIconColor: ThemeBackend.mauve
+        property color activeIconColor: "#007aff"
         property int btnSize: 64
         property int iconSize: 21
         signal clicked()
@@ -297,8 +319,8 @@ PopupWindow {
         scale: cMa.pressed ? 0.92 : (cMa.containsMouse ? 1.04 : 1.0)
         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
         tintColor: cMa.containsMouse
-            ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.18 : 0.32)
-            : (active ? activeColor : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.08 : 0.18))
+            ? Qt.alpha(ThemeBackend.text, 0.08)
+            : (active ? activeColor : "transparent")
 
         Text {
             anchors.centerIn: parent
@@ -376,13 +398,13 @@ PopupWindow {
                 Layout.fillWidth: true
                 spacing: 12
 
-                // Left column: Wi-Fi, Record/Screenshot, Focus, (Terminal + Theme circles)
                 ColumnLayout {
-                    Layout.preferredWidth: 158
-                    Layout.maximumWidth: 158
+                    Layout.preferredWidth: 140
+                    Layout.maximumWidth: 140
                     spacing: 12
 
                     GlassPill {
+                        id: wifiTile
                         icon: "󰖩"
                         title: "Wi-Fi"
                         subtitle: ccPopup.wifiOn ? ccPopup.wifiSsid : (ccPopup.isRu ? "Выкл." : "Off")
@@ -397,42 +419,36 @@ PopupWindow {
                     }
 
                     GlassPill {
-                        icon: "󰹑"
-                        title: ccPopup.isRu ? "Снимок" : "Record"
-                        subtitle: ccPopup.isRu ? "Экран" : "Screen"
-                        active: false
+                        id: btTile
+                        icon: "󰂯"
+                        title: "Bluetooth"
+                        subtitle: ccPopup.btOn ? (ccPopup.btConnectedName !== "" ? ccPopup.btConnectedName : (ccPopup.isRu ? "Вкл." : "On")) : (ccPopup.isRu ? "Выкл." : "Off")
+                        active: ccPopup.btOn
+                        hasArrow: true
                         onIconClicked: {
-                            ccPopup.closeRequested();
-                            Quickshell.execDetached(["pizza-shell", "ipc", "call", "screenshot", "toggle"]);
+                            ccPopup.btOn = !ccPopup.btOn;
+                            Quickshell.execDetached(["bluetoothctl", "power", ccPopup.btOn ? "on" : "off"]);
                         }
-                        onClicked: {
-                            ccPopup.closeRequested();
-                            Quickshell.execDetached(["pizza-shell", "ipc", "call", "screenshot", "toggle"]);
-                        }
+                        onClicked: ccPopup.ccPage = "bluetooth"
+                        onRightClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings"); }
                     }
 
                     GlassPill {
-                        icon: "󰍷"
-                        title: ccPopup.isRu ? "Фокус" : "Focus"
-                        subtitle: ccPopup.dndOn ? (ccPopup.isRu ? "Вкл." : "On") : (ccPopup.isRu ? "Выкл." : "Off")
-                        active: ccPopup.dndOn
-                        activeColor: "#ffffff"
-                        activeIconColor: "#5E5CE6"
-                        onIconClicked: {
-                            ccPopup.dndOn = !ccPopup.dndOn;
-                            if (typeof NotificationManager !== "undefined" && NotificationManager.dnd !== undefined) NotificationManager.dnd = ccPopup.dndOn;
-                        }
-                        onClicked: {
-                            ccPopup.dndOn = !ccPopup.dndOn;
-                            if (typeof NotificationManager !== "undefined" && NotificationManager.dnd !== undefined) NotificationManager.dnd = ccPopup.dndOn;
-                        }
+                        id: wallTile
+                        icon: "󰸉"
+                        title: ccPopup.isRu ? "Обои" : "Wallpapers"
+                        subtitle: ccPopup.isRu ? "Выбрать" : "Auto"
+                        active: false
+                        onIconClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
+                        onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
                     }
 
                     RowLayout {
                         Layout.alignment: Qt.AlignHCenter
-                        spacing: 16
+                        spacing: 24
 
                         GlassCircleBtn {
+                            id: awakeTile
                             Layout.preferredWidth: 58
                             Layout.preferredHeight: 58
                             btnSize: 58
@@ -448,6 +464,7 @@ PopupWindow {
                         }
 
                         GlassCircleBtn {
+                            id: gammaTile
                             Layout.preferredWidth: 58
                             Layout.preferredHeight: 58
                             btnSize: 58
@@ -460,16 +477,16 @@ PopupWindow {
                     }
                 }
 
-                // Right column: Now Playing (128px = 58 + 12 + 58), Wallpapers, Bluetooth
                 ColumnLayout {
-                    Layout.preferredWidth: 158
-                    Layout.maximumWidth: 158
+                    Layout.preferredWidth: 140
+                    Layout.maximumWidth: 140
                     spacing: 12
 
                     GlassCard {
+                        id: mediaTile
                         Layout.fillWidth: true
                         Layout.preferredHeight: 128
-                        radius: 26
+                        radius: 29
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -569,35 +586,121 @@ PopupWindow {
                     }
 
                     GlassPill {
-                        icon: "󰸉"
-                        title: ccPopup.isRu ? "Обои" : "Wallpapers"
-                        subtitle: ccPopup.isRu ? "Выбрать" : "Auto"
-                        active: false
-                        onIconClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
-                        onClicked: { ccPopup.closeRequested(); ShellRouter.toggle("wallpaper"); }
+                        id: focusTile
+                        icon: "󰍷"
+                        title: ccPopup.isRu ? "Фокус" : "Focus"
+                        subtitle: ccPopup.dndOn ? (ccPopup.isRu ? "Вкл." : "On") : (ccPopup.isRu ? "Выкл." : "Off")
+                        active: ccPopup.dndOn
+                        activeColor: "#ffffff"
+                        activeIconColor: "#5E5CE6"
+                        onIconClicked: {
+                            ccPopup.dndOn = !ccPopup.dndOn;
+                            if (typeof NotificationManager !== "undefined" && NotificationManager.dnd !== undefined) NotificationManager.dnd = ccPopup.dndOn;
+                        }
+                        onClicked: {
+                            ccPopup.dndOn = !ccPopup.dndOn;
+                            if (typeof NotificationManager !== "undefined" && NotificationManager.dnd !== undefined) NotificationManager.dnd = ccPopup.dndOn;
+                        }
                     }
 
                     GlassPill {
-                        icon: "󰂯"
-                        title: "Bluetooth"
-                        subtitle: ccPopup.btOn ? (ccPopup.btConnectedName !== "" ? ccPopup.btConnectedName : (ccPopup.isRu ? "Вкл." : "On")) : (ccPopup.isRu ? "Выкл." : "Off")
-                        active: ccPopup.btOn
-                        hasArrow: true
+                        id: captureTile
+                        icon: "󰹑"
+                        title: ccPopup.isRu ? "Снимок" : "Screenshot"
+                        subtitle: ccPopup.isRu ? "Экран" : "Screen"
+                        active: false
                         onIconClicked: {
-                            ccPopup.btOn = !ccPopup.btOn;
-                            Quickshell.execDetached(["bluetoothctl", "power", ccPopup.btOn ? "on" : "off"]);
+                            ccPopup.closeRequested();
+                            Quickshell.execDetached(["pizza-shell", "ipc", "call", "screenshot", "toggle"]);
                         }
-                        onClicked: ccPopup.ccPage = "bluetooth"
-                        onRightClicked: { ccPopup.closeRequested(); ShellRouter.toggle("settings"); }
+                        onClicked: {
+                            ccPopup.closeRequested();
+                            Quickshell.execDetached(["pizza-shell", "ipc", "call", "screenshot", "toggle"]);
+                        }
                     }
                 }
             }
 
-            // Sound slider capsule (matching 0-ss/MacShell)
+            // Display slider capsule
             GlassCard {
+                id: displayTile
                 Layout.fillWidth: true
-                Layout.preferredHeight: 62
-                radius: 26
+                Layout.preferredHeight: 58
+                radius: 29
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 14
+                    anchors.rightMargin: 14
+                    anchors.topMargin: 10
+                    anchors.bottomMargin: 10
+                    spacing: 6
+
+                    Text {
+                        text: ccPopup.isRu ? "Дисплей" : "Display"
+                        font.family: ThemeBackend.fontFamily
+                        font.pixelSize: 12
+                        font.weight: Font.DemiBold
+                        color: ThemeBackend.text
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 10
+                        Text { text: "󰃞"; font.family: ThemeBackend.iconFont; font.pixelSize: 14; color: ThemeBackend.subtext0 }
+                        Item {
+                            id: briSlider
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 16
+                            readonly property real briFrac: Math.max(0.0, Math.min(1.0, ccPopup.briVal))
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                height: 6
+                                radius: 3
+                                clip: true
+                                color: "#66000000"
+                                Rectangle {
+                                    width: parent.width * briSlider.briFrac
+                                    height: parent.height
+                                    radius: 3
+                                    color: "#ffffff"
+                                }
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onPressed: mouse => {
+                                    ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
+                                    if (typeof Brightness !== "undefined" && typeof Brightness.set === "function") {
+                                        Brightness.set(Math.round(ccPopup.briVal * 100));
+                                    } else {
+                                        Quickshell.execDetached(["pizza-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
+                                    }
+                                }
+                                onPositionChanged: mouse => {
+                                    if (pressed) {
+                                        ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
+                                        if (typeof Brightness !== "undefined" && typeof Brightness.set === "function") {
+                                            Brightness.set(Math.round(ccPopup.briVal * 100));
+                                        } else {
+                                            Quickshell.execDetached(["pizza-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        Text { text: "󰃠"; font.family: ThemeBackend.iconFont; font.pixelSize: 15; color: ThemeBackend.text }
+                    }
+                }
+            }
+
+            GlassCard {
+                id: soundTile
+                Layout.fillWidth: true
+                Layout.preferredHeight: 58
+                radius: 29
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -642,7 +745,7 @@ PopupWindow {
                                 height: 6
                                 radius: 3
                                 clip: true
-                                color: Qt.rgba(1, 1, 1, 0.24)
+                                color: "#66000000"
                                 Rectangle {
                                     width: parent.width * volSlider.volFrac
                                     height: parent.height
@@ -670,82 +773,9 @@ PopupWindow {
                 }
             }
 
-            // Display slider capsule
-            GlassCard {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 62
-                radius: 26
-
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 14
-                    anchors.rightMargin: 14
-                    anchors.topMargin: 10
-                    anchors.bottomMargin: 10
-                    spacing: 6
-
-                    Text {
-                        text: ccPopup.isRu ? "Дисплей" : "Display"
-                        font.family: ThemeBackend.fontFamily
-                        font.pixelSize: 12
-                        font.weight: Font.DemiBold
-                        color: ThemeBackend.text
-                    }
-
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 10
-                        Text { text: "󰃞"; font.family: ThemeBackend.iconFont; font.pixelSize: 14; color: ThemeBackend.subtext0 }
-                        Item {
-                            id: briSlider
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 16
-                            readonly property real briFrac: Math.max(0.0, Math.min(1.0, ccPopup.briVal))
-                            Rectangle {
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.verticalCenter: parent.verticalCenter
-                                height: 6
-                                radius: 3
-                                clip: true
-                                color: Qt.rgba(1, 1, 1, 0.24)
-                                Rectangle {
-                                    width: parent.width * briSlider.briFrac
-                                    height: parent.height
-                                    radius: 3
-                                    color: "#ffffff"
-                                }
-                            }
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onPressed: mouse => {
-                                    ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
-                                    if (typeof Brightness !== "undefined" && typeof Brightness.set === "function") {
-                                        Brightness.set(Math.round(ccPopup.briVal * 100));
-                                    } else {
-                                        Quickshell.execDetached(["pizza-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
-                                    }
-                                }
-                                onPositionChanged: mouse => {
-                                    if (pressed) {
-                                        ccPopup.briVal = Math.max(0.05, Math.min(1.0, mouse.x / width));
-                                        if (typeof Brightness !== "undefined" && typeof Brightness.set === "function") {
-                                            Brightness.set(Math.round(ccPopup.briVal * 100));
-                                        } else {
-                                            Quickshell.execDetached(["pizza-core", "brightness", "set", String(Math.round(ccPopup.briVal * 100))]);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        Text { text: "󰃠"; font.family: ThemeBackend.iconFont; font.pixelSize: 15; color: ThemeBackend.text }
-                    }
-                }
-            }
-
             // Edit Controls pill
             GlassCard {
+                id: editTile
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 2
                 implicitWidth: editLbl.implicitWidth + 28
@@ -754,8 +784,8 @@ PopupWindow {
                 scale: editMa.pressed ? 0.94 : (editMa.containsMouse ? 1.04 : 1.0)
                 Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
                 tintColor: editMa.containsMouse
-                    ? Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.18 : 0.32)
-                    : Qt.rgba(1, 1, 1, ccPopup.isDark ? 0.08 : 0.18)
+                    ? Qt.alpha(ThemeBackend.text, 0.08)
+                    : "transparent"
 
                 Text {
                     id: editLbl
@@ -780,6 +810,7 @@ PopupWindow {
 
         // ── Apple-style Wi-Fi Subpage ──
         GlassCard {
+            id: wifiPanel
             Layout.fillWidth: true
             visible: ccPopup.ccPage === "wifi"
             implicitHeight: wifiPageCol.implicitHeight + 24
@@ -913,6 +944,7 @@ PopupWindow {
 
         // ── Apple-style Bluetooth Subpage ──
         GlassCard {
+            id: btPanel
             Layout.fillWidth: true
             visible: ccPopup.ccPage === "bluetooth"
             implicitHeight: btPageCol.implicitHeight + 24

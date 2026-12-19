@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "Xoş gəlmisiniz",
       "general": "Ümumi",
       "display": "Ekran",
       "bar": "Zolaq",
@@ -47,9 +46,6 @@
       "theme_apps": "Tətbiq mövzuları",
       "theme_wallpapers": "Divar kağızları",
       "general_main": "Ümumi",
-      "general_presets": "Hazır ayarlar",
-      "general_presets_personal": "Şəxsi",
-      "general_presets_community": "İcma",
       "general_weather": "Hava",
       "notifications_main": "Bildirişlər",
       "notifications_styles": "Üslublar"
@@ -265,11 +261,6 @@
         "desc": "Sistem dayandırılmazdan əvvəl, məsələn qapaq bağlananda, sessiyanı kilidlə"
       }
     },
-    "welcome": {
-      "by_author": "Müəllif: @{author}",
-      "about": "Haqqında",
-      "start_tutorial": "Təlimatı başlat"
-    },
     "tutorial": {
       "start": "Başlat"
     },
@@ -294,14 +285,6 @@
       "sfxvolume": {
         "title": "Səs effektlərinin səviyyəsini dəyiş",
         "desc": "Sistemin səs çıxışlarına təsir etmir"
-      },
-      "quickactions": {
-        "title": "Sürətli əməliyyatlar",
-        "desc": "Üzən sürətli əməliyyatlar qatını aktivləşdir"
-      },
-      "daily_ping": {
-        "title": "Gündəlik pinq",
-        "desc": "Aktiv istifadəçiləri saymaq üçün gündə bir boş sorğu göndərir. Heç bir məlumat əlavə edilmir"
       },
       "location": {
         "title": "Məkan",
@@ -330,65 +313,6 @@
       "screenshot_on_release": {
         "title": "Siçan düyməsi buraxılanda sahənin şəklini çək",
         "desc": "Şəkil çəkmə düyməsinə klikləmədən, sahənin seçilməsi bitən kimi ekran şəklini çək"
-      },
-      "presets": {
-        "save": {
-          "title": "Cari quruluşu saxla",
-          "desc": "Bütün ayarları, vidcetləri, divar kağızlarını və kilid ekranını hazır ayar kimi saxla",
-          "button": "Hazır ayarı saxla"
-        },
-        "empty": "Hələ hazır ayar yoxdur. Yaratmaq üçün cari quruluşunuzu saxlayın",
-        "confirm": {
-          "title": "Hazır ayar tətbiq edilsin?",
-          "desc": "Öz ayarlarınızı əvvəlcə saxlamadan bu hazır ayarı tətbiq etmək istədiyinizə əminsiniz? Mövcud ayarlarınız əvəz olunacaq və onları bərpa edə bilməyəcəksiniz.",
-          "dont_show": "Bunu bir daha göstərmə",
-          "apply": "Tətbiq et",
-          "cancel": "Ləğv et"
-        },
-        "export": {
-          "button": "İxrac et",
-          "dialog": "Hazır ayarı ixrac et",
-          "title": "Hazır ayarı ixrac et"
-        },
-        "import": {
-          "button": "İdxal et",
-          "desc": "JSON faylından hazır ayar əlavə edin. Paylaşıla bilən nüsxə saxlamaq üçün hazır ayarın ixrac düyməsindən istifadə edin",
-          "picker": "Hazır ayar faylını seçin",
-          "title": "Hazır ayarları idxal və ixrac et"
-        },
-        "system": {
-          "christmas": "Milad"
-        },
-        "share": {
-          "done": "Hazır ayar ixrac edildi",
-          "saved": "{path} ünvanında saxlanıldı",
-          "failed": "Hazır ayarı ixrac etmək mümkün olmadı",
-          "button": "Paylaş",
-          "too_many_images": "Paylaşılan presetlərdə ən çox {max} şəkil ola bilər. Bunda {count} var"
-        },
-        "community": {
-          "installed": "Quraşdırılanlar",
-          "installed_empty": "Hələ icma hazır ayarı quraşdırılmayıb",
-          "browse_button": "Presetlərə bax",
-          "by": "müəllif: {author}",
-          "downloads": "{count} yükləmə",
-          "installing": "Quraşdırılır",
-          "loading": "Yüklənir",
-          "offline": "Hazır ayar mağazasına qoşulmaq mümkün deyil. Bağlantını yoxla",
-          "notfound": "Bu hazır ayar artıq mövcud deyil",
-          "error": "Hazır ayar mağazası xəta qaytardı",
-          "verify_failed": "Yüklənən fayllar yoxlamadan keçmədi",
-          "install_failed": "Hazır ayarı quraşdırmaq mümkün olmadı",
-          "install": {
-            "title": "Bu hazır ayar quraşdırılsın?",
-            "button": "Quraşdır",
-            "apply": "Quraşdır və tətbiq et",
-            "applying": "Hazır ayar tətbiq olunur"
-          },
-          "from_file": "Fayldan",
-          "file_invalid": "Bu fayl etibarlı hazır ayar deyil",
-          "file_toolarge": "Bu hazır ayar faylı çox böyükdür"
-        }
       },
       "auto_update": {
         "title": "Avtomatik yeniləmələr",

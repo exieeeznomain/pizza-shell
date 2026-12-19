@@ -15,6 +15,7 @@ Item {
     property real bottomLeftRadius: radius
     property real bottomRightRadius: radius
     property real blurStrength: 1.0
+    property bool directSampling: false
     property real tint: 0.0
     property real rim: 0.55
     property Item maskItem: null
@@ -191,7 +192,8 @@ Item {
 
     readonly property string snapshotDir: Caching.getCacheDir("wallpaper")
     readonly property string snapshotPath: snapshotDir + (screenName !== "" ? "/current_wallpaper_" + screenName + ".png" : "/current_wallpaper.png")
-    readonly property string snapshotUrl: "file://" + snapshotPath + "?rev=" + revision
+    property bool missingSnapshot: false
+    readonly property string snapshotUrl: "file://" + (missingSnapshot ? snapshotDir + "/current_wallpaper.png" : snapshotPath) + "?rev=" + revision
 
     function layerSource(slot) {
         if (!root.active) return "";
@@ -394,7 +396,14 @@ Item {
     FileView {
         path: (root.active && !root.engine && !root.useSharedProvider && !root.useSharedBlur) ? root.snapshotPath : ""
         watchChanges: true
-        onFileChanged: root.revision++
+        printErrors: false
+        onPathChanged: root.missingSnapshot = false
+        onLoadFailed: error => { root.missingSnapshot = error === FileViewError.FileNotFound; }
+        onFileChanged: {
+            root.missingSnapshot = false;
+            root.revision++;
+            reload();
+        }
     }
 
     Loader {
@@ -665,7 +674,9 @@ Item {
                             LiquidGlass {
                                 id: glassEffect
                                 anchors.fill: parent
-                                src: content
+                                readonly property bool direct: root.directSampling && !root.needsOldLayer && localLayers.item !== null && root.imageRotation === 0 && root.imageScale === 1
+                                src: direct ? localLayers.item.newLayer : content
+                                sourceRect: direct ? Qt.rect(-root.imageX / root.screenWidth, -root.imageY / root.screenHeight, root.width / root.screenWidth, root.height / root.screenHeight) : Qt.rect(0, 0, 1, 1)
                                 topLeftRadius: root.topLeftRadius
                                 topRightRadius: root.topRightRadius
                                 bottomLeftRadius: root.bottomLeftRadius

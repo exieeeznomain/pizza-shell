@@ -17,6 +17,11 @@ Item {
         return Config.peekSetting("bar.menuItems." + key, true) !== false;
     }
 
+    SubscriptionGate {
+        target: KeyboardLayout
+        wanted: root.visible && root.shown("keyboard")
+    }
+
     property date now: new Date()
     Timer {
         interval: 10000
@@ -149,6 +154,8 @@ Item {
         {
             label: isRu ? "Окно" : "Window",
             items: [
+                { text: isRu ? "Обзор рабочих столов" : "Mission Control", icon: "󰕰", action: () => Quickshell.execDetached(["niri", "msg", "action", "toggle-overview"]) },
+                { sep: true },
                 { text: isRu ? "Заполнить экран" : "Fill", icon: "󰊓", shortcut: "^fnF", action: () => Quickshell.execDetached(["niri", "msg", "action", "maximize-column"]) },
                 { text: isRu ? "Во весь экран" : "Fullscreen", icon: "󰁌", shortcut: "⌃⌘F", action: () => Quickshell.execDetached(["niri", "msg", "action", "fullscreen-window"]) },
                 { text: isRu ? "Поместить в центре" : "Center", icon: "󰘖", shortcut: "^fnC", action: () => Quickshell.execDetached(["niri", "msg", "action", "center-column"]) },
@@ -177,9 +184,19 @@ Item {
     property bool controlCenterOpen: false
     property int controlCenterX: 0
 
-    readonly property bool anyPopupOpen: appleMenuOpen || openMenuIndex >= 0 || volumePopupOpen || batteryPopupOpen || controlCenterOpen
+    property bool calendarOpen: false
+    function toggleCalendar() {
+        const show = !calendarOpen;
+        closeAllPopups();
+        if (show) {
+            calendar.month = new Date(now.getFullYear(), now.getMonth(), 1);
+            calendarOpen = true;
+        }
+    }
+    readonly property bool anyPopupOpen: calendarOpen || appleMenuOpen || openMenuIndex >= 0 || volumePopupOpen || batteryPopupOpen || controlCenterOpen
 
     function closeAllPopups() {
+        calendarOpen = false;
         appleMenuOpen = false;
         openMenuIndex = -1;
         volumePopupOpen = false;
@@ -266,6 +283,110 @@ Item {
         function onOpenChanged() {
             if (ccLoader.item && !ccLoader.item.open && root.controlCenterOpen) {
                 root.controlCenterOpen = false;
+            }
+        }
+    }
+
+    PopupWindow {
+        id: calendar
+        BackgroundEffect.blurRegion: Region { item: ThemeBackend.blurBackground ? calendarCard : null; radius: calendarCard.radius }
+        property date month: new Date()
+        readonly property var locale: Qt.locale(root.isRu ? "ru_RU" : "en_GB")
+        visible: root.calendarOpen && root.shown("clock")
+        anchor.window: root.barWindow
+        anchor.rect.x: Math.max(0, (root.barWindow ? root.barWindow.width : 0) - implicitWidth - 10)
+        anchor.rect.y: Math.round(root.height + 8)
+        implicitWidth: 312
+        implicitHeight: 314
+        color: "transparent"
+        onVisibleChanged: if (!visible) root.calendarOpen = false
+
+        Rectangle {
+            id: calendarCard
+            anchors.fill: parent
+            radius: 22
+            readonly property Item glassCoordSpace: calendarCard
+            readonly property point glassCoordOffset: Qt.point(calendar.anchor.rect.x, calendar.anchor.rect.y)
+            color: !ThemeBackend.blurBackground ? ThemeBackend.base : ThemeBackend.isLight ? "#7abdc5d0" : "#80363b48"
+            WallpaperBlur {
+                z: -1
+                anchors.fill: parent
+                standalone: true
+                alwaysOn: true
+                directSampling: true
+                screenOverride: root.barWindow ? root.barWindow.screen : null
+                surfaceEnabled: calendar.visible && ThemeBackend.liquidGlass
+                opacity: 0.38
+                rim: 0.42
+                radius: calendarCard.radius
+            }
+            Text {
+                x: 16
+                y: 17
+                text: calendar.locale.standaloneMonthName(calendar.month.getMonth()) + " " + calendar.month.getFullYear()
+                font { family: ThemeBackend.sfProFont; pixelSize: 17; weight: Font.DemiBold; capitalization: Font.Capitalize }
+                color: ThemeBackend.text
+            }
+            Row {
+                x: 178
+                y: 11
+                Repeater {
+                    model: ["‹", root.isRu ? "Сегодня" : "Today", "›"]
+                    delegate: Rectangle {
+                        required property int index
+                        required property string modelData
+                        width: index === 1 ? 66 : 28
+                        height: 32
+                        radius: 9
+                        color: nav.containsMouse ? Qt.alpha(ThemeBackend.text, 0.12) : "transparent"
+                        Text {
+                            anchors.centerIn: parent
+                            text: parent.modelData
+                            font.pixelSize: parent.index === 1 ? 12 : 22
+                            color: ThemeBackend.text
+                        }
+                        MouseArea {
+                            id: nav
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                const d = parent.index === 1 ? root.now : calendar.month;
+                                calendar.month = new Date(d.getFullYear(), d.getMonth() + parent.index - 1, 1);
+                            }
+                        }
+                    }
+                }
+            }
+            Grid {
+                x: 16
+                y: 50
+                columns: 7
+                Repeater {
+                    model: 49
+                    delegate: Item {
+                        required property int index
+                        width: 40
+                        height: 35
+                        readonly property date day: new Date(calendar.month.getFullYear(), calendar.month.getMonth(), index - 6 - (calendar.month.getDay() + 6) % 7)
+                        readonly property bool today: index >= 7 && day.toDateString() === root.now.toDateString()
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: 31
+                            height: 31
+                            radius: 16
+                            visible: parent.today
+                            color: "#df333f"
+                        }
+                        Text {
+                            anchors.centerIn: parent
+                            text: parent.index < 7 ? calendar.locale.dayName((parent.index + 1) % 7, Locale.ShortFormat) : parent.day.getDate()
+                            color: parent.today ? "white" : ThemeBackend.text
+                            opacity: parent.index < 7 ? 0.65 : parent.day.getMonth() === calendar.month.getMonth() ? 1 : 0.38
+                            font { family: ThemeBackend.sfProFont; pixelSize: parent.index < 7 ? 12 : 14; bold: parent.today }
+                        }
+                    }
+                }
             }
         }
     }
@@ -945,21 +1066,27 @@ Item {
                     id: macTrayIcon
                     required property var modelData
                     required property int index
-                    width: 18
+                    width: 22
                     height: root.height
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: 22
+                        height: 20
+                        radius: 6
+                        color: trayMouse.containsMouse
+                            ? (ThemeBackend.isLight ? Qt.rgba(0, 0, 0, 0.10) : Qt.rgba(1, 1, 1, 0.16))
+                            : "transparent"
+                    }
                     Image {
                         anchors.centerIn: parent
-                        width: 14
-                        height: 14
+                        width: 16
+                        height: 16
+                        sourceSize.width: 32
+                        sourceSize.height: 32
                         source: modelData.icon || ""
                         fillMode: Image.PreserveAspectFit
                         smooth: true
-                        layer.enabled: true
-                        layer.smooth: true
-                        layer.effect: ShaderEffect {
-                            property color accentColor: ThemeBackend.text
-                            fragmentShader: "file://" + Caching.srcDir + "/assets/shaders/ui/icon_recolor.frag.qsb"
-                        }
+                        mipmap: true
                     }
                     function openTrayMenu(action) {
                         if (typeof TrayMenuController === "undefined") return;
@@ -976,6 +1103,7 @@ Item {
                         }
                     }
                     MouseArea {
+                        id: trayMouse
                         anchors.fill: parent
                         hoverEnabled: true
                         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
@@ -1002,6 +1130,31 @@ Item {
                                 }
                             }
                         }
+                    }
+                }
+            }
+
+            Item {
+                id: kbLayoutBtn
+                visible: root.shown("keyboard") && KeyboardLayout.layout !== ""
+                width: kbLbl.implicitWidth + 6
+                height: root.height
+                Text {
+                    id: kbLbl
+                    anchors.centerIn: parent
+                    text: KeyboardLayout.layout
+                    font.family: ThemeBackend.sfProFont
+                    font.weight: Font.Medium
+                    font.pixelSize: 13
+                    color: ThemeBackend.text
+                }
+                MouseArea {
+                    id: kbMouse
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.closeAllPopups();
+                        KeyboardLayout.switchNext();
                     }
                 }
             }
@@ -1279,7 +1432,7 @@ Item {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: root.closeAllPopups()
+                    onClicked: root.toggleCalendar()
                 }
             }
         }

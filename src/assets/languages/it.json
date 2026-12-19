@@ -23,7 +23,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "Benvenuto/a",
       "general": "Generale",
       "display": "Schermo",
       "bar": "Barra",
@@ -47,9 +46,6 @@
       "theme_apps": "Tema delle app",
       "theme_wallpapers": "Sfondi",
       "general_main": "Generale",
-      "general_presets": "Preimpostazioni",
-      "general_presets_personal": "Personali",
-      "general_presets_community": "Community",
       "general_weather": "Meteo",
       "notifications_main": "Notifiche",
       "notifications_styles": "Stili"
@@ -265,11 +261,6 @@
         "desc": "Blocca la sessione prima che il sistema si sospenda, ad esempio chiudendo il coperchio"
       }
     },
-    "welcome": {
-      "by_author": "fatto da @{author}",
-      "about": "Informazioni",
-      "start_tutorial": "Avvia tutorial"
-    },
     "tutorial": {
       "start": "Avvia"
     },
@@ -294,14 +285,6 @@
       "sfxvolume": {
         "title": "Cambia il volume degli effetti sonori",
         "desc": "Non influisce sul volume generale del sistema"
-      },
-      "quickactions": {
-        "title": "Azioni rapide",
-        "desc": "Attiva il pannello fluttuante per le azioni rapide"
-      },
-      "daily_ping": {
-        "title": "Ping giornaliero",
-        "desc": "Invia una richiesta vuota al giorno per contare gli utenti attivi. Nessun dato allegato"
       },
       "location": {
         "title": "Posizione",
@@ -330,65 +313,6 @@
       "screenshot_on_release": {
         "title": "Cattura area al rilascio del mouse",
         "desc": "Cattura lo screenshot non appena si rilascia il cursore, senza cliccare l'otturatore"
-      },
-      "presets": {
-        "save": {
-          "title": "Salva la configurazione attuale",
-          "desc": "Salva tutte le impostazioni, i widget, gli sfondi e la schermata di blocco come preimpostazione",
-          "button": "Salva preimpostazione"
-        },
-        "empty": "Nessuna preimpostazione. Salva la configurazione attuale per crearne una",
-        "confirm": {
-          "title": "Applicare la preimpostazione?",
-          "desc": "Vuoi davvero applicare questa preimpostazione senza prima salvare le tue impostazioni? Sostituirà le impostazioni attuali e non potrai recuperarle.",
-          "dont_show": "Non mostrare più",
-          "apply": "Applica",
-          "cancel": "Annulla"
-        },
-        "export": {
-          "button": "Esporta",
-          "dialog": "Esporta preset",
-          "title": "Esporta preset"
-        },
-        "import": {
-          "button": "Importa",
-          "desc": "Aggiungi un preset da un file JSON. Usa il pulsante di esportazione di un preset per salvare una copia condivisibile",
-          "picker": "Seleziona file preset",
-          "title": "Importa ed esporta preset"
-        },
-        "system": {
-          "christmas": "Natale"
-        },
-        "share": {
-          "done": "Preset esportato",
-          "saved": "Salvato in {path}",
-          "failed": "Impossibile esportare il preset",
-          "button": "Condividi",
-          "too_many_images": "I preset condivisi possono avere al massimo {max} immagini. Questo ne ha {count}"
-        },
-        "community": {
-          "installed": "Installati",
-          "installed_empty": "Nessun preset della community installato",
-          "browse_button": "Sfoglia i preset",
-          "by": "di {author}",
-          "downloads": "{count} download",
-          "installing": "Installazione",
-          "loading": "Caricamento",
-          "offline": "Impossibile raggiungere lo store dei preset. Controlla la connessione",
-          "notfound": "Questo preset non esiste più",
-          "error": "Lo store dei preset ha restituito un errore",
-          "verify_failed": "I file scaricati non hanno superato la verifica",
-          "install_failed": "Impossibile installare il preset",
-          "install": {
-            "title": "Installare questo preset?",
-            "button": "Installa",
-            "apply": "Installa e applica",
-            "applying": "Applicazione del preset"
-          },
-          "from_file": "Da un file",
-          "file_invalid": "Questo file non è un preset valido",
-          "file_toolarge": "Questo file preset è troppo grande"
-        }
       },
       "auto_update": {
         "title": "Aggiornamenti automatici",

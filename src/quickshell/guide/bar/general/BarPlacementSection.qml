@@ -59,8 +59,9 @@ SettingsBlob {
 
     SettingsRow {
         id: widthInnerBox
+        visible: section.tab.barPosition !== "top"
         rootObj: section.tab.rootObj
-        settingId: "bar_width"
+        settingId: section.tab.barPosition === "top" ? "" : "bar_width"
         searchKeywords: "bar width height length size percentage span"
         icon: "󰘖"
         title: {

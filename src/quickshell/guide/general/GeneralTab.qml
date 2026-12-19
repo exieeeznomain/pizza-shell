@@ -26,8 +26,6 @@ GuideTab {
     readonly property string currentLanguage: generalSettings.language !== undefined ? String(generalSettings.language) : I18n.currentLang
     readonly property bool muteSfx: Boolean(generalSettings.muteSfx !== undefined ? generalSettings.muteSfx : false)
     readonly property real sfxVolume: Number(generalSettings.sfxVolume !== undefined ? generalSettings.sfxVolume : 100)
-    readonly property bool quickactions: Boolean(generalSettings.quickactions !== undefined ? generalSettings.quickactions : true)
-    readonly property bool dailyPing: Boolean(generalSettings.dailyPing !== undefined ? generalSettings.dailyPing : true)
     readonly property bool autoUpdate: Boolean(generalSettings.autoUpdate !== undefined ? generalSettings.autoUpdate : true)
     property bool isLocEditOpen: false
 
@@ -141,8 +139,6 @@ GuideTab {
             GeneralTimeSection { tab: generalTabRoot }
 
             GeneralLocationSection { id: locationSection; tab: generalTabRoot }
-
-            GeneralTelemetrySection { tab: generalTabRoot }
         }
 
         Text {

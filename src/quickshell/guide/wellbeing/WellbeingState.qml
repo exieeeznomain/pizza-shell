@@ -86,7 +86,7 @@ GuideTab {
         NumberAnimation { duration: 850; easing.type: Easing.OutQuint }
     }
     onTotalSecondsChanged: {
-        if (Math.floor(totalSeconds / 60) !== Math.floor(animatedTotalSeconds / 60) || animatedTotalSeconds === 0 || totalSeconds === 0) {
+        if (totalSeconds < 60 || Math.floor(totalSeconds / 60) !== Math.floor(animatedTotalSeconds / 60) || animatedTotalSeconds === 0 || totalSeconds === 0) {
             animatedTotalSeconds = totalSeconds;
         }
     }
@@ -360,7 +360,7 @@ GuideTab {
             liveFileReader.reload();
         } else {
             tabRoot.lastLiveRaw = "";
-            let cmd = ["pizza-core", "screentime", "stats", getIsoDate(tabRoot.activeDate)];
+            let cmd = [Caching.srcDir + "/../bin/pizza-core", "screentime", "stats", getIsoDate(tabRoot.activeDate)];
             if (tabRoot.selectedAppClass !== "") {
                 cmd.push("--app");
                 cmd.push(tabRoot.selectedAppClass);
@@ -666,6 +666,7 @@ GuideTab {
     }
 
     function formatTimeLarge(secs) {
+        if (secs > 0 && secs < 60) return Math.ceil(secs) + (I18n.currentLang === "ru" ? " с" : " s");
         let h = Math.floor(secs / 3600);
         let m = Math.floor((secs % 3600) / 60);
         if (h > 0) return I18n.t("guide.wellbeing.time_hm", { "h": h, "m": m });
@@ -673,6 +674,7 @@ GuideTab {
     }
 
     function formatTimeList(secs) {
+        if (secs > 0 && secs < 60) return Math.ceil(secs) + (I18n.currentLang === "ru" ? " с" : " s");
         let h = Math.floor(secs / 3600);
         let m = Math.floor((secs % 3600) / 60);
         if (h > 0) return I18n.t("guide.wellbeing.time_hm", { "h": h, "m": m.toString().padStart(2, '0') });

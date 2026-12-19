@@ -57,6 +57,7 @@ Item {
     readonly property int maxScrollIndex: Math.max(0, totalItemCount - effectiveItemCount)
 
     property int hoveredItemIndex: -1
+    property real hoverPosition: -1
 
     Timer {
         id: hoverResetTimer
@@ -237,7 +238,7 @@ Item {
         kind: "dock"
         blur: dockWindow.dockBackground
         offset: Qt.point(containerRoot.x + dockTransform.x, containerRoot.y + dockTransform.y)
-        visible: containerRoot.visible && containerRoot.width > 0 && containerRoot.height > 0
+        visible: dockWindow.dockBackground && !(dockWindow.dockFloating && ThemeBackend.liquidGlass) && containerRoot.visible && containerRoot.width > 0 && containerRoot.height > 0
         color: ThemeBackend.liquidGlass ? "transparent" : Qt.alpha(ThemeBackend.base, dockWindow.dockOpacity)
         rects: [{ x: 0, y: 0, w: containerRoot.width, h: containerRoot.height, r: [containerRoot.topLeftCorner, containerRoot.topRightCorner, containerRoot.bottomRightCorner, containerRoot.bottomLeftCorner] }]
         filletRadius: containerRoot.isAttached && containerRoot.fanFillets ? dockWindow.outerCornerRadius * containerRoot.outerCornerProgress : 0
@@ -249,8 +250,8 @@ Item {
     Item {
         id: dockBgWrapper
         anchors.fill: parent
-        opacity: dockWindow.dockOpacity
-        layer.enabled: dockWindow.dockOpacity < 1.0
+        opacity: dockWindow.dockBackground && dockWindow.dockFloating && ThemeBackend.liquidGlass ? 1.0 : dockWindow.dockOpacity
+        layer.enabled: opacity < 1.0
 
         MouseArea {
             anchors.fill: parent
@@ -266,25 +267,30 @@ Item {
         Rectangle {
             id: dockBg
             anchors.fill: parent
-            radius: dockWindow.dockFloating ? Math.round(Math.min(width, height) / 2) : containerRoot.dynamicCornerRadius
+            radius: containerRoot.dynamicCornerRadius
             topLeftRadius: dockWindow.dockFloating ? radius : containerRoot.topLeftCorner
             topRightRadius: dockWindow.dockFloating ? radius : containerRoot.topRightCorner
             bottomLeftRadius: dockWindow.dockFloating ? radius : containerRoot.bottomLeftCorner
             bottomRightRadius: dockWindow.dockFloating ? radius : containerRoot.bottomRightCorner
-            color: "transparent"
+            color: dockWindow.dockFloating && !ThemeBackend.liquidGlass ? (ThemeBackend.isLight ? "#28ffffff" : "#20151b2d") : "transparent"
             clip: true
 
             WallpaperBlur {
                 z: -1
                 anchors.fill: parent
                 alwaysOn: true
-                surfaceEnabled: dockWindow.visible
+                standalone: true
+                opacity: !ThemeBackend.liquidGlass ? 1 : (dockWindow.isWorkspaceBusy ? 0.28 : 0.84)
+                Behavior on opacity { NumberAnimation { duration: 160 } }
+                directSampling: true
+                surfaceEnabled: dockWindow.visible && dockWindow.dockBackground
                 radius: parent.radius
-                blurStrength: 0.28
+                blurStrength: 0.16
                 tint: 0.0
-                rim: 0.95
-                bezelSize: 16
+                rim: 0.12
+                bezelSize: 22
             }
+
         }
     }
 

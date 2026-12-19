@@ -207,6 +207,8 @@ setup_niri() {
 spawn-at-startup "$HOME/.local/bin/pizza-shelld" "start"
 
 binds {
+    Alt+Tab repeat=false { spawn "qs" "ipc" "-p" "$ROOT_DIR/src/quickshell/Shell.qml" "call" "appSwitcher" "next"; }
+    Alt+Shift+Tab repeat=false { spawn "qs" "ipc" "-p" "$ROOT_DIR/src/quickshell/Shell.qml" "call" "appSwitcher" "previous"; }
     Mod+Space { spawn "$HOME/.local/bin/pizza-shell" "ipc" "call" "main" "toggle" "launcher"; }
     Mod+L { spawn "$HOME/.local/bin/pizza-shell" "lock"; }
     Mod+Alt+S { spawn "$HOME/.local/bin/pizza-shell" "ipc" "call" "screenshot" "toggle"; }

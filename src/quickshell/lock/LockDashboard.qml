@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../"
+import "../reusables"
 
 Item {
     id: dashboard
@@ -8,6 +9,8 @@ Item {
     readonly property alias passwordInput: passField
 
     anchors.fill: parent
+
+    SubscriptionGate { target: KeyboardLayout; wanted: screenRoot.rootLock.locked }
 
     ColumnLayout {
         id: loginStack
@@ -23,7 +26,32 @@ Item {
             yScale: screenRoot.isUnlocking ? screenRoot.foldScaleY : 1.0
         }
 
-        // Translucent macOS Password Pill with native dots (••••••)
+        Rectangle {
+            Layout.alignment: Qt.AlignHCenter
+            implicitWidth: screenRoot.s(54)
+            implicitHeight: screenRoot.s(26)
+            radius: height / 2
+            color: layoutMouse.containsMouse ? "#a0303036" : "#70000000"
+            Text {
+                anchors.centerIn: parent
+                text: KeyboardLayout.fullLayout === "English (US)" ? "US" : KeyboardLayout.layout
+                font.family: ThemeBackend.sfProFont
+                font.pixelSize: screenRoot.s(12)
+                font.bold: true
+                color: "white"
+            }
+            MouseArea {
+                id: layoutMouse
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                hoverEnabled: true
+                onClicked: {
+                    KeyboardLayout.switchNext();
+                    screenRoot.restoreFocus();
+                }
+            }
+        }
+
         Rectangle {
             id: passPillFrame
             Layout.alignment: Qt.AlignHCenter
@@ -92,8 +120,18 @@ Item {
                     }
                 }
 
-                onAccepted: {
-                    screenRoot.lockUI.submitPassword(passField.text);
+                Keys.onPressed: event => {
+                    if ((event.isAutoRepeat && event.key !== Qt.Key_Backspace)
+                            || event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab)
+                        event.accepted = true;
+                }
+                Keys.onReturnPressed: event => {
+                    event.accepted = true;
+                    if (!event.isAutoRepeat) screenRoot.lockUI.submitPassword(passField.text);
+                }
+                Keys.onEnterPressed: event => {
+                    event.accepted = true;
+                    if (!event.isAutoRepeat) screenRoot.lockUI.submitPassword(passField.text);
                 }
 
                 onTextEdited: {
@@ -120,6 +158,9 @@ Item {
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: {
+                if (screenRoot.lockUI.lockedOut) return screenRoot.lockUI.statusText;
+                if (screenRoot.lockUI.serviceError)
+                    return I18n.currentLang === "ru" ? "Ошибка службы входа. Повторите попытку" : "Authentication service error. Try again";
                 if (screenRoot.lockUI.failed) {
                     return I18n.currentLang === "ru" ? "Неверный пароль" : "Incorrect password";
                 }
@@ -138,6 +179,7 @@ Item {
         target: screenRoot.lockUI
         function onFailedChanged() {
             if (screenRoot.lockUI.failed) {
+                screenRoot.lockUI.passwordText = "";
                 passField.triggerShake();
                 passField.clear();
                 screenRoot.restoreFocus();

@@ -135,7 +135,7 @@ Item {
     property int searchLoadCursor: 0
     property bool searchIndexReady: false
     property string searchCacheSaved: ""
-    readonly property string searchCacheStamp: Updater.packageVersion + "|" + I18n.currentLang + "|v5"
+    readonly property string searchCacheStamp: Updater.packageVersion + "|" + I18n.currentLang + "|v9"
 
     onSearchCacheStampChanged: {
         if (!searchIndexReady && searchCacheFile.loaded) loadSearchCache(searchCacheFile.text());
@@ -756,7 +756,6 @@ Item {
     }
 
     readonly property var tabsDefinition: [
-        { id: "Welcome", key: "welcome", name: "Welcome", icon: "󰋜", file: "WelcomeTab.qml" },
         {
             id: "General",
             key: "general",
@@ -798,6 +797,7 @@ Item {
             separatorBefore: true,
             file: "bar/BarGeneralTab.qml"
         },
+        { id: "Dock", key: "dock", name: "Dock", icon: "󰍹", file: "dock/DockTab.qml" },
         {
             id: "Notifications",
             key: "notifications",

@@ -1186,7 +1186,6 @@
       "github_repo": "exieeeznomain/pizza-shell"
     },
     "tabs": {
-      "welcome": "Witaj",
       "general": "Ogólne",
       "display": "Ekran",
       "bar": "Pasek",
@@ -1210,9 +1209,6 @@
       "theme_apps": "Motywy aplikacji",
       "theme_wallpapers": "Tapety",
       "general_main": "Ogólne",
-      "general_presets": "Presety",
-      "general_presets_personal": "Osobiste",
-      "general_presets_community": "Społeczność",
       "general_weather": "Pogoda",
       "notifications_main": "Powiadomienia",
       "notifications_styles": "Style"
@@ -1428,11 +1424,6 @@
         "desc": "Blokuj sesję przed uśpieniem systemu, na przykład po zamknięciu pokrywy"
       }
     },
-    "welcome": {
-      "by_author": "autor: @{author}",
-      "about": "O programie",
-      "start_tutorial": "Rozpocznij samouczek"
-    },
     "tutorial": {
       "start": "Rozpocznij"
     },
@@ -1457,14 +1448,6 @@
       "sfxvolume": {
         "title": "Zmień głośność efektów dźwiękowych",
         "desc": "Nie wpływa na główne wyjścia dźwiękowe systemu"
-      },
-      "quickactions": {
-        "title": "Szybkie akcje",
-        "desc": "Włącz pływającą nakładkę szybkich akcji"
-      },
-      "daily_ping": {
-        "title": "Codzienny ping",
-        "desc": "Wysyła jedno puste żądanie dziennie, aby policzyć aktywnych użytkowników. Żadne dane nie są dołączane"
       },
       "location": {
         "title": "Lokalizacja",
@@ -1493,65 +1476,6 @@
       "screenshot_on_release": {
         "title": "Przechwyć obszar po zwolnieniu myszy",
         "desc": "Zrób zrzut ekranu zaraz po zakończeniu przeciągania, bez klikania migawki"
-      },
-      "presets": {
-        "save": {
-          "title": "Zapisz bieżącą konfigurację",
-          "desc": "Zapisz wszystkie ustawienia, widżety, tapety i ekran blokady jako preset",
-          "button": "Zapisz preset"
-        },
-        "empty": "Brak presetów. Zapisz bieżącą konfigurację, aby utworzyć preset",
-        "confirm": {
-          "title": "Zastosować preset?",
-          "desc": "Czy na pewno chcesz zastosować ten preset bez wcześniejszego zapisania własnych ustawień? Zastąpi on bieżące ustawienia i nie będzie można ich odzyskać.",
-          "dont_show": "Nie pokazuj ponownie",
-          "apply": "Zastosuj",
-          "cancel": "Anuluj"
-        },
-        "export": {
-          "button": "Eksportuj",
-          "dialog": "Eksportuj preset",
-          "title": "Eksportuj preset"
-        },
-        "import": {
-          "button": "Importuj",
-          "desc": "Dodaj preset z pliku JSON. Użyj przycisku eksportu presetu, aby zapisać kopię do udostępniania",
-          "picker": "Wybierz plik presetu",
-          "title": "Importuj i eksportuj presety"
-        },
-        "system": {
-          "christmas": "Boże Narodzenie"
-        },
-        "share": {
-          "done": "Preset wyeksportowany",
-          "saved": "Zapisano w {path}",
-          "failed": "Nie udało się wyeksportować presetu",
-          "button": "Udostępnij",
-          "too_many_images": "Udostępniane presety mogą mieć maksymalnie {max} obrazów. Ten ma {count}"
-        },
-        "community": {
-          "installed": "Zainstalowane",
-          "installed_empty": "Nie zainstalowano jeszcze presetów społeczności",
-          "browse_button": "Przeglądaj presety",
-          "by": "autor: {author}",
-          "downloads": "Pobrań: {count}",
-          "installing": "Instalowanie",
-          "loading": "Ładowanie",
-          "offline": "Nie można połączyć się ze sklepem presetów. Sprawdź połączenie",
-          "notfound": "Ten preset już nie istnieje",
-          "error": "Sklep presetów zwrócił błąd",
-          "verify_failed": "Pobrane pliki nie przeszły weryfikacji",
-          "install_failed": "Nie udało się zainstalować presetu",
-          "install": {
-            "title": "Zainstalować ten preset?",
-            "button": "Zainstaluj",
-            "apply": "Zainstaluj i zastosuj",
-            "applying": "Stosowanie presetu"
-          },
-          "from_file": "Z pliku",
-          "file_invalid": "Ten plik nie jest prawidłowym presetem",
-          "file_toolarge": "Ten plik presetu jest za duży"
-        }
       },
       "auto_update": {
         "title": "Automatyczne aktualizacje",

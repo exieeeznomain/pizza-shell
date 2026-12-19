@@ -11,7 +11,8 @@ Rectangle {
     Layout.preferredWidth: rootObj.s(72)
     Layout.preferredHeight: rootObj.s(72)
     radius: width / 2
-    color: ThemeBackend.surface0
+    antialiasing: true
+    color: tab.currentAvatarSourcePath === "" ? ThemeBackend.surface0 : "transparent"
 
     Loader {
         anchors.fill: parent
@@ -61,6 +62,9 @@ Rectangle {
                 anchors.fill: parent
                 radius: width / 2
                 color: "black"
+                antialiasing: true
+                layer.smooth: true
+                layer.textureSize: Qt.size(Math.ceil(width * 2 * Screen.devicePixelRatio), Math.ceil(height * 2 * Screen.devicePixelRatio))
                 visible: false
                 layer.enabled: true
             }
@@ -71,6 +75,8 @@ Rectangle {
                 visible: false
                 source: avatarPreviewRect.tab.currentAvatarSourcePath !== "" ? "file://" + avatarPreviewRect.tab.currentAvatarSourcePath : ""
                 fillMode: Image.PreserveAspectCrop
+                smooth: true
+                mipmap: true
                 cache: false
                 asynchronous: true
                 sourceSize: Qt.size(Math.max(1, Math.ceil(Math.max(width, avatarPreviewRect.Layout.preferredWidth) * 2 * (Screen.devicePixelRatio || 1))), Math.max(1, Math.ceil(Math.max(height, avatarPreviewRect.Layout.preferredHeight) * 2 * (Screen.devicePixelRatio || 1))))
@@ -80,6 +86,8 @@ Rectangle {
                 anchors.fill: parent
                 source: avatarImage
                 maskEnabled: true
+                maskThresholdMin: 0.5
+                maskSpreadAtMin: 1.0
                 maskSource: maskRect
             }
         }

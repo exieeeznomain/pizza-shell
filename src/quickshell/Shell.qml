@@ -11,7 +11,6 @@ ShellRoot {
     id: shellRoot
 
     readonly property bool performanceMode: !!(Config.getSetting("general.performance", false))
-    readonly property bool quickactionsEnabled: Config.getSetting("general.quickactions", true) !== false
     readonly property bool dockEnabled: Config.getSetting("dock.enabled", true) !== false
     readonly property bool bluetoothPairingAgentEnabled: Config.getSetting("network.bluetooth.pairingAgent", true) !== false
 
@@ -59,6 +58,7 @@ ShellRoot {
     }
 
     Main {}
+    AppSwitcher {}
     Bar {}
     Lock {}
     WidgetRedactor {}
@@ -82,10 +82,6 @@ ShellRoot {
     LazyLoader {
         active: WhatsNew.isOpen
         WhatsNewPopup {}
-    }
-    LazyLoader {
-        active: CommunityPresets.popupOpen
-        PresetInstallPopup {}
     }
     PopoutManager {}
 
@@ -135,9 +131,7 @@ ShellRoot {
         SysNotif.checkBattery();
         WeatherAlerts.isQuietNow();
         GovAlerts.refresh();
-        DailyPing.start();
         Updater.start();
-        CommunityPresets.registerUrlHandler();
     }
 
     Component.onDestruction: Config.flushOnExit()

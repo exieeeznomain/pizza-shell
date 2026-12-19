@@ -1,5 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+import "DockIcons.js" as DockIcons
+import Quickshell
 import "../"
 import "../reusables"
 
@@ -40,15 +43,18 @@ Item {
     readonly property real maxHoverScale: dockWindow.dockHoverScaleMultiplier
     readonly property real hoverScaleDelta: Math.max(0.0, maxHoverScale - 1.0)
 
+    function trackPointer(mx, my) {
+        if (!canHoverScale) return;
+        const point = btnMa.mapToItem(dockButton, mx, my);
+        const offset = ((dockWindow.isVertical ? point.y : point.x) - btnSize / 2) / dockContainer.itemStep;
+        dockContainer.hoverPosition = itemIndex + Math.max(-0.5, Math.min(0.5, offset));
+    }
+
     property real baseHoverScale: {
         if (!canHoverScale || dockContainer.hoveredItemIndex < 0) return 1.0;
-        let diff = Math.abs(dockButton.itemIndex - dockContainer.hoveredItemIndex);
-        if (diff === 0) return maxHoverScale;
-        if (dockWindow.dockCascadeScale) {
-            if (diff === 1) return 1.0 + hoverScaleDelta * 0.45;
-            if (diff === 2) return 1.0 + hoverScaleDelta * 0.15;
-        }
-        return 1.0;
+        if (!dockWindow.dockCascadeScale) return itemIndex === dockContainer.hoveredItemIndex ? maxHoverScale : 1;
+        const distance = Math.min(1, Math.abs(itemIndex - dockContainer.hoverPosition) / 2.45);
+        return 1 + hoverScaleDelta * (1 + Math.cos(Math.PI * distance)) / 2;
     }
 
     property real targetScale: {
@@ -61,13 +67,13 @@ Item {
 
     property real animSpread: {
         if (!canHoverScale || dockContainer.hoveredItemIndex < 0) return 0.0;
-        let diff = itemIndex - dockContainer.hoveredItemIndex;
+        let diff = itemIndex - (dockWindow.dockCascadeScale ? dockContainer.hoverPosition : dockContainer.hoveredItemIndex);
         if (diff === 0) return 0.0;
         let sign = diff > 0 ? 1.0 : -1.0;
         let d = Math.abs(diff);
         let maxAllowedShift = Math.min(dockWindow.s(10), dockButton.btnSize * hoverScaleDelta * 0.65);
         if (dockWindow.dockCascadeScale) {
-            let shift = (d === 1) ? (maxAllowedShift * 0.70) : maxAllowedShift;
+            let shift = Math.min(1, d / 1.6) * Math.min(btnSize * hoverScaleDelta * 0.98, dockWindow.s(28));
             return sign * shift;
         } else {
             return (d === 1) ? (sign * maxAllowedShift * 0.45) : 0.0;
@@ -101,11 +107,52 @@ Item {
 
     Behavior on currentOffsetX {
         enabled: dockWindow.initialized && !dockWindow.positionChanging
-        NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
+        NumberAnimation { duration: 155; easing.type: Easing.OutCubic }
     }
     Behavior on currentOffsetY {
         enabled: dockWindow.initialized && !dockWindow.positionChanging
-        NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
+        NumberAnimation { duration: 155; easing.type: Easing.OutCubic }
+    }
+
+    Timer {
+        id: labelDelay
+        interval: 340
+        readonly property bool wanted: btnMa.containsMouse && !btnMa.pressed && dockButton.canHoverScale
+            && dockContainer.hoveredItemIndex === dockButton.itemIndex && !DockAppMenuController.isVisible
+            && Config.peekSetting("dock.showLabels", true) !== false
+        running: wanted
+        onTriggered: labelLoader.active = true
+        onWantedChanged: if (!wanted) labelLoader.active = false
+    }
+    LazyLoader {
+        id: labelLoader
+        PopupWindow {
+            anchor.window: dockButton.dockWindow
+            readonly property point center: dockButton.mapToItem(null, dockButton.width/2, dockButton.height/2)
+            readonly property real gap: dockButton.btnSize * dockButton.maxHoverScale/2 + 15
+            readonly property string edge: dockButton.dockWindow.dockPosition
+            anchor.rect.x: Math.round(center.x - (edge === "right" ? gap+implicitWidth : edge === "left" ? -gap : implicitWidth/2))
+            anchor.rect.y: Math.round(center.y - (edge === "bottom" ? gap+implicitHeight : edge === "top" ? -gap : implicitHeight/2))
+            implicitWidth: Math.min(240, caption.implicitWidth + 24)
+            implicitHeight: 32
+            visible: true
+            color: "transparent"
+            Rectangle {
+                anchors.fill: parent
+                radius: 10
+                color: ThemeBackend.isLight ? "#f2fafafa" : "#f2303035"
+                Text {
+                    id: caption
+                    anchors.centerIn: parent
+                    width: Math.min(216, implicitWidth)
+                    text: dockButton.model.name || dockButton.model.desktop_id
+                    font.family: ThemeBackend.sfProFont
+                    font.pixelSize: 13
+                    color: ThemeBackend.text
+                    elide: Text.ElideRight
+                }
+            }
+        }
     }
 
     function openAppMenu(mode) {
@@ -205,14 +252,14 @@ Item {
                 tintColor: dockButton.btnColor
                 tintAmount: 0.3
                 press: btnMa.pressed ? 1 : Math.max(btnMa.containsMouse ? 0.3 : 0, 0.3 * Math.max(0, Math.min(1, (dockButton.baseHoverScale - 1.0) / Math.max(0.01, dockButton.hoverScaleDelta))))
-                Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                Behavior on press { NumberAnimation { duration: 155; easing.type: Easing.OutCubic } }
             }
 
             transformOrigin: Item.Center
 
             scale: dockButton.targetScale * dockButton.popScale
             Behavior on scale {
-                NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
+                NumberAnimation { duration: 155; easing.type: Easing.OutCubic }
             }
 
             SequentialAnimation {
@@ -221,32 +268,39 @@ Item {
                 NumberAnimation { target: dockButton; property: "popScale"; to: 1.0; duration: 400; easing.type: Easing.OutQuint }
             }
 
+            Rectangle {
+                id: squareIconMask
+                anchors.fill: appIcon
+                radius: width * 0.23
+                antialiasing: true
+                visible: false
+                layer.enabled: appIcon.layer.enabled
+            }
+
             Image {
                 id: appIcon
+                readonly property string packIcon: DockIcons.lookup(dockButton.model, Config.peekSetting("dock.iconStyle", "dark"), Config.peekSetting("dock.iconOverrides", {}), Caching, Config.peekSetting("dock.packIcons", {}))
                 anchors.fill: parent
-                anchors.margins: (dockWindow.dockIconsOnly && ThemeBackend.liquidGlass) ? dockWindow.s(Math.round(dockWindow.dockElementSize * 0.06)) : dockWindow.s(Math.round(dockWindow.dockElementSize * 0.14))
+                readonly property bool squareArtwork: !packFailed && packIcon.endsWith("/Antigravity.png")
+                anchors.margins: packIcon && !squareArtwork ? 0 : Math.round(parent.width * 0.08)
+                layer.enabled: squareArtwork
+                layer.effect: MultiEffect {
+                    maskEnabled: true
+                    maskSource: squareIconMask
+                }
                 fillMode: Image.PreserveAspectFit
                 asynchronous: true
                 smooth: true
                 mipmap: true
                 sourceSize: {
                     let s = Math.max(1, Math.ceil(dockWindow.s(dockWindow.dockElementSize) * Math.max(1.5, dockButton.maxHoverScale || 1.5) * (Screen.devicePixelRatio || 1)));
-                    return Qt.size(s, s);
+                    return packIcon ? Qt.size(s * 2, s * 2) : Qt.size(s, s);
                 }
-                property bool failedLoad: false
-
-                visible: source !== "" && status === Image.Ready && !failedLoad && !AppMatcher.iconMissing(source)
-
-                source: {
-                    let ic = model.icon || "";
-                    return AppMatcher.iconSource(ic);
-                }
-
-                onStatusChanged: {
-                    if (status === Image.Error) {
-                        failedLoad = true;
-                    }
-                }
+                property bool packFailed: false
+                onPackIconChanged: packFailed = false
+                visible: status === Image.Ready && !AppMatcher.iconMissing(source)
+                source: packIcon && !packFailed ? "file://" + packIcon : AppMatcher.iconSource(dockButton.model.icon || "")
+                onStatusChanged: if (status === Image.Error && packIcon) packFailed = true
             }
 
             Text {
@@ -303,6 +357,8 @@ Item {
 
             Rectangle {
                 id: elsewhereRing
+                border.width: 1
+                border.color: Qt.alpha(ThemeBackend.text, 0.8)
                 visible: dockButton.isOnlyElsewhere
                 anchors.centerIn: parent
                 width: dockWindow.s(4)
@@ -381,6 +437,7 @@ Item {
                 dockContainer.cancelHoverReset();
                 if (dockButton.canHoverScale) {
                     dockContainer.hoveredItemIndex = dockButton.itemIndex;
+                    dockButton.trackPointer(mouseX, mouseY);
                 }
             }
 
@@ -416,6 +473,7 @@ Item {
             }
 
             onPositionChanged: function(mouse) {
+                if (containsMouse && !pressed) dockButton.trackPointer(mouse.x, mouse.y);
                 if (dockButton.draggable && (dockWindow.editMode || inDragHold) && drag.active) {
                     let pt = mapToItem(dockContainer, mouse.x, mouse.y);
                     dockWindow.dropTargetIndex = dockContainer.calculateDropIndex(pt.x, pt.y);

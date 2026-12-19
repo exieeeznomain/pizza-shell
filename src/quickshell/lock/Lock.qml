@@ -16,6 +16,19 @@ Scope {
     property bool isUnlocking: false
     property int resumeRevision: 0
     property int shownSurfaces: 0
+    property string previousLayout: ""
+
+    // For US/RU pairs, begin password entry in US and restore the desktop layout.
+    function prepareLayout() {
+        previousLayout = "";
+        if (Compositor.name !== "niri" || !NiriState.keyboardReady) return;
+        const names = NiriState.keyboardLayouts;
+        if (names.length === 2 && names.includes("English (US)") && NiriState.keyboardLayout === "Russian") {
+            previousLayout = NiriState.keyboardLayout;
+            KeyboardLayout.switchNext();
+        }
+    }
+
 
     property int connectedScreenCount: 1
     property bool fingerprintAvailable: false
@@ -29,7 +42,7 @@ Scope {
     property int fpResumeRetries: 0
     property bool noFpPamReady: false
     property string defaultPamDir: ""
-    property string defaultPamConfig: ""
+    readonly property string defaultPamConfig: "quickshell"
     readonly property string noFpPamDir: Caching.getRunDir("lock") + "/pam"
     readonly property int passwordLockoutMs: 30000
     readonly property var lockscreenSettings: Config.peekSetting("lockscreen", { "fingerprintEnabled": true, "attemptLimitEnabled": false, "passwordMaxAttempts": 5, "fingerprintMaxAttempts": 5 })
@@ -61,9 +74,7 @@ Scope {
         root.updateScreenCount();
         Quickshell.execDetached(["rm", "-f", Caching.getRunDir("lock") + "/locked"]);
         root.defaultPamDir = pam.configDirectory;
-        root.defaultPamConfig = pam.config;
         noFpPamBuilder.running = true;
-        pamServiceProbe.running = true;
         if (typeof ShellRouter !== "undefined" && typeof ShellRouter.registerLock === "function") {
             ShellRouter.registerLock(root);
         }
@@ -129,25 +140,8 @@ Scope {
     }
 
     Process {
-        id: pamServiceProbe
-        command: [
-            "bash",
-            "-c",
-            "test -e \"${1:-/etc/pam.d}/pizza-shell\"",
-            "pam-probe",
-            pam.configDirectory
-        ]
-        onExited: (exitCode) => {
-            if (exitCode !== 0) return;
-            pam.config = "quickshell";
-            fpPam.config = "quickshell";
-            root.defaultPamConfig = "quickshell";
-        }
-    }
-
-    Process {
         id: noFpPamBuilder
-        command: ["bash", Caching.srcDir + "/scripts/system/pam_without_fingerprint.sh", root.defaultPamDir, root.noFpPamDir, "quickshell"]
+        command: ["bash", Caching.srcDir + "/scripts/system/pam_without_fingerprint.sh", root.defaultPamDir, root.noFpPamDir, root.defaultPamConfig]
         onExited: (exitCode) => root.noFpPamReady = exitCode === 0
     }
 
@@ -236,7 +230,7 @@ Scope {
     function applyPasswordConfig() {
         if (root.usesNoFpPassword()) {
             pam.configDirectory = root.noFpPamDir;
-            pam.config = "quickshell-nofp";
+            pam.config = root.defaultPamConfig + "-nofp";
         } else {
             pam.configDirectory = root.defaultPamDir;
             pam.config = root.defaultPamConfig;
@@ -251,7 +245,7 @@ Scope {
         }
         root.pwAborting = false;
         root.applyPasswordConfig();
-        pam.start();
+        if (!pam.start()) root.passwordServiceError();
     }
 
     function beginAuth() {
@@ -261,13 +255,25 @@ Scope {
         else passwordStartTimer.restart();
     }
 
+    function passwordServiceError() {
+        root.clearPendingPassword();
+        lockUI.authenticating = false;
+        lockUI.serviceError = true;
+        lockUI.passwordText = "";
+    }
+
     function submitPassword(text) {
         if (text.length === 0 || lockUI.authenticating || lockUI.lockedOut || root.isUnlocking) return;
+        lockUI.serviceError = false;
         lockUI.authenticating = true;
         lockUI.statusText = I18n.t("lock.status.authenticating");
         lockUI.failed = false;
         if (pam.responseRequired) pam.respond(text);
-        else root.pendingPassword = text;
+        else {
+            root.pendingPassword = text;
+            if (!pam.active) root.startPassword(true);
+        }
+        lockUI.passwordText = "";
     }
 
     function clearPendingPassword() {
@@ -401,6 +407,7 @@ Scope {
         SystemInfo.fetch();
         root.updateScreenCount();
         root.isUnlocking = false;
+        lockUI.serviceError = false;
         lockUI.failed = false;
         lockUI.authenticating = false;
         lockUI.statusText = I18n.t("lock.status.locked");
@@ -418,6 +425,7 @@ Scope {
         root.fingerprintAvailable = false;
         fingerprintUnlockTimer.stop();
         root.shownSurfaces = 0;
+        root.prepareLayout();
         rootLock.locked = true;
         pamActionTimer.start();
     }
@@ -443,6 +451,10 @@ Scope {
     function completeUnlock() {
         if (!rootLock.locked) return;
         rootLock.locked = false;
+        if (previousLayout && NiriState.keyboardLayouts.length === 2
+                && NiriState.keyboardLayouts.includes(previousLayout) && NiriState.keyboardLayout !== previousLayout)
+            KeyboardLayout.switchNext();
+        previousLayout = "";
         root.isUnlocking = false;
         passwordLockoutTimer.stop();
         root.stopAuth();
@@ -475,6 +487,7 @@ Scope {
         property string fpState: "ready"
         property int fpFailures: 0
         property int pwFailures: 0
+        property bool serviceError: false
         property bool lockedOut: false
         property bool inputActive: false
         property string passwordText: ""
@@ -501,6 +514,7 @@ Scope {
 
     PamContext {
         id: fpPam
+        config: root.defaultPamConfig
 
         onPamMessage: root.handleFingerprintMessage()
         onCompleted: (result) => root.handleFingerprintCompleted(result)
@@ -519,7 +533,12 @@ Scope {
 
         onCompleted: (result) => {
             lockUI.authenticating = false;
-            if (root.pwAborting) return;
+            if (root.pwAborting || !rootLock.locked || root.isUnlocking) return;
+            root.clearPendingPassword();
+            if (result === PamResult.Error) {
+                root.passwordServiceError();
+                return;
+            }
             if (result === PamResult.Success) {
                 root.finishUnlock();
             } else {

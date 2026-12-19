@@ -10,8 +10,6 @@
     "wallpaperDir": "",
     "workspaceCount": 8,
     "sfxVolume": 100,
-    "quickactions": true,
-    "dailyPing": true,
     "screenshotCaptureOnRelease": false
   },
   "syspanel": {
